@@ -1,0 +1,136 @@
+{
+ "feature_classifier": {
+  "n_bugs": 264,
+  "rule": {
+   "accuracy": 0.701,
+   "macro_f1": 0.685
+  },
+  "tfidf_lr": {
+   "accuracy": 0.905,
+   "macro_f1": 0.912
+  },
+  "embed_lr": {
+   "accuracy": 0.833,
+   "macro_f1": 0.84
+  },
+  "ensemble": {
+   "accuracy": 0.905,
+   "macro_f1": 0.912
+  }
+ },
+ "risk": {
+  "time_split": {
+   "n": 480,
+   "pos_rate": 0.156,
+   "rule": {
+    "pr_auc": 0.229,
+    "roc_auc": 0.574
+   },
+   "logreg": {
+    "pr_auc": 0.237,
+    "roc_auc": 0.576
+   },
+   "hgb": {
+    "pr_auc": 0.155,
+    "roc_auc": 0.496
+   }
+  },
+  "new_region_backtest": {
+   "n": 70,
+   "pos_rate": 0.2,
+   "rule": {
+    "pr_auc": 0.349,
+    "roc_auc": 0.572,
+    "precision_at_3": 0.19
+   },
+   "logreg": {
+    "pr_auc": 0.339,
+    "roc_auc": 0.554,
+    "precision_at_3": 0.19
+   },
+   "hgb": {
+    "pr_auc": 0.22,
+    "roc_auc": 0.514,
+    "precision_at_3": 0.19
+   }
+  }
+ },
+ "risk_true_region": {
+  "time_split": {
+   "n": 480,
+   "pos_rate": 0.138,
+   "rule": {
+    "pr_auc": 0.172,
+    "roc_auc": 0.554
+   },
+   "logreg": {
+    "pr_auc": 0.162,
+    "roc_auc": 0.577
+   },
+   "hgb": {
+    "pr_auc": 0.126,
+    "roc_auc": 0.46
+   }
+  },
+  "new_region_backtest": {
+   "n": 70,
+   "pos_rate": 0.257,
+   "rule": {
+    "pr_auc": 0.45,
+    "roc_auc": 0.639,
+    "precision_at_3": 0.286
+   },
+   "logreg": {
+    "pr_auc": 0.467,
+    "roc_auc": 0.698,
+    "precision_at_3": 0.429
+   },
+   "hgb": {
+    "pr_auc": 0.307,
+    "roc_auc": 0.491,
+    "precision_at_3": 0.286
+   }
+  }
+ },
+ "coverage": {
+  "n_r4_bugs": 27,
+  "true_gaps": 4,
+  "roc_auc": 0.88,
+  "pr_auc": 0.817,
+  "random_pr": 0.148,
+  "precision_at_4": 0.75
+ },
+ "voc_scope": {
+  "rule": {
+   "macro_f1": 0.678,
+   "recall_pos": 0.167,
+   "precision_pos": 1.0
+  },
+  "ensemble": {
+   "macro_f1": 0.875,
+   "recall_pos": 0.819,
+   "precision_pos": 0.879
+  }
+ },
+ "voc_is_web": {
+  "rule": {
+   "macro_f1": 0.915
+  },
+  "ensemble": {
+   "macro_f1": 0.988,
+   "recall_pos": 0.984,
+   "precision_pos": 1.0
+  }
+ },
+ "smoke_top_features": [
+  "PURCHASE",
+  "HOME_NAV",
+  "PAYMENT",
+  "REPORT",
+  "INTRO"
+ ],
+ "flaky_runs": {
+  "passed": 303,
+  "flaky": 9
+ }
+}
