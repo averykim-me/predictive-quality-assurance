@@ -9,6 +9,7 @@ from sklearn.model_selection import RepeatedStratifiedKFold
 from sklearn.metrics import f1_score, accuracy_score, average_precision_score, roc_auc_score, precision_score, recall_score
 from core.embed import encode
 from core.risk_model import build_panel, models, rule_score, FEATS
+from core.voc import rule_scope
 
 DATA = os.environ.get("SAMPLE_DATA", os.path.join(HERE, "data")); OUTD = os.environ.get("SAMPLE_OUT", os.path.join(HERE, "out")); os.makedirs(OUTD, exist_ok=True)
 D = lambda n: pd.read_csv(os.path.join(DATA, n))
@@ -89,25 +90,24 @@ cov.to_csv(os.path.join(OUTD, "r4_coverage.csv"), index=False)
 
 # ---------- ①-b VOC scope / is_web
 E_v = encode(voc.text.tolist()); vt = voc.text.tolist()
-def vrule_scope(t):
-    t = t.lower()
-    if any(w in t for w in ["refund", "charged", "cancel", "extend"]): return "policy"
-    if t.startswith(("how", "where", "what")): return "howto"
-    return "defect" if any(w in t for w in ["not", "error", "wrong", "missing"]) else "policy"
-def cv(yv, pos):
-    yv = np.array(yv); res = []
-    for tr, te in RepeatedStratifiedKFold(n_splits=4, n_repeats=5, random_state=0).split(E_v, yv):
+def cv(y_train, y_eval, pos):
+    """Train on y_train (observed labels), score against y_eval (true labels) and, for reference, y_train."""
+    y_train, y_eval = np.array(y_train), np.array(y_eval); res = []
+    for tr, te in RepeatedStratifiedKFold(n_splits=4, n_repeats=5, random_state=0).split(E_v, y_train):
         v = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), min_df=2)
-        a = lr().fit(E_v[tr], yv[tr]); b = lr().fit(v.fit_transform([vt[i] for i in tr]), yv[tr])
+        a = lr().fit(E_v[tr], y_train[tr]); b = lr().fit(v.fit_transform([vt[i] for i in tr]), y_train[tr])
         p = a.classes_[((a.predict_proba(E_v[te]) + b.predict_proba(v.transform([vt[i] for i in te]))) / 2).argmax(1)]
-        res.append((f1_score(yv[te], p, average="macro"), recall_score(yv[te] == pos, p == pos), precision_score(yv[te] == pos, p == pos, zero_division=0)))
-    return dict(zip(["macro_f1", "recall_pos", "precision_pos"], np.round(np.mean(res, 0), 3).tolist()))
-rs = np.array([vrule_scope(t) for t in vt]); rw = np.array(["N" if "app" in t else "Y" for t in vt])
-R["voc_scope"] = {"rule": {"macro_f1": round(f1_score(voc.scope, rs, average="macro"), 3),
-                           "recall_pos": round(recall_score(voc.scope == "defect", rs == "defect"), 3),
-                           "precision_pos": round(precision_score(voc.scope == "defect", rs == "defect"), 3)},
-                  "ensemble": cv(voc.scope, "defect")}
-R["voc_is_web"] = {"rule": {"macro_f1": round(f1_score(voc.is_web, rw, average="macro"), 3)}, "ensemble": cv(voc.is_web, "Y")}
+        res.append((f1_score(y_eval[te], p, average="macro"), recall_score(y_eval[te] == pos, p == pos),
+                    precision_score(y_eval[te] == pos, p == pos, zero_division=0), f1_score(y_train[te], p, average="macro")))
+    return dict(zip(["macro_f1", "recall_pos", "precision_pos", "macro_f1_vs_observed"], np.round(np.mean(res, 0), 3).tolist()))
+rs = np.array([rule_scope(t) for t in vt]); rw = np.array(["N" if "app" in t else "Y" for t in vt])
+R["voc_scope"] = {"rule": {"macro_f1": round(f1_score(voc.true_scope, rs, average="macro"), 3),
+                           "recall_pos": round(recall_score(voc.true_scope == "defect", rs == "defect"), 3),
+                           "precision_pos": round(precision_score(voc.true_scope == "defect", rs == "defect"), 3),
+                           "macro_f1_vs_observed": round(f1_score(voc.observed_scope, rs, average="macro"), 3)},
+                  "ensemble": cv(voc.observed_scope, voc.true_scope, "defect")}
+R["voc_is_web"] = {"rule": {"macro_f1": round(f1_score(voc.is_web, rw, average="macro"), 3)},
+                   "ensemble": cv(voc.is_web, voc.is_web, "Y")}
 
 # ---------- ④ smoke priority for R4 (freeze-ready)
 IMPACT = {"PAYMENT": 1.0, "PURCHASE": .9, "AUTH": .9, "MEMBERSHIP": .8, "COUPON": .7, "HOME_NAV": .6,

@@ -1,0 +1,98 @@
+# Data Dictionary
+
+Everything here is **synthetic**. It is produced by `sample/generate_sample_data.py` and contains no real customer, company or service data.
+Columns marked *ground truth* exist only because the data is generated. Models never use them as inputs; they are used only for targets and scoring.
+
+## Raw files (`sample/data/`)
+
+### `issues.csv` — issue tracker
+| Column | Observed / truth | Description |
+|---|---|---|
+| `key` | observed | `LH-<n>`, unique, ordered by `created` |
+| `created` | observed | creation date (YYYY-MM-DD) |
+| `resolved` | observed | resolution date; empty if still open on 2026-12-31 |
+| `region` | *ground truth* | the true region. The observed region is the `[R<n>]` tag in `summary` (missing for 25% of issues) |
+| `type` | observed | `bug` or `task` |
+| `severity` | observed | `critical` / `major` / `minor` for bugs, empty for tasks |
+| `summary` | observed | title; 12% of bug titles are vague (`screen issue reported by QA: …`) |
+| `true_feature`, `subtopic` | *ground truth* | the feature and subtopic the issue was generated for |
+| `uncovered_theme` | *ground truth* | R4 bug in a subtopic that has no R4 TC (coverage-gap label) |
+
+### `voc.csv` — customer inquiries
+| Column | Observed / truth | Description |
+|---|---|---|
+| `voc_id` | observed | `VOC-<nnnn>`, unique, ordered by `created_at` |
+| `created_at` | observed | inquiry date |
+| `region` | observed | customer's account region (reliable, unlike issue tags) |
+| `user_id` | observed | pseudonymous synthetic customer id (`U-<region>-<nnn>`) |
+| `text` | observed | inquiry text in the *diverse* style: paraphrases, informal wording, typos, vague (no feature), ambiguous (no scope), multi-feature |
+| `text_template` | observed | the same inquiry in the original one-template-per-scope style (used only by experiment E3) |
+| `is_web` | observed | `Y` web / `N` app |
+| `cs_category` | observed | customer-support category (maps 1:1 to a feature through `feature_map.csv`) |
+| `true_feature` | *ground truth* | feature the inquiry was generated for |
+| `true_scope` | *ground truth* | `defect` / `policy` / `howto` as generated. This is the evaluation label. It is a generator-defined reference, not a human judgment |
+| `observed_scope` | observed | `true_scope` after label noise (default 15%), i.e. what a human tagger recorded. This is the training label |
+| `label_is_noisy` | *ground truth* | `observed_scope != true_scope` |
+
+### `test_exec.csv` — monthly regression executions
+`period`, `region`, `tc_no` (TC key is `region` + `tc_no`), `executions` (1, or 2 in release months), `failures`, `flaky` (failed then passed on retry).
+
+### `tc.csv`, `test_runs.csv`, `feature_map.csv`
+- `tc.csv`: regression TCs per region (`region`, `tc_no`, `feature`, `subtopic`, `title`, `steps`, `expected`). The R4 TCs omit 4 subtopics on purpose.
+- `test_runs.csv`: one R4 release-candidate run per browser project (`status` = passed / flaky).
+- `feature_map.csv`: `feature_id` ↔ `qa_feature` ↔ `cs_category`. It is one-to-one, and `tests/test_feature_mapping.py` checks this.
+
+## Integrated panel (`sample/out/integrated_panel.csv`)
+
+**Unit:** one row per feature × region × calendar month `t`, from the region's launch month.
+**As-of:** every input is known at the end of month `t`. **Horizon:** the next calendar month (`t+1`).
+**Inputs:** observed columns only. Bugs and tasks use the predicted feature and the tagged region (untagged → R1). VOC uses the region plus the feature and scope from the chosen label source:
+
+| Label source | VOC feature | VOC scope |
+|---|---|---|
+| `oracle` | `true_feature` | `true_scope` (upper bound, not available in practice) |
+| `observed` | `cs_category` → `feature_map` | `observed_scope` (human tags, noisy) |
+| `predicted` | text classifier trained on TCs | scope classifier trained on training-period `observed_scope` (out-of-fold inside the training period) |
+
+The CSV holds the `predicted` source, plus the out-of-sample logreg risk scores `risk_A` (QA-only) and `risk_C` (QA+VOC) and the split name.
+
+| Variable | Source | As-of / window | Definition |
+|---|---|---|---|
+| `region_age` | context | end of t | months since the region's planned launch month (0 = launch month) |
+| `release_next` | context | release calendar, published in advance | 1 if t+1 is a quarterly release month |
+| `qa_issue_count` | QA | month t | bugs created in t |
+| `qa_critical_issue_count` | QA | month t | bugs created in t with severity = critical |
+| `bugs_prev1` | QA | month t-1 | bugs created in t-1 |
+| `bugs_prev2` | QA | month t-2 | bugs created in t-2 |
+| `historical_defect_count` | QA | launch .. t | cumulative bugs created up to and including t |
+| `tasks_now` | QA | month t | development tasks created in t (change proxy) |
+| `tasks_prev1` | QA | month t-1 | development tasks created in t-1 |
+| `open_issue_count` | QA | snapshot at end of t | bugs created <= end of t and not resolved by end of t |
+| `other_region_bugs_now` | QA | month t | bugs created in t for the same feature in other regions |
+| `test_case_count` | QA | static | regression TCs for feature × region |
+| `test_execution_count` | QA | month t | TC executions in t |
+| `test_fail_rate` | QA | month t | failed executions / executions in t (0 if none) |
+| `test_fail_rate_3m` | QA | months t-2 .. t | failed executions / executions over the last 3 months |
+| `voc_count` | VOC | month t | all inquiries in t |
+| `voc_defect_count` | VOC | month t | inquiries in t whose scope (per label source) is defect |
+| `voc_defect_prev1` | VOC | month t-1 | defect inquiries in t-1 |
+| `voc_defect_cum` | VOC | launch .. t | cumulative defect inquiries |
+| `voc_growth_rate` | VOC | months t-1, t | (defect_t - defect_{t-1}) / max(defect_{t-1}, 1) |
+| `voc_unique_user_count` | VOC | month t | distinct user_id among all inquiries in t |
+| `voc_category_count` | VOC | month t | distinct scopes among inquiries in t |
+| `voc_severity_score` | VOC | month t | sum of keyword severity (1–3) over defect inquiries in t |
+| `target_defect` | target | month t+1 | 1 if >= 1 bug with true feature and true region is created in t+1 |
+
+The source of truth is `DATA_DICTIONARY` in `src/core/features.py`.
+**Feature sets:** A = QA + context, B = VOC + context, C = QA + VOC + context.
+
+**Candidates from the plan that are not implemented:**
+- `voc_complaint_count`: the generator has no separate complaint type, so it would duplicate `voc_defect_count`.
+- Weekly periods: with about 0.2 bugs per cell-month, weekly cells would be almost all zero.
+
+## Leakage rules (checked on every seed, `tests/test_no_future_leakage.py` and `integration.json → leakage_checks`)
+1. **Future invariance:** rebuild the panel after deleting every event after month `c` and blanking resolutions after `c`. Every input for months ≤ `c` must be unchanged. The test also confirms that the check catches a deliberately leaky feature.
+2. **Target:** the target uses only month `t+1`. The last training target month (2025-07) is no later than the first validation month.
+3. **Split:** chronological, train < validation < test, with no overlap. Thresholds and Platt calibration are fit on validation, and models on train only.
+4. **Preprocessing:** scalers live inside the sklearn pipeline fit on training rows. The TF-IDF for the feature classifier is fit on TC text only, and the one for the scope classifier on training-period VOC only.
+5. **Duplicates:** issue keys and VOC ids are unique. The exact-text overlap of VOC between train and test is reported: about 57% for template text vs about 12% for diverse text, which shows why template-only results overstate generalization.
