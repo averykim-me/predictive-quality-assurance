@@ -1,0 +1,82 @@
+"""Chronological split, metrics (incl. calibration) and leakage checks."""
+import numpy as np
+import pandas as pd
+from sklearn.metrics import (average_precision_score, roc_auc_score, precision_score, recall_score, f1_score,
+                             brier_score_loss)
+
+
+def chrono_split(panel, cfg):
+    s = cfg["split"]
+    inr = lambda a, b: panel.period.between(a, b) & panel.target_defect.notna()
+    return inr(*s["train"]), inr(*s["validation"]), inr(*s["test"])
+
+
+def best_f1_threshold(y, s):
+    """Threshold chosen on validation only."""
+    cand = np.unique(s)
+    f1 = [f1_score(y, s >= t, zero_division=0) for t in cand]
+    return float(cand[int(np.argmax(f1))])
+
+
+def ece(y, p, bins=10):
+    """Expected calibration error with equal-width bins."""
+    y, p = np.asarray(y, float), np.asarray(p, float)
+    idx = np.minimum((p * bins).astype(int), bins - 1)
+    return float(sum(abs(y[idx == b].mean() - p[idx == b].mean()) * (idx == b).mean() for b in range(bins) if (idx == b).any()))
+
+
+def score_all(y, s, thr, is_prob):
+    y = np.asarray(y).astype(int); s = np.asarray(s, float); yhat = s >= thr
+    out = {"pr_auc": average_precision_score(y, s), "roc_auc": roc_auc_score(y, s),
+           "precision": precision_score(y, yhat, zero_division=0), "recall": recall_score(y, yhat, zero_division=0),
+           "f1": f1_score(y, yhat, zero_division=0)}
+    if is_prob:
+        out["brier"] = brier_score_loss(y, s); out["ece"] = ece(y, s)
+    return {k: round(float(v), 4) for k, v in out.items()}
+
+
+def paired_bootstrap_delta(y, s_a, s_b, n, seed=0):
+    """ΔPR-AUC (b − a) on the same test rows: point estimate and 95% percentile interval."""
+    y, s_a, s_b = map(np.asarray, (y, s_a, s_b)); rng = np.random.default_rng(seed); d = []
+    for _ in range(n):
+        i = rng.integers(0, len(y), len(y))
+        if y[i].any() and not y[i].all():
+            d.append(average_precision_score(y[i], s_b[i]) - average_precision_score(y[i], s_a[i]))
+    pt = average_precision_score(y, s_b) - average_precision_score(y, s_a)
+    return {"delta": round(float(pt), 4), "ci_low": round(float(np.percentile(d, 2.5)), 4),
+            "ci_high": round(float(np.percentile(d, 97.5)), 4)}
+
+
+# ---------------------------------------------------------------- leakage checks
+def truncate_at(issues, voc, test_exec, cutoff):
+    """What the world looked like at the end of month `cutoff`: later events removed, later resolutions unknown."""
+    i = issues[issues.created.str[:7] <= cutoff].copy()
+    i.loc[i.resolved.astype(str).str[:7] > cutoff, "resolved"] = ""
+    return i, voc[voc.created_at.str[:7] <= cutoff].copy(), test_exec[test_exec.period <= cutoff].copy()
+
+
+def future_invariance(build, issues, voc, test_exec, cutoff, feats):
+    """Rebuild the panel from data truncated at `cutoff`; every input for periods <= cutoff must be identical.
+    Returns the list of input columns that changed (empty list = no future information in the inputs)."""
+    full = build(issues, voc, test_exec)
+    cut = build(*truncate_at(issues, voc, test_exec, cutoff))
+    key = ["feature", "region", "period"]
+    a = full[full.period <= cutoff].set_index(key)[feats].sort_index()
+    b = cut[cut.period <= cutoff].set_index(key)[feats].sort_index()
+    return [c for c in feats if not np.allclose(a[c].values, b[c].values)]
+
+
+def split_order_ok(panel, tr, va, te):
+    return bool(panel.period[tr].max() < panel.period[va].min() <= panel.period[va].max() < panel.period[te].min())
+
+
+def target_horizon_ok(panel, cfg):
+    """The last training row's target month must be before the first validation row's period."""
+    last_tr = pd.Period(cfg["split"]["train"][1], "M") + 1
+    return bool(str(last_tr) <= cfg["split"]["validation"][0])
+
+
+def text_overlap(train_texts, test_texts):
+    """Share of test inquiries whose exact text also appears in training (memorization risk)."""
+    s = set(train_texts)
+    return round(float(np.mean([t in s for t in test_texts])), 4) if len(test_texts) else 0.0

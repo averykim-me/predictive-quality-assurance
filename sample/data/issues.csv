@@ -1,753 +1,793 @@
-key,created,region,type,summary,true_feature,subtopic,uncovered_theme
-LH-1,2023-01-01,R1,task,[R1][FE] update refund policy text,PAYMENT,receipt,False
-LH-2,2023-01-02,R1,task,[R1][FE] update plan price cards,PURCHASE,plans,False
-LH-3,2023-01-02,R1,task,[R1][FE] update password rule validation,AUTH,password,False
-LH-4,2023-01-03,R1,bug,language switcher shows an incorrect amount,HOME_NAV,locale,False
-LH-5,2023-01-08,R1,bug,[R1] coupon expiry label breaks on narrow mobile screens,COUPON,wallet,False
-LH-6,2023-01-11,R1,task,[R1][FE] update top navigation menu,HOME_NAV,gnb,False
-LH-7,2023-01-14,R1,bug,payment failure message links to the wrong page,PAYMENT,result,False
-LH-8,2023-01-17,R1,task,[R1][FE] update email sign-up form,AUTH,signup,False
-LH-9,2023-01-25,R1,task,[R1][FE] update welcome email,MESSAGING,mail,False
-LH-10,2023-02-04,R1,task,update landing hero banner,INTRO,hero,False
-LH-11,2023-02-04,R1,task,[R1][FE] update membership period display,MEMBERSHIP,status,False
-LH-12,2023-02-06,R1,bug,[R1] screen issue reported by QA: returns a 400 error,HOME_NAV,gnb,False
-LH-13,2023-02-11,R1,bug,[R1] membership status card overlaps the button,MEMBERSHIP,status,False
-LH-14,2023-02-13,R1,task,update legacy URL redirect,HOME_NAV,redirect,False
-LH-15,2023-02-13,R1,task,update country selector,HOME_NAV,locale,False
-LH-16,2023-02-15,R1,task,[R1][FE] update country selector,HOME_NAV,locale,False
-LH-17,2023-02-15,R1,bug,screen issue reported by QA: shows an incorrect amount,INTRO,review,False
-LH-18,2023-02-17,R1,bug,[R1] footer links has a horizontal scroll,HOME_NAV,footer,False
-LH-19,2023-02-18,R1,bug,[R1] password rule validation keeps loading forever,AUTH,password,False
-LH-20,2023-02-18,R1,bug,[R1] password rule validation keeps loading forever,AUTH,password,False
-LH-21,2023-02-18,R1,bug,[R1] top navigation menu is missing after login,HOME_NAV,gnb,False
-LH-22,2023-02-21,R1,task,update account deletion flow,ACCOUNT,delete,False
-LH-23,2023-02-22,R1,task,update product guide section,INTRO,faq,False
-LH-24,2023-02-23,R1,bug,[R1] membership status card links to the wrong page,MEMBERSHIP,status,False
-LH-25,2023-02-23,R1,task,[R1][FE] update terms consent screen,AUTH,signup,False
-LH-26,2023-03-01,R1,bug,[R1] footer links overlaps the button,HOME_NAV,footer,False
-LH-27,2023-03-02,R1,task,[R1][FE] update product guide section,INTRO,faq,False
-LH-28,2023-03-04,R1,task,[R1][FE] update learning report calendar,REPORT,calendar,False
-LH-29,2023-03-05,R1,bug,[R1] screen issue reported by QA: shows untranslated text,PAYMENT,card,False
-LH-30,2023-03-06,R1,task,[R1][FE] update email sign-up form,AUTH,signup,False
-LH-31,2023-03-06,R1,bug,[R1] terms consent screen overlaps the button,AUTH,signup,False
-LH-32,2023-03-08,R1,bug,terms consent screen wraps into two lines,AUTH,signup,False
-LH-33,2023-03-08,R1,bug,[R1] screen issue reported by QA: breaks on narrow mobile screens,PURCHASE,qna,False
-LH-34,2023-03-10,R1,task,[R1][FE] update email login,AUTH,login,False
-LH-35,2023-03-11,R1,bug,[R1] video reviews shows untranslated text,INTRO,review,False
-LH-36,2023-03-13,R1,task,[R1][FE] update coupon expiry label,COUPON,wallet,False
-LH-37,2023-03-14,R1,task,[R1][FE] update payment complete page,PAYMENT,result,False
-LH-38,2023-03-18,R1,task,[R1][FE] update receipt email field,PAYMENT,receipt,False
-LH-39,2023-03-20,R1,task,[R1][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
-LH-40,2023-03-21,R1,bug,[R1] terms consent screen wraps into two lines,AUTH,signup,False
-LH-41,2023-03-21,R1,bug,[R1] video reviews overlaps the button,INTRO,review,False
-LH-42,2023-03-21,R1,bug,[R1] weekday header in report breaks on narrow mobile screens,REPORT,calendar,False
-LH-43,2023-03-23,R1,bug,landing hero banner shows an incorrect amount,INTRO,hero,False
-LH-44,2023-03-24,R1,bug,[R1] intro video is missing after login,INTRO,hero,False
-LH-45,2023-03-25,R1,task,[R1][FE] update footer links,HOME_NAV,footer,False
-LH-46,2023-03-26,R1,task,[R1][FE] update child count question,PURCHASE,qna,False
-LH-47,2023-04-01,R1,bug,[R1] refund policy text has a horizontal scroll,PAYMENT,receipt,False
-LH-48,2023-04-03,R1,task,[R1][FE] update card input placeholder,PAYMENT,card,False
-LH-49,2023-04-05,R1,task,update expiry reminder email,MESSAGING,mail,False
-LH-50,2023-04-06,R1,task,update card payment form,PAYMENT,card,False
-LH-51,2023-04-09,R1,bug,[R1] coupon apply at checkout links to the wrong page,COUPON,apply,False
-LH-52,2023-04-14,R1,bug,[R1] coupon wallet page links to the wrong page,COUPON,wallet,False
-LH-53,2023-04-16,R1,bug,card input placeholder shows an incorrect amount,PAYMENT,card,False
-LH-54,2023-04-26,R1,bug,[R1] footer links keeps loading forever,HOME_NAV,footer,False
-LH-55,2023-04-27,R1,task,[R1][FE] update daily report message,MESSAGING,push,False
-LH-56,2023-05-13,R1,task,[R1][FE] update child count question,PURCHASE,qna,False
-LH-57,2023-05-16,R1,task,[R1][FE] update membership period display,MEMBERSHIP,status,False
-LH-58,2023-06-01,R1,task,[R1][FE] update footer links,HOME_NAV,footer,False
-LH-59,2023-06-05,R1,task,[R1][FE] update product guide section,INTRO,faq,False
-LH-60,2023-06-10,R1,bug,[R1] plan price cards shows untranslated text,PURCHASE,plans,False
-LH-61,2023-06-13,R1,task,[R1][FE] update refund policy text,PAYMENT,receipt,False
-LH-62,2023-06-18,R1,task,[R1][FE] update card payment form,PAYMENT,card,False
-LH-63,2023-06-26,R1,task,[R1][FE] update coupon apply at checkout,COUPON,apply,False
-LH-64,2023-06-26,R1,bug,[R1] purchase Q&A wizard has a horizontal scroll,PURCHASE,qna,False
-LH-65,2023-07-03,R1,task,update plan selection page,PURCHASE,plans,False
-LH-66,2023-07-04,R1,task,update chat app reminder message,MESSAGING,push,False
-LH-67,2023-07-06,R2,task,[R2][FE] update refund policy text,PAYMENT,receipt,False
-LH-68,2023-07-07,R1,bug,[R1] product guide section breaks on narrow mobile screens,INTRO,faq,False
-LH-69,2023-07-07,R2,bug,[R2] payment complete page overlaps the button,PAYMENT,result,False
-LH-70,2023-07-08,R2,task,[R2][FE] update coupon wallet page,COUPON,wallet,False
-LH-71,2023-07-15,R2,task,[R2][FE] update refund policy text,PAYMENT,receipt,False
-LH-72,2023-07-16,R2,task,[R2][FE] update account deletion flow,ACCOUNT,delete,False
-LH-73,2023-07-21,R2,bug,[R2] legacy URL redirect has a horizontal scroll,HOME_NAV,redirect,False
-LH-74,2023-07-23,R2,bug,[R2] refund policy text is not displayed,PAYMENT,receipt,False
-LH-75,2023-07-26,R2,task,[R2][FE] update legacy URL redirect,HOME_NAV,redirect,False
-LH-76,2023-07-27,R2,bug,plan price cards links to the wrong page,PURCHASE,plans,False
-LH-77,2023-08-02,R2,bug,[R2] card input placeholder is missing after login,PAYMENT,card,False
-LH-78,2023-08-03,R2,task,[R2][FE] update child count question,PURCHASE,qna,False
-LH-79,2023-08-04,R2,task,update plan price cards,PURCHASE,plans,False
-LH-80,2023-08-05,R2,task,update account deletion flow,ACCOUNT,delete,False
-LH-81,2023-08-10,R2,task,update social login button,AUTH,login,False
-LH-82,2023-08-10,R2,bug,purchase Q&A wizard breaks on narrow mobile screens,PURCHASE,qna,False
-LH-83,2023-08-11,R1,task,update chat app reminder message,MESSAGING,push,False
-LH-84,2023-08-17,R2,task,update chat app reminder message,MESSAGING,push,False
-LH-85,2023-08-19,R2,bug,daily report message shows untranslated text,MESSAGING,push,False
-LH-86,2023-08-19,R2,task,[R2][FE] update language switcher,HOME_NAV,locale,False
-LH-87,2023-08-19,R2,task,[R2][FE] update intro video,INTRO,hero,False
-LH-88,2023-08-24,R2,bug,[R2] refund policy text links to the wrong page,PAYMENT,receipt,False
-LH-89,2023-09-03,R2,bug,[R2] email sign-up form is not displayed,AUTH,signup,False
-LH-90,2023-09-04,R2,bug,purchase Q&A wizard has a horizontal scroll,PURCHASE,qna,False
-LH-91,2023-09-04,R2,bug,[R2] email login wraps into two lines,AUTH,login,False
-LH-92,2023-09-07,R2,bug,[R2] expiry reminder email is missing after login,MESSAGING,mail,False
-LH-93,2023-09-09,R1,task,[R1][FE] update marketing consent toggle,ACCOUNT,info,False
-LH-94,2023-09-13,R1,task,[R1][FE] update marketing consent toggle,ACCOUNT,info,False
-LH-95,2023-09-15,R2,task,update video reviews,INTRO,review,False
-LH-96,2023-09-15,R2,task,update language switcher,HOME_NAV,locale,False
-LH-97,2023-09-15,R2,task,update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
-LH-98,2023-09-16,R2,task,[R2][FE] update purchase Q&A wizard,PURCHASE,qna,False
-LH-99,2023-09-17,R2,bug,[R2] welcome email links to the wrong page,MESSAGING,mail,False
-LH-100,2023-09-17,R2,bug,[R2] screen issue reported by QA: shows untranslated text,PAYMENT,result,False
-LH-101,2023-09-17,R2,task,[R2][FE] update weekday header in report,REPORT,calendar,False
-LH-102,2023-09-18,R2,bug,trial pass and paid plan period merge is not displayed,MEMBERSHIP,overlap,False
-LH-103,2023-09-18,R2,bug,[R2] product guide section keeps loading forever,INTRO,faq,False
-LH-104,2023-09-18,R2,task,[R2][FE] update daily report message,MESSAGING,push,False
-LH-105,2023-09-20,R2,task,[R2][FE] update account deletion flow,ACCOUNT,delete,False
-LH-106,2023-09-21,R2,task,[R2][FE] update purchase Q&A wizard,PURCHASE,qna,False
-LH-107,2023-09-21,R1,task,[R1][FE] update landing hero banner,INTRO,hero,False
-LH-108,2023-09-22,R2,bug,password rule validation shows untranslated text,AUTH,password,False
-LH-109,2023-09-22,R2,task,[R2][FE] update plan price cards,PURCHASE,plans,False
-LH-110,2023-09-23,R2,bug,welcome email links to the wrong page,MESSAGING,mail,False
-LH-111,2023-09-24,R2,bug,[R2] customer review carousel is missing after login,INTRO,review,False
-LH-112,2023-09-24,R2,task,[R2][FE] update video reviews,INTRO,review,False
-LH-113,2023-09-25,R2,task,[R2][FE] update daily report message,MESSAGING,push,False
-LH-114,2023-09-27,R2,task,[R2][FE] update purchase Q&A wizard,PURCHASE,qna,False
-LH-115,2023-10-02,R1,bug,screen issue reported by QA: overlaps the button,COUPON,apply,False
-LH-116,2023-10-03,R2,bug,[R2] legacy URL redirect links to the wrong page,HOME_NAV,redirect,False
-LH-117,2023-10-05,R2,bug,[R2] screen issue reported by QA: has a horizontal scroll,HOME_NAV,footer,False
-LH-118,2023-10-07,R2,bug,[R2] landing hero banner wraps into two lines,INTRO,hero,False
-LH-119,2023-10-18,R2,bug,[R2] weekly report summary chart shows the wrong language,REPORT,summary,False
-LH-120,2023-10-18,R2,task,[R2][FE] update welcome email,MESSAGING,mail,False
-LH-121,2023-10-21,R2,bug,[R2] product guide section shows an incorrect amount,INTRO,faq,False
-LH-122,2023-10-24,R1,task,[R1][FE] update product guide section,INTRO,faq,False
-LH-123,2023-10-24,R2,bug,[R2] screen issue reported by QA: breaks on narrow mobile screens,PURCHASE,qna,False
-LH-124,2023-10-25,R1,task,update subdomain redirect,HOME_NAV,redirect,False
-LH-125,2023-10-25,R1,task,[R1][FE] update coupon apply at checkout,COUPON,apply,False
-LH-126,2023-10-26,R1,task,[R1][FE] update receipt email field,PAYMENT,receipt,False
-LH-127,2023-11-04,R2,task,[R2][FE] update country selector,HOME_NAV,locale,False
-LH-128,2023-11-04,R2,task,[R2][FE] update email login,AUTH,login,False
-LH-129,2023-11-06,R2,task,[R2][FE] update account deletion flow,ACCOUNT,delete,False
-LH-130,2023-11-10,R2,bug,card payment form has a horizontal scroll,PAYMENT,card,False
-LH-131,2023-11-11,R1,task,[R1][FE] update plan selection page,PURCHASE,plans,False
-LH-132,2023-11-12,R2,bug,[R2] payment failure message shows the wrong language,PAYMENT,result,False
-LH-133,2023-11-13,R1,task,[R1][FE] update account deletion flow,ACCOUNT,delete,False
-LH-134,2023-11-14,R1,task,[R1][FE] update purchase Q&A wizard,PURCHASE,qna,False
-LH-135,2023-11-15,R1,bug,[R1] coupon wallet page shows an incorrect amount,COUPON,wallet,False
-LH-136,2023-11-16,R1,task,[R1][FE] update payment failure message,PAYMENT,result,False
-LH-137,2023-11-18,R1,bug,screen issue reported by QA: overlaps the button,ACCOUNT,delete,False
-LH-138,2023-11-20,R1,task,update membership period display,MEMBERSHIP,status,False
-LH-139,2023-11-21,R2,task,[R2][FE] update header links,HOME_NAV,gnb,False
-LH-140,2023-11-23,R2,task,[R2][FE] update terms consent screen,AUTH,signup,False
-LH-141,2023-12-12,R1,task,[R1][FE] update card input placeholder,PAYMENT,card,False
-LH-142,2023-12-14,R1,task,[R1][FE] update purchase Q&A wizard,PURCHASE,qna,False
-LH-143,2023-12-17,R1,bug,[R1] customer review carousel returns a 400 error,INTRO,review,False
-LH-144,2023-12-20,R1,task,[R1][FE] update product guide section,INTRO,faq,False
-LH-145,2024-01-05,R1,task,[R1][FE] update coupon wallet page,COUPON,wallet,False
-LH-146,2024-01-16,R2,task,[R2][FE] update coupon expiry label,COUPON,wallet,False
-LH-147,2024-01-16,R2,task,[R2][FE] update receipt email field,PAYMENT,receipt,False
-LH-148,2024-01-27,R1,task,[R1][FE] update language switcher,HOME_NAV,locale,False
-LH-149,2024-01-27,R1,bug,[R1] screen issue reported by QA: shows the wrong language,HOME_NAV,redirect,False
-LH-150,2024-02-03,R2,bug,[R2] email sign-up form shows the wrong language,AUTH,signup,False
-LH-151,2024-02-04,R2,task,[R2][FE] update landing hero banner,INTRO,hero,False
-LH-152,2024-02-08,R2,task,update coupon wallet page,COUPON,wallet,False
-LH-153,2024-02-09,R1,task,[R1][FE] update legacy URL redirect,HOME_NAV,redirect,False
-LH-154,2024-02-12,R1,bug,[R1] weekly report summary chart shows the wrong language,REPORT,summary,False
-LH-155,2024-02-13,R1,task,[R1][FE] update weekly report summary chart,REPORT,summary,False
-LH-156,2024-02-16,R1,task,update card payment form,PAYMENT,card,False
-LH-157,2024-02-21,R1,task,[R1][FE] update customer review carousel,INTRO,review,False
-LH-158,2024-02-22,R1,task,[R1][FE] update coupon expiry label,COUPON,wallet,False
-LH-159,2024-02-24,R1,task,[R1][FE] update footer company info,HOME_NAV,footer,False
-LH-160,2024-02-26,R1,bug,[R1] header links wraps into two lines,HOME_NAV,gnb,False
-LH-161,2024-02-27,R2,task,[R2][FE] update purchase Q&A wizard,PURCHASE,qna,False
-LH-162,2024-03-01,R1,task,[R1][FE] update coupon expiry label,COUPON,wallet,False
-LH-163,2024-03-02,R1,bug,[R1] header links breaks on narrow mobile screens,HOME_NAV,gnb,False
-LH-164,2024-03-04,R1,bug,[R1] plan price cards keeps loading forever,PURCHASE,plans,False
-LH-165,2024-03-04,R2,bug,[R2] country selector shows an incorrect amount,HOME_NAV,locale,False
-LH-166,2024-03-04,R2,task,update coupon expiry label,COUPON,wallet,False
-LH-167,2024-03-07,R1,bug,card payment form is not displayed,PAYMENT,card,False
-LH-168,2024-03-08,R2,task,[R2][FE] update subdomain redirect,HOME_NAV,redirect,False
-LH-169,2024-03-09,R2,task,update membership period display,MEMBERSHIP,status,False
-LH-170,2024-03-10,R2,task,update membership period display,MEMBERSHIP,status,False
-LH-171,2024-03-11,R2,task,[R2][FE] update coupon expiry label,COUPON,wallet,False
-LH-172,2024-03-17,R1,task,[R1][FE] update welcome email,MESSAGING,mail,False
-LH-173,2024-03-19,R1,task,[R1][FE] update email login,AUTH,login,False
-LH-174,2024-03-20,R2,bug,[R2] password reset mail shows untranslated text,AUTH,password,False
-LH-175,2024-03-22,R2,task,[R2][FE] update child count question,PURCHASE,qna,False
-LH-176,2024-03-23,R2,task,update membership status card,MEMBERSHIP,status,False
-LH-177,2024-03-24,R2,task,update weekly report summary chart,REPORT,summary,False
-LH-178,2024-03-26,R2,bug,FAQ accordion returns a 400 error,INTRO,faq,False
-LH-179,2024-03-27,R2,task,[R2][FE] update weekly report summary chart,REPORT,summary,False
-LH-180,2024-04-05,R1,task,[R1][FE] update refund policy text,PAYMENT,receipt,False
-LH-181,2024-04-07,R2,task,[R2][FE] update coupon apply at checkout,COUPON,apply,False
-LH-182,2024-04-10,R1,bug,[R1] landing hero banner shows the wrong language,INTRO,hero,False
-LH-183,2024-04-22,R2,task,update weekly report summary chart,REPORT,summary,False
-LH-184,2024-05-01,R1,task,update header links,HOME_NAV,gnb,False
-LH-185,2024-05-05,R2,task,[R2][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
-LH-186,2024-05-07,R2,task,[R2][FE] update social login button,AUTH,login,False
-LH-187,2024-05-08,R2,bug,legacy URL redirect wraps into two lines,HOME_NAV,redirect,False
-LH-188,2024-05-10,R1,task,[R1][FE] update plan selection page,PURCHASE,plans,False
-LH-189,2024-05-13,R2,task,[R2][FE] update video reviews,INTRO,review,False
-LH-190,2024-05-13,R1,bug,[R1] terms consent screen has a horizontal scroll,AUTH,signup,False
-LH-191,2024-05-16,R1,bug,plan selection page overlaps the button,PURCHASE,plans,False
-LH-192,2024-05-18,R2,task,[R2][FE] update country selector,HOME_NAV,locale,False
-LH-193,2024-05-22,R2,task,[R2][FE] update intro video,INTRO,hero,False
-LH-194,2024-05-26,R1,task,[R1][FE] update plan price cards,PURCHASE,plans,False
-LH-195,2024-06-01,R3,task,[R3][FE] update learning report calendar,REPORT,calendar,False
-LH-196,2024-06-02,R3,bug,footer links shows an incorrect amount,HOME_NAV,footer,False
-LH-197,2024-06-03,R1,task,update social login button,AUTH,login,False
-LH-198,2024-06-04,R3,task,[R3][FE] update account deletion flow,ACCOUNT,delete,False
-LH-199,2024-06-05,R3,task,[R3][FE] update product guide section,INTRO,faq,False
-LH-200,2024-06-06,R3,task,[R3][FE] update terms consent screen,AUTH,signup,False
-LH-201,2024-06-07,R3,task,[R3][FE] update plan selection page,PURCHASE,plans,False
-LH-202,2024-06-08,R3,bug,[R3] coupon apply at checkout is not displayed,COUPON,apply,False
-LH-203,2024-06-08,R3,task,[R3][FE] update landing hero banner,INTRO,hero,False
-LH-204,2024-06-09,R1,task,update payment complete page,PAYMENT,result,False
-LH-205,2024-06-09,R3,task,[R3][FE] update learning report calendar,REPORT,calendar,False
-LH-206,2024-06-09,R3,bug,product guide section has a horizontal scroll,INTRO,faq,False
-LH-207,2024-06-09,R1,task,[R1][FE] update account deletion flow,ACCOUNT,delete,False
-LH-208,2024-06-10,R3,bug,[R3] plan price cards has a horizontal scroll,PURCHASE,plans,False
-LH-209,2024-06-10,R3,task,update weekly report summary chart,REPORT,summary,False
-LH-210,2024-06-11,R3,task,[R3][FE] update product guide section,INTRO,faq,False
-LH-211,2024-06-12,R1,task,[R1][FE] update plan selection page,PURCHASE,plans,False
-LH-212,2024-06-13,R3,task,update legacy URL redirect,HOME_NAV,redirect,False
-LH-213,2024-06-14,R3,bug,[R3] membership period display wraps into two lines,MEMBERSHIP,status,False
-LH-214,2024-06-14,R1,bug,account info page returns a 400 error,ACCOUNT,info,False
-LH-215,2024-06-14,R1,task,[R1][FE] update email login,AUTH,login,False
-LH-216,2024-06-14,R3,task,[R3][FE] update learning report calendar,REPORT,calendar,False
-LH-217,2024-06-15,R2,task,[R2][FE] update intro video,INTRO,hero,False
-LH-218,2024-06-15,R3,task,update plan selection page,PURCHASE,plans,False
-LH-219,2024-06-17,R2,task,[R2][FE] update plan selection page,PURCHASE,plans,False
-LH-220,2024-06-18,R3,task,[R3][FE] update coupon wallet page,COUPON,wallet,False
-LH-221,2024-06-19,R2,task,update legacy URL redirect,HOME_NAV,redirect,False
-LH-222,2024-06-19,R3,task,[R3][FE] update membership status card,MEMBERSHIP,status,False
-LH-223,2024-06-19,R3,task,[R3][FE] update social login button,AUTH,login,False
-LH-224,2024-06-21,R2,task,[R2][FE] update learning report calendar,REPORT,calendar,False
-LH-225,2024-06-21,R3,bug,coupon wallet page shows an incorrect amount,COUPON,wallet,False
-LH-226,2024-06-21,R3,task,[R3][FE] update daily report message,MESSAGING,push,False
-LH-227,2024-06-23,R3,task,update daily report message,MESSAGING,push,False
-LH-228,2024-06-24,R3,bug,[R3] weekly report summary chart shows untranslated text,REPORT,summary,False
-LH-229,2024-06-25,R3,task,[R3][FE] update plan price cards,PURCHASE,plans,False
-LH-230,2024-06-25,R3,task,[R3][FE] update video reviews,INTRO,review,False
-LH-231,2024-06-25,R3,task,[R3][FE] update plan selection page,PURCHASE,plans,False
-LH-232,2024-07-01,R3,task,[R3][FE] update welcome email,MESSAGING,mail,False
-LH-233,2024-07-04,R3,task,[R3][FE] update payment complete page,PAYMENT,result,False
-LH-234,2024-07-04,R3,task,update card input placeholder,PAYMENT,card,False
-LH-235,2024-07-04,R3,bug,[R3] chat app reminder message has a horizontal scroll,MESSAGING,push,False
-LH-236,2024-07-05,R2,task,[R2][FE] update weekly report summary chart,REPORT,summary,False
-LH-237,2024-07-07,R3,bug,[R3] marketing consent toggle breaks on narrow mobile screens,ACCOUNT,info,False
-LH-238,2024-07-07,R2,task,update plan price cards,PURCHASE,plans,False
-LH-239,2024-07-08,R3,bug,plan selection page keeps loading forever,PURCHASE,plans,False
-LH-240,2024-07-09,R3,bug,[R3] product guide section links to the wrong page,INTRO,faq,False
-LH-241,2024-07-09,R2,bug,[R2] legacy URL redirect is not displayed,HOME_NAV,redirect,False
-LH-242,2024-07-09,R2,task,[R2][FE] update chat app reminder message,MESSAGING,push,False
-LH-243,2024-07-10,R3,bug,[R3] terms consent screen is not displayed,AUTH,signup,False
-LH-244,2024-07-10,R3,task,update payment complete page,PAYMENT,result,False
-LH-245,2024-07-13,R2,task,update email sign-up form,AUTH,signup,False
-LH-246,2024-07-17,R1,bug,[R1] membership period display shows the wrong language,MEMBERSHIP,status,False
-LH-247,2024-07-18,R2,task,[R2][FE] update card input placeholder,PAYMENT,card,False
-LH-248,2024-07-18,R3,bug,[R3] FAQ accordion links to the wrong page,INTRO,faq,False
-LH-249,2024-07-18,R3,bug,[R3] email sign-up form keeps loading forever,AUTH,signup,False
-LH-250,2024-07-20,R3,task,update coupon expiry label,COUPON,wallet,False
-LH-251,2024-07-20,R3,task,[R3][FE] update password reset mail,AUTH,password,False
-LH-252,2024-07-21,R3,task,[R3][FE] update receipt email field,PAYMENT,receipt,False
-LH-253,2024-07-21,R3,bug,[R3] trial pass and paid plan period merge returns a 400 error,MEMBERSHIP,overlap,False
-LH-254,2024-07-22,R3,bug,[R3] subdomain redirect has a horizontal scroll,HOME_NAV,redirect,False
-LH-255,2024-07-23,R3,task,update top navigation menu,HOME_NAV,gnb,False
-LH-256,2024-08-03,R2,bug,card payment form shows an incorrect amount,PAYMENT,card,False
-LH-257,2024-08-03,R1,task,[R1][FE] update subdomain redirect,HOME_NAV,redirect,False
-LH-258,2024-08-04,R1,bug,[R1] screen issue reported by QA: keeps loading forever,INTRO,hero,False
-LH-259,2024-08-05,R3,task,[R3][FE] update welcome email,MESSAGING,mail,False
-LH-260,2024-08-05,R3,task,[R3][FE] update password reset mail,AUTH,password,False
-LH-261,2024-08-06,R2,task,[R2][FE] update weekly report summary chart,REPORT,summary,False
-LH-262,2024-08-07,R3,task,update password rule validation,AUTH,password,False
-LH-263,2024-08-08,R2,task,[R2][FE] update password reset mail,AUTH,password,False
-LH-264,2024-08-09,R2,task,[R2][FE] update product guide section,INTRO,faq,False
-LH-265,2024-08-11,R3,bug,[R3] payment complete page overlaps the button,PAYMENT,result,False
-LH-266,2024-08-12,R3,bug,[R3] email login breaks on narrow mobile screens,AUTH,login,False
-LH-267,2024-08-13,R2,task,[R2][FE] update landing hero banner,INTRO,hero,False
-LH-268,2024-08-14,R3,task,update coupon expiry label,COUPON,wallet,False
-LH-269,2024-08-14,R3,bug,[R3] screen issue reported by QA: breaks on narrow mobile screens,PAYMENT,result,False
-LH-270,2024-08-14,R3,bug,[R3] payment complete page shows the wrong language,PAYMENT,result,False
-LH-271,2024-08-17,R3,bug,[R3] trial pass and paid plan period merge keeps loading forever,MEMBERSHIP,overlap,False
-LH-272,2024-08-18,R2,task,update subdomain redirect,HOME_NAV,redirect,False
-LH-273,2024-08-19,R2,bug,legacy URL redirect has a horizontal scroll,HOME_NAV,redirect,False
-LH-274,2024-08-20,R3,task,update purchase Q&A wizard,PURCHASE,qna,False
-LH-275,2024-08-21,R3,bug,[R3] coupon apply at checkout wraps into two lines,COUPON,apply,False
-LH-276,2024-08-22,R1,task,[R1][FE] update email login,AUTH,login,False
-LH-277,2024-08-24,R3,task,[R3][FE] update child count question,PURCHASE,qna,False
-LH-278,2024-08-24,R2,bug,subdomain redirect is not displayed,HOME_NAV,redirect,False
-LH-279,2024-08-25,R3,bug,[R3] receipt email field shows untranslated text,PAYMENT,receipt,False
-LH-280,2024-08-27,R3,bug,purchase Q&A wizard is not displayed,PURCHASE,qna,False
-LH-281,2024-08-27,R2,bug,[R2] coupon expiry label shows the wrong language,COUPON,wallet,False
-LH-282,2024-08-27,R3,task,[R3][FE] update video reviews,INTRO,review,False
-LH-283,2024-09-01,R1,task,[R1][FE] update coupon apply at checkout,COUPON,apply,False
-LH-284,2024-09-01,R1,bug,screen issue reported by QA: overlaps the button,COUPON,apply,False
-LH-285,2024-09-02,R3,task,[R3][FE] update coupon apply at checkout,COUPON,apply,False
-LH-286,2024-09-02,R2,bug,[R2] coupon apply at checkout is not displayed,COUPON,apply,False
-LH-287,2024-09-03,R1,task,update landing hero banner,INTRO,hero,False
-LH-288,2024-09-04,R1,bug,[R1] marketing consent toggle shows the wrong language,ACCOUNT,info,False
-LH-289,2024-09-05,R1,bug,[R1] purchase Q&A wizard has a horizontal scroll,PURCHASE,qna,False
-LH-290,2024-09-07,R1,task,update email login,AUTH,login,False
-LH-291,2024-09-08,R2,task,update account info page,ACCOUNT,info,False
-LH-292,2024-09-09,R1,task,[R1][FE] update intro video,INTRO,hero,False
-LH-293,2024-09-10,R2,bug,[R2] weekday header in report links to the wrong page,REPORT,calendar,False
-LH-294,2024-09-10,R3,task,[R3][FE] update marketing consent toggle,ACCOUNT,info,False
-LH-295,2024-09-10,R1,task,[R1][FE] update password reset mail,AUTH,password,False
-LH-296,2024-09-13,R3,bug,[R3] trial pass and paid plan period merge links to the wrong page,MEMBERSHIP,overlap,False
-LH-297,2024-09-15,R1,task,update customer review carousel,INTRO,review,False
-LH-298,2024-09-15,R3,bug,terms consent screen breaks on narrow mobile screens,AUTH,signup,False
-LH-299,2024-09-16,R1,task,[R1][FE] update FAQ accordion,INTRO,faq,False
-LH-300,2024-09-16,R3,bug,[R3] footer company info overlaps the button,HOME_NAV,footer,False
-LH-301,2024-09-17,R1,task,[R1][FE] update password reset mail,AUTH,password,False
-LH-302,2024-09-17,R3,bug,[R3] terms consent screen shows an incorrect amount,AUTH,signup,False
-LH-303,2024-09-21,R1,task,[R1][FE] update customer review carousel,INTRO,review,False
-LH-304,2024-09-21,R3,task,[R3][FE] update subdomain redirect,HOME_NAV,redirect,False
-LH-305,2024-09-21,R2,task,update account deletion flow,ACCOUNT,delete,False
-LH-306,2024-09-21,R3,task,[R3][FE] update terms consent screen,AUTH,signup,False
-LH-307,2024-09-22,R2,task,[R2][FE] update weekly report summary chart,REPORT,summary,False
-LH-308,2024-09-22,R3,bug,[R3] weekly report summary chart links to the wrong page,REPORT,summary,False
-LH-309,2024-09-23,R2,bug,screen issue reported by QA: is not displayed,HOME_NAV,redirect,False
-LH-310,2024-09-23,R1,task,[R1][FE] update FAQ accordion,INTRO,faq,False
-LH-311,2024-09-23,R3,bug,account info page breaks on narrow mobile screens,ACCOUNT,info,False
-LH-312,2024-09-24,R3,bug,[R3] child count question links to the wrong page,PURCHASE,qna,False
-LH-313,2024-09-25,R1,task,[R1][FE] update child count question,PURCHASE,qna,False
-LH-314,2024-10-01,R3,task,[R3][FE] update coupon apply at checkout,COUPON,apply,False
-LH-315,2024-10-02,R2,task,[R2][FE] update country selector,HOME_NAV,locale,False
-LH-316,2024-10-04,R3,task,[R3][FE] update membership status card,MEMBERSHIP,status,False
-LH-317,2024-10-14,R1,task,[R1][FE] update country selector,HOME_NAV,locale,False
-LH-318,2024-10-20,R1,bug,email sign-up form is missing after login,AUTH,signup,False
-LH-319,2024-10-23,R1,task,update membership period display,MEMBERSHIP,status,False
-LH-320,2024-10-24,R1,bug,[R1] weekday header in report shows an incorrect amount,REPORT,calendar,False
-LH-321,2024-10-26,R1,task,[R1][FE] update plan price cards,PURCHASE,plans,False
-LH-322,2024-10-26,R1,task,update video reviews,INTRO,review,False
-LH-323,2024-11-02,R2,task,[R2][FE] update email login,AUTH,login,False
-LH-324,2024-11-02,R3,task,update account deletion flow,ACCOUNT,delete,False
-LH-325,2024-11-05,R2,task,[R2][FE] update intro video,INTRO,hero,False
-LH-326,2024-11-05,R1,bug,[R1] header links shows the wrong language,HOME_NAV,gnb,False
-LH-327,2024-11-08,R2,task,update account info page,ACCOUNT,info,False
-LH-328,2024-11-08,R3,bug,child count question links to the wrong page,PURCHASE,qna,False
-LH-329,2024-11-09,R2,task,[R2][FE] update receipt email field,PAYMENT,receipt,False
-LH-330,2024-11-11,R3,task,[R3][FE] update subdomain redirect,HOME_NAV,redirect,False
-LH-331,2024-11-13,R3,bug,[R3] coupon wallet page breaks on narrow mobile screens,COUPON,wallet,False
-LH-332,2024-11-15,R3,task,[R3][FE] update email login,AUTH,login,False
-LH-333,2024-11-16,R1,bug,membership period display keeps loading forever,MEMBERSHIP,status,False
-LH-334,2024-11-18,R3,bug,[R3] screen issue reported by QA: overlaps the button,PAYMENT,result,False
-LH-335,2024-11-18,R3,bug,[R3] chat app reminder message breaks on narrow mobile screens,MESSAGING,push,False
-LH-336,2024-11-18,R1,task,update intro video,INTRO,hero,False
-LH-337,2024-11-19,R1,task,[R1][FE] update email sign-up form,AUTH,signup,False
-LH-338,2024-11-19,R2,task,update footer links,HOME_NAV,footer,False
-LH-339,2024-11-21,R1,task,update learning report calendar,REPORT,calendar,False
-LH-340,2024-11-21,R3,bug,[R3] account deletion flow overlaps the button,ACCOUNT,delete,False
-LH-341,2024-11-21,R3,task,[R3][FE] update video reviews,INTRO,review,False
-LH-342,2024-11-21,R2,task,[R2][FE] update language switcher,HOME_NAV,locale,False
-LH-343,2024-11-22,R2,task,update header links,HOME_NAV,gnb,False
-LH-344,2024-11-23,R1,task,[R1][FE] update language switcher,HOME_NAV,locale,False
-LH-345,2024-11-25,R2,task,update customer review carousel,INTRO,review,False
-LH-346,2024-11-27,R1,bug,[R1] email login returns a 400 error,AUTH,login,False
-LH-347,2024-11-27,R2,task,[R2][FE] update weekly report summary chart,REPORT,summary,False
-LH-348,2024-11-27,R3,bug,[R3] terms consent screen shows an incorrect amount,AUTH,signup,False
-LH-349,2024-12-01,R3,task,[R3][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
-LH-350,2024-12-03,R1,task,[R1][FE] update language switcher,HOME_NAV,locale,False
-LH-351,2024-12-06,R1,task,[R1][FE] update weekday header in report,REPORT,calendar,False
-LH-352,2024-12-08,R1,bug,[R1] language switcher has a horizontal scroll,HOME_NAV,locale,False
-LH-353,2024-12-10,R1,task,update footer company info,HOME_NAV,footer,False
-LH-354,2024-12-10,R1,task,update marketing consent toggle,ACCOUNT,info,False
-LH-355,2024-12-11,R2,task,[R2][FE] update refund policy text,PAYMENT,receipt,False
-LH-356,2024-12-14,R2,task,update intro video,INTRO,hero,False
-LH-357,2024-12-16,R2,task,[R2][FE] update account info page,ACCOUNT,info,False
-LH-358,2024-12-20,R3,task,update coupon apply at checkout,COUPON,apply,False
-LH-359,2024-12-22,R2,task,update coupon apply at checkout,COUPON,apply,False
-LH-360,2024-12-23,R1,task,update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
-LH-361,2024-12-23,R3,task,[R3][FE] update FAQ accordion,INTRO,faq,False
-LH-362,2024-12-25,R3,task,[R3][FE] update customer review carousel,INTRO,review,False
-LH-363,2024-12-26,R3,task,[R3][FE] update coupon apply at checkout,COUPON,apply,False
-LH-364,2025-01-08,R3,task,update coupon apply at checkout,COUPON,apply,False
-LH-365,2025-01-09,R1,task,update learning report calendar,REPORT,calendar,False
-LH-366,2025-01-10,R2,bug,[R2] payment complete page shows an incorrect amount,PAYMENT,result,False
-LH-367,2025-01-10,R1,task,[R1][FE] update video reviews,INTRO,review,False
-LH-368,2025-01-12,R2,task,[R2][FE] update header links,HOME_NAV,gnb,False
-LH-369,2025-01-12,R3,bug,top navigation menu overlaps the button,HOME_NAV,gnb,False
-LH-370,2025-01-13,R3,task,[R3][FE] update coupon expiry label,COUPON,wallet,False
-LH-371,2025-01-17,R2,task,update country selector,HOME_NAV,locale,False
-LH-372,2025-01-21,R2,task,[R2][FE] update coupon wallet page,COUPON,wallet,False
-LH-373,2025-01-23,R1,bug,coupon expiry label keeps loading forever,COUPON,wallet,False
-LH-374,2025-01-24,R3,task,[R3][FE] update terms consent screen,AUTH,signup,False
-LH-375,2025-01-27,R2,task,[R2][FE] update plan price cards,PURCHASE,plans,False
-LH-376,2025-02-01,R1,bug,[R1] receipt email field shows the wrong language,PAYMENT,receipt,False
-LH-377,2025-02-03,R3,task,[R3][FE] update social login button,AUTH,login,False
-LH-378,2025-02-11,R3,task,[R3][FE] update account info page,ACCOUNT,info,False
-LH-379,2025-02-13,R3,task,[R3][FE] update footer company info,HOME_NAV,footer,False
-LH-380,2025-02-17,R1,task,[R1][FE] update weekday header in report,REPORT,calendar,False
-LH-381,2025-02-18,R2,task,[R2][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
-LH-382,2025-02-21,R2,task,[R2][FE] update receipt email field,PAYMENT,receipt,False
-LH-383,2025-02-21,R2,bug,[R2] trial pass and paid plan period merge is missing after login,MEMBERSHIP,overlap,False
-LH-384,2025-02-23,R2,task,update intro video,INTRO,hero,False
-LH-385,2025-02-24,R1,task,[R1][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
-LH-386,2025-02-26,R3,task,[R3][FE] update welcome email,MESSAGING,mail,False
-LH-387,2025-02-27,R3,bug,[R3] language switcher overlaps the button,HOME_NAV,locale,False
-LH-388,2025-03-03,R2,bug,[R2] video reviews is not displayed,INTRO,review,False
-LH-389,2025-03-07,R2,task,[R2][FE] update weekly report summary chart,REPORT,summary,False
-LH-390,2025-03-07,R2,bug,[R2] weekly report summary chart breaks on narrow mobile screens,REPORT,summary,False
-LH-391,2025-03-11,R1,task,[R1][FE] update plan selection page,PURCHASE,plans,False
-LH-392,2025-03-12,R3,task,[R3][FE] update language switcher,HOME_NAV,locale,False
-LH-393,2025-03-14,R1,bug,[R1] intro video overlaps the button,INTRO,hero,False
-LH-394,2025-03-16,R1,task,[R1][FE] update plan selection page,PURCHASE,plans,False
-LH-395,2025-03-16,R2,bug,[R2] header links keeps loading forever,HOME_NAV,gnb,False
-LH-396,2025-03-16,R2,task,update header links,HOME_NAV,gnb,False
-LH-397,2025-03-17,R1,bug,[R1] coupon apply at checkout shows an incorrect amount,COUPON,apply,False
-LH-398,2025-03-19,R3,task,[R3][FE] update password rule validation,AUTH,password,False
-LH-399,2025-03-21,R3,bug,[R3] purchase Q&A wizard wraps into two lines,PURCHASE,qna,False
-LH-400,2025-03-21,R3,bug,[R3] chat app reminder message returns a 400 error,MESSAGING,push,False
-LH-401,2025-03-24,R1,task,[R1][FE] update social login button,AUTH,login,False
-LH-402,2025-03-26,R2,task,update card input placeholder,PAYMENT,card,False
-LH-403,2025-03-27,R3,bug,[R3] legacy URL redirect shows an incorrect amount,HOME_NAV,redirect,False
-LH-404,2025-03-27,R2,task,[R2][FE] update coupon apply at checkout,COUPON,apply,False
-LH-405,2025-04-04,R1,task,[R1][FE] update account deletion flow,ACCOUNT,delete,False
-LH-406,2025-04-10,R3,bug,[R3] coupon apply at checkout overlaps the button,COUPON,apply,False
-LH-407,2025-04-13,R1,task,update receipt email field,PAYMENT,receipt,False
-LH-408,2025-04-13,R2,bug,footer company info is missing after login,HOME_NAV,footer,False
-LH-409,2025-04-17,R3,task,[R3][FE] update coupon apply at checkout,COUPON,apply,False
-LH-410,2025-04-20,R2,task,[R2][FE] update intro video,INTRO,hero,False
-LH-411,2025-04-26,R3,task,[R3][FE] update customer review carousel,INTRO,review,False
-LH-412,2025-05-04,R2,bug,[R2] social login button shows untranslated text,AUTH,login,False
-LH-413,2025-05-06,R1,bug,payment failure message has a horizontal scroll,PAYMENT,result,False
-LH-414,2025-05-08,R3,task,update landing hero banner,INTRO,hero,False
-LH-415,2025-05-09,R1,bug,[R1] screen issue reported by QA: shows the wrong language,PAYMENT,receipt,False
-LH-416,2025-05-11,R2,task,[R2][FE] update receipt email field,PAYMENT,receipt,False
-LH-417,2025-05-12,R2,bug,plan price cards has a horizontal scroll,PURCHASE,plans,False
-LH-418,2025-05-13,R1,bug,[R1] screen issue reported by QA: returns a 400 error,COUPON,apply,False
-LH-419,2025-05-14,R2,task,[R2][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
-LH-420,2025-05-15,R3,bug,[R3] expiry reminder email is not displayed,MESSAGING,mail,False
-LH-421,2025-05-17,R1,task,update footer links,HOME_NAV,footer,False
-LH-422,2025-05-21,R1,task,[R1][FE] update email sign-up form,AUTH,signup,False
-LH-423,2025-05-21,R2,bug,[R2] welcome email returns a 400 error,MESSAGING,mail,False
-LH-424,2025-05-27,R1,task,[R1][FE] update learning report calendar,REPORT,calendar,False
-LH-425,2025-06-01,R1,bug,[R1] screen issue reported by QA: is not displayed,INTRO,hero,False
-LH-426,2025-06-04,R2,bug,[R2] daily report message shows an incorrect amount,MESSAGING,push,False
-LH-427,2025-06-05,R1,bug,[R1] plan price cards wraps into two lines,PURCHASE,plans,False
-LH-428,2025-06-05,R1,task,update video reviews,INTRO,review,False
-LH-429,2025-06-05,R1,task,update subdomain redirect,HOME_NAV,redirect,False
-LH-430,2025-06-07,R2,bug,[R2] trial pass and paid plan period merge has a horizontal scroll,MEMBERSHIP,overlap,False
-LH-431,2025-06-08,R3,task,[R3][FE] update header links,HOME_NAV,gnb,False
-LH-432,2025-06-09,R3,task,update purchase Q&A wizard,PURCHASE,qna,False
-LH-433,2025-06-18,R1,task,[R1][FE] update plan selection page,PURCHASE,plans,False
-LH-434,2025-06-22,R3,task,update country selector,HOME_NAV,locale,False
-LH-435,2025-06-22,R3,task,[R3][FE] update intro video,INTRO,hero,False
-LH-436,2025-06-26,R3,bug,[R3] terms consent screen links to the wrong page,AUTH,signup,False
-LH-437,2025-06-26,R3,bug,[R3] screen issue reported by QA: links to the wrong page,HOME_NAV,redirect,False
-LH-438,2025-06-27,R3,task,[R3][FE] update welcome email,MESSAGING,mail,False
-LH-439,2025-07-02,R3,bug,[R3] purchase Q&A wizard returns a 400 error,PURCHASE,qna,False
-LH-440,2025-07-05,R1,bug,[R1] plan selection page is missing after login,PURCHASE,plans,False
-LH-441,2025-07-08,R1,bug,payment complete page keeps loading forever,PAYMENT,result,False
-LH-442,2025-07-14,R1,task,[R1][FE] update membership status card,MEMBERSHIP,status,False
-LH-443,2025-07-21,R1,task,[R1][FE] update account deletion flow,ACCOUNT,delete,False
-LH-444,2025-07-23,R1,task,[R1][FE] update card payment form,PAYMENT,card,False
-LH-445,2025-07-25,R3,task,[R3][FE] update card input placeholder,PAYMENT,card,False
-LH-446,2025-07-26,R2,task,[R2][FE] update terms consent screen,AUTH,signup,False
-LH-447,2025-08-05,R3,bug,[R3] screen issue reported by QA: overlaps the button,PURCHASE,qna,False
-LH-448,2025-08-09,R2,task,[R2][FE] update membership status card,MEMBERSHIP,status,False
-LH-449,2025-08-16,R1,bug,[R1] welcome email shows an incorrect amount,MESSAGING,mail,False
-LH-450,2025-08-18,R3,task,update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
-LH-451,2025-08-18,R1,task,[R1][FE] update terms consent screen,AUTH,signup,False
-LH-452,2025-08-22,R3,task,[R3][FE] update FAQ accordion,INTRO,faq,False
-LH-453,2025-08-22,R3,task,update top navigation menu,HOME_NAV,gnb,False
-LH-454,2025-08-23,R1,task,[R1][FE] update daily report message,MESSAGING,push,False
-LH-455,2025-08-24,R1,task,[R1][FE] update plan price cards,PURCHASE,plans,False
-LH-456,2025-08-24,R3,bug,legacy URL redirect breaks on narrow mobile screens,HOME_NAV,redirect,False
-LH-457,2025-08-25,R1,task,[R1][FE] update membership status card,MEMBERSHIP,status,False
-LH-458,2025-09-03,R1,task,[R1][FE] update social login button,AUTH,login,False
-LH-459,2025-09-04,R3,task,[R3][FE] update FAQ accordion,INTRO,faq,False
-LH-460,2025-09-06,R1,task,[R1][FE] update account info page,ACCOUNT,info,False
-LH-461,2025-09-07,R3,bug,trial pass and paid plan period merge is not displayed,MEMBERSHIP,overlap,False
-LH-462,2025-09-13,R1,bug,[R1] email sign-up form returns a 400 error,AUTH,signup,False
-LH-463,2025-09-15,R2,task,update account info page,ACCOUNT,info,False
-LH-464,2025-09-17,R3,task,[R3][FE] update legacy URL redirect,HOME_NAV,redirect,False
-LH-465,2025-09-18,R2,task,[R2][FE] update video reviews,INTRO,review,False
-LH-466,2025-09-20,R1,task,[R1][FE] update account deletion flow,ACCOUNT,delete,False
-LH-467,2025-09-20,R2,bug,[R2] payment complete page has a horizontal scroll,PAYMENT,result,False
-LH-468,2025-09-21,R3,task,[R3][FE] update account deletion flow,ACCOUNT,delete,False
-LH-469,2025-09-22,R3,task,[R3][FE] update intro video,INTRO,hero,False
-LH-470,2025-09-23,R1,bug,intro video wraps into two lines,INTRO,hero,False
-LH-471,2025-09-25,R3,bug,[R3] learning report calendar keeps loading forever,REPORT,calendar,False
-LH-472,2025-09-27,R2,bug,[R2] FAQ accordion shows an incorrect amount,INTRO,faq,False
-LH-473,2025-09-27,R3,bug,[R3] plan selection page breaks on narrow mobile screens,PURCHASE,plans,False
-LH-474,2025-09-27,R2,bug,[R2] trial pass and paid plan period merge keeps loading forever,MEMBERSHIP,overlap,False
-LH-475,2025-10-05,R1,task,update chat app reminder message,MESSAGING,push,False
-LH-476,2025-10-08,R1,task,[R1][FE] update email login,AUTH,login,False
-LH-477,2025-10-10,R1,task,update child count question,PURCHASE,qna,False
-LH-478,2025-10-11,R1,task,[R1][FE] update card payment form,PAYMENT,card,False
-LH-479,2025-10-11,R1,bug,email sign-up form shows an incorrect amount,AUTH,signup,False
-LH-480,2025-10-13,R2,task,update learning report calendar,REPORT,calendar,False
-LH-481,2025-10-13,R3,bug,[R3] language switcher is missing after login,HOME_NAV,locale,False
-LH-482,2025-10-15,R2,task,[R2][FE] update refund policy text,PAYMENT,receipt,False
-LH-483,2025-10-18,R3,bug,[R3] screen issue reported by QA: links to the wrong page,PURCHASE,plans,False
-LH-484,2025-10-20,R1,bug,[R1] daily report message shows untranslated text,MESSAGING,push,False
-LH-485,2025-10-22,R2,task,[R2][FE] update receipt email field,PAYMENT,receipt,False
-LH-486,2025-11-04,R1,task,[R1][FE] update plan price cards,PURCHASE,plans,False
-LH-487,2025-11-05,R3,task,[R3][FE] update welcome email,MESSAGING,mail,False
-LH-488,2025-11-09,R1,task,update coupon apply at checkout,COUPON,apply,False
-LH-489,2025-11-09,R2,task,update weekly report summary chart,REPORT,summary,False
-LH-490,2025-11-11,R2,task,[R2][FE] update intro video,INTRO,hero,False
-LH-491,2025-11-12,R3,bug,[R3] footer company info shows the wrong language,HOME_NAV,footer,False
-LH-492,2025-11-14,R3,task,update plan selection page,PURCHASE,plans,False
-LH-493,2025-11-15,R1,task,[R1][FE] update purchase Q&A wizard,PURCHASE,qna,False
-LH-494,2025-11-15,R1,bug,[R1] trial pass and paid plan period merge breaks on narrow mobile screens,MEMBERSHIP,overlap,False
-LH-495,2025-11-16,R3,task,[R3][FE] update customer review carousel,INTRO,review,False
-LH-496,2025-11-16,R3,task,update account info page,ACCOUNT,info,False
-LH-497,2025-11-17,R2,task,[R2][FE] update learning report calendar,REPORT,calendar,False
-LH-498,2025-11-17,R1,task,[R1][FE] update weekly report summary chart,REPORT,summary,False
-LH-499,2025-11-18,R1,bug,[R1] expiry reminder email links to the wrong page,MESSAGING,mail,False
-LH-500,2025-11-22,R2,task,[R2][FE] update chat app reminder message,MESSAGING,push,False
-LH-501,2025-11-22,R3,bug,[R3] membership period display wraps into two lines,MEMBERSHIP,status,False
-LH-502,2025-11-24,R2,bug,[R2] coupon expiry label shows the wrong language,COUPON,wallet,False
-LH-503,2025-11-27,R2,task,[R2][FE] update password reset mail,AUTH,password,False
-LH-504,2025-12-04,R3,task,[R3][FE] update subdomain redirect,HOME_NAV,redirect,False
-LH-505,2025-12-13,R3,task,[R3][FE] update coupon expiry label,COUPON,wallet,False
-LH-506,2025-12-15,R2,bug,[R2] expiry reminder email wraps into two lines,MESSAGING,mail,False
-LH-507,2025-12-16,R2,bug,[R2] plan price cards shows the wrong language,PURCHASE,plans,False
-LH-508,2025-12-17,R2,task,[R2][FE] update product guide section,INTRO,faq,False
-LH-509,2025-12-21,R3,task,[R3][FE] update weekly report summary chart,REPORT,summary,False
-LH-510,2025-12-22,R3,task,update coupon apply at checkout,COUPON,apply,False
-LH-511,2025-12-24,R2,bug,[R2] screen issue reported by QA: returns a 400 error,REPORT,summary,False
-LH-512,2025-12-24,R3,bug,trial pass and paid plan period merge is missing after login,MEMBERSHIP,overlap,False
-LH-513,2026-01-02,R1,bug,[R1] video reviews is missing after login,INTRO,review,False
-LH-514,2026-01-07,R1,task,update footer company info,HOME_NAV,footer,False
-LH-515,2026-01-08,R2,task,update account deletion flow,ACCOUNT,delete,False
-LH-516,2026-01-09,R1,bug,[R1] email login shows untranslated text,AUTH,login,False
-LH-517,2026-01-10,R3,task,update top navigation menu,HOME_NAV,gnb,False
-LH-518,2026-01-10,R3,task,[R3][FE] update footer company info,HOME_NAV,footer,False
-LH-519,2026-01-16,R2,bug,[R2] purchase Q&A wizard shows an incorrect amount,PURCHASE,qna,False
-LH-520,2026-01-18,R1,task,update FAQ accordion,INTRO,faq,False
-LH-521,2026-01-20,R1,task,[R1][FE] update coupon apply at checkout,COUPON,apply,False
-LH-522,2026-01-23,R1,task,update password reset mail,AUTH,password,False
-LH-523,2026-01-27,R2,task,[R2][FE] update membership period display,MEMBERSHIP,status,False
-LH-524,2026-02-01,R2,task,[R2][FE] update receipt email field,PAYMENT,receipt,False
-LH-525,2026-02-02,R3,task,update card payment form,PAYMENT,card,False
-LH-526,2026-02-04,R2,task,[R2][FE] update landing hero banner,INTRO,hero,False
-LH-527,2026-02-08,R2,task,[R2][FE] update marketing consent toggle,ACCOUNT,info,False
-LH-528,2026-02-09,R2,bug,[R2] plan selection page shows an incorrect amount,PURCHASE,plans,False
-LH-529,2026-02-16,R3,task,update coupon apply at checkout,COUPON,apply,False
-LH-530,2026-02-23,R3,task,[R3][FE] update daily report message,MESSAGING,push,False
-LH-531,2026-02-26,R1,task,[R1][FE] update account info page,ACCOUNT,info,False
-LH-532,2026-03-03,R3,task,[R3][FE] update coupon wallet page,COUPON,wallet,False
-LH-533,2026-03-04,R2,task,update expiry reminder email,MESSAGING,mail,False
-LH-534,2026-03-05,R2,bug,[R2] child count question wraps into two lines,PURCHASE,qna,False
-LH-535,2026-03-08,R1,task,[R1][FE] update weekly report summary chart,REPORT,summary,False
-LH-536,2026-03-09,R3,task,[R3][FE] update email login,AUTH,login,False
-LH-537,2026-03-09,R1,task,[R1][FE] update video reviews,INTRO,review,False
-LH-538,2026-03-15,R1,bug,[R1] video reviews has a horizontal scroll,INTRO,review,False
-LH-539,2026-03-15,R3,bug,[R3] welcome email is missing after login,MESSAGING,mail,False
-LH-540,2026-03-16,R2,task,update card input placeholder,PAYMENT,card,False
-LH-541,2026-03-18,R3,bug,[R3] weekly report summary chart is missing after login,REPORT,summary,False
-LH-542,2026-03-19,R2,task,update coupon expiry label,COUPON,wallet,False
-LH-543,2026-03-22,R3,task,update account info page,ACCOUNT,info,False
-LH-544,2026-03-23,R1,task,[R1][FE] update password reset mail,AUTH,password,False
-LH-545,2026-03-23,R2,task,[R2][FE] update email sign-up form,AUTH,signup,False
-LH-546,2026-03-27,R1,task,[R1][FE] update terms consent screen,AUTH,signup,False
-LH-547,2026-04-01,R3,task,[R3][FE] update weekly report summary chart,REPORT,summary,False
-LH-548,2026-04-05,R3,task,[R3][FE] update coupon expiry label,COUPON,wallet,False
-LH-549,2026-04-08,R1,task,[R1][FE] update expiry reminder email,MESSAGING,mail,False
-LH-550,2026-04-09,R2,bug,[R2] payment failure message shows the wrong language,PAYMENT,result,False
-LH-551,2026-04-17,R3,task,update email login,AUTH,login,False
-LH-552,2026-04-19,R3,bug,[R3] coupon apply at checkout is not displayed,COUPON,apply,False
-LH-553,2026-04-25,R1,task,update child count question,PURCHASE,qna,False
-LH-554,2026-04-27,R3,task,[R3][FE] update plan price cards,PURCHASE,plans,False
-LH-555,2026-05-03,R3,task,[R3][FE] update marketing consent toggle,ACCOUNT,info,False
-LH-556,2026-05-05,R4,task,[R4][FE] update plan price cards,PURCHASE,plans,False
-LH-557,2026-05-07,R1,task,[R1][FE] update subdomain redirect,HOME_NAV,redirect,False
-LH-558,2026-05-07,R4,task,[R4][FE] update coupon apply at checkout,COUPON,apply,False
-LH-559,2026-05-08,R3,task,[R3][FE] update weekly report summary chart,REPORT,summary,False
-LH-560,2026-05-12,R3,bug,[R3] welcome email overlaps the button,MESSAGING,mail,False
-LH-561,2026-05-15,R2,bug,[R2] card input placeholder has a horizontal scroll,PAYMENT,card,False
-LH-562,2026-05-16,R3,task,update footer company info,HOME_NAV,footer,False
-LH-563,2026-05-16,R4,task,update trial pass and paid plan period merge,MEMBERSHIP,overlap,True
-LH-564,2026-05-16,R3,bug,landing hero banner links to the wrong page,INTRO,hero,False
-LH-565,2026-05-17,R3,bug,[R3] purchase Q&A wizard shows the wrong language,PURCHASE,qna,False
-LH-566,2026-05-17,R1,bug,[R1] legacy URL redirect links to the wrong page,HOME_NAV,redirect,False
-LH-567,2026-05-18,R4,bug,[R4] landing hero banner shows an incorrect amount,INTRO,hero,False
-LH-568,2026-05-23,R4,bug,[R4] card input placeholder wraps into two lines,PAYMENT,card,False
-LH-569,2026-05-24,R4,task,[R4][FE] update card input placeholder,PAYMENT,card,False
-LH-570,2026-05-24,R4,task,update landing hero banner,INTRO,hero,False
-LH-571,2026-05-25,R1,task,[R1][FE] update customer review carousel,INTRO,review,False
-LH-572,2026-05-25,R3,task,[R3][FE] update footer company info,HOME_NAV,footer,False
-LH-573,2026-05-26,R4,bug,[R4] payment failure message links to the wrong page,PAYMENT,result,False
-LH-574,2026-05-26,R4,bug,refund policy text is missing after login,PAYMENT,receipt,True
-LH-575,2026-05-26,R4,task,[R4][FE] update weekly report summary chart,REPORT,summary,False
-LH-576,2026-05-27,R4,task,update password rule validation,AUTH,password,False
-LH-577,2026-06-01,R3,task,[R3][FE] update customer review carousel,INTRO,review,False
-LH-578,2026-06-01,R4,task,[R4][FE] update daily report message,MESSAGING,push,False
-LH-579,2026-06-01,R4,task,[R4][FE] update card input placeholder,PAYMENT,card,False
-LH-580,2026-06-02,R3,task,[R3][FE] update refund policy text,PAYMENT,receipt,False
-LH-581,2026-06-02,R2,bug,footer company info is missing after login,HOME_NAV,footer,False
-LH-582,2026-06-02,R4,task,update product guide section,INTRO,faq,False
-LH-583,2026-06-03,R4,task,update footer company info,HOME_NAV,footer,False
-LH-584,2026-06-03,R3,task,update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
-LH-585,2026-06-05,R4,bug,[R4] card input placeholder shows the wrong language,PAYMENT,card,False
-LH-586,2026-06-05,R4,task,[R4][FE] update welcome email,MESSAGING,mail,False
-LH-587,2026-06-05,R3,task,[R3][FE] update legacy URL redirect,HOME_NAV,redirect,False
-LH-588,2026-06-06,R4,task,update payment failure message,PAYMENT,result,False
-LH-589,2026-06-07,R3,bug,[R3] top navigation menu is missing after login,HOME_NAV,gnb,False
-LH-590,2026-06-07,R2,task,[R2][FE] update language switcher,HOME_NAV,locale,False
-LH-591,2026-06-07,R4,task,[R4][FE] update purchase Q&A wizard,PURCHASE,qna,False
-LH-592,2026-06-08,R4,task,[R4][FE] update intro video,INTRO,hero,False
-LH-593,2026-06-08,R4,bug,[R4] refund policy text keeps loading forever,PAYMENT,receipt,True
-LH-594,2026-06-09,R4,bug,[R4] password reset mail overlaps the button,AUTH,password,False
-LH-595,2026-06-09,R2,bug,[R2] social login button breaks on narrow mobile screens,AUTH,login,False
-LH-596,2026-06-12,R4,bug,[R4] weekly report summary chart is missing after login,REPORT,summary,False
-LH-597,2026-06-12,R4,task,update learning report calendar,REPORT,calendar,True
-LH-598,2026-06-13,R2,task,[R2][FE] update video reviews,INTRO,review,False
-LH-599,2026-06-13,R2,task,update customer review carousel,INTRO,review,False
-LH-600,2026-06-13,R4,task,update weekly report summary chart,REPORT,summary,False
-LH-601,2026-06-14,R4,task,update password rule validation,AUTH,password,False
-LH-602,2026-06-14,R4,task,[R4][FE] update country selector,HOME_NAV,locale,False
-LH-603,2026-06-14,R4,task,[R4][FE] update learning report calendar,REPORT,calendar,True
-LH-604,2026-06-16,R3,task,[R3][FE] update expiry reminder email,MESSAGING,mail,False
-LH-605,2026-06-16,R4,task,[R4][FE] update weekday header in report,REPORT,calendar,True
-LH-606,2026-06-16,R4,task,[R4][FE] update refund policy text,PAYMENT,receipt,True
-LH-607,2026-06-16,R2,bug,[R2] screen issue reported by QA: is missing after login,HOME_NAV,gnb,False
-LH-608,2026-06-18,R3,task,[R3][FE] update video reviews,INTRO,review,False
-LH-609,2026-06-19,R4,bug,trial pass and paid plan period merge overlaps the button,MEMBERSHIP,overlap,True
-LH-610,2026-06-20,R1,task,[R1][FE] update landing hero banner,INTRO,hero,False
-LH-611,2026-06-20,R4,task,[R4][FE] update card payment form,PAYMENT,card,False
-LH-612,2026-06-21,R3,task,[R3][FE] update weekly report summary chart,REPORT,summary,False
-LH-613,2026-06-21,R3,bug,[R3] coupon expiry label is not displayed,COUPON,wallet,False
-LH-614,2026-06-22,R4,task,[R4][FE] update payment failure message,PAYMENT,result,False
-LH-615,2026-06-22,R1,task,update learning report calendar,REPORT,calendar,False
-LH-616,2026-06-22,R3,task,update account deletion flow,ACCOUNT,delete,False
-LH-617,2026-06-25,R2,bug,customer review carousel breaks on narrow mobile screens,INTRO,review,False
-LH-618,2026-06-26,R2,bug,social login button returns a 400 error,AUTH,login,False
-LH-619,2026-07-02,R4,task,[R4][FE] update plan price cards,PURCHASE,plans,False
-LH-620,2026-07-03,R2,task,[R2][FE] update marketing consent toggle,ACCOUNT,info,False
-LH-621,2026-07-03,R2,task,[R2][FE] update email sign-up form,AUTH,signup,False
-LH-622,2026-07-07,R4,task,update card payment form,PAYMENT,card,False
-LH-623,2026-07-09,R4,task,[R4][FE] update weekly report summary chart,REPORT,summary,False
-LH-624,2026-07-09,R2,bug,[R2] payment complete page is missing after login,PAYMENT,result,False
-LH-625,2026-07-10,R4,bug,[R4] payment failure message breaks on narrow mobile screens,PAYMENT,result,False
-LH-626,2026-07-12,R3,task,[R3][FE] update chat app reminder message,MESSAGING,push,False
-LH-627,2026-07-12,R4,bug,[R4] landing hero banner returns a 400 error,INTRO,hero,False
-LH-628,2026-07-14,R2,task,[R2][FE] update email login,AUTH,login,False
-LH-629,2026-07-15,R4,bug,FAQ accordion shows the wrong language,INTRO,faq,False
-LH-630,2026-07-16,R4,task,[R4][FE] update child count question,PURCHASE,qna,False
-LH-631,2026-07-17,R4,bug,[R4] plan selection page links to the wrong page,PURCHASE,plans,False
-LH-632,2026-07-17,R2,task,[R2][FE] update payment failure message,PAYMENT,result,False
-LH-633,2026-07-19,R2,task,update purchase Q&A wizard,PURCHASE,qna,False
-LH-634,2026-07-19,R4,task,update footer company info,HOME_NAV,footer,False
-LH-635,2026-07-19,R3,bug,[R3] screen issue reported by QA: links to the wrong page,REPORT,summary,False
-LH-636,2026-07-20,R4,task,[R4][FE] update chat app reminder message,MESSAGING,push,False
-LH-637,2026-07-20,R1,task,[R1][FE] update customer review carousel,INTRO,review,False
-LH-638,2026-07-21,R4,bug,weekly report summary chart has a horizontal scroll,REPORT,summary,False
-LH-639,2026-07-22,R2,task,[R2][FE] update email login,AUTH,login,False
-LH-640,2026-07-22,R1,bug,[R1] screen issue reported by QA: has a horizontal scroll,REPORT,summary,False
-LH-641,2026-07-23,R3,bug,screen issue reported by QA: is not displayed,INTRO,faq,False
-LH-642,2026-07-24,R3,bug,[R3] account info page shows an incorrect amount,ACCOUNT,info,False
-LH-643,2026-07-25,R3,task,[R3][FE] update password rule validation,AUTH,password,False
-LH-644,2026-07-25,R4,task,update top navigation menu,HOME_NAV,gnb,False
-LH-645,2026-07-26,R4,bug,[R4] card input placeholder returns a 400 error,PAYMENT,card,False
-LH-646,2026-07-26,R3,task,[R3][FE] update landing hero banner,INTRO,hero,False
-LH-647,2026-07-26,R4,task,[R4][FE] update video reviews,INTRO,review,False
-LH-648,2026-07-27,R3,task,[R3][FE] update subdomain redirect,HOME_NAV,redirect,False
-LH-649,2026-08-01,R4,bug,[R4] plan price cards returns a 400 error,PURCHASE,plans,False
-LH-650,2026-08-02,R3,bug,[R3] FAQ accordion shows an incorrect amount,INTRO,faq,False
-LH-651,2026-08-02,R2,task,update coupon apply at checkout,COUPON,apply,False
-LH-652,2026-08-05,R4,bug,footer links breaks on narrow mobile screens,HOME_NAV,footer,False
-LH-653,2026-08-09,R3,bug,[R3] email sign-up form shows untranslated text,AUTH,signup,False
-LH-654,2026-08-09,R2,bug,[R2] card payment form overlaps the button,PAYMENT,card,False
-LH-655,2026-08-12,R3,task,update header links,HOME_NAV,gnb,False
-LH-656,2026-08-13,R1,task,[R1][FE] update customer review carousel,INTRO,review,False
-LH-657,2026-08-13,R3,task,[R3][FE] update email sign-up form,AUTH,signup,False
-LH-658,2026-08-16,R3,task,update welcome email,MESSAGING,mail,False
-LH-659,2026-08-20,R4,task,[R4][FE] update plan selection page,PURCHASE,plans,False
-LH-660,2026-08-21,R2,task,update receipt email field,PAYMENT,receipt,False
-LH-661,2026-08-22,R3,task,[R3][FE] update plan selection page,PURCHASE,plans,False
-LH-662,2026-08-22,R1,task,[R1][FE] update terms consent screen,AUTH,signup,False
-LH-663,2026-08-22,R4,task,update payment failure message,PAYMENT,result,False
-LH-664,2026-08-23,R1,task,[R1][FE] update welcome email,MESSAGING,mail,False
-LH-665,2026-08-24,R2,task,[R2][FE] update footer company info,HOME_NAV,footer,False
-LH-666,2026-08-25,R1,task,[R1][FE] update weekly report summary chart,REPORT,summary,False
-LH-667,2026-08-25,R4,task,[R4][FE] update password reset mail,AUTH,password,False
-LH-668,2026-08-26,R3,task,[R3][FE] update country selector,HOME_NAV,locale,False
-LH-669,2026-08-27,R3,bug,email login shows the wrong language,AUTH,login,False
-LH-670,2026-09-01,R4,bug,card payment form is not displayed,PAYMENT,card,False
-LH-671,2026-09-02,R3,task,[R3][FE] update child count question,PURCHASE,qna,False
-LH-672,2026-09-02,R2,task,[R2][FE] update landing hero banner,INTRO,hero,False
-LH-673,2026-09-03,R4,bug,[R4] screen issue reported by QA: shows the wrong language,HOME_NAV,redirect,True
-LH-674,2026-09-03,R3,task,[R3][FE] update purchase Q&A wizard,PURCHASE,qna,False
-LH-675,2026-09-05,R2,bug,[R2] email login breaks on narrow mobile screens,AUTH,login,False
-LH-676,2026-09-06,R3,task,[R3][FE] update purchase Q&A wizard,PURCHASE,qna,False
-LH-677,2026-09-07,R1,bug,[R1] social login button shows an incorrect amount,AUTH,login,False
-LH-678,2026-09-08,R2,task,[R2][FE] update coupon apply at checkout,COUPON,apply,False
-LH-679,2026-09-10,R4,bug,[R4] card input placeholder shows an incorrect amount,PAYMENT,card,False
-LH-680,2026-09-13,R1,task,[R1][FE] update legacy URL redirect,HOME_NAV,redirect,False
-LH-681,2026-09-13,R1,task,[R1][FE] update plan price cards,PURCHASE,plans,False
-LH-682,2026-09-15,R4,task,[R4][FE] update receipt email field,PAYMENT,receipt,True
-LH-683,2026-09-16,R4,task,[R4][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,True
-LH-684,2026-09-17,R1,task,update terms consent screen,AUTH,signup,False
-LH-685,2026-09-17,R1,bug,[R1] social login button is missing after login,AUTH,login,False
-LH-686,2026-09-17,R2,task,[R2][FE] update card input placeholder,PAYMENT,card,False
-LH-687,2026-09-18,R1,task,[R1][FE] update email sign-up form,AUTH,signup,False
-LH-688,2026-09-19,R3,task,[R3][FE] update account deletion flow,ACCOUNT,delete,False
-LH-689,2026-09-20,R4,task,update product guide section,INTRO,faq,False
-LH-690,2026-09-22,R3,task,[R3][FE] update coupon apply at checkout,COUPON,apply,False
-LH-691,2026-09-25,R2,task,update child count question,PURCHASE,qna,False
-LH-692,2026-09-26,R3,task,update purchase Q&A wizard,PURCHASE,qna,False
-LH-693,2026-09-27,R1,bug,[R1] purchase Q&A wizard breaks on narrow mobile screens,PURCHASE,qna,False
-LH-694,2026-09-27,R2,bug,[R2] payment failure message wraps into two lines,PAYMENT,result,False
-LH-695,2026-09-27,R3,task,[R3][FE] update email sign-up form,AUTH,signup,False
-LH-696,2026-10-02,R2,task,[R2][FE] update account info page,ACCOUNT,info,False
-LH-697,2026-10-04,R2,task,update welcome email,MESSAGING,mail,False
-LH-698,2026-10-05,R1,task,[R1][FE] update coupon apply at checkout,COUPON,apply,False
-LH-699,2026-10-09,R2,task,update child count question,PURCHASE,qna,False
-LH-700,2026-10-10,R4,task,[R4][FE] update coupon expiry label,COUPON,wallet,False
-LH-701,2026-10-15,R4,bug,[R4] account deletion flow has a horizontal scroll,ACCOUNT,delete,False
-LH-702,2026-10-16,R4,task,update membership period display,MEMBERSHIP,status,False
-LH-703,2026-10-20,R1,bug,account info page is missing after login,ACCOUNT,info,False
-LH-704,2026-10-21,R1,task,[R1][FE] update membership period display,MEMBERSHIP,status,False
-LH-705,2026-10-23,R4,task,[R4][FE] update account deletion flow,ACCOUNT,delete,False
-LH-706,2026-10-23,R3,bug,[R3] product guide section shows untranslated text,INTRO,faq,False
-LH-707,2026-10-27,R3,task,update top navigation menu,HOME_NAV,gnb,False
-LH-708,2026-11-01,R3,bug,[R3] child count question overlaps the button,PURCHASE,qna,False
-LH-709,2026-11-02,R3,bug,weekday header in report shows untranslated text,REPORT,calendar,False
-LH-710,2026-11-02,R2,task,[R2][FE] update email sign-up form,AUTH,signup,False
-LH-711,2026-11-03,R3,task,update refund policy text,PAYMENT,receipt,False
-LH-712,2026-11-04,R4,bug,password rule validation shows an incorrect amount,AUTH,password,False
-LH-713,2026-11-04,R4,bug,[R4] membership period display has a horizontal scroll,MEMBERSHIP,status,False
-LH-714,2026-11-04,R3,task,[R3][FE] update footer company info,HOME_NAV,footer,False
-LH-715,2026-11-04,R2,bug,[R2] screen issue reported by QA: is not displayed,INTRO,faq,False
-LH-716,2026-11-06,R3,task,[R3][FE] update video reviews,INTRO,review,False
-LH-717,2026-11-06,R2,task,[R2][FE] update header links,HOME_NAV,gnb,False
-LH-718,2026-11-06,R3,bug,[R3] weekly report summary chart has a horizontal scroll,REPORT,summary,False
-LH-719,2026-11-06,R1,task,[R1][FE] update password reset mail,AUTH,password,False
-LH-720,2026-11-06,R1,task,[R1][FE] update video reviews,INTRO,review,False
-LH-721,2026-11-07,R4,task,[R4][FE] update legacy URL redirect,HOME_NAV,redirect,True
-LH-722,2026-11-08,R4,task,update card payment form,PAYMENT,card,False
-LH-723,2026-11-09,R2,task,[R2][FE] update membership status card,MEMBERSHIP,status,False
-LH-724,2026-11-10,R3,bug,[R3] customer review carousel overlaps the button,INTRO,review,False
-LH-725,2026-11-10,R2,task,[R2][FE] update legacy URL redirect,HOME_NAV,redirect,False
-LH-726,2026-11-11,R4,task,update account info page,ACCOUNT,info,False
-LH-727,2026-11-12,R4,task,[R4][FE] update terms consent screen,AUTH,signup,False
-LH-728,2026-11-12,R2,task,update footer links,HOME_NAV,footer,False
-LH-729,2026-11-13,R3,bug,[R3] marketing consent toggle is missing after login,ACCOUNT,info,False
-LH-730,2026-11-14,R2,task,[R2][FE] update weekly report summary chart,REPORT,summary,False
-LH-731,2026-11-18,R1,bug,[R1] child count question keeps loading forever,PURCHASE,qna,False
-LH-732,2026-11-20,R3,bug,[R3] terms consent screen shows an incorrect amount,AUTH,signup,False
-LH-733,2026-11-20,R1,bug,account info page shows the wrong language,ACCOUNT,info,False
-LH-734,2026-11-20,R3,task,[R3][FE] update FAQ accordion,INTRO,faq,False
-LH-735,2026-11-21,R1,task,[R1][FE] update daily report message,MESSAGING,push,False
-LH-736,2026-11-22,R2,bug,[R2] subdomain redirect shows an incorrect amount,HOME_NAV,redirect,False
-LH-737,2026-11-24,R1,task,[R1][FE] update plan price cards,PURCHASE,plans,False
-LH-738,2026-11-25,R1,task,update card payment form,PAYMENT,card,False
-LH-739,2026-11-27,R4,task,[R4][FE] update footer links,HOME_NAV,footer,False
-LH-740,2026-11-27,R4,bug,[R4] country selector is missing after login,HOME_NAV,locale,False
-LH-741,2026-12-01,R2,task,[R2][FE] update welcome email,MESSAGING,mail,False
-LH-742,2026-12-02,R4,task,[R4][FE] update plan price cards,PURCHASE,plans,False
-LH-743,2026-12-11,R4,bug,[R4] screen issue reported by QA: is not displayed,HOME_NAV,footer,False
-LH-744,2026-12-12,R2,bug,social login button wraps into two lines,AUTH,login,False
-LH-745,2026-12-15,R1,task,[R1][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
-LH-746,2026-12-16,R4,bug,[R4] purchase Q&A wizard shows an incorrect amount,PURCHASE,qna,False
-LH-747,2026-12-18,R4,task,[R4][FE] update footer links,HOME_NAV,footer,False
-LH-748,2026-12-18,R1,task,update receipt email field,PAYMENT,receipt,False
-LH-749,2026-12-19,R1,task,[R1][FE] update membership status card,MEMBERSHIP,status,False
-LH-750,2026-12-21,R2,task,[R2][FE] update purchase Q&A wizard,PURCHASE,qna,False
-LH-751,2026-12-21,R1,task,[R1][FE] update landing hero banner,INTRO,hero,False
-LH-752,2026-12-22,R4,bug,purchase Q&A wizard shows the wrong language,PURCHASE,qna,False
+key,created,resolved,region,type,severity,summary,true_feature,subtopic,uncovered_theme
+LH-1,2023-01-01,2023-02-18,R1,task,,update account deletion flow,ACCOUNT,delete,False
+LH-2,2023-01-03,2023-01-08,R1,bug,major,receipt email field links to the wrong page,PAYMENT,receipt,False
+LH-3,2023-01-07,2023-01-08,R1,task,,[R1][FE] update coupon expiry label,COUPON,wallet,False
+LH-4,2023-01-09,2023-02-11,R1,task,,update payment failure message,PAYMENT,result,False
+LH-5,2023-01-12,2023-02-09,R1,bug,minor,[R1] legacy URL redirect has a horizontal scroll,HOME_NAV,redirect,False
+LH-6,2023-01-13,2023-01-15,R1,task,,update footer company info,HOME_NAV,footer,False
+LH-7,2023-01-16,2023-01-23,R1,task,,[R1][FE] update top navigation menu,HOME_NAV,gnb,False
+LH-8,2023-01-19,2023-01-21,R1,task,,[R1][FE] update footer company info,HOME_NAV,footer,False
+LH-9,2023-01-19,2023-02-21,R1,task,,[R1][FE] update FAQ accordion,INTRO,faq,False
+LH-10,2023-01-26,2023-02-06,R1,task,,[R1][FE] update FAQ accordion,INTRO,faq,False
+LH-11,2023-02-07,2023-03-13,R1,task,,[R1][FE] update account deletion flow,ACCOUNT,delete,False
+LH-12,2023-02-08,2023-02-21,R1,bug,critical,receipt email field overlaps the button,PAYMENT,receipt,False
+LH-13,2023-02-12,2023-03-16,R1,task,,update plan selection page,PURCHASE,plans,False
+LH-14,2023-02-14,2023-02-27,R1,task,,[R1][FE] update account info page,ACCOUNT,info,False
+LH-15,2023-02-14,2023-02-23,R1,task,,[R1][FE] update daily report message,MESSAGING,push,False
+LH-16,2023-02-16,2023-03-23,R1,task,,[R1][FE] update account deletion flow,ACCOUNT,delete,False
+LH-17,2023-02-20,2023-03-03,R1,bug,major,[R1] refund policy text breaks on narrow mobile screens,PAYMENT,receipt,False
+LH-18,2023-02-22,2023-03-14,R1,task,,[R1][FE] update customer review carousel,INTRO,review,False
+LH-19,2023-03-02,2023-03-12,R1,bug,major,terms consent screen shows an incorrect amount,AUTH,signup,False
+LH-20,2023-03-03,2023-04-24,R1,bug,minor,[R1] payment failure message overlaps the button,PAYMENT,result,False
+LH-21,2023-03-06,2023-03-07,R1,task,,update learning report calendar,REPORT,calendar,False
+LH-22,2023-03-08,2023-03-16,R1,task,,[R1][FE] update terms consent screen,AUTH,signup,False
+LH-23,2023-03-09,2023-03-12,R1,task,,[R1][FE] update purchase Q&A wizard,PURCHASE,qna,False
+LH-24,2023-03-09,2023-03-12,R1,task,,[R1][FE] update child count question,PURCHASE,qna,False
+LH-25,2023-03-15,2023-03-16,R1,bug,major,[R1] password reset mail is missing after login,AUTH,password,False
+LH-26,2023-03-18,2023-04-02,R1,bug,major,[R1] weekly report summary chart wraps into two lines,REPORT,summary,False
+LH-27,2023-03-18,2023-04-06,R1,bug,minor,[R1] expiry reminder email is not displayed,MESSAGING,mail,False
+LH-28,2023-03-19,2023-04-30,R1,task,,[R1][FE] update weekly report summary chart,REPORT,summary,False
+LH-29,2023-03-23,2023-04-26,R1,task,,[R1][FE] update product guide section,INTRO,faq,False
+LH-30,2023-03-24,2023-04-01,R1,task,,[R1][FE] update social login button,AUTH,login,False
+LH-31,2023-03-25,2023-04-13,R1,task,,update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-32,2023-03-26,2023-04-01,R1,task,,[R1][FE] update purchase Q&A wizard,PURCHASE,qna,False
+LH-33,2023-03-27,2023-04-06,R1,bug,major,[R1] card input placeholder shows an incorrect amount,PAYMENT,card,False
+LH-34,2023-04-01,2023-04-14,R1,bug,major,[R1] plan price cards shows an incorrect amount,PURCHASE,plans,False
+LH-35,2023-04-07,2023-04-08,R1,task,,update account deletion flow,ACCOUNT,delete,False
+LH-36,2023-04-23,2023-04-28,R1,bug,minor,[R1] membership period display returns a 400 error,MEMBERSHIP,status,False
+LH-37,2023-05-02,2023-06-07,R1,task,,[R1][FE] update welcome email,MESSAGING,mail,False
+LH-38,2023-05-08,2023-05-16,R1,task,,[R1][FE] update coupon apply at checkout,COUPON,apply,False
+LH-39,2023-05-16,2023-05-28,R1,task,,update plan price cards,PURCHASE,plans,False
+LH-40,2023-05-25,2023-06-08,R1,task,,update expiry reminder email,MESSAGING,mail,False
+LH-41,2023-05-26,2023-05-29,R1,task,,update membership period display,MEMBERSHIP,status,False
+LH-42,2023-06-06,2023-06-07,R1,bug,minor,[R1] email sign-up form shows untranslated text,AUTH,signup,False
+LH-43,2023-06-11,2023-07-29,R1,task,,[R1][FE] update coupon wallet page,COUPON,wallet,False
+LH-44,2023-06-15,2023-07-09,R1,task,,[R1][FE] update weekly report summary chart,REPORT,summary,False
+LH-45,2023-06-16,2023-07-14,R1,task,,[R1][FE] update purchase Q&A wizard,PURCHASE,qna,False
+LH-46,2023-06-17,2023-06-20,R1,task,,[R1][FE] update FAQ accordion,INTRO,faq,False
+LH-47,2023-06-22,2023-06-30,R1,task,,[R1][FE] update refund policy text,PAYMENT,receipt,False
+LH-48,2023-06-23,2023-06-24,R1,bug,major,password reset mail breaks on narrow mobile screens,AUTH,password,False
+LH-49,2023-07-02,2023-07-07,R2,task,,[R2][FE] update plan price cards,PURCHASE,plans,False
+LH-50,2023-07-05,2023-09-12,R1,task,,[R1][FE] update purchase Q&A wizard,PURCHASE,qna,False
+LH-51,2023-07-06,2023-07-12,R2,task,,[R2][FE] update learning report calendar,REPORT,calendar,False
+LH-52,2023-07-07,2023-07-17,R2,bug,minor,[R2] email sign-up form wraps into two lines,AUTH,signup,False
+LH-53,2023-07-09,2023-08-10,R2,task,,[R2][FE] update payment failure message,PAYMENT,result,False
+LH-54,2023-07-09,2023-07-16,R2,task,,update payment failure message,PAYMENT,result,False
+LH-55,2023-07-09,2023-08-07,R2,task,,[R2][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-56,2023-07-14,2023-08-06,R2,task,,[R2][FE] update subdomain redirect,HOME_NAV,redirect,False
+LH-57,2023-07-15,2023-07-22,R2,task,,update account deletion flow,ACCOUNT,delete,False
+LH-58,2023-07-17,2023-09-02,R1,task,,update coupon apply at checkout,COUPON,apply,False
+LH-59,2023-07-17,2023-07-24,R2,bug,minor,[R2] weekly report summary chart shows untranslated text,REPORT,summary,False
+LH-60,2023-07-19,2023-07-26,R1,task,,[R1][FE] update video reviews,INTRO,review,False
+LH-61,2023-07-20,2023-07-28,R2,task,,[R2][FE] update card payment form,PAYMENT,card,False
+LH-62,2023-07-20,2023-09-03,R2,task,,[R2][FE] update coupon apply at checkout,COUPON,apply,False
+LH-63,2023-07-23,2023-08-12,R2,task,,update child count question,PURCHASE,qna,False
+LH-64,2023-07-24,2023-07-27,R1,task,,update child count question,PURCHASE,qna,False
+LH-65,2023-08-04,2023-10-20,R2,task,,[R2][FE] update email sign-up form,AUTH,signup,False
+LH-66,2023-08-06,2023-10-06,R2,task,,update plan price cards,PURCHASE,plans,False
+LH-67,2023-08-09,2023-09-16,R2,task,,[R2][FE] update coupon expiry label,COUPON,wallet,False
+LH-68,2023-08-11,2023-08-13,R2,task,,[R2][FE] update plan price cards,PURCHASE,plans,False
+LH-69,2023-08-14,2023-08-21,R2,bug,critical,[R2] payment failure message links to the wrong page,PAYMENT,result,False
+LH-70,2023-08-14,2023-08-31,R2,task,,update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-71,2023-08-17,2023-09-09,R2,bug,major,[R2] password reset mail links to the wrong page,AUTH,password,False
+LH-72,2023-08-17,2023-09-06,R2,bug,major,coupon apply at checkout keeps loading forever,COUPON,apply,False
+LH-73,2023-08-18,2023-08-27,R1,bug,minor,[R1] footer company info shows the wrong language,HOME_NAV,footer,False
+LH-74,2023-08-18,2023-10-15,R2,task,,[R2][FE] update account deletion flow,ACCOUNT,delete,False
+LH-75,2023-08-18,2023-09-01,R2,task,,[R2][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-76,2023-08-19,2023-08-27,R2,bug,minor,[R2] payment complete page shows untranslated text,PAYMENT,result,False
+LH-77,2023-08-19,2023-08-21,R2,bug,major,[R2] screen issue reported by QA: shows an incorrect amount,PAYMENT,receipt,False
+LH-78,2023-08-20,2023-08-23,R2,bug,major,coupon apply at checkout shows untranslated text,COUPON,apply,False
+LH-79,2023-08-21,2023-11-13,R2,task,,update purchase Q&A wizard,PURCHASE,qna,False
+LH-80,2023-08-26,2023-09-09,R2,task,,[R2][FE] update coupon wallet page,COUPON,wallet,False
+LH-81,2023-08-27,2023-09-19,R2,task,,[R2][FE] update refund policy text,PAYMENT,receipt,False
+LH-82,2023-08-27,2023-09-14,R2,bug,major,[R2] screen issue reported by QA: shows the wrong language,PAYMENT,result,False
+LH-83,2023-09-01,2023-09-12,R2,bug,minor,[R2] social login button is missing after login,AUTH,login,False
+LH-84,2023-09-01,2023-10-02,R1,task,,[R1][FE] update child count question,PURCHASE,qna,False
+LH-85,2023-09-01,2023-09-21,R2,task,,[R2][FE] update receipt email field,PAYMENT,receipt,False
+LH-86,2023-09-02,2023-09-22,R2,task,,[R2][FE] update legacy URL redirect,HOME_NAV,redirect,False
+LH-87,2023-09-04,2024-01-09,R2,task,,[R2][FE] update customer review carousel,INTRO,review,False
+LH-88,2023-09-06,2023-09-07,R2,task,,[R2][FE] update product guide section,INTRO,faq,False
+LH-89,2023-09-06,2023-09-14,R2,task,,[R2][FE] update marketing consent toggle,ACCOUNT,info,False
+LH-90,2023-09-07,2023-09-26,R2,bug,major,membership period display keeps loading forever,MEMBERSHIP,status,False
+LH-91,2023-09-08,2023-09-11,R2,bug,critical,email login is missing after login,AUTH,login,False
+LH-92,2023-09-08,2023-09-30,R1,bug,major,[R1] trial pass and paid plan period merge breaks on narrow mobile screens,MEMBERSHIP,overlap,False
+LH-93,2023-09-09,2023-09-11,R2,bug,minor,[R2] screen issue reported by QA: shows an incorrect amount,MEMBERSHIP,status,False
+LH-94,2023-09-10,2023-09-12,R1,bug,critical,refund policy text has a horizontal scroll,PAYMENT,receipt,False
+LH-95,2023-09-12,2023-10-15,R1,task,,[R1][FE] update video reviews,INTRO,review,False
+LH-96,2023-09-12,2023-09-23,R2,bug,major,[R2] FAQ accordion keeps loading forever,INTRO,faq,False
+LH-97,2023-09-12,2023-09-17,R2,bug,major,[R2] chat app reminder message breaks on narrow mobile screens,MESSAGING,push,False
+LH-98,2023-09-13,2023-09-24,R2,task,,[R2][FE] update header links,HOME_NAV,gnb,False
+LH-99,2023-09-13,2023-09-14,R2,task,,update card input placeholder,PAYMENT,card,False
+LH-100,2023-09-14,2023-09-18,R2,task,,[R2][FE] update email login,AUTH,login,False
+LH-101,2023-09-14,2023-09-16,R2,task,,update password reset mail,AUTH,password,False
+LH-102,2023-09-14,2023-09-24,R2,task,,[R2][FE] update plan selection page,PURCHASE,plans,False
+LH-103,2023-09-15,2023-09-18,R2,task,,[R2][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-104,2023-09-16,2023-11-07,R1,bug,major,[R1] terms consent screen is missing after login,AUTH,signup,False
+LH-105,2023-09-16,2023-09-19,R1,task,,[R1][FE] update payment complete page,PAYMENT,result,False
+LH-106,2023-09-16,2023-09-18,R2,bug,critical,[R2] card payment form shows the wrong language,PAYMENT,card,False
+LH-107,2023-09-17,2023-09-21,R2,task,,update card payment form,PAYMENT,card,False
+LH-108,2023-09-20,2023-10-02,R2,task,,[R2][FE] update coupon apply at checkout,COUPON,apply,False
+LH-109,2023-09-21,2023-09-28,R2,bug,minor,[R2] coupon apply at checkout keeps loading forever,COUPON,apply,False
+LH-110,2023-09-22,2023-09-23,R2,bug,critical,[R2] payment failure message shows an incorrect amount,PAYMENT,result,False
+LH-111,2023-09-22,2023-09-25,R1,bug,major,[R1] trial pass and paid plan period merge has a horizontal scroll,MEMBERSHIP,overlap,False
+LH-112,2023-09-23,2023-09-28,R1,task,,update membership status card,MEMBERSHIP,status,False
+LH-113,2023-09-26,2023-09-28,R2,bug,major,[R2] password rule validation wraps into two lines,AUTH,password,False
+LH-114,2023-09-26,2023-10-17,R2,task,,[R2][FE] update payment failure message,PAYMENT,result,False
+LH-115,2023-09-27,2023-09-30,R2,bug,major,[R2] plan selection page keeps loading forever,PURCHASE,plans,False
+LH-116,2023-10-04,2023-10-11,R1,bug,minor,[R1] card payment form has a horizontal scroll,PAYMENT,card,False
+LH-117,2023-10-10,2023-11-21,R2,task,,[R2][FE] update payment failure message,PAYMENT,result,False
+LH-118,2023-10-12,2023-10-18,R1,bug,major,[R1] membership status card keeps loading forever,MEMBERSHIP,status,False
+LH-119,2023-10-13,2023-11-23,R2,bug,minor,weekly report summary chart has a horizontal scroll,REPORT,summary,False
+LH-120,2023-10-15,2023-10-17,R1,bug,major,[R1] purchase Q&A wizard breaks on narrow mobile screens,PURCHASE,qna,False
+LH-121,2023-10-16,2023-12-07,R2,task,,update marketing consent toggle,ACCOUNT,info,False
+LH-122,2023-10-16,2023-10-26,R1,bug,minor,[R1] card input placeholder has a horizontal scroll,PAYMENT,card,False
+LH-123,2023-10-16,2023-12-16,R2,task,,update coupon expiry label,COUPON,wallet,False
+LH-124,2023-10-21,2023-10-22,R2,task,,[R2][FE] update top navigation menu,HOME_NAV,gnb,False
+LH-125,2023-10-27,2023-12-06,R1,task,,[R1][FE] update card input placeholder,PAYMENT,card,False
+LH-126,2023-11-02,2023-11-11,R2,task,,[R2][FE] update footer company info,HOME_NAV,footer,False
+LH-127,2023-11-02,2023-12-07,R2,task,,[R2][FE] update social login button,AUTH,login,False
+LH-128,2023-11-03,2023-12-13,R2,task,,update plan selection page,PURCHASE,plans,False
+LH-129,2023-11-06,2023-11-08,R2,bug,minor,legacy URL redirect shows an incorrect amount,HOME_NAV,redirect,False
+LH-130,2023-11-07,2023-11-08,R2,task,,update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-131,2023-11-08,2023-11-22,R2,task,,[R2][FE] update membership period display,MEMBERSHIP,status,False
+LH-132,2023-11-09,2023-11-12,R2,task,,[R2][FE] update account info page,ACCOUNT,info,False
+LH-133,2023-11-10,2023-11-29,R1,bug,minor,screen issue reported by QA: is not displayed,HOME_NAV,locale,False
+LH-134,2023-11-16,2023-11-18,R2,bug,minor,[R2] screen issue reported by QA: links to the wrong page,HOME_NAV,footer,False
+LH-135,2023-11-17,2023-11-27,R2,task,,[R2][FE] update footer links,HOME_NAV,footer,False
+LH-136,2023-11-18,2024-01-09,R2,task,,[R2][FE] update membership status card,MEMBERSHIP,status,False
+LH-137,2023-11-19,2023-12-12,R2,bug,major,[R2] trial pass and paid plan period merge links to the wrong page,MEMBERSHIP,overlap,False
+LH-138,2023-11-21,2023-11-22,R1,bug,major,video reviews returns a 400 error,INTRO,review,False
+LH-139,2023-11-21,2023-12-23,R1,bug,minor,[R1] payment complete page returns a 400 error,PAYMENT,result,False
+LH-140,2023-11-27,2023-12-04,R2,task,,update legacy URL redirect,HOME_NAV,redirect,False
+LH-141,2023-12-04,2023-12-09,R2,task,,[R2][FE] update weekly report summary chart,REPORT,summary,False
+LH-142,2023-12-07,2024-02-29,R2,task,,[R2][FE] update receipt email field,PAYMENT,receipt,False
+LH-143,2023-12-08,2023-12-12,R2,task,,update payment complete page,PAYMENT,result,False
+LH-144,2023-12-09,2023-12-26,R1,bug,minor,screen issue reported by QA: shows the wrong language,MEMBERSHIP,overlap,False
+LH-145,2023-12-10,2023-12-16,R1,task,,[R1][FE] update product guide section,INTRO,faq,False
+LH-146,2023-12-12,2023-12-16,R2,task,,[R2][FE] update plan price cards,PURCHASE,plans,False
+LH-147,2023-12-12,2024-01-08,R1,task,,[R1][FE] update payment failure message,PAYMENT,result,False
+LH-148,2023-12-17,2023-12-18,R2,task,,[R2][FE] update plan price cards,PURCHASE,plans,False
+LH-149,2023-12-18,2024-02-15,R2,task,,[R2][FE] update language switcher,HOME_NAV,locale,False
+LH-150,2023-12-19,2023-12-21,R2,bug,minor,[R2] screen issue reported by QA: breaks on narrow mobile screens,INTRO,hero,False
+LH-151,2023-12-20,2023-12-21,R1,task,,[R1][FE] update coupon wallet page,COUPON,wallet,False
+LH-152,2023-12-26,2024-01-17,R2,task,,[R2][FE] update marketing consent toggle,ACCOUNT,info,False
+LH-153,2023-12-27,2023-12-28,R2,task,,[R2][FE] update video reviews,INTRO,review,False
+LH-154,2024-01-04,2024-01-23,R2,task,,[R2][FE] update child count question,PURCHASE,qna,False
+LH-155,2024-01-06,2024-02-09,R2,bug,minor,[R2] password reset mail is not displayed,AUTH,password,False
+LH-156,2024-01-11,2024-01-19,R1,task,,[R1][FE] update card payment form,PAYMENT,card,False
+LH-157,2024-01-17,2024-01-18,R1,bug,major,[R1] customer review carousel shows untranslated text,INTRO,review,False
+LH-158,2024-02-15,2024-02-23,R2,task,,[R2][FE] update footer company info,HOME_NAV,footer,False
+LH-159,2024-02-18,2024-03-25,R1,task,,[R1][FE] update legacy URL redirect,HOME_NAV,redirect,False
+LH-160,2024-02-22,2024-03-24,R1,bug,minor,[R1] password rule validation wraps into two lines,AUTH,password,False
+LH-161,2024-02-23,2024-02-24,R1,bug,critical,[R1] screen issue reported by QA: wraps into two lines,INTRO,faq,False
+LH-162,2024-03-02,2024-03-05,R1,task,,[R1][FE] update membership period display,MEMBERSHIP,status,False
+LH-163,2024-03-04,2024-03-17,R1,task,,[R1][FE] update terms consent screen,AUTH,signup,False
+LH-164,2024-03-09,2024-03-11,R2,bug,minor,[R2] coupon apply at checkout keeps loading forever,COUPON,apply,False
+LH-165,2024-03-12,2024-03-16,R1,bug,major,top navigation menu is not displayed,HOME_NAV,gnb,False
+LH-166,2024-03-14,2024-03-18,R1,bug,major,child count question returns a 400 error,PURCHASE,qna,False
+LH-167,2024-03-15,2024-03-21,R1,task,,[R1][FE] update marketing consent toggle,ACCOUNT,info,False
+LH-168,2024-03-16,2024-03-21,R2,bug,minor,[R2] learning report calendar is not displayed,REPORT,calendar,False
+LH-169,2024-03-19,2024-04-24,R1,task,,[R1][FE] update child count question,PURCHASE,qna,False
+LH-170,2024-03-21,2024-04-12,R2,task,,update footer company info,HOME_NAV,footer,False
+LH-171,2024-03-23,2024-04-12,R2,bug,minor,[R2] coupon wallet page overlaps the button,COUPON,wallet,False
+LH-172,2024-04-03,2024-04-15,R2,bug,major,[R2] screen issue reported by QA: overlaps the button,PAYMENT,result,False
+LH-173,2024-04-04,2024-04-07,R2,task,,[R2][FE] update expiry reminder email,MESSAGING,mail,False
+LH-174,2024-04-06,2024-04-11,R1,bug,major,[R1] intro video returns a 400 error,INTRO,hero,False
+LH-175,2024-04-07,2024-05-15,R1,task,,[R1][FE] update social login button,AUTH,login,False
+LH-176,2024-04-17,2024-04-29,R2,task,,[R2][FE] update terms consent screen,AUTH,signup,False
+LH-177,2024-04-19,2024-05-01,R2,bug,major,[R2] header links is not displayed,HOME_NAV,gnb,False
+LH-178,2024-04-20,2024-04-24,R2,task,,update daily report message,MESSAGING,push,False
+LH-179,2024-04-24,2024-04-28,R2,bug,major,[R2] footer company info shows an incorrect amount,HOME_NAV,footer,False
+LH-180,2024-04-26,2024-05-17,R1,task,,[R1][FE] update landing hero banner,INTRO,hero,False
+LH-181,2024-05-08,2024-06-09,R1,bug,major,social login button has a horizontal scroll,AUTH,login,False
+LH-182,2024-05-15,2024-05-24,R1,bug,minor,[R1] purchase Q&A wizard overlaps the button,PURCHASE,qna,False
+LH-183,2024-05-17,2024-05-18,R2,task,,update daily report message,MESSAGING,push,False
+LH-184,2024-05-18,2024-05-28,R2,task,,[R2][FE] update weekday header in report,REPORT,calendar,False
+LH-185,2024-05-20,2024-06-03,R2,task,,update product guide section,INTRO,faq,False
+LH-186,2024-06-01,2024-06-26,R3,task,,[R3][FE] update top navigation menu,HOME_NAV,gnb,False
+LH-187,2024-06-02,2024-06-03,R2,bug,critical,trial pass and paid plan period merge wraps into two lines,MEMBERSHIP,overlap,False
+LH-188,2024-06-03,2024-06-04,R3,task,,[R3][FE] update weekly report summary chart,REPORT,summary,False
+LH-189,2024-06-04,2024-06-17,R1,task,,[R1][FE] update video reviews,INTRO,review,False
+LH-190,2024-06-04,2024-06-08,R2,bug,major,[R2] child count question shows the wrong language,PURCHASE,qna,False
+LH-191,2024-06-04,2024-06-16,R2,task,,update coupon apply at checkout,COUPON,apply,False
+LH-192,2024-06-05,2024-06-09,R3,task,,[R3][FE] update membership status card,MEMBERSHIP,status,False
+LH-193,2024-06-06,2024-08-03,R3,task,,[R3][FE] update refund policy text,PAYMENT,receipt,False
+LH-194,2024-06-06,2024-06-09,R1,bug,minor,membership status card shows an incorrect amount,MEMBERSHIP,status,False
+LH-195,2024-06-06,2024-06-09,R3,task,,[R3][FE] update weekday header in report,REPORT,calendar,False
+LH-196,2024-06-08,2024-07-08,R2,task,,[R2][FE] update card payment form,PAYMENT,card,False
+LH-197,2024-06-08,2024-06-12,R3,task,,[R3][FE] update payment complete page,PAYMENT,result,False
+LH-198,2024-06-10,2024-06-14,R3,bug,major,[R3] coupon expiry label is not displayed,COUPON,wallet,False
+LH-199,2024-06-11,2024-07-19,R2,bug,minor,[R2] video reviews breaks on narrow mobile screens,INTRO,review,False
+LH-200,2024-06-12,2024-06-17,R1,task,,update plan selection page,PURCHASE,plans,False
+LH-201,2024-06-13,2024-07-28,R3,bug,minor,email sign-up form wraps into two lines,AUTH,signup,False
+LH-202,2024-06-13,2024-07-25,R2,task,,update payment failure message,PAYMENT,result,False
+LH-203,2024-06-14,2024-06-24,R2,bug,major,[R2] subdomain redirect links to the wrong page,HOME_NAV,redirect,False
+LH-204,2024-06-14,2024-08-18,R3,task,,[R3][FE] update language switcher,HOME_NAV,locale,False
+LH-205,2024-06-15,2024-06-23,R3,task,,[R3][FE] update email sign-up form,AUTH,signup,False
+LH-206,2024-06-15,2024-07-06,R3,task,,[R3][FE] update payment failure message,PAYMENT,result,False
+LH-207,2024-06-15,2024-06-16,R3,bug,critical,[R3] payment complete page returns a 400 error,PAYMENT,result,False
+LH-208,2024-06-15,2024-06-24,R2,task,,update membership status card,MEMBERSHIP,status,False
+LH-209,2024-06-15,2024-09-07,R2,task,,[R2][FE] update coupon expiry label,COUPON,wallet,False
+LH-210,2024-06-16,2024-06-22,R3,bug,critical,[R3] child count question has a horizontal scroll,PURCHASE,qna,False
+LH-211,2024-06-16,2024-07-13,R2,task,,[R2][FE] update weekday header in report,REPORT,calendar,False
+LH-212,2024-06-17,2024-08-09,R2,task,,update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-213,2024-06-18,2024-07-09,R3,task,,[R3][FE] update refund policy text,PAYMENT,receipt,False
+LH-214,2024-06-18,2024-07-10,R3,task,,[R3][FE] update coupon apply at checkout,COUPON,apply,False
+LH-215,2024-06-19,2024-08-06,R3,task,,update membership status card,MEMBERSHIP,status,False
+LH-216,2024-06-19,2024-06-20,R3,bug,critical,[R3] expiry reminder email keeps loading forever,MESSAGING,mail,False
+LH-217,2024-06-21,2024-07-12,R3,task,,[R3][FE] update purchase Q&A wizard,PURCHASE,qna,False
+LH-218,2024-06-22,2024-07-28,R1,task,,update account deletion flow,ACCOUNT,delete,False
+LH-219,2024-06-24,2024-06-25,R2,task,,[R2][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-220,2024-06-24,2024-07-05,R3,bug,minor,[R3] expiry reminder email shows untranslated text,MESSAGING,mail,False
+LH-221,2024-06-26,2024-07-01,R3,task,,update weekly report summary chart,REPORT,summary,False
+LH-222,2024-06-27,2024-07-14,R3,task,,[R3][FE] update terms consent screen,AUTH,signup,False
+LH-223,2024-06-27,2024-06-28,R3,bug,critical,[R3] purchase Q&A wizard is missing after login,PURCHASE,qna,False
+LH-224,2024-06-27,2024-07-07,R3,bug,critical,[R3] coupon apply at checkout overlaps the button,COUPON,apply,False
+LH-225,2024-06-27,2024-06-28,R3,bug,minor,[R3] welcome email returns a 400 error,MESSAGING,mail,False
+LH-226,2024-07-03,2024-07-07,R3,bug,major,social login button overlaps the button,AUTH,login,False
+LH-227,2024-07-04,2024-07-10,R3,task,,[R3][FE] update email login,AUTH,login,False
+LH-228,2024-07-04,2024-07-15,R3,bug,major,[R3] password reset mail is not displayed,AUTH,password,False
+LH-229,2024-07-04,2024-07-27,R3,bug,minor,[R3] weekly report summary chart keeps loading forever,REPORT,summary,False
+LH-230,2024-07-05,2024-07-17,R2,bug,minor,[R2] footer links links to the wrong page,HOME_NAV,footer,False
+LH-231,2024-07-05,2024-07-13,R2,bug,major,child count question has a horizontal scroll,PURCHASE,qna,False
+LH-232,2024-07-06,2024-07-08,R3,bug,critical,[R3] card payment form is not displayed,PAYMENT,card,False
+LH-233,2024-07-08,2024-07-10,R3,bug,critical,[R3] receipt email field links to the wrong page,PAYMENT,receipt,False
+LH-234,2024-07-09,2024-08-20,R3,task,,[R3][FE] update video reviews,INTRO,review,False
+LH-235,2024-07-09,2024-08-14,R3,task,,[R3][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-236,2024-07-10,2024-07-19,R3,task,,[R3][FE] update country selector,HOME_NAV,locale,False
+LH-237,2024-07-10,2024-07-18,R1,task,,[R1][FE] update FAQ accordion,INTRO,faq,False
+LH-238,2024-07-10,2024-08-08,R3,bug,major,[R3] receipt email field keeps loading forever,PAYMENT,receipt,False
+LH-239,2024-07-14,2024-07-16,R3,task,,[R3][FE] update payment failure message,PAYMENT,result,False
+LH-240,2024-07-15,2024-07-18,R3,bug,major,[R3] screen issue reported by QA: overlaps the button,REPORT,summary,False
+LH-241,2024-07-16,2024-08-02,R3,task,,[R3][FE] update legacy URL redirect,HOME_NAV,redirect,False
+LH-242,2024-07-17,2024-08-30,R3,task,,[R3][FE] update plan selection page,PURCHASE,plans,False
+LH-243,2024-07-17,2024-07-19,R2,bug,minor,refund policy text is not displayed,PAYMENT,receipt,False
+LH-244,2024-07-17,2024-07-24,R3,bug,critical,[R3] receipt email field wraps into two lines,PAYMENT,receipt,False
+LH-245,2024-07-18,2024-07-29,R3,bug,critical,[R3] refund policy text has a horizontal scroll,PAYMENT,receipt,False
+LH-246,2024-07-21,2024-07-22,R3,bug,critical,[R3] card input placeholder shows the wrong language,PAYMENT,card,False
+LH-247,2024-07-22,2024-08-14,R2,bug,major,learning report calendar has a horizontal scroll,REPORT,calendar,False
+LH-248,2024-07-23,2024-07-30,R3,task,,[R3][FE] update footer links,HOME_NAV,footer,False
+LH-249,2024-07-23,2024-08-30,R3,bug,major,[R3] screen issue reported by QA: has a horizontal scroll,PAYMENT,card,False
+LH-250,2024-08-01,2024-08-13,R2,task,,[R2][FE] update card payment form,PAYMENT,card,False
+LH-251,2024-08-02,2024-09-02,R3,task,,update FAQ accordion,INTRO,faq,False
+LH-252,2024-08-02,2024-09-06,R3,task,,[R3][FE] update account deletion flow,ACCOUNT,delete,False
+LH-253,2024-08-02,2024-08-15,R3,bug,minor,[R3] trial pass and paid plan period merge links to the wrong page,MEMBERSHIP,overlap,False
+LH-254,2024-08-02,2024-08-11,R1,task,,[R1][FE] update welcome email,MESSAGING,mail,False
+LH-255,2024-08-03,2024-08-06,R3,task,,[R3][FE] update child count question,PURCHASE,qna,False
+LH-256,2024-08-04,2024-08-14,R1,task,,[R1][FE] update chat app reminder message,MESSAGING,push,False
+LH-257,2024-08-07,2024-08-08,R3,task,,[R3][FE] update social login button,AUTH,login,False
+LH-258,2024-08-07,2024-08-09,R3,bug,major,chat app reminder message shows untranslated text,MESSAGING,push,False
+LH-259,2024-08-10,2024-08-17,R3,task,,[R3][FE] update country selector,HOME_NAV,locale,False
+LH-260,2024-08-10,2024-09-19,R3,task,,[R3][FE] update coupon expiry label,COUPON,wallet,False
+LH-261,2024-08-10,2024-08-18,R3,task,,[R3][FE] update expiry reminder email,MESSAGING,mail,False
+LH-262,2024-08-11,2024-08-16,R1,task,,[R1][FE] update weekly report summary chart,REPORT,summary,False
+LH-263,2024-08-11,2024-08-19,R2,task,,[R2][FE] update chat app reminder message,MESSAGING,push,False
+LH-264,2024-08-12,2024-08-20,R2,task,,[R2][FE] update chat app reminder message,MESSAGING,push,False
+LH-265,2024-08-17,2024-09-01,R2,task,,[R2][FE] update password rule validation,AUTH,password,False
+LH-266,2024-08-17,2024-08-19,R3,bug,critical,[R3] refund policy text is missing after login,PAYMENT,receipt,False
+LH-267,2024-08-18,2024-08-28,R3,task,,[R3][FE] update FAQ accordion,INTRO,faq,False
+LH-268,2024-08-19,2024-08-23,R2,task,,update footer links,HOME_NAV,footer,False
+LH-269,2024-08-20,2024-09-13,R3,bug,major,[R3] header links is not displayed,HOME_NAV,gnb,False
+LH-270,2024-08-20,2024-09-05,R1,task,,[R1][FE] update customer review carousel,INTRO,review,False
+LH-271,2024-08-20,2024-09-27,R3,task,,update card input placeholder,PAYMENT,card,False
+LH-272,2024-08-22,2024-09-12,R3,bug,major,[R3] payment complete page breaks on narrow mobile screens,PAYMENT,result,False
+LH-273,2024-08-23,2024-08-25,R3,task,,update account deletion flow,ACCOUNT,delete,False
+LH-274,2024-08-25,2024-08-30,R3,task,,[R3][FE] update learning report calendar,REPORT,calendar,False
+LH-275,2024-08-26,2024-09-12,R2,bug,major,[R2] top navigation menu is missing after login,HOME_NAV,gnb,False
+LH-276,2024-08-26,2024-09-18,R2,task,,[R2][FE] update product guide section,INTRO,faq,False
+LH-277,2024-08-27,2024-09-20,R3,task,,[R3][FE] update legacy URL redirect,HOME_NAV,redirect,False
+LH-278,2024-08-27,2024-09-16,R3,task,,[R3][FE] update intro video,INTRO,hero,False
+LH-279,2024-09-01,2024-09-05,R3,task,,update language switcher,HOME_NAV,locale,False
+LH-280,2024-09-01,2024-09-08,R1,task,,update payment failure message,PAYMENT,result,False
+LH-281,2024-09-01,2024-09-03,R3,bug,minor,[R3] refund policy text keeps loading forever,PAYMENT,receipt,False
+LH-282,2024-09-02,2024-10-17,R3,task,,[R3][FE] update subdomain redirect,HOME_NAV,redirect,False
+LH-283,2024-09-03,2024-09-09,R2,task,,[R2][FE] update account deletion flow,ACCOUNT,delete,False
+LH-284,2024-09-04,2024-09-08,R2,bug,minor,landing hero banner breaks on narrow mobile screens,INTRO,hero,False
+LH-285,2024-09-05,2024-09-09,R3,bug,minor,[R3] coupon expiry label links to the wrong page,COUPON,wallet,False
+LH-286,2024-09-07,2024-09-18,R3,bug,major,[R3] screen issue reported by QA: is not displayed,HOME_NAV,gnb,False
+LH-287,2024-09-08,2024-10-14,R1,task,,[R1][FE] update video reviews,INTRO,review,False
+LH-288,2024-09-09,2024-10-01,R2,task,,[R2][FE] update top navigation menu,HOME_NAV,gnb,False
+LH-289,2024-09-10,2024-09-11,R3,bug,critical,[R3] email sign-up form shows an incorrect amount,AUTH,signup,False
+LH-290,2024-09-10,2024-12-07,R3,task,,update weekday header in report,REPORT,calendar,False
+LH-291,2024-09-11,2024-10-02,R3,bug,major,[R3] card input placeholder is not displayed,PAYMENT,card,False
+LH-292,2024-09-15,2024-09-16,R3,bug,minor,[R3] screen issue reported by QA: has a horizontal scroll,INTRO,hero,False
+LH-293,2024-09-16,2024-09-19,R1,task,,update product guide section,INTRO,faq,False
+LH-294,2024-09-16,2024-10-09,R2,bug,major,[R2] product guide section shows the wrong language,INTRO,faq,False
+LH-295,2024-09-16,2024-09-18,R1,bug,critical,[R1] trial pass and paid plan period merge breaks on narrow mobile screens,MEMBERSHIP,overlap,False
+LH-296,2024-09-18,2024-09-20,R3,bug,critical,payment complete page breaks on narrow mobile screens,PAYMENT,result,False
+LH-297,2024-09-18,2024-10-09,R1,task,,[R1][FE] update daily report message,MESSAGING,push,False
+LH-298,2024-09-19,2024-10-23,R3,task,,[R3][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-299,2024-09-20,2024-09-23,R3,bug,minor,[R3] video reviews breaks on narrow mobile screens,INTRO,review,False
+LH-300,2024-09-20,2024-10-04,R2,task,,[R2][FE] update weekly report summary chart,REPORT,summary,False
+LH-301,2024-09-21,2024-11-08,R1,task,,[R1][FE] update learning report calendar,REPORT,calendar,False
+LH-302,2024-09-22,2024-10-16,R3,bug,major,[R3] subdomain redirect overlaps the button,HOME_NAV,redirect,False
+LH-303,2024-09-25,2024-11-24,R1,task,,[R1][FE] update child count question,PURCHASE,qna,False
+LH-304,2024-09-26,2024-10-23,R3,task,,[R3][FE] update chat app reminder message,MESSAGING,push,False
+LH-305,2024-09-27,2024-09-29,R3,bug,critical,[R3] coupon apply at checkout wraps into two lines,COUPON,apply,False
+LH-306,2024-10-01,2024-10-04,R2,task,,[R2][FE] update chat app reminder message,MESSAGING,push,False
+LH-307,2024-10-02,2024-10-03,R1,bug,minor,[R1] coupon apply at checkout keeps loading forever,COUPON,apply,False
+LH-308,2024-10-02,2024-10-10,R1,task,,[R1][FE] update chat app reminder message,MESSAGING,push,False
+LH-309,2024-10-08,2024-10-14,R2,task,,[R2][FE] update card payment form,PAYMENT,card,False
+LH-310,2024-10-10,2024-10-17,R3,bug,minor,daily report message returns a 400 error,MESSAGING,push,False
+LH-311,2024-10-16,2024-11-25,R1,task,,update country selector,HOME_NAV,locale,False
+LH-312,2024-10-16,2024-10-24,R2,bug,critical,[R2] terms consent screen shows the wrong language,AUTH,signup,False
+LH-313,2024-10-19,2024-10-28,R1,bug,minor,[R1] email login shows the wrong language,AUTH,login,False
+LH-314,2024-10-26,2024-10-28,R1,task,,[R1][FE] update country selector,HOME_NAV,locale,False
+LH-315,2024-11-01,2024-11-11,R1,bug,major,[R1] subdomain redirect shows the wrong language,HOME_NAV,redirect,False
+LH-316,2024-11-01,2024-11-02,R2,bug,minor,[R2] intro video is missing after login,INTRO,hero,False
+LH-317,2024-11-01,2024-11-02,R3,bug,major,video reviews keeps loading forever,INTRO,review,False
+LH-318,2024-11-02,2024-11-17,R3,task,,[R3][FE] update header links,HOME_NAV,gnb,False
+LH-319,2024-11-02,2024-11-11,R3,bug,major,[R3] card payment form shows the wrong language,PAYMENT,card,False
+LH-320,2024-11-02,2024-11-13,R2,task,,[R2][FE] update coupon apply at checkout,COUPON,apply,False
+LH-321,2024-11-05,2024-12-04,R3,task,,[R3][FE] update legacy URL redirect,HOME_NAV,redirect,False
+LH-322,2024-11-05,2024-11-08,R3,task,,[R3][FE] update footer links,HOME_NAV,footer,False
+LH-323,2024-11-07,2024-11-23,R3,bug,major,[R3] subdomain redirect overlaps the button,HOME_NAV,redirect,False
+LH-324,2024-11-09,2024-11-25,R2,task,,[R2][FE] update plan selection page,PURCHASE,plans,False
+LH-325,2024-11-09,2024-11-11,R2,bug,major,plan selection page breaks on narrow mobile screens,PURCHASE,plans,False
+LH-326,2024-11-14,2025-01-26,R1,task,,[R1][FE] update product guide section,INTRO,faq,False
+LH-327,2024-11-19,2024-12-04,R2,bug,major,screen issue reported by QA: wraps into two lines,INTRO,hero,False
+LH-328,2024-11-19,2024-12-03,R3,bug,major,receipt email field overlaps the button,PAYMENT,receipt,False
+LH-329,2024-11-20,2024-11-23,R3,task,,[R3][FE] update footer links,HOME_NAV,footer,False
+LH-330,2024-11-21,2024-12-20,R1,task,,[R1][FE] update purchase Q&A wizard,PURCHASE,qna,False
+LH-331,2024-11-24,2024-12-06,R1,task,,[R1][FE] update password reset mail,AUTH,password,False
+LH-332,2024-11-25,2024-11-27,R2,task,,[R2][FE] update coupon apply at checkout,COUPON,apply,False
+LH-333,2024-11-26,2024-11-28,R2,bug,major,[R2] language switcher wraps into two lines,HOME_NAV,locale,False
+LH-334,2024-11-26,2024-12-11,R3,task,,[R3][FE] update password rule validation,AUTH,password,False
+LH-335,2024-11-26,2024-12-28,R2,bug,minor,[R2] screen issue reported by QA: breaks on narrow mobile screens,MESSAGING,mail,False
+LH-336,2024-11-27,2024-11-28,R3,bug,critical,[R3] country selector has a horizontal scroll,HOME_NAV,locale,False
+LH-337,2024-11-27,2024-11-30,R1,bug,critical,[R1] screen issue reported by QA: keeps loading forever,AUTH,password,False
+LH-338,2024-11-27,2024-11-30,R3,bug,critical,[R3] weekly report summary chart shows an incorrect amount,REPORT,summary,False
+LH-339,2024-12-02,2024-12-22,R3,bug,major,[R3] footer company info has a horizontal scroll,HOME_NAV,footer,False
+LH-340,2024-12-03,2025-01-10,R1,bug,major,[R1] social login button shows an incorrect amount,AUTH,login,False
+LH-341,2024-12-07,2025-01-14,R3,task,,[R3][FE] update child count question,PURCHASE,qna,False
+LH-342,2024-12-08,2025-01-06,R3,task,,[R3][FE] update membership period display,MEMBERSHIP,status,False
+LH-343,2024-12-11,2024-12-13,R1,bug,minor,[R1] coupon apply at checkout keeps loading forever,COUPON,apply,False
+LH-344,2024-12-13,2025-01-11,R3,task,,[R3][FE] update FAQ accordion,INTRO,faq,False
+LH-345,2024-12-16,2024-12-27,R1,task,,update header links,HOME_NAV,gnb,False
+LH-346,2024-12-19,2024-12-28,R3,task,,[R3][FE] update chat app reminder message,MESSAGING,push,False
+LH-347,2024-12-23,2024-12-26,R3,task,,[R3][FE] update product guide section,INTRO,faq,False
+LH-348,2024-12-24,2025-01-03,R1,bug,major,[R1] screen issue reported by QA: shows an incorrect amount,MESSAGING,push,False
+LH-349,2025-01-02,2025-01-20,R1,task,,[R1][FE] update coupon apply at checkout,COUPON,apply,False
+LH-350,2025-01-05,2025-01-18,R1,task,,[R1][FE] update learning report calendar,REPORT,calendar,False
+LH-351,2025-01-09,2025-02-23,R1,task,,[R1][FE] update country selector,HOME_NAV,locale,False
+LH-352,2025-01-09,2025-02-04,R1,bug,major,[R1] screen issue reported by QA: wraps into two lines,AUTH,signup,False
+LH-353,2025-01-09,2025-02-22,R2,bug,minor,[R2] screen issue reported by QA: returns a 400 error,COUPON,wallet,False
+LH-354,2025-01-11,2025-01-16,R2,task,,[R2][FE] update weekday header in report,REPORT,calendar,False
+LH-355,2025-01-12,2025-02-07,R2,task,,[R2][FE] update email login,AUTH,login,False
+LH-356,2025-01-16,2025-01-30,R2,task,,update plan price cards,PURCHASE,plans,False
+LH-357,2025-01-17,2025-03-09,R3,task,,update language switcher,HOME_NAV,locale,False
+LH-358,2025-01-20,2025-02-01,R3,task,,update email sign-up form,AUTH,signup,False
+LH-359,2025-01-22,2025-03-01,R3,task,,[R3][FE] update password reset mail,AUTH,password,False
+LH-360,2025-01-26,2025-02-04,R1,task,,[R1][FE] update footer links,HOME_NAV,footer,False
+LH-361,2025-01-26,2025-03-01,R3,task,,[R3][FE] update welcome email,MESSAGING,mail,False
+LH-362,2025-01-27,2025-03-04,R3,bug,major,[R3] card payment form returns a 400 error,PAYMENT,card,False
+LH-363,2025-02-03,2025-02-08,R1,bug,minor,learning report calendar is missing after login,REPORT,calendar,False
+LH-364,2025-02-07,2025-02-11,R3,bug,minor,footer company info returns a 400 error,HOME_NAV,footer,False
+LH-365,2025-02-11,2025-04-09,R3,task,,[R3][FE] update top navigation menu,HOME_NAV,gnb,False
+LH-366,2025-02-13,2025-02-21,R1,bug,major,[R1] coupon apply at checkout wraps into two lines,COUPON,apply,False
+LH-367,2025-02-14,2025-03-05,R3,task,,[R3][FE] update video reviews,INTRO,review,False
+LH-368,2025-02-16,2025-03-04,R1,bug,minor,[R1] weekday header in report overlaps the button,REPORT,calendar,False
+LH-369,2025-02-18,2025-03-28,R1,task,,[R1][FE] update intro video,INTRO,hero,False
+LH-370,2025-02-20,2025-04-09,R1,task,,[R1][FE] update landing hero banner,INTRO,hero,False
+LH-371,2025-02-21,2025-02-27,R3,task,,[R3][FE] update account deletion flow,ACCOUNT,delete,False
+LH-372,2025-02-23,2025-03-11,R3,task,,update top navigation menu,HOME_NAV,gnb,False
+LH-373,2025-02-23,2025-03-11,R2,task,,[R2][FE] update landing hero banner,INTRO,hero,False
+LH-374,2025-02-25,2025-03-24,R2,task,,[R2][FE] update password rule validation,AUTH,password,False
+LH-375,2025-03-01,2025-04-05,R1,task,,[R1][FE] update account deletion flow,ACCOUNT,delete,False
+LH-376,2025-03-01,2025-03-16,R3,bug,minor,[R3] membership status card wraps into two lines,MEMBERSHIP,status,False
+LH-377,2025-03-02,2025-05-12,R3,task,,[R3][FE] update receipt email field,PAYMENT,receipt,False
+LH-378,2025-03-02,2025-03-12,R2,task,,[R2][FE] update membership status card,MEMBERSHIP,status,False
+LH-379,2025-03-02,2025-03-12,R3,bug,minor,[R3] trial pass and paid plan period merge is missing after login,MEMBERSHIP,overlap,False
+LH-380,2025-03-03,2025-03-10,R2,bug,minor,[R2] screen issue reported by QA: links to the wrong page,AUTH,signup,False
+LH-381,2025-03-04,2025-03-06,R3,task,,[R3][FE] update membership period display,MEMBERSHIP,status,False
+LH-382,2025-03-05,2025-04-01,R2,task,,[R2][FE] update refund policy text,PAYMENT,receipt,False
+LH-383,2025-03-08,2025-03-29,R3,task,,[R3][FE] update footer links,HOME_NAV,footer,False
+LH-384,2025-03-09,2025-03-22,R2,task,,[R2][FE] update coupon wallet page,COUPON,wallet,False
+LH-385,2025-03-13,2025-03-15,R2,bug,critical,[R2] coupon apply at checkout shows the wrong language,COUPON,apply,False
+LH-386,2025-03-14,2025-03-20,R3,task,,[R3][FE] update footer links,HOME_NAV,footer,False
+LH-387,2025-03-15,2025-04-06,R3,bug,major,trial pass and paid plan period merge returns a 400 error,MEMBERSHIP,overlap,False
+LH-388,2025-03-15,2025-03-23,R1,task,,[R1][FE] update learning report calendar,REPORT,calendar,False
+LH-389,2025-03-16,2025-04-08,R3,bug,minor,screen issue reported by QA: shows an incorrect amount,INTRO,faq,False
+LH-390,2025-03-17,2025-04-14,R3,task,,[R3][FE] update language switcher,HOME_NAV,locale,False
+LH-391,2025-03-19,2025-05-30,R3,task,,[R3][FE] update coupon apply at checkout,COUPON,apply,False
+LH-392,2025-03-19,2025-04-03,R2,task,,[R2][FE] update weekly report summary chart,REPORT,summary,False
+LH-393,2025-03-20,2025-04-22,R2,task,,[R2][FE] update subdomain redirect,HOME_NAV,redirect,False
+LH-394,2025-03-20,2025-04-26,R3,task,,update language switcher,HOME_NAV,locale,False
+LH-395,2025-03-20,2025-05-02,R2,task,,[R2][FE] update card input placeholder,PAYMENT,card,False
+LH-396,2025-03-21,2025-04-06,R2,bug,minor,email login is missing after login,AUTH,login,False
+LH-397,2025-03-22,2025-04-03,R3,bug,major,video reviews links to the wrong page,INTRO,review,False
+LH-398,2025-03-22,2025-04-18,R3,task,,[R3][FE] update social login button,AUTH,login,False
+LH-399,2025-03-22,2025-04-06,R3,task,,[R3][FE] update password reset mail,AUTH,password,False
+LH-400,2025-03-23,2025-03-27,R1,task,,[R1][FE] update legacy URL redirect,HOME_NAV,redirect,False
+LH-401,2025-03-23,2025-04-11,R1,bug,major,[R1] trial pass and paid plan period merge breaks on narrow mobile screens,MEMBERSHIP,overlap,False
+LH-402,2025-03-25,2025-03-29,R2,bug,critical,password reset mail returns a 400 error,AUTH,password,False
+LH-403,2025-03-27,2025-04-01,R3,bug,critical,password rule validation shows an incorrect amount,AUTH,password,False
+LH-404,2025-04-02,2025-04-05,R2,task,,[R2][FE] update footer company info,HOME_NAV,footer,False
+LH-405,2025-04-02,2025-04-19,R2,task,,[R2][FE] update receipt email field,PAYMENT,receipt,False
+LH-406,2025-04-05,2025-04-18,R1,task,,update customer review carousel,INTRO,review,False
+LH-407,2025-04-06,2025-04-07,R1,bug,major,[R1] header links has a horizontal scroll,HOME_NAV,gnb,False
+LH-408,2025-04-07,2025-05-17,R3,task,,[R3][FE] update membership status card,MEMBERSHIP,status,False
+LH-409,2025-04-10,2025-04-13,R1,bug,major,[R1] plan selection page shows the wrong language,PURCHASE,plans,False
+LH-410,2025-04-11,2025-04-22,R1,task,,[R1][FE] update intro video,INTRO,hero,False
+LH-411,2025-04-13,2025-04-22,R3,task,,[R3][FE] update plan selection page,PURCHASE,plans,False
+LH-412,2025-04-14,2025-04-17,R2,task,,update account deletion flow,ACCOUNT,delete,False
+LH-413,2025-04-14,2025-04-15,R2,bug,major,[R2] child count question overlaps the button,PURCHASE,qna,False
+LH-414,2025-04-15,2025-04-21,R3,bug,minor,[R3] social login button shows the wrong language,AUTH,login,False
+LH-415,2025-04-15,2025-05-03,R1,bug,minor,[R1] card input placeholder shows the wrong language,PAYMENT,card,False
+LH-416,2025-04-16,2025-04-30,R2,task,,[R2][FE] update email login,AUTH,login,False
+LH-417,2025-04-18,2025-07-13,R3,task,,[R3][FE] update header links,HOME_NAV,gnb,False
+LH-418,2025-04-19,2025-04-23,R2,bug,minor,expiry reminder email shows an incorrect amount,MESSAGING,mail,False
+LH-419,2025-04-23,2025-05-14,R2,task,,update country selector,HOME_NAV,locale,False
+LH-420,2025-04-26,2025-05-18,R3,task,,[R3][FE] update top navigation menu,HOME_NAV,gnb,False
+LH-421,2025-05-02,2025-05-03,R1,bug,major,coupon apply at checkout returns a 400 error,COUPON,apply,False
+LH-422,2025-05-04,2025-05-30,R2,task,,update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-423,2025-05-15,2025-05-25,R2,task,,[R2][FE] update weekday header in report,REPORT,calendar,False
+LH-424,2025-05-17,2025-06-19,R3,task,,[R3][FE] update top navigation menu,HOME_NAV,gnb,False
+LH-425,2025-05-20,2025-07-01,R1,task,,[R1][FE] update account deletion flow,ACCOUNT,delete,False
+LH-426,2025-05-23,2025-05-26,R1,task,,[R1][FE] update coupon apply at checkout,COUPON,apply,False
+LH-427,2025-05-26,2025-07-21,R2,task,,[R2][FE] update payment failure message,PAYMENT,result,False
+LH-428,2025-05-27,2025-06-05,R2,task,,[R2][FE] update landing hero banner,INTRO,hero,False
+LH-429,2025-06-01,2025-06-10,R3,task,,[R3][FE] update password rule validation,AUTH,password,False
+LH-430,2025-06-02,2025-06-04,R3,bug,major,[R3] screen issue reported by QA: keeps loading forever,PURCHASE,plans,False
+LH-431,2025-06-02,2025-06-20,R3,task,,[R3][FE] update card input placeholder,PAYMENT,card,False
+LH-432,2025-06-03,2025-06-18,R2,task,,[R2][FE] update intro video,INTRO,hero,False
+LH-433,2025-06-07,2025-06-08,R1,task,,[R1][FE] update language switcher,HOME_NAV,locale,False
+LH-434,2025-06-07,2025-06-11,R3,task,,[R3][FE] update subdomain redirect,HOME_NAV,redirect,False
+LH-435,2025-06-07,2025-06-13,R1,bug,major,[R1] child count question wraps into two lines,PURCHASE,qna,False
+LH-436,2025-06-08,2025-06-22,R2,task,,[R2][FE] update marketing consent toggle,ACCOUNT,info,False
+LH-437,2025-06-10,2025-07-05,R2,task,,[R2][FE] update legacy URL redirect,HOME_NAV,redirect,False
+LH-438,2025-06-10,2025-07-24,R3,task,,[R3][FE] update coupon wallet page,COUPON,wallet,False
+LH-439,2025-06-12,2025-06-19,R2,task,,update account deletion flow,ACCOUNT,delete,False
+LH-440,2025-06-12,2025-06-27,R1,task,,update learning report calendar,REPORT,calendar,False
+LH-441,2025-06-13,2025-06-18,R2,bug,minor,product guide section keeps loading forever,INTRO,faq,False
+LH-442,2025-06-14,2025-06-21,R3,task,,update card input placeholder,PAYMENT,card,False
+LH-443,2025-06-16,2025-07-05,R3,task,,[R3][FE] update plan price cards,PURCHASE,plans,False
+LH-444,2025-06-17,2025-07-04,R1,task,,[R1][FE] update plan price cards,PURCHASE,plans,False
+LH-445,2025-06-17,2025-06-30,R3,bug,critical,[R3] trial pass and paid plan period merge breaks on narrow mobile screens,MEMBERSHIP,overlap,False
+LH-446,2025-06-19,2025-06-30,R1,bug,minor,[R1] footer company info is not displayed,HOME_NAV,footer,False
+LH-447,2025-06-19,2025-07-16,R1,task,,[R1][FE] update plan selection page,PURCHASE,plans,False
+LH-448,2025-06-19,2025-06-29,R1,task,,[R1][FE] update coupon apply at checkout,COUPON,apply,False
+LH-449,2025-06-23,2025-07-07,R3,task,,[R3][FE] update child count question,PURCHASE,qna,False
+LH-450,2025-06-25,2025-06-30,R1,bug,major,[R1] chat app reminder message shows untranslated text,MESSAGING,push,False
+LH-451,2025-06-27,2025-07-03,R1,task,,[R1][FE] update expiry reminder email,MESSAGING,mail,False
+LH-452,2025-07-02,2025-07-12,R1,task,,[R1][FE] update terms consent screen,AUTH,signup,False
+LH-453,2025-07-04,2025-07-09,R2,task,,[R2][FE] update password rule validation,AUTH,password,False
+LH-454,2025-07-05,2025-07-14,R2,bug,minor,[R2] screen issue reported by QA: shows untranslated text,MEMBERSHIP,status,False
+LH-455,2025-07-06,2025-07-11,R2,task,,update intro video,INTRO,hero,False
+LH-456,2025-07-08,2025-07-11,R1,task,,[R1][FE] update footer links,HOME_NAV,footer,False
+LH-457,2025-07-12,2025-07-22,R3,task,,[R3][FE] update plan selection page,PURCHASE,plans,False
+LH-458,2025-07-17,2025-07-19,R1,bug,major,coupon apply at checkout keeps loading forever,COUPON,apply,False
+LH-459,2025-07-19,2025-08-24,R1,task,,[R1][FE] update FAQ accordion,INTRO,faq,False
+LH-460,2025-07-22,2025-10-06,R1,task,,[R1][FE] update plan selection page,PURCHASE,plans,False
+LH-461,2025-07-27,2025-08-21,R1,task,,[R1][FE] update account info page,ACCOUNT,info,False
+LH-462,2025-08-04,2025-08-11,R1,task,,update footer company info,HOME_NAV,footer,False
+LH-463,2025-08-05,2025-09-13,R3,task,,[R3][FE] update video reviews,INTRO,review,False
+LH-464,2025-08-10,2025-09-01,R1,task,,[R1][FE] update account deletion flow,ACCOUNT,delete,False
+LH-465,2025-08-13,2025-09-02,R3,task,,update subdomain redirect,HOME_NAV,redirect,False
+LH-466,2025-08-13,2025-08-30,R1,task,,update learning report calendar,REPORT,calendar,False
+LH-467,2025-08-26,2025-09-12,R1,task,,[R1][FE] update coupon apply at checkout,COUPON,apply,False
+LH-468,2025-09-02,2025-09-21,R3,bug,minor,customer review carousel breaks on narrow mobile screens,INTRO,review,False
+LH-469,2025-09-03,2025-09-24,R1,task,,update account deletion flow,ACCOUNT,delete,False
+LH-470,2025-09-03,2025-09-05,R3,bug,major,[R3] weekday header in report links to the wrong page,REPORT,calendar,False
+LH-471,2025-09-04,2025-09-28,R1,task,,[R1][FE] update account deletion flow,ACCOUNT,delete,False
+LH-472,2025-09-08,2025-09-29,R3,task,,update subdomain redirect,HOME_NAV,redirect,False
+LH-473,2025-09-17,2025-09-20,R1,task,,[R1][FE] update top navigation menu,HOME_NAV,gnb,False
+LH-474,2025-09-17,2025-09-22,R1,task,,[R1][FE] update coupon apply at checkout,COUPON,apply,False
+LH-475,2025-09-18,2025-09-20,R2,bug,minor,[R2] coupon apply at checkout is not displayed,COUPON,apply,False
+LH-476,2025-09-19,2025-10-01,R1,task,,[R1][FE] update subdomain redirect,HOME_NAV,redirect,False
+LH-477,2025-09-19,2025-10-10,R3,task,,update plan price cards,PURCHASE,plans,False
+LH-478,2025-09-22,2025-10-09,R3,task,,update account deletion flow,ACCOUNT,delete,False
+LH-479,2025-09-22,2025-09-25,R2,bug,critical,[R2] card payment form is missing after login,PAYMENT,card,False
+LH-480,2025-10-02,2025-10-03,R1,task,,[R1][FE] update social login button,AUTH,login,False
+LH-481,2025-10-03,2025-10-29,R1,bug,major,coupon expiry label returns a 400 error,COUPON,wallet,False
+LH-482,2025-10-04,2025-10-16,R3,task,,update footer links,HOME_NAV,footer,False
+LH-483,2025-10-04,2025-10-19,R3,task,,update footer links,HOME_NAV,footer,False
+LH-484,2025-10-12,2025-11-16,R3,task,,[R3][FE] update terms consent screen,AUTH,signup,False
+LH-485,2025-10-14,2025-11-10,R1,bug,minor,[R1] payment failure message links to the wrong page,PAYMENT,result,False
+LH-486,2025-10-16,2025-10-30,R3,task,,[R3][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-487,2025-10-16,2025-10-28,R3,task,,[R3][FE] update coupon apply at checkout,COUPON,apply,False
+LH-488,2025-10-16,2025-10-22,R1,bug,minor,[R1] learning report calendar wraps into two lines,REPORT,calendar,False
+LH-489,2025-10-19,2025-11-16,R2,task,,[R2][FE] update receipt email field,PAYMENT,receipt,False
+LH-490,2025-10-21,2025-11-01,R1,task,,update video reviews,INTRO,review,False
+LH-491,2025-10-23,2025-11-18,R3,bug,minor,[R3] header links breaks on narrow mobile screens,HOME_NAV,gnb,False
+LH-492,2025-10-24,2025-10-28,R3,task,,[R3][FE] update legacy URL redirect,HOME_NAV,redirect,False
+LH-493,2025-10-24,2025-10-28,R3,bug,minor,payment complete page has a horizontal scroll,PAYMENT,result,False
+LH-494,2025-10-25,2025-10-26,R3,bug,major,[R3] language switcher is not displayed,HOME_NAV,locale,False
+LH-495,2025-11-01,2025-11-11,R3,bug,minor,[R3] footer links links to the wrong page,HOME_NAV,footer,False
+LH-496,2025-11-02,2025-11-05,R2,bug,major,account deletion flow has a horizontal scroll,ACCOUNT,delete,False
+LH-497,2025-11-04,2025-11-06,R2,task,,update country selector,HOME_NAV,locale,False
+LH-498,2025-11-04,2025-11-10,R2,task,,[R2][FE] update intro video,INTRO,hero,False
+LH-499,2025-11-06,2025-11-26,R1,task,,[R1][FE] update purchase Q&A wizard,PURCHASE,qna,False
+LH-500,2025-11-06,2025-11-13,R1,task,,[R1][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-501,2025-11-06,2025-11-29,R1,task,,[R1][FE] update learning report calendar,REPORT,calendar,False
+LH-502,2025-11-08,2025-11-18,R2,task,,update chat app reminder message,MESSAGING,push,False
+LH-503,2025-11-09,2025-12-07,R2,task,,update footer company info,HOME_NAV,footer,False
+LH-504,2025-11-09,2025-12-30,R3,task,,[R3][FE] update account info page,ACCOUNT,info,False
+LH-505,2025-11-10,2025-11-11,R2,task,,[R2][FE] update top navigation menu,HOME_NAV,gnb,False
+LH-506,2025-11-11,2025-11-28,R2,task,,[R2][FE] update weekly report summary chart,REPORT,summary,False
+LH-507,2025-11-14,2025-12-28,R2,task,,[R2][FE] update plan selection page,PURCHASE,plans,False
+LH-508,2025-11-14,2025-11-19,R3,task,,[R3][FE] update card input placeholder,PAYMENT,card,False
+LH-509,2025-11-15,2025-11-22,R3,bug,minor,child count question wraps into two lines,PURCHASE,qna,False
+LH-510,2025-11-15,2025-11-29,R2,task,,[R2][FE] update payment complete page,PAYMENT,result,False
+LH-511,2025-11-16,2026-02-26,R3,task,,[R3][FE] update payment failure message,PAYMENT,result,False
+LH-512,2025-11-17,2025-12-22,R3,task,,[R3][FE] update FAQ accordion,INTRO,faq,False
+LH-513,2025-11-17,2025-11-30,R1,task,,[R1][FE] update expiry reminder email,MESSAGING,mail,False
+LH-514,2025-11-18,2025-11-20,R1,task,,update country selector,HOME_NAV,locale,False
+LH-515,2025-11-21,2025-11-28,R1,bug,major,password rule validation shows the wrong language,AUTH,password,False
+LH-516,2025-11-22,2025-11-28,R1,bug,minor,email login shows untranslated text,AUTH,login,False
+LH-517,2025-11-24,2025-12-03,R3,task,,[R3][FE] update expiry reminder email,MESSAGING,mail,False
+LH-518,2025-11-25,2026-03-10,R3,task,,[R3][FE] update language switcher,HOME_NAV,locale,False
+LH-519,2025-11-27,2025-12-08,R1,task,,[R1][FE] update top navigation menu,HOME_NAV,gnb,False
+LH-520,2025-12-01,2025-12-10,R1,bug,critical,card payment form wraps into two lines,PAYMENT,card,False
+LH-521,2025-12-02,2025-12-08,R1,task,,[R1][FE] update weekly report summary chart,REPORT,summary,False
+LH-522,2025-12-08,2025-12-11,R2,bug,critical,[R2] card payment form links to the wrong page,PAYMENT,card,False
+LH-523,2025-12-09,2026-01-18,R1,task,,update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-524,2025-12-11,2025-12-15,R1,task,,[R1][FE] update footer company info,HOME_NAV,footer,False
+LH-525,2025-12-11,2026-01-04,R1,task,,update welcome email,MESSAGING,mail,False
+LH-526,2025-12-12,2026-01-05,R2,task,,[R2][FE] update card input placeholder,PAYMENT,card,False
+LH-527,2025-12-14,2026-01-03,R3,task,,[R3][FE] update payment failure message,PAYMENT,result,False
+LH-528,2025-12-16,2026-01-09,R2,bug,minor,[R2] expiry reminder email keeps loading forever,MESSAGING,mail,False
+LH-529,2025-12-19,2026-01-03,R2,bug,major,[R2] footer company info returns a 400 error,HOME_NAV,footer,False
+LH-530,2025-12-22,2025-12-23,R2,bug,minor,[R2] receipt email field wraps into two lines,PAYMENT,receipt,False
+LH-531,2025-12-23,2026-01-07,R1,bug,major,[R1] payment complete page returns a 400 error,PAYMENT,result,False
+LH-532,2025-12-25,2025-12-30,R2,task,,[R2][FE] update weekly report summary chart,REPORT,summary,False
+LH-533,2025-12-27,2026-01-09,R1,bug,major,[R1] refund policy text shows the wrong language,PAYMENT,receipt,False
+LH-534,2026-01-02,2026-01-20,R2,task,,[R2][FE] update learning report calendar,REPORT,calendar,False
+LH-535,2026-01-08,2026-01-27,R1,bug,minor,country selector is missing after login,HOME_NAV,locale,False
+LH-536,2026-01-16,2026-01-20,R2,bug,minor,[R2] learning report calendar links to the wrong page,REPORT,calendar,False
+LH-537,2026-01-19,2026-01-27,R2,bug,major,[R2] video reviews keeps loading forever,INTRO,review,False
+LH-538,2026-01-24,2026-01-31,R2,task,,[R2][FE] update product guide section,INTRO,faq,False
+LH-539,2026-01-26,2026-02-10,R2,bug,major,account info page wraps into two lines,ACCOUNT,info,False
+LH-540,2026-01-27,2026-02-04,R3,task,,[R3][FE] update intro video,INTRO,hero,False
+LH-541,2026-02-01,2026-02-12,R2,task,,[R2][FE] update child count question,PURCHASE,qna,False
+LH-542,2026-02-03,2026-02-07,R3,bug,minor,[R3] header links breaks on narrow mobile screens,HOME_NAV,gnb,False
+LH-543,2026-02-04,2026-03-26,R3,bug,minor,[R3] screen issue reported by QA: links to the wrong page,INTRO,hero,False
+LH-544,2026-02-06,2026-03-08,R2,task,,[R2][FE] update weekly report summary chart,REPORT,summary,False
+LH-545,2026-02-09,2026-02-16,R2,task,,[R2][FE] update language switcher,HOME_NAV,locale,False
+LH-546,2026-02-09,2026-02-12,R3,task,,[R3][FE] update membership period display,MEMBERSHIP,status,False
+LH-547,2026-02-11,2026-04-06,R2,bug,minor,[R2] header links shows untranslated text,HOME_NAV,gnb,False
+LH-548,2026-02-11,2026-03-23,R3,task,,[R3][FE] update country selector,HOME_NAV,locale,False
+LH-549,2026-02-12,2026-02-20,R3,task,,[R3][FE] update membership period display,MEMBERSHIP,status,False
+LH-550,2026-02-19,2026-02-27,R1,task,,[R1][FE] update plan price cards,PURCHASE,plans,False
+LH-551,2026-02-20,2026-02-28,R1,task,,[R1][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-552,2026-02-22,2026-03-03,R2,task,,[R2][FE] update coupon apply at checkout,COUPON,apply,False
+LH-553,2026-02-27,2026-03-15,R1,bug,minor,[R1] email sign-up form links to the wrong page,AUTH,signup,False
+LH-554,2026-03-02,2026-03-03,R3,task,,[R3][FE] update footer links,HOME_NAV,footer,False
+LH-555,2026-03-04,2026-03-20,R2,task,,update top navigation menu,HOME_NAV,gnb,False
+LH-556,2026-03-05,2026-03-20,R2,bug,minor,legacy URL redirect links to the wrong page,HOME_NAV,redirect,False
+LH-557,2026-03-06,2026-03-12,R3,bug,minor,[R3] language switcher links to the wrong page,HOME_NAV,locale,False
+LH-558,2026-03-08,2026-03-24,R3,bug,major,[R3] screen issue reported by QA: returns a 400 error,AUTH,password,False
+LH-559,2026-03-08,2026-03-25,R1,task,,update plan selection page,PURCHASE,plans,False
+LH-560,2026-03-09,2026-03-26,R2,task,,[R2][FE] update product guide section,INTRO,faq,False
+LH-561,2026-03-09,2026-03-12,R3,task,,[R3][FE] update plan selection page,PURCHASE,plans,False
+LH-562,2026-03-11,2026-03-12,R3,task,,[R3][FE] update header links,HOME_NAV,gnb,False
+LH-563,2026-03-14,2026-03-20,R2,bug,critical,payment failure message overlaps the button,PAYMENT,result,False
+LH-564,2026-03-17,2026-04-23,R1,task,,[R1][FE] update password rule validation,AUTH,password,False
+LH-565,2026-03-19,2026-04-06,R3,bug,major,payment complete page shows untranslated text,PAYMENT,result,False
+LH-566,2026-03-20,2026-05-06,R2,bug,major,[R2] screen issue reported by QA: is missing after login,PAYMENT,receipt,False
+LH-567,2026-03-20,2026-03-21,R2,task,,[R2][FE] update learning report calendar,REPORT,calendar,False
+LH-568,2026-03-27,2026-05-13,R2,task,,[R2][FE] update country selector,HOME_NAV,locale,False
+LH-569,2026-04-01,2026-04-04,R1,bug,major,legacy URL redirect keeps loading forever,HOME_NAV,redirect,False
+LH-570,2026-04-02,2026-05-28,R3,task,,update child count question,PURCHASE,qna,False
+LH-571,2026-04-03,2026-04-06,R2,bug,critical,[R2] screen issue reported by QA: shows untranslated text,HOME_NAV,gnb,False
+LH-572,2026-04-05,2026-04-30,R2,task,,update legacy URL redirect,HOME_NAV,redirect,False
+LH-573,2026-04-07,2026-04-13,R1,bug,major,plan price cards shows untranslated text,PURCHASE,plans,False
+LH-574,2026-04-09,2026-04-25,R2,bug,major,[R2] membership period display breaks on narrow mobile screens,MEMBERSHIP,status,False
+LH-575,2026-04-10,2026-04-22,R2,task,,[R2][FE] update payment complete page,PAYMENT,result,False
+LH-576,2026-04-13,2026-05-30,R1,task,,update video reviews,INTRO,review,False
+LH-577,2026-04-14,2026-04-22,R1,task,,[R1][FE] update legacy URL redirect,HOME_NAV,redirect,False
+LH-578,2026-04-14,2026-05-10,R3,task,,[R3][FE] update purchase Q&A wizard,PURCHASE,qna,False
+LH-579,2026-04-15,2026-05-12,R1,task,,[R1][FE] update header links,HOME_NAV,gnb,False
+LH-580,2026-04-26,2026-05-01,R2,bug,major,chat app reminder message shows an incorrect amount,MESSAGING,push,False
+LH-581,2026-04-27,2026-05-21,R3,task,,[R3][FE] update top navigation menu,HOME_NAV,gnb,False
+LH-582,2026-04-27,2026-05-04,R3,task,,update weekday header in report,REPORT,calendar,False
+LH-583,2026-05-02,2026-05-09,R4,task,,[R4][FE] update subdomain redirect,HOME_NAV,redirect,True
+LH-584,2026-05-03,2026-05-24,R4,bug,major,top navigation menu shows untranslated text,HOME_NAV,gnb,False
+LH-585,2026-05-03,2026-05-29,R1,task,,update chat app reminder message,MESSAGING,push,False
+LH-586,2026-05-06,2026-05-23,R4,task,,[R4][FE] update weekly report summary chart,REPORT,summary,False
+LH-587,2026-05-09,2026-05-13,R1,bug,major,password rule validation wraps into two lines,AUTH,password,False
+LH-588,2026-05-09,2026-05-18,R4,task,,[R4][FE] update refund policy text,PAYMENT,receipt,True
+LH-589,2026-05-10,2026-05-16,R2,task,,[R2][FE] update weekday header in report,REPORT,calendar,False
+LH-590,2026-05-11,2026-05-12,R2,task,,update terms consent screen,AUTH,signup,False
+LH-591,2026-05-11,2026-07-12,R3,task,,update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-592,2026-05-11,2026-06-21,R4,bug,minor,coupon expiry label has a horizontal scroll,COUPON,wallet,False
+LH-593,2026-05-12,2026-05-14,R1,bug,major,[R1] email login is not displayed,AUTH,login,False
+LH-594,2026-05-12,2026-07-14,R1,task,,[R1][FE] update account info page,ACCOUNT,info,False
+LH-595,2026-05-14,2026-05-26,R4,task,,[R4][FE] update video reviews,INTRO,review,False
+LH-596,2026-05-16,2026-05-19,R2,bug,major,[R2] terms consent screen shows the wrong language,AUTH,signup,False
+LH-597,2026-05-19,2026-05-21,R4,task,,[R4][FE] update membership period display,MEMBERSHIP,status,False
+LH-598,2026-05-20,2026-05-21,R4,task,,update refund policy text,PAYMENT,receipt,True
+LH-599,2026-05-22,2026-05-24,R2,task,,update email sign-up form,AUTH,signup,False
+LH-600,2026-05-23,2026-06-07,R4,bug,major,[R4] customer review carousel wraps into two lines,INTRO,review,False
+LH-601,2026-05-24,2026-05-25,R3,bug,critical,social login button is not displayed,AUTH,login,False
+LH-602,2026-05-24,2026-05-31,R2,task,,[R2][FE] update purchase Q&A wizard,PURCHASE,qna,False
+LH-603,2026-05-26,2026-06-03,R4,task,,[R4][FE] update language switcher,HOME_NAV,locale,False
+LH-604,2026-05-26,2026-06-16,R2,task,,[R2][FE] update customer review carousel,INTRO,review,False
+LH-605,2026-06-01,2026-06-14,R4,task,,update membership period display,MEMBERSHIP,status,False
+LH-606,2026-06-02,2026-06-08,R4,task,,[R4][FE] update social login button,AUTH,login,False
+LH-607,2026-06-02,2026-06-05,R4,bug,critical,[R4] terms consent screen shows an incorrect amount,AUTH,signup,False
+LH-608,2026-06-03,2026-06-06,R2,bug,major,[R2] intro video shows an incorrect amount,INTRO,hero,False
+LH-609,2026-06-03,2026-06-28,R4,task,,update purchase Q&A wizard,PURCHASE,qna,False
+LH-610,2026-06-03,2026-06-04,R4,bug,critical,[R4] card input placeholder breaks on narrow mobile screens,PAYMENT,card,False
+LH-611,2026-06-05,2026-06-20,R1,task,,[R1][FE] update card input placeholder,PAYMENT,card,False
+LH-612,2026-06-05,2026-06-06,R4,bug,critical,[R4] screen issue reported by QA: is missing after login,COUPON,wallet,False
+LH-613,2026-06-06,2026-06-10,R4,task,,update email sign-up form,AUTH,signup,False
+LH-614,2026-06-06,2026-07-15,R4,bug,minor,account deletion flow overlaps the button,ACCOUNT,delete,False
+LH-615,2026-06-06,2026-06-07,R1,bug,critical,child count question links to the wrong page,PURCHASE,qna,False
+LH-616,2026-06-06,2026-06-12,R3,task,,[R3][FE] update coupon expiry label,COUPON,wallet,False
+LH-617,2026-06-06,2026-08-24,R1,task,,[R1][FE] update weekly report summary chart,REPORT,summary,False
+LH-618,2026-06-06,2026-06-07,R3,bug,critical,[R3] expiry reminder email keeps loading forever,MESSAGING,mail,False
+LH-619,2026-06-07,2026-06-18,R4,task,,[R4][FE] update top navigation menu,HOME_NAV,gnb,False
+LH-620,2026-06-08,2026-06-09,R2,task,,[R2][FE] update footer links,HOME_NAV,footer,False
+LH-621,2026-06-08,2026-07-02,R2,task,,[R2][FE] update plan price cards,PURCHASE,plans,False
+LH-622,2026-06-08,2026-06-25,R2,task,,[R2][FE] update weekly report summary chart,REPORT,summary,False
+LH-623,2026-06-09,2026-06-10,R4,bug,major,[R4] subdomain redirect links to the wrong page,HOME_NAV,redirect,True
+LH-624,2026-06-09,2026-06-20,R3,bug,minor,[R3] password rule validation breaks on narrow mobile screens,AUTH,password,False
+LH-625,2026-06-10,2026-06-19,R4,bug,minor,[R4] learning report calendar returns a 400 error,REPORT,calendar,True
+LH-626,2026-06-11,2026-06-16,R2,task,,[R2][FE] update footer links,HOME_NAV,footer,False
+LH-627,2026-06-11,2026-06-13,R3,bug,minor,child count question is missing after login,PURCHASE,qna,False
+LH-628,2026-06-11,2026-07-01,R4,task,,[R4][FE] update membership period display,MEMBERSHIP,status,False
+LH-629,2026-06-12,2026-06-18,R4,task,,[R4][FE] update coupon expiry label,COUPON,wallet,False
+LH-630,2026-06-13,2026-07-01,R3,bug,major,[R3] video reviews breaks on narrow mobile screens,INTRO,review,False
+LH-631,2026-06-13,2026-06-17,R4,task,,[R4][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,True
+LH-632,2026-06-15,2026-06-26,R4,task,,update subdomain redirect,HOME_NAV,redirect,True
+LH-633,2026-06-15,2026-07-02,R4,task,,[R4][FE] update social login button,AUTH,login,False
+LH-634,2026-06-15,2026-07-17,R1,task,,[R1][FE] update weekday header in report,REPORT,calendar,False
+LH-635,2026-06-15,2026-06-24,R4,task,,[R4][FE] update learning report calendar,REPORT,calendar,True
+LH-636,2026-06-16,2026-07-11,R4,task,,[R4][FE] update social login button,AUTH,login,False
+LH-637,2026-06-16,2026-06-21,R4,bug,minor,[R4] screen issue reported by QA: is not displayed,ACCOUNT,delete,False
+LH-638,2026-06-17,2026-07-03,R3,task,,[R3][FE] update account info page,ACCOUNT,info,False
+LH-639,2026-06-18,2026-06-19,R3,bug,minor,coupon apply at checkout wraps into two lines,COUPON,apply,False
+LH-640,2026-06-19,2026-06-28,R3,task,,[R3][FE] update video reviews,INTRO,review,False
+LH-641,2026-06-20,2026-06-30,R2,task,,[R2][FE] update card payment form,PAYMENT,card,False
+LH-642,2026-06-22,2026-07-04,R4,bug,critical,[R4] receipt email field has a horizontal scroll,PAYMENT,receipt,True
+LH-643,2026-06-23,2026-08-06,R2,task,,update video reviews,INTRO,review,False
+LH-644,2026-06-23,2026-07-02,R4,task,,[R4][FE] update child count question,PURCHASE,qna,False
+LH-645,2026-06-23,2026-08-16,R3,task,,[R3][FE] update coupon apply at checkout,COUPON,apply,False
+LH-646,2026-06-24,2026-06-28,R4,bug,major,product guide section links to the wrong page,INTRO,faq,False
+LH-647,2026-06-25,2026-07-07,R1,task,,[R1][FE] update header links,HOME_NAV,gnb,False
+LH-648,2026-06-25,2026-07-29,R3,task,,[R3][FE] update plan price cards,PURCHASE,plans,False
+LH-649,2026-06-26,2026-07-10,R4,task,,[R4][FE] update language switcher,HOME_NAV,locale,False
+LH-650,2026-06-26,2026-07-05,R4,task,,[R4][FE] update password rule validation,AUTH,password,False
+LH-651,2026-06-27,2026-06-28,R2,task,,update FAQ accordion,INTRO,faq,False
+LH-652,2026-06-27,2026-07-08,R4,bug,critical,[R4] receipt email field wraps into two lines,PAYMENT,receipt,True
+LH-653,2026-07-01,2026-07-02,R4,bug,critical,[R4] legacy URL redirect is missing after login,HOME_NAV,redirect,True
+LH-654,2026-07-01,2026-08-08,R4,task,,[R4][FE] update child count question,PURCHASE,qna,False
+LH-655,2026-07-02,2026-08-02,R4,task,,update language switcher,HOME_NAV,locale,False
+LH-656,2026-07-03,2026-07-21,R1,task,,[R1][FE] update footer company info,HOME_NAV,footer,False
+LH-657,2026-07-03,2026-07-05,R4,bug,critical,[R4] email sign-up form links to the wrong page,AUTH,signup,False
+LH-658,2026-07-03,2026-07-25,R1,task,,[R1][FE] update weekly report summary chart,REPORT,summary,False
+LH-659,2026-07-06,2026-07-08,R3,task,,[R3][FE] update plan price cards,PURCHASE,plans,False
+LH-660,2026-07-08,2026-07-18,R2,task,,[R2][FE] update intro video,INTRO,hero,False
+LH-661,2026-07-09,2026-07-14,R3,bug,minor,[R3] plan selection page wraps into two lines,PURCHASE,plans,False
+LH-662,2026-07-10,2026-07-29,R4,task,,[R4][FE] update header links,HOME_NAV,gnb,False
+LH-663,2026-07-10,2026-07-17,R4,task,,update terms consent screen,AUTH,signup,False
+LH-664,2026-07-10,2026-08-23,R4,task,,[R4][FE] update card input placeholder,PAYMENT,card,False
+LH-665,2026-07-12,2026-07-14,R4,bug,major,[R4] screen issue reported by QA: is not displayed,REPORT,calendar,True
+LH-666,2026-07-13,2026-07-29,R4,bug,major,[R4] top navigation menu links to the wrong page,HOME_NAV,gnb,False
+LH-667,2026-07-13,2026-07-22,R4,bug,minor,[R4] footer links breaks on narrow mobile screens,HOME_NAV,footer,False
+LH-668,2026-07-16,2026-09-20,R3,task,,update footer company info,HOME_NAV,footer,False
+LH-669,2026-07-16,2026-07-18,R1,bug,critical,[R1] plan selection page shows the wrong language,PURCHASE,plans,False
+LH-670,2026-07-17,2026-07-23,R4,task,,[R4][FE] update footer links,HOME_NAV,footer,False
+LH-671,2026-07-18,2026-07-31,R4,task,,[R4][FE] update footer company info,HOME_NAV,footer,False
+LH-672,2026-07-18,2026-07-19,R4,bug,major,header links shows an incorrect amount,HOME_NAV,gnb,False
+LH-673,2026-07-19,2026-08-16,R1,task,,[R1][FE] update plan price cards,PURCHASE,plans,False
+LH-674,2026-07-20,2026-07-30,R3,bug,major,[R3] intro video keeps loading forever,INTRO,hero,False
+LH-675,2026-07-20,2026-07-26,R4,bug,minor,[R4] screen issue reported by QA: shows the wrong language,AUTH,signup,False
+LH-676,2026-07-21,2026-08-11,R4,task,,[R4][FE] update country selector,HOME_NAV,locale,False
+LH-677,2026-07-21,2026-08-20,R2,task,,[R2][FE] update account deletion flow,ACCOUNT,delete,False
+LH-678,2026-07-22,2026-08-08,R4,bug,major,[R4] footer links overlaps the button,HOME_NAV,footer,False
+LH-679,2026-07-23,2026-08-28,R1,task,,[R1][FE] update weekday header in report,REPORT,calendar,False
+LH-680,2026-07-24,2026-07-27,R3,bug,critical,[R3] screen issue reported by QA: has a horizontal scroll,HOME_NAV,redirect,False
+LH-681,2026-07-24,2026-07-26,R2,bug,minor,membership status card breaks on narrow mobile screens,MEMBERSHIP,status,False
+LH-682,2026-07-25,2026-08-13,R4,bug,major,[R4] trial pass and paid plan period merge has a horizontal scroll,MEMBERSHIP,overlap,True
+LH-683,2026-07-26,2026-08-07,R4,task,,update purchase Q&A wizard,PURCHASE,qna,False
+LH-684,2026-07-26,2026-08-14,R4,task,,update membership status card,MEMBERSHIP,status,False
+LH-685,2026-07-27,2026-08-11,R1,task,,update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-686,2026-07-27,2026-08-05,R2,bug,minor,[R2] membership period display overlaps the button,MEMBERSHIP,status,False
+LH-687,2026-08-04,2026-09-01,R4,task,,[R4][FE] update account deletion flow,ACCOUNT,delete,False
+LH-688,2026-08-05,2026-09-04,R4,bug,minor,[R4] account info page keeps loading forever,ACCOUNT,info,False
+LH-689,2026-08-06,2026-08-09,R1,bug,minor,[R1] screen issue reported by QA: is not displayed,COUPON,apply,False
+LH-690,2026-08-08,2026-08-13,R1,bug,minor,[R1] coupon apply at checkout shows untranslated text,COUPON,apply,False
+LH-691,2026-08-09,2026-08-11,R1,bug,critical,[R1] card payment form overlaps the button,PAYMENT,card,False
+LH-692,2026-08-10,2026-08-21,R1,task,,[R1][FE] update language switcher,HOME_NAV,locale,False
+LH-693,2026-08-10,2026-08-11,R4,bug,critical,[R4] terms consent screen returns a 400 error,AUTH,signup,False
+LH-694,2026-08-11,2026-08-30,R4,bug,major,[R4] purchase Q&A wizard shows untranslated text,PURCHASE,qna,False
+LH-695,2026-08-13,2026-08-17,R4,bug,minor,language switcher wraps into two lines,HOME_NAV,locale,False
+LH-696,2026-08-13,2026-08-18,R4,bug,major,[R4] password reset mail keeps loading forever,AUTH,password,False
+LH-697,2026-08-13,2026-10-05,R1,task,,[R1][FE] update payment complete page,PAYMENT,result,False
+LH-698,2026-08-17,2026-08-21,R4,bug,major,[R4] weekly report summary chart shows the wrong language,REPORT,summary,False
+LH-699,2026-08-21,2026-10-11,R1,task,,[R1][FE] update marketing consent toggle,ACCOUNT,info,False
+LH-700,2026-08-23,2026-08-24,R2,bug,minor,[R2] screen issue reported by QA: returns a 400 error,ACCOUNT,delete,False
+LH-701,2026-08-23,2026-08-25,R4,task,,[R4][FE] update coupon apply at checkout,COUPON,apply,False
+LH-702,2026-08-23,2026-09-03,R2,task,,update daily report message,MESSAGING,push,False
+LH-703,2026-08-25,2026-08-30,R3,task,,[R3][FE] update email sign-up form,AUTH,signup,False
+LH-704,2026-08-27,2026-09-27,R1,task,,[R1][FE] update refund policy text,PAYMENT,receipt,False
+LH-705,2026-08-27,2026-09-17,R2,task,,[R2][FE] update weekday header in report,REPORT,calendar,False
+LH-706,2026-09-01,2026-09-12,R4,task,,[R4][FE] update footer links,HOME_NAV,footer,False
+LH-707,2026-09-01,2026-09-08,R2,bug,major,welcome email links to the wrong page,MESSAGING,mail,False
+LH-708,2026-09-02,2026-09-07,R1,bug,minor,[R1] footer links shows the wrong language,HOME_NAV,footer,False
+LH-709,2026-09-02,2026-09-05,R3,bug,minor,[R3] screen issue reported by QA: breaks on narrow mobile screens,HOME_NAV,locale,False
+LH-710,2026-09-03,2026-09-16,R3,task,,[R3][FE] update learning report calendar,REPORT,calendar,False
+LH-711,2026-09-04,2026-09-14,R2,task,,[R2][FE] update legacy URL redirect,HOME_NAV,redirect,False
+LH-712,2026-09-04,2026-09-18,R4,task,,[R4][FE] update receipt email field,PAYMENT,receipt,True
+LH-713,2026-09-04,2026-09-26,R4,bug,major,screen issue reported by QA: shows untranslated text,MEMBERSHIP,overlap,True
+LH-714,2026-09-04,2026-09-05,R1,task,,[R1][FE] update weekday header in report,REPORT,calendar,False
+LH-715,2026-09-07,2026-10-07,R2,bug,minor,[R2] intro video keeps loading forever,INTRO,hero,False
+LH-716,2026-09-08,2026-09-15,R4,bug,critical,[R4] membership status card has a horizontal scroll,MEMBERSHIP,status,False
+LH-717,2026-09-09,2026-09-14,R1,task,,[R1][FE] update footer links,HOME_NAV,footer,False
+LH-718,2026-09-09,2026-09-15,R2,bug,minor,screen issue reported by QA: wraps into two lines,MEMBERSHIP,status,False
+LH-719,2026-09-09,2026-09-18,R4,bug,critical,weekly report summary chart links to the wrong page,REPORT,summary,False
+LH-720,2026-09-11,2026-09-16,R4,task,,[R4][FE] update purchase Q&A wizard,PURCHASE,qna,False
+LH-721,2026-09-12,2026-09-22,R4,task,,[R4][FE] update coupon expiry label,COUPON,wallet,False
+LH-722,2026-09-13,2026-09-14,R2,task,,update FAQ accordion,INTRO,faq,False
+LH-723,2026-09-13,2026-09-25,R4,bug,major,[R4] payment complete page is missing after login,PAYMENT,result,False
+LH-724,2026-09-15,2026-09-28,R4,bug,major,card payment form links to the wrong page,PAYMENT,card,False
+LH-725,2026-09-17,2026-10-02,R4,bug,minor,purchase Q&A wizard breaks on narrow mobile screens,PURCHASE,qna,False
+LH-726,2026-09-18,2026-10-20,R2,bug,major,[R2] weekly report summary chart shows an incorrect amount,REPORT,summary,False
+LH-727,2026-09-19,2026-11-22,R2,task,,update language switcher,HOME_NAV,locale,False
+LH-728,2026-09-21,2026-10-10,R3,task,,update weekly report summary chart,REPORT,summary,False
+LH-729,2026-09-25,2026-09-30,R1,task,,[R1][FE] update header links,HOME_NAV,gnb,False
+LH-730,2026-09-25,2026-09-29,R4,task,,[R4][FE] update account deletion flow,ACCOUNT,delete,False
+LH-731,2026-09-26,2026-09-28,R2,bug,critical,[R2] card input placeholder is not displayed,PAYMENT,card,False
+LH-732,2026-09-27,2026-10-11,R4,task,,[R4][FE] update expiry reminder email,MESSAGING,mail,False
+LH-733,2026-10-02,2026-10-08,R3,task,,[R3][FE] update video reviews,INTRO,review,False
+LH-734,2026-10-03,2026-11-19,R1,task,,[R1][FE] update membership period display,MEMBERSHIP,status,False
+LH-735,2026-10-06,2026-11-09,R4,bug,minor,footer links is not displayed,HOME_NAV,footer,False
+LH-736,2026-10-06,2026-10-07,R3,bug,critical,[R3] payment failure message shows an incorrect amount,PAYMENT,result,False
+LH-737,2026-10-08,2026-10-23,R4,bug,minor,screen issue reported by QA: returns a 400 error,HOME_NAV,gnb,False
+LH-738,2026-10-10,2026-10-21,R4,task,,update purchase Q&A wizard,PURCHASE,qna,False
+LH-739,2026-10-11,2026-10-18,R3,bug,critical,[R3] product guide section shows an incorrect amount,INTRO,faq,False
+LH-740,2026-10-11,2026-11-15,R1,bug,major,[R1] membership status card breaks on narrow mobile screens,MEMBERSHIP,status,False
+LH-741,2026-10-12,2026-10-17,R2,task,,update video reviews,INTRO,review,False
+LH-742,2026-10-13,2026-10-23,R3,bug,major,[R3] plan price cards returns a 400 error,PURCHASE,plans,False
+LH-743,2026-10-16,2026-10-19,R1,task,,[R1][FE] update country selector,HOME_NAV,locale,False
+LH-744,2026-10-17,2026-10-22,R1,bug,minor,[R1] weekday header in report overlaps the button,REPORT,calendar,False
+LH-745,2026-10-18,2026-10-19,R2,bug,critical,[R2] plan price cards is not displayed,PURCHASE,plans,False
+LH-746,2026-10-22,2026-10-27,R2,task,,[R2][FE] update child count question,PURCHASE,qna,False
+LH-747,2026-10-23,2026-11-05,R1,task,,update account deletion flow,ACCOUNT,delete,False
+LH-748,2026-10-25,2026-11-04,R1,task,,[R1][FE] update weekly report summary chart,REPORT,summary,False
+LH-749,2026-10-26,2026-11-03,R4,bug,critical,[R4] country selector breaks on narrow mobile screens,HOME_NAV,locale,False
+LH-750,2026-10-26,2026-10-27,R2,bug,minor,weekly report summary chart links to the wrong page,REPORT,summary,False
+LH-751,2026-10-27,2026-11-18,R4,task,,[R4][FE] update FAQ accordion,INTRO,faq,False
+LH-752,2026-11-01,2026-11-03,R4,task,,update plan selection page,PURCHASE,plans,False
+LH-753,2026-11-02,2026-11-03,R4,task,,[R4][FE] update subdomain redirect,HOME_NAV,redirect,True
+LH-754,2026-11-03,2026-11-23,R2,task,,[R2][FE] update terms consent screen,AUTH,signup,False
+LH-755,2026-11-03,2026-11-04,R4,task,,[R4][FE] update plan price cards,PURCHASE,plans,False
+LH-756,2026-11-04,2026-12-05,R4,task,,[R4][FE] update weekday header in report,REPORT,calendar,True
+LH-757,2026-11-05,2026-11-11,R1,bug,minor,[R1] footer company info is missing after login,HOME_NAV,footer,False
+LH-758,2026-11-05,2026-12-08,R1,task,,[R1][FE] update weekday header in report,REPORT,calendar,False
+LH-759,2026-11-06,2026-12-04,R1,bug,major,[R1] subdomain redirect has a horizontal scroll,HOME_NAV,redirect,False
+LH-760,2026-11-06,2026-12-08,R2,task,,update account deletion flow,ACCOUNT,delete,False
+LH-761,2026-11-06,2026-11-10,R2,task,,[R2][FE] update purchase Q&A wizard,PURCHASE,qna,False
+LH-762,2026-11-06,2026-11-20,R1,task,,update weekly report summary chart,REPORT,summary,False
+LH-763,2026-11-07,2026-12-26,R4,task,,update refund policy text,PAYMENT,receipt,True
+LH-764,2026-11-08,2026-11-11,R4,task,,[R4][FE] update plan price cards,PURCHASE,plans,False
+LH-765,2026-11-14,2026-11-15,R4,task,,[R4][FE] update social login button,AUTH,login,False
+LH-766,2026-11-14,2026-11-30,R4,task,,[R4][FE] update weekday header in report,REPORT,calendar,True
+LH-767,2026-11-15,2026-11-16,R2,bug,critical,[R2] coupon apply at checkout shows an incorrect amount,COUPON,apply,False
+LH-768,2026-11-16,2026-11-22,R1,task,,[R1][FE] update subdomain redirect,HOME_NAV,redirect,False
+LH-769,2026-11-16,2026-12-16,R1,task,,update subdomain redirect,HOME_NAV,redirect,False
+LH-770,2026-11-16,2026-12-16,R1,task,,[R1][FE] update plan selection page,PURCHASE,plans,False
+LH-771,2026-11-16,2026-11-22,R4,bug,major,[R4] purchase Q&A wizard overlaps the button,PURCHASE,qna,False
+LH-772,2026-11-18,2026-11-22,R2,bug,minor,[R2] subdomain redirect shows the wrong language,HOME_NAV,redirect,False
+LH-773,2026-11-18,2026-11-26,R1,task,,[R1][FE] update membership period display,MEMBERSHIP,status,False
+LH-774,2026-11-19,2026-11-26,R4,task,,update membership status card,MEMBERSHIP,status,False
+LH-775,2026-11-21,,R1,task,,[R1][FE] update country selector,HOME_NAV,locale,False
+LH-776,2026-11-21,,R3,task,,update payment failure message,PAYMENT,result,False
+LH-777,2026-11-22,2026-12-23,R1,task,,[R1][FE] update plan selection page,PURCHASE,plans,False
+LH-778,2026-11-23,2026-12-25,R1,task,,[R1][FE] update language switcher,HOME_NAV,locale,False
+LH-779,2026-11-25,2026-11-27,R4,task,,[R4][FE] update child count question,PURCHASE,qna,False
+LH-780,2026-12-01,,R2,task,,[R2][FE] update coupon apply at checkout,COUPON,apply,False
+LH-781,2026-12-03,,R3,task,,update expiry reminder email,MESSAGING,mail,False
+LH-782,2026-12-04,,R4,bug,major,[R4] child count question is not displayed,PURCHASE,qna,False
+LH-783,2026-12-06,2026-12-26,R2,task,,[R2][FE] update receipt email field,PAYMENT,receipt,False
+LH-784,2026-12-07,2026-12-09,R3,task,,[R3][FE] update trial pass and paid plan period merge,MEMBERSHIP,overlap,False
+LH-785,2026-12-10,2026-12-22,R1,bug,critical,[R1] legacy URL redirect keeps loading forever,HOME_NAV,redirect,False
+LH-786,2026-12-13,2026-12-15,R1,bug,critical,[R1] password rule validation shows the wrong language,AUTH,password,False
+LH-787,2026-12-18,2026-12-24,R3,task,,[R3][FE] update subdomain redirect,HOME_NAV,redirect,False
+LH-788,2026-12-22,2026-12-24,R3,task,,[R3][FE] update password rule validation,AUTH,password,False
+LH-789,2026-12-23,2026-12-25,R1,bug,minor,[R1] purchase Q&A wizard has a horizontal scroll,PURCHASE,qna,False
+LH-790,2026-12-23,,R1,task,,[R1][FE] update weekly report summary chart,REPORT,summary,False
+LH-791,2026-12-24,,R4,task,,[R4][FE] update header links,HOME_NAV,gnb,False
+LH-792,2026-12-27,,R4,task,,[R4][FE] update payment failure message,PAYMENT,result,False

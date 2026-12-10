@@ -1,4 +1,7 @@
 .venv/
 models/
 __pycache__/
+.pytest_cache/
 sample/runs/
+sample/runs_signal*/
+.DS_Store

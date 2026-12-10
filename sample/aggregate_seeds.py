@@ -1,14 +1,23 @@
-"""Aggregate sample/runs/seed_*/out/results.json -> mean ± std (and paired win rate vs rule)."""
-import glob, json, os, numpy as np, pandas as pd
-HERE = os.path.dirname(os.path.abspath(__file__))
+"""Aggregate per-seed results -> mean ± std and paired comparisons.
+
+  runs/seed_*/out/results.json            -> out/multi_seed_long.csv, out/multi_seed_summary.csv   (first-version steps)
+  runs*/seed_*/out/integration.json       -> out/integration_long.csv, out/integration_summary.csv,
+                                             out/integration_comparisons.csv                       (QA + VOC experiments)
+"""
+import glob, json, os, re, numpy as np, pandas as pd
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "out")
+seed_of = lambda f: int(re.search(r"seed_(\d+)", f).group(1))
+
+# ------------------------------------------------------------------ first-version steps (results.json)
 rows = []
 for f in sorted(glob.glob(os.path.join(HERE, "runs", "seed_*", "out", "results.json"))):
-    R = json.load(open(f)); seed = int(f.split("seed_")[1].split("/")[0])
+    R = json.load(open(f)); seed = seed_of(f)
     def add(step, model, metric, v): rows.append({"seed": seed, "step": step, "model": model, "metric": metric, "value": v})
     for m in ["rule", "tfidf_lr", "embed_lr", "ensemble"]:
         add("① Feature classification", m, "accuracy", R["feature_classifier"][m]["accuracy"])
     for m in ["rule", "ensemble"]:
         add("①-b VOC defect", m, "recall_pos", R["voc_scope"][m]["recall_pos"]); add("①-b VOC defect", m, "macro_f1", R["voc_scope"][m]["macro_f1"])
+        add("①-b VOC defect", m, "macro_f1_vs_observed", R["voc_scope"][m]["macro_f1_vs_observed"])
         add("①-b VOC web", m, "macro_f1", R["voc_is_web"][m]["macro_f1"])
     c = R["coverage"]; add("② Coverage", "embed_sim", "pr_auc", c["pr_auc"]); add("② Coverage", "random", "pr_auc", c["random_pr"])
     add("② Coverage", "embed_sim", "roc_auc", c["roc_auc"])
@@ -18,22 +27,82 @@ for f in sorted(glob.glob(os.path.join(HERE, "runs", "seed_*", "out", "results.j
             for m in ["rule", "logreg", "hgb"]:
                 add(f"{pl} ({lab})", m, "pr_auc", d[m]["pr_auc"]); add(f"{pl} ({lab})", m, "roc_auc", d[m]["roc_auc"])
                 if "precision_at_3" in d[m]: add(f"{pl} ({lab})", m, "precision_at_3", d[m]["precision_at_3"])
-df = pd.DataFrame(rows); df.to_csv(os.path.join(HERE, "out", "multi_seed_long.csv"), index=False)
-agg = df.groupby(["step", "metric", "model"]).value.agg(["mean", "std", "min", "max", "count"]).round(3).reset_index()
-# paired comparison vs rule (same seed)
-w = df.pivot_table(index=["step", "metric", "seed"], columns="model", values="value")
-win = {}
-for (step, metric), g in w.groupby(level=[0, 1]):
-    if "rule" in g:
-        for m in g.columns:
-            if m not in ("rule", "random") and g[m].notna().all():
-                d = (g[m] - g["rule"]); win[(step, metric, m)] = f"{int((d > 0).sum())}/{len(d)} (Δ {d.mean():+.3f})"
-agg["vs_rule"] = [win.get((s, mt, m), "") for s, mt, m in zip(agg.step, agg.metric, agg.model)]
-agg.to_csv(os.path.join(HERE, "out", "multi_seed_summary.csv"), index=False)
-# robustness of the "untagged = home region" effect (logreg, new region PR-AUC)
-a = w.loc[("③ New region (tag-assumed)", "pr_auc")]["logreg"]; b = w.loc[("③ New region (true region)", "pr_auc")]["logreg"]
-pa = w.loc[("③ New region (tag-assumed)", "pr_auc")]["random"]; pb = w.loc[("③ New region (true region)", "pr_auc")]["random"]
-lift = pd.DataFrame({"tag_lift": a / pa, "true_lift": b / pb})
-print(agg.to_string(index=False))
-print("\nlogreg new-region PR-AUC lift over random: tag-assumed %.2f±%.2f, true-region %.2f±%.2f, true>tag in %d/%d seeds"
-      % (lift.tag_lift.mean(), lift.tag_lift.std(), lift.true_lift.mean(), lift.true_lift.std(), (lift.true_lift > lift.tag_lift).sum(), len(lift)))
+if rows:
+    df = pd.DataFrame(rows); df.to_csv(os.path.join(OUT, "multi_seed_long.csv"), index=False)
+    agg = df.groupby(["step", "metric", "model"]).value.agg(["mean", "std", "min", "max", "count"]).round(3).reset_index()
+    w = df.pivot_table(index=["step", "metric", "seed"], columns="model", values="value")
+    win = {}
+    for (step, metric), g in w.groupby(level=[0, 1]):
+        if "rule" in g:
+            for m in g.columns:
+                if m not in ("rule", "random") and g[m].notna().all():
+                    d = (g[m] - g["rule"]); win[(step, metric, m)] = f"{int((d > 0).sum())}/{len(d)} (Δ {d.mean():+.3f})"
+    agg["vs_rule"] = [win.get((s, mt, m), "") for s, mt, m in zip(agg.step, agg.metric, agg.model)]
+    agg.to_csv(os.path.join(OUT, "multi_seed_summary.csv"), index=False)
+    a = w.loc[("③ New region (tag-assumed)", "pr_auc")]["logreg"]; b = w.loc[("③ New region (true region)", "pr_auc")]["logreg"]
+    pa = w.loc[("③ New region (tag-assumed)", "pr_auc")]["random"]; pb = w.loc[("③ New region (true region)", "pr_auc")]["random"]
+    lift = pd.DataFrame({"tag_lift": a / pa, "true_lift": b / pb})
+    print(agg.to_string(index=False))
+    print("\nlogreg new-region PR-AUC lift over random: tag-assumed %.2f±%.2f, true-region %.2f±%.2f, true>tag in %d/%d seeds"
+          % (lift.tag_lift.mean(), lift.tag_lift.std(), lift.true_lift.mean(), lift.true_lift.std(), (lift.true_lift > lift.tag_lift).sum(), len(lift)))
+
+# ------------------------------------------------------------------ QA + VOC integration (integration.json)
+rows = []
+for f in sorted(glob.glob(os.path.join(HERE, "runs*", "seed_*", "out", "integration.json"))):
+    R = json.load(open(f)); sig = R["meta"]["voc_signal"]; seed = seed_of(f)
+    def add(sec, cond, model, metric, v): rows.append({"voc_signal": sig, "seed": seed, "section": sec, "condition": cond,
+                                                       "model": model, "metric": metric, "value": v})
+    dp = R["defect_prediction"]
+    for src, exps in dp["results"].items():
+        add("E1 defect prediction", f"{src}", "random", "pr_auc", dp["pos_rate_test"])
+        for exp, ms in exps.items():
+            for m, met in ms.items():
+                for k, v in met.items():
+                    add("E1 defect prediction", f"{src}/{exp}", m, k, v)
+    for src, ms in R["delta_C_vs_A"].items():
+        for m, d in ms.items():
+            add("E1 ΔPR-AUC C−A (bootstrap)", src, m, "delta", d["delta"])
+            add("E1 ΔPR-AUC C−A (bootstrap)", src, m, "ci_excludes_0_positive", float(d["ci_low"] > 0))
+            add("E1 ΔPR-AUC C−A (bootstrap)", src, m, "ci_excludes_0_negative", float(d["ci_high"] < 0))
+    for exp, ms in R["sensitivity_true_qa_region"].items():
+        for m, met in ms.items():
+            add("E1 sensitivity: true QA region", exp, m, "pr_auc", met["pr_auc"])
+    for lvl, d in R["noise_sweep"].items():
+        for k in ["label_noise_rate", "macro_f1", "defect_precision", "defect_recall", "C_qa_voc_logreg_pr_auc", "B_voc_only_logreg_pr_auc"]:
+            add("E2 VOC label noise", lvl, "ensemble", k, d[k])
+    for cond, d in R["voc_realism"].items():
+        for k in ["ml_macro_f1", "ml_defect_recall", "rule_macro_f1", "exact_text_overlap"]:
+            add("E3 VOC realism", cond, "-", k, d[k])
+    for k, d in R["priority"]["by_method"].items():
+        for mt, v in d.items():
+            add("E4 test prioritization", k, "-", mt, v)
+    lc = R["leakage_checks"]
+    ok = (all(not v for v in lc["future_invariance_changed_columns"].values()) and lc["split_is_chronological"]
+          and lc["train_targets_end_before_validation"] and lc["issue_keys_unique"] and lc["voc_ids_unique"])
+    add("E0 leakage checks", "all_pass", "-", "pass", float(ok))
+    add("E0 leakage checks", "voc_text_overlap", "-", "diverse", lc["voc_exact_text_train_test_overlap"]["diverse"])
+    add("E0 leakage checks", "voc_text_overlap", "-", "template", lc["voc_exact_text_train_test_overlap"]["template"])
+    add("E1 feature classifier", "accuracy", "-", "issues", R["feature_classifier_accuracy"]["issues"])
+    add("E1 feature classifier", "accuracy", "-", "voc", R["feature_classifier_accuracy"]["voc"])
+
+if rows:
+    df = pd.DataFrame(rows); df.to_csv(os.path.join(OUT, "integration_long.csv"), index=False)
+    key = ["voc_signal", "section", "condition", "model", "metric"]
+    agg = df.groupby(key).value.agg(["mean", "std", "min", "max", "count"]).round(4).reset_index()
+    agg.to_csv(os.path.join(OUT, "integration_summary.csv"), index=False)
+    # paired across seeds: same seed, same test rows, only the inputs differ
+    e1 = df[(df.section == "E1 defect prediction") & (df.metric == "pr_auc")]
+    w = e1.pivot_table(index=["voc_signal", "seed"], columns=["condition", "model"], values="value")
+    comp = []
+    for sig in sorted(df.voc_signal.unique()):
+        ws = w.loc[sig]
+        for src in ["oracle", "observed", "predicted"]:
+            for m in ["rule", "logreg", "hgb"]:
+                for other in ["B_voc_only", "C_qa_voc"]:
+                    d = (ws[(f"{src}/{other}", m)] - ws[(f"{src}/A_qa_only", m)]).dropna(); n = len(d)
+                    half = 2.262 * d.std() / np.sqrt(n) if n == 10 else 1.96 * d.std() / np.sqrt(n)   # t(9) for 10 seeds
+                    comp.append({"voc_signal": sig, "label_source": src, "model": m, "comparison": f"{other} − A_qa_only",
+                                 "mean_delta_pr_auc": round(d.mean(), 4), "ci95_low": round(d.mean() - half, 4),
+                                 "ci95_high": round(d.mean() + half, 4), "wins": f"{int((d > 0).sum())}/{n}"})
+    comp = pd.DataFrame(comp); comp.to_csv(os.path.join(OUT, "integration_comparisons.csv"), index=False)
+    print("\n" + comp.to_string(index=False))

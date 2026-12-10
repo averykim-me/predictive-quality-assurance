@@ -1,0 +1,43 @@
+# Single source of truth for the QA + VOC integration experiments (sample/run_integration.py).
+# Changing a value here changes every seed; the values used are copied into out/integration.json.
+
+prediction:
+  unit: [feature, region, period]   # one row per feature × region × calendar month
+  period: month                     # weekly cells are too sparse at this data size (~0.1 bugs per cell-week)
+  horizon: next_month               # target_defect(t) = 1 if >=1 true bug is filed for (feature, region) in month t+1
+  as_of: end_of_period              # every input is known at 23:59 on the last day of month t
+
+split:                              # chronological, by the month of the feature row (target is month t+1)
+  train: ["2023-01", "2025-06"]
+  validation: ["2025-07", "2025-12"]  # threshold selection only; models are fit on train
+  test: ["2026-01", "2026-11"]        # 2026-12 has no t+1 label
+
+voc:
+  noise_levels: [0.0, 0.05, 0.15, 0.25]   # probability that the observed scope differs from true_scope
+  default_noise: 0.15
+
+models:
+  bootstrap_resamples: 500          # paired bootstrap on test rows for ΔPR-AUC (C − A)
+
+priority:
+  top_n: 20                         # test budget: TCs executed per region per month
+  # Baseline B weights are fixed a priori (not tuned on test data). All inputs are min-max scaled per region-month.
+  weights_b:
+    feature_risk: 0.35
+    business_impact: 0.20
+    voc_growth_rate: 0.10
+    historical_fail_rate: 0.20
+    coverage_gap: 0.10
+    flaky_rate: -0.05               # flaky TCs give unreliable signals, so they are pushed down slightly
+
+business_impact:
+  PAYMENT: 1.0
+  PURCHASE: 0.9
+  AUTH: 0.9
+  MEMBERSHIP: 0.8
+  COUPON: 0.7
+  HOME_NAV: 0.6
+  MESSAGING: 0.6
+  REPORT: 0.6
+  ACCOUNT: 0.5
+  INTRO: 0.5

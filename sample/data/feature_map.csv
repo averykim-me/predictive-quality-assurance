@@ -1,0 +1,11 @@
+feature_id,qa_feature,cs_category
+F-HOME-NAV,HOME_NAV,Site navigation
+F-INTRO,INTRO,Product info
+F-AUTH,AUTH,Login & sign-up
+F-ACCOUNT,ACCOUNT,Account settings
+F-PURCHASE,PURCHASE,Plans & purchase
+F-PAYMENT,PAYMENT,Payment & refunds
+F-MEMBERSHIP,MEMBERSHIP,Membership
+F-COUPON,COUPON,Coupons
+F-REPORT,REPORT,Learning reports
+F-MESSAGING,MESSAGING,Emails & notifications
