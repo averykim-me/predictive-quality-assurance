@@ -1,0 +1,321 @@
+voc_id,date,text,is_web,scope,true_feature
+V-1,2026-10,how do I change the landing hero banner?,Y,howto,INTRO
+V-2,2026-03,how long is the refund period for the footer links?,Y,policy,HOME_NAV
+V-3,2026-10,can I get a refund for the account deletion flow? in the app,N,howto,ACCOUNT
+V-4,2026-07,can I get a refund for the coupon apply at checkout?,Y,policy,COUPON
+V-5,2026-08,how long is the refund period for the expiry reminder email? in the app,N,policy,MESSAGING
+V-6,2026-07,where can I find the membership period display? in the app,N,howto,MEMBERSHIP
+V-7,2026-11,"why was I charged twice, please cancel the password reset mail",Y,policy,AUTH
+V-8,2026-01,can I get a refund for the weekday header in report?,Y,policy,REPORT
+V-9,2026-07,how do I change the email login? in the app,N,howto,AUTH
+V-10,2026-11,how long is the refund period for the intro video?,Y,policy,INTRO
+V-11,2026-07,since yesterday the weekday header in report has a horizontal scroll,Y,defect,REPORT
+V-12,2026-10,where can I find the coupon expiry label?,Y,howto,COUPON
+V-13,2026-12,can I get a refund for the membership status card? in the app,N,howto,MEMBERSHIP
+V-14,2026-10,how do I change the landing hero banner? in the app,N,howto,INTRO
+V-15,2026-11,"why was I charged twice, please cancel the weekly report summary chart",Y,policy,REPORT
+V-16,2026-02,what does the product guide section mean? in the app,N,howto,INTRO
+V-17,2026-09,"why was I charged twice, please cancel the legacy URL redirect",Y,policy,HOME_NAV
+V-18,2026-05,where can I find the account deletion flow?,Y,howto,ACCOUNT
+V-19,2026-03,what does the welcome email mean? in the app,N,howto,MESSAGING
+V-20,2026-01,"please extend my plan, the top navigation menu expired",Y,howto,HOME_NAV
+V-21,2026-12,where can I find the account deletion flow? in the app,N,howto,ACCOUNT
+V-22,2026-09,"why was I charged twice, please cancel the account deletion flow in the app",N,policy,ACCOUNT
+V-23,2026-01,can I get a refund for the chat app reminder message? in the app,N,policy,MESSAGING
+V-24,2026-12,what does the learning report calendar mean? in the app,N,howto,REPORT
+V-25,2026-10,how long is the refund period for the language switcher?,Y,policy,HOME_NAV
+V-26,2026-02,how do I change the FAQ accordion?,Y,howto,INTRO
+V-27,2026-10,"please extend my plan, the trial pass and paid plan period merge expired",Y,policy,MEMBERSHIP
+V-28,2026-07,where can I find the trial pass and paid plan period merge? in the app,N,howto,MEMBERSHIP
+V-29,2026-07,what does the account info page mean?,Y,howto,ACCOUNT
+V-30,2026-04,how long is the refund period for the child count question?,Y,policy,PURCHASE
+V-31,2026-09,how long is the refund period for the receipt email field?,Y,policy,PAYMENT
+V-32,2026-07,can I get a refund for the child count question?,Y,policy,PURCHASE
+V-33,2026-07,"please extend my plan, the learning report calendar expired",Y,policy,REPORT
+V-34,2026-05,can I get a refund for the learning report calendar?,Y,policy,REPORT
+V-35,2026-12,how long is the refund period for the customer review carousel?,Y,howto,INTRO
+V-36,2026-08,what does the coupon apply at checkout mean?,Y,defect,COUPON
+V-37,2026-07,"please extend my plan, the weekly report summary chart expired",Y,policy,REPORT
+V-38,2026-09,since yesterday the social login button shows an incorrect amount,Y,defect,AUTH
+V-39,2026-06,can I get a refund for the landing hero banner?,Y,policy,INTRO
+V-40,2026-12,"please extend my plan, the landing hero banner expired",Y,policy,INTRO
+V-41,2026-05,"why was I charged twice, please cancel the email sign-up form in the app",N,policy,AUTH
+V-42,2026-11,"please extend my plan, the footer links expired",Y,policy,HOME_NAV
+V-43,2026-11,"please extend my plan, the payment failure message expired",Y,defect,PAYMENT
+V-44,2026-01,how long is the refund period for the welcome email?,Y,policy,MESSAGING
+V-45,2026-09,"please extend my plan, the password rule validation expired",Y,policy,AUTH
+V-46,2026-08,I paid but the daily report message overlaps the button,Y,defect,MESSAGING
+V-47,2026-02,what does the coupon apply at checkout mean?,Y,defect,COUPON
+V-48,2026-08,"why was I charged twice, please cancel the coupon expiry label",Y,policy,COUPON
+V-49,2026-02,I paid but the weekday header in report breaks on narrow mobile screens,Y,defect,REPORT
+V-50,2026-03,"please extend my plan, the email sign-up form expired in the app",N,policy,AUTH
+V-51,2026-10,can I get a refund for the trial pass and paid plan period merge?,Y,policy,MEMBERSHIP
+V-52,2026-08,I paid but the refund policy text links to the wrong page,Y,defect,PAYMENT
+V-53,2026-06,"why was I charged twice, please cancel the weekday header in report in the app",N,policy,REPORT
+V-54,2026-02,can I get a refund for the trial pass and paid plan period merge? in the app,N,policy,MEMBERSHIP
+V-55,2026-04,how long is the refund period for the email sign-up form? in the app,N,policy,AUTH
+V-56,2026-12,"please extend my plan, the marketing consent toggle expired in the app",N,policy,ACCOUNT
+V-57,2026-08,how do I change the marketing consent toggle? in the app,N,howto,ACCOUNT
+V-58,2026-05,what does the membership period display mean?,Y,howto,MEMBERSHIP
+V-59,2026-09,how do I change the expiry reminder email? in the app,N,howto,MESSAGING
+V-60,2026-10,"please extend my plan, the footer company info expired in the app",N,policy,HOME_NAV
+V-61,2026-02,"please extend my plan, the header links expired",Y,policy,HOME_NAV
+V-62,2026-11,how long is the refund period for the chat app reminder message? in the app,N,policy,MESSAGING
+V-63,2026-01,the video reviews wraps into two lines on my phone,Y,defect,INTRO
+V-64,2026-11,where can I find the coupon apply at checkout? in the app,N,policy,COUPON
+V-65,2026-02,how do I change the product guide section? in the app,N,howto,INTRO
+V-66,2026-01,can I get a refund for the footer links? in the app,N,policy,HOME_NAV
+V-67,2026-10,how do I change the intro video?,Y,policy,INTRO
+V-68,2026-04,where can I find the coupon apply at checkout?,Y,policy,COUPON
+V-69,2026-04,can I get a refund for the password reset mail? in the app,N,policy,AUTH
+V-70,2026-09,I paid but the legacy URL redirect shows untranslated text,Y,defect,HOME_NAV
+V-71,2026-04,how long is the refund period for the membership status card?,Y,policy,MEMBERSHIP
+V-72,2026-01,"please extend my plan, the plan selection page expired in the app",N,policy,PURCHASE
+V-73,2026-02,"please extend my plan, the FAQ accordion expired",Y,policy,INTRO
+V-74,2026-10,can I get a refund for the learning report calendar?,Y,howto,REPORT
+V-75,2026-01,"why was I charged twice, please cancel the intro video",Y,howto,INTRO
+V-76,2026-01,"please extend my plan, the membership period display expired",Y,policy,MEMBERSHIP
+V-77,2026-03,"please extend my plan, the trial pass and paid plan period merge expired in the app",N,policy,MEMBERSHIP
+V-78,2026-12,can I get a refund for the weekly report summary chart?,Y,policy,REPORT
+V-79,2026-04,I paid but the trial pass and paid plan period merge keeps loading forever in the app,N,defect,MEMBERSHIP
+V-80,2026-07,how do I change the plan price cards?,Y,howto,PURCHASE
+V-81,2026-12,how long is the refund period for the account info page?,Y,policy,ACCOUNT
+V-82,2026-04,can I get a refund for the top navigation menu?,Y,policy,HOME_NAV
+V-83,2026-02,"why was I charged twice, please cancel the password reset mail",Y,policy,AUTH
+V-84,2026-09,how long is the refund period for the purchase Q&A wizard?,Y,policy,PURCHASE
+V-85,2026-12,how do I change the trial pass and paid plan period merge? in the app,N,howto,MEMBERSHIP
+V-86,2026-06,how do I change the video reviews?,Y,howto,INTRO
+V-87,2026-09,since yesterday the email sign-up form shows the wrong language in the app,N,defect,AUTH
+V-88,2026-08,"please extend my plan, the password rule validation expired in the app",N,policy,AUTH
+V-89,2026-10,"why was I charged twice, please cancel the trial pass and paid plan period merge",Y,policy,MEMBERSHIP
+V-90,2026-01,where can I find the child count question?,Y,howto,PURCHASE
+V-91,2026-01,"please extend my plan, the footer company info expired",Y,policy,HOME_NAV
+V-92,2026-11,"please extend my plan, the coupon apply at checkout expired",Y,policy,COUPON
+V-93,2026-06,can I get a refund for the FAQ accordion?,Y,howto,INTRO
+V-94,2026-11,where can I find the country selector?,Y,policy,HOME_NAV
+V-95,2026-09,how long is the refund period for the membership status card? in the app,N,policy,MEMBERSHIP
+V-96,2026-05,how long is the refund period for the trial pass and paid plan period merge?,Y,policy,MEMBERSHIP
+V-97,2026-06,"why was I charged twice, please cancel the trial pass and paid plan period merge",Y,policy,MEMBERSHIP
+V-98,2026-06,can I get a refund for the payment failure message?,Y,policy,PAYMENT
+V-99,2026-10,"why was I charged twice, please cancel the child count question",Y,policy,PURCHASE
+V-100,2026-11,since yesterday the membership period display shows the wrong language in the app,N,defect,MEMBERSHIP
+V-101,2026-03,how long is the refund period for the plan selection page?,Y,policy,PURCHASE
+V-102,2026-06,how do I change the account deletion flow? in the app,N,howto,ACCOUNT
+V-103,2026-06,"please extend my plan, the plan price cards expired",Y,howto,PURCHASE
+V-104,2026-01,can I get a refund for the legacy URL redirect?,Y,policy,HOME_NAV
+V-105,2026-01,what does the landing hero banner mean?,Y,howto,INTRO
+V-106,2026-08,how long is the refund period for the trial pass and paid plan period merge?,Y,policy,MEMBERSHIP
+V-107,2026-10,"why was I charged twice, please cancel the terms consent screen in the app",N,policy,AUTH
+V-108,2026-07,since yesterday the account deletion flow breaks on narrow mobile screens in the app,N,defect,ACCOUNT
+V-109,2026-12,"please extend my plan, the account deletion flow expired in the app",N,policy,ACCOUNT
+V-110,2026-06,"why was I charged twice, please cancel the expiry reminder email in the app",N,policy,MESSAGING
+V-111,2026-11,how long is the refund period for the chat app reminder message?,Y,policy,MESSAGING
+V-112,2026-04,can I get a refund for the footer company info?,Y,policy,HOME_NAV
+V-113,2026-09,how do I change the weekly report summary chart? in the app,N,howto,REPORT
+V-114,2026-03,"please extend my plan, the weekday header in report expired",Y,policy,REPORT
+V-115,2026-04,I paid but the trial pass and paid plan period merge breaks on narrow mobile screens in the app,N,defect,MEMBERSHIP
+V-116,2026-11,can I get a refund for the plan selection page?,Y,policy,PURCHASE
+V-117,2026-07,"please extend my plan, the coupon wallet page expired",Y,policy,COUPON
+V-118,2026-12,where can I find the weekday header in report?,Y,howto,REPORT
+V-119,2026-02,what does the chat app reminder message mean? in the app,N,howto,MESSAGING
+V-120,2026-06,"why was I charged twice, please cancel the coupon apply at checkout",Y,policy,COUPON
+V-121,2026-12,"why was I charged twice, please cancel the weekday header in report in the app",N,policy,REPORT
+V-122,2026-03,"why was I charged twice, please cancel the weekly report summary chart in the app",N,policy,REPORT
+V-123,2026-09,what does the email sign-up form mean?,Y,howto,AUTH
+V-124,2026-02,"why was I charged twice, please cancel the trial pass and paid plan period merge in the app",N,policy,MEMBERSHIP
+V-125,2026-02,"please extend my plan, the weekday header in report expired in the app",N,policy,REPORT
+V-126,2026-03,where can I find the customer review carousel?,Y,howto,INTRO
+V-127,2026-07,"why was I charged twice, please cancel the intro video",Y,policy,INTRO
+V-128,2026-02,can I get a refund for the learning report calendar? in the app,N,policy,REPORT
+V-129,2026-10,where can I find the coupon wallet page?,Y,policy,COUPON
+V-130,2026-02,"please extend my plan, the child count question expired",Y,policy,PURCHASE
+V-131,2026-05,how do I change the trial pass and paid plan period merge? in the app,N,howto,MEMBERSHIP
+V-132,2026-02,the coupon apply at checkout overlaps the button on my phone,Y,defect,COUPON
+V-133,2026-02,"why was I charged twice, please cancel the expiry reminder email in the app",N,policy,MESSAGING
+V-134,2026-11,"why was I charged twice, please cancel the video reviews",Y,policy,INTRO
+V-135,2026-03,what does the trial pass and paid plan period merge mean?,Y,howto,MEMBERSHIP
+V-136,2026-12,"why was I charged twice, please cancel the membership period display",Y,policy,MEMBERSHIP
+V-137,2026-10,how long is the refund period for the plan price cards?,Y,policy,PURCHASE
+V-138,2026-01,can I get a refund for the receipt email field?,Y,policy,PAYMENT
+V-139,2026-10,what does the payment complete page mean? in the app,N,howto,PAYMENT
+V-140,2026-10,"please extend my plan, the child count question expired",Y,howto,PURCHASE
+V-141,2026-10,"why was I charged twice, please cancel the plan selection page",Y,policy,PURCHASE
+V-142,2026-04,what does the subdomain redirect mean?,Y,defect,HOME_NAV
+V-143,2026-02,"why was I charged twice, please cancel the daily report message",Y,policy,MESSAGING
+V-144,2026-01,can I get a refund for the footer links?,Y,policy,HOME_NAV
+V-145,2026-10,how long is the refund period for the account deletion flow?,Y,policy,ACCOUNT
+V-146,2026-03,since yesterday the trial pass and paid plan period merge shows untranslated text in the app,N,howto,MEMBERSHIP
+V-147,2026-09,where can I find the email sign-up form? in the app,N,howto,AUTH
+V-148,2026-01,"why was I charged twice, please cancel the legacy URL redirect",Y,policy,HOME_NAV
+V-149,2026-07,how do I change the landing hero banner?,Y,howto,INTRO
+V-150,2026-06,what does the account deletion flow mean?,Y,howto,ACCOUNT
+V-151,2026-02,how long is the refund period for the intro video? in the app,N,policy,INTRO
+V-152,2026-01,can I get a refund for the chat app reminder message?,Y,policy,MESSAGING
+V-153,2026-02,"why was I charged twice, please cancel the coupon expiry label",Y,howto,COUPON
+V-154,2026-11,can I get a refund for the child count question?,Y,policy,PURCHASE
+V-155,2026-06,how long is the refund period for the intro video?,Y,policy,INTRO
+V-156,2026-11,how long is the refund period for the trial pass and paid plan period merge? in the app,N,policy,MEMBERSHIP
+V-157,2026-05,can I get a refund for the membership status card?,Y,policy,MEMBERSHIP
+V-158,2026-05,what does the expiry reminder email mean? in the app,N,howto,MESSAGING
+V-159,2026-09,can I get a refund for the purchase Q&A wizard? in the app,N,policy,PURCHASE
+V-160,2026-10,"why was I charged twice, please cancel the email login in the app",N,policy,AUTH
+V-161,2026-04,can I get a refund for the email login?,Y,howto,AUTH
+V-162,2026-07,can I get a refund for the weekly report summary chart? in the app,N,policy,REPORT
+V-163,2026-12,I paid but the video reviews overlaps the button,Y,defect,INTRO
+V-164,2026-03,how long is the refund period for the account info page?,Y,policy,ACCOUNT
+V-165,2026-01,"why was I charged twice, please cancel the email sign-up form in the app",N,policy,AUTH
+V-166,2026-09,"please extend my plan, the account info page expired",Y,policy,ACCOUNT
+V-167,2026-02,"why was I charged twice, please cancel the password reset mail in the app",N,policy,AUTH
+V-168,2026-03,how long is the refund period for the membership period display?,Y,policy,MEMBERSHIP
+V-169,2026-11,the top navigation menu shows an incorrect amount on my phone,Y,defect,HOME_NAV
+V-170,2026-02,where can I find the trial pass and paid plan period merge? in the app,N,howto,MEMBERSHIP
+V-171,2026-04,how do I change the payment failure message?,Y,howto,PAYMENT
+V-172,2026-01,what does the FAQ accordion mean?,Y,howto,INTRO
+V-173,2026-08,how do I change the landing hero banner?,Y,howto,INTRO
+V-174,2026-08,how long is the refund period for the membership status card?,Y,policy,MEMBERSHIP
+V-175,2026-01,how do I change the membership period display?,Y,howto,MEMBERSHIP
+V-176,2026-11,where can I find the expiry reminder email? in the app,N,defect,MESSAGING
+V-177,2026-05,how do I change the account info page?,Y,howto,ACCOUNT
+V-178,2026-12,"please extend my plan, the welcome email expired",Y,policy,MESSAGING
+V-179,2026-08,"please extend my plan, the plan selection page expired",Y,policy,PURCHASE
+V-180,2026-08,where can I find the learning report calendar? in the app,N,howto,REPORT
+V-181,2026-05,where can I find the payment complete page?,Y,howto,PAYMENT
+V-182,2026-01,"why was I charged twice, please cancel the account info page",Y,policy,ACCOUNT
+V-183,2026-06,"please extend my plan, the trial pass and paid plan period merge expired in the app",N,policy,MEMBERSHIP
+V-184,2026-04,what does the top navigation menu mean?,Y,howto,HOME_NAV
+V-185,2026-08,how long is the refund period for the card payment form?,Y,policy,PAYMENT
+V-186,2026-01,"please extend my plan, the coupon wallet page expired",Y,policy,COUPON
+V-187,2026-10,how do I change the plan price cards? in the app,N,howto,PURCHASE
+V-188,2026-11,"please extend my plan, the welcome email expired in the app",N,policy,MESSAGING
+V-189,2026-10,"why was I charged twice, please cancel the legacy URL redirect",Y,policy,HOME_NAV
+V-190,2026-07,how long is the refund period for the weekday header in report?,Y,policy,REPORT
+V-191,2026-05,"please extend my plan, the social login button expired",Y,policy,AUTH
+V-192,2026-06,I paid but the payment complete page shows the wrong language,Y,defect,PAYMENT
+V-193,2026-09,how do I change the marketing consent toggle? in the app,N,howto,ACCOUNT
+V-194,2026-07,can I get a refund for the refund policy text?,Y,policy,PAYMENT
+V-195,2026-11,"why was I charged twice, please cancel the social login button in the app",N,policy,AUTH
+V-196,2026-03,what does the membership period display mean?,Y,howto,MEMBERSHIP
+V-197,2026-02,I paid but the coupon apply at checkout breaks on narrow mobile screens,Y,defect,COUPON
+V-198,2026-07,what does the video reviews mean?,Y,howto,INTRO
+V-199,2026-08,how long is the refund period for the coupon expiry label?,Y,policy,COUPON
+V-200,2026-03,how long is the refund period for the intro video?,Y,policy,INTRO
+V-201,2026-09,what does the trial pass and paid plan period merge mean? in the app,N,howto,MEMBERSHIP
+V-202,2026-03,can I get a refund for the social login button?,Y,policy,AUTH
+V-203,2026-04,what does the account deletion flow mean? in the app,N,howto,ACCOUNT
+V-204,2026-03,can I get a refund for the FAQ accordion?,Y,defect,INTRO
+V-205,2026-07,how do I change the account info page?,Y,howto,ACCOUNT
+V-206,2026-09,I paid but the child count question shows untranslated text,Y,defect,PURCHASE
+V-207,2026-01,"please extend my plan, the landing hero banner expired",Y,policy,INTRO
+V-208,2026-05,I paid but the expiry reminder email keeps loading forever in the app,N,defect,MESSAGING
+V-209,2026-08,how do I change the weekday header in report? in the app,N,howto,REPORT
+V-210,2026-02,can I get a refund for the expiry reminder email?,Y,policy,MESSAGING
+V-211,2026-09,I paid but the weekly report summary chart shows an incorrect amount,Y,defect,REPORT
+V-212,2026-10,"please extend my plan, the membership status card expired in the app",N,policy,MEMBERSHIP
+V-213,2026-01,can I get a refund for the expiry reminder email? in the app,N,policy,MESSAGING
+V-214,2026-08,where can I find the coupon apply at checkout?,Y,howto,COUPON
+V-215,2026-07,where can I find the product guide section?,Y,howto,INTRO
+V-216,2026-12,"why was I charged twice, please cancel the receipt email field",Y,policy,PAYMENT
+V-217,2026-09,"please extend my plan, the password rule validation expired in the app",N,policy,AUTH
+V-218,2026-06,since yesterday the learning report calendar shows an incorrect amount in the app,N,defect,REPORT
+V-219,2026-11,how long is the refund period for the coupon apply at checkout?,Y,policy,COUPON
+V-220,2026-02,how long is the refund period for the weekly report summary chart? in the app,N,policy,REPORT
+V-221,2026-05,"please extend my plan, the terms consent screen expired in the app",N,policy,AUTH
+V-222,2026-03,"why was I charged twice, please cancel the coupon apply at checkout",Y,policy,COUPON
+V-223,2026-09,how long is the refund period for the payment failure message?,Y,policy,PAYMENT
+V-224,2026-10,what does the terms consent screen mean? in the app,N,howto,AUTH
+V-225,2026-12,how long is the refund period for the coupon apply at checkout?,Y,policy,COUPON
+V-226,2026-12,"please extend my plan, the chat app reminder message expired",Y,defect,MESSAGING
+V-227,2026-11,"why was I charged twice, please cancel the product guide section",Y,policy,INTRO
+V-228,2026-09,how long is the refund period for the coupon apply at checkout?,Y,policy,COUPON
+V-229,2026-04,how long is the refund period for the customer review carousel?,Y,policy,INTRO
+V-230,2026-09,how long is the refund period for the country selector?,Y,policy,HOME_NAV
+V-231,2026-07,where can I find the email login?,Y,howto,AUTH
+V-232,2026-04,what does the chat app reminder message mean?,Y,howto,MESSAGING
+V-233,2026-04,how long is the refund period for the payment failure message?,Y,policy,PAYMENT
+V-234,2026-04,"please extend my plan, the email login expired",Y,policy,AUTH
+V-235,2026-02,how do I change the weekday header in report?,Y,howto,REPORT
+V-236,2026-12,how do I change the welcome email? in the app,N,howto,MESSAGING
+V-237,2026-04,how long is the refund period for the chat app reminder message?,Y,policy,MESSAGING
+V-238,2026-01,"please extend my plan, the weekly report summary chart expired",Y,policy,REPORT
+V-239,2026-05,the email login links to the wrong page on my phone in the app,N,defect,AUTH
+V-240,2026-03,how long is the refund period for the plan price cards?,Y,policy,PURCHASE
+V-241,2026-12,can I get a refund for the coupon apply at checkout?,Y,policy,COUPON
+V-242,2026-03,what does the password reset mail mean? in the app,N,howto,AUTH
+V-243,2026-04,how do I change the email sign-up form? in the app,N,howto,AUTH
+V-244,2026-04,what does the child count question mean?,Y,howto,PURCHASE
+V-245,2026-10,"why was I charged twice, please cancel the coupon expiry label",Y,defect,COUPON
+V-246,2026-12,since yesterday the password rule validation shows untranslated text,Y,howto,AUTH
+V-247,2026-08,can I get a refund for the coupon apply at checkout?,Y,policy,COUPON
+V-248,2026-04,can I get a refund for the account deletion flow?,Y,policy,ACCOUNT
+V-249,2026-11,what does the welcome email mean?,Y,howto,MESSAGING
+V-250,2026-08,"why was I charged twice, please cancel the weekly report summary chart",Y,policy,REPORT
+V-251,2026-03,can I get a refund for the child count question?,Y,policy,PURCHASE
+V-252,2026-07,can I get a refund for the account deletion flow?,Y,policy,ACCOUNT
+V-253,2026-01,"why was I charged twice, please cancel the coupon expiry label",Y,policy,COUPON
+V-254,2026-10,where can I find the coupon apply at checkout?,Y,howto,COUPON
+V-255,2026-08,how do I change the plan selection page?,Y,howto,PURCHASE
+V-256,2026-09,where can I find the legacy URL redirect?,Y,howto,HOME_NAV
+V-257,2026-09,I paid but the customer review carousel shows the wrong language,Y,defect,INTRO
+V-258,2026-12,since yesterday the marketing consent toggle shows an incorrect amount,Y,defect,ACCOUNT
+V-259,2026-12,"why was I charged twice, please cancel the account deletion flow",Y,policy,ACCOUNT
+V-260,2026-09,"please extend my plan, the email sign-up form expired in the app",N,policy,AUTH
+V-261,2026-04,"why was I charged twice, please cancel the payment failure message",Y,policy,PAYMENT
+V-262,2026-11,"why was I charged twice, please cancel the coupon wallet page",Y,policy,COUPON
+V-263,2026-01,"please extend my plan, the trial pass and paid plan period merge expired",Y,policy,MEMBERSHIP
+V-264,2026-11,"please extend my plan, the daily report message expired in the app",N,policy,MESSAGING
+V-265,2026-03,"why was I charged twice, please cancel the trial pass and paid plan period merge",Y,policy,MEMBERSHIP
+V-266,2026-02,"please extend my plan, the coupon expiry label expired",Y,policy,COUPON
+V-267,2026-08,how long is the refund period for the coupon apply at checkout?,Y,policy,COUPON
+V-268,2026-05,how long is the refund period for the account deletion flow? in the app,N,policy,ACCOUNT
+V-269,2026-09,how do I change the chat app reminder message? in the app,N,howto,MESSAGING
+V-270,2026-10,how do I change the FAQ accordion?,Y,howto,INTRO
+V-271,2026-07,"please extend my plan, the password reset mail expired",Y,policy,AUTH
+V-272,2026-12,where can I find the weekly report summary chart? in the app,N,howto,REPORT
+V-273,2026-05,the refund policy text is not displayed on my phone,Y,defect,PAYMENT
+V-274,2026-11,"please extend my plan, the expiry reminder email expired",Y,policy,MESSAGING
+V-275,2026-02,where can I find the coupon wallet page?,Y,howto,COUPON
+V-276,2026-02,the coupon apply at checkout links to the wrong page on my phone in the app,N,defect,COUPON
+V-277,2026-03,where can I find the welcome email?,Y,howto,MESSAGING
+V-278,2026-08,where can I find the coupon expiry label?,Y,howto,COUPON
+V-279,2026-05,how long is the refund period for the welcome email? in the app,N,policy,MESSAGING
+V-280,2026-03,how long is the refund period for the card payment form?,Y,policy,PAYMENT
+V-281,2026-11,"please extend my plan, the account info page expired",Y,policy,ACCOUNT
+V-282,2026-05,what does the learning report calendar mean?,Y,policy,REPORT
+V-283,2026-02,where can I find the weekly report summary chart? in the app,N,howto,REPORT
+V-284,2026-07,can I get a refund for the email login?,Y,policy,AUTH
+V-285,2026-02,what does the marketing consent toggle mean?,Y,howto,ACCOUNT
+V-286,2026-01,can I get a refund for the payment failure message?,Y,policy,PAYMENT
+V-287,2026-02,"why was I charged twice, please cancel the account deletion flow",Y,policy,ACCOUNT
+V-288,2026-04,how do I change the trial pass and paid plan period merge?,Y,howto,MEMBERSHIP
+V-289,2026-05,"please extend my plan, the intro video expired",Y,policy,INTRO
+V-290,2026-11,how long is the refund period for the learning report calendar? in the app,N,policy,REPORT
+V-291,2026-08,how long is the refund period for the expiry reminder email? in the app,N,policy,MESSAGING
+V-292,2026-08,I paid but the product guide section keeps loading forever,Y,defect,INTRO
+V-293,2026-10,where can I find the account info page? in the app,N,howto,ACCOUNT
+V-294,2026-03,since yesterday the customer review carousel overlaps the button,Y,defect,INTRO
+V-295,2026-05,what does the coupon apply at checkout mean?,Y,howto,COUPON
+V-296,2026-04,how do I change the chat app reminder message? in the app,N,howto,MESSAGING
+V-297,2026-08,I paid but the subdomain redirect is missing after login,Y,defect,HOME_NAV
+V-298,2026-08,where can I find the coupon wallet page?,Y,howto,COUPON
+V-299,2026-02,how do I change the coupon wallet page?,Y,howto,COUPON
+V-300,2026-12,can I get a refund for the FAQ accordion?,Y,policy,INTRO
+V-301,2026-06,where can I find the daily report message?,Y,howto,MESSAGING
+V-302,2026-09,the plan selection page breaks on narrow mobile screens on my phone in the app,N,defect,PURCHASE
+V-303,2026-01,can I get a refund for the weekly report summary chart? in the app,N,policy,REPORT
+V-304,2026-03,"why was I charged twice, please cancel the payment complete page",Y,policy,PAYMENT
+V-305,2026-11,"why was I charged twice, please cancel the coupon apply at checkout",Y,policy,COUPON
+V-306,2026-07,can I get a refund for the customer review carousel?,Y,policy,INTRO
+V-307,2026-05,the chat app reminder message breaks on narrow mobile screens on my phone in the app,N,defect,MESSAGING
+V-308,2026-01,what does the customer review carousel mean?,Y,howto,INTRO
+V-309,2026-01,"why was I charged twice, please cancel the plan selection page",Y,policy,PURCHASE
+V-310,2026-02,how do I change the payment complete page?,Y,policy,PAYMENT
+V-311,2026-10,since yesterday the FAQ accordion overlaps the button,Y,defect,INTRO
+V-312,2026-08,where can I find the expiry reminder email?,Y,howto,MESSAGING
+V-313,2026-07,where can I find the card payment form?,Y,howto,PAYMENT
+V-314,2026-04,how do I change the coupon apply at checkout?,Y,howto,COUPON
+V-315,2026-11,how long is the refund period for the footer company info? in the app,N,policy,HOME_NAV
+V-316,2026-05,the account deletion flow shows untranslated text on my phone in the app,N,defect,ACCOUNT
+V-317,2026-10,how long is the refund period for the intro video?,Y,policy,INTRO
+V-318,2026-01,I paid but the coupon wallet page wraps into two lines,Y,defect,COUPON
+V-319,2026-08,can I get a refund for the account deletion flow?,Y,policy,ACCOUNT
+V-320,2026-04,"why was I charged twice, please cancel the marketing consent toggle",Y,policy,ACCOUNT
