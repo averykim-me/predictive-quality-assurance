@@ -47,6 +47,30 @@ def paired_bootstrap_delta(y, s_a, s_b, n, seed=0):
             "ci_high": round(float(np.percentile(d, 97.5)), 4)}
 
 
+def weighted_ap(y, s, W):
+    """Average precision under each row of integer weights W (B × n). Equals sklearn's average_precision_score, ties included."""
+    y, s = np.asarray(y, float), np.asarray(s, float)
+    o = np.argsort(-s, kind="stable"); y, s = y[o], s[o]
+    end = np.r_[np.where(np.diff(s))[0], len(s) - 1]               # last row of each tied score
+    out = []
+    for w in np.asarray(W, float):
+        w = w[o]; tp = np.cumsum(w * y)[end]; n = np.cumsum(w)[end]
+        prec = np.divide(tp, n, out=np.zeros_like(tp), where=n > 0)
+        out.append((np.diff(np.r_[0, tp]) * prec).sum() / tp[-1] if tp[-1] > 0 else np.nan)
+    return np.array(out)
+
+
+def cluster_bootstrap_delta(y, s_a, s_b, cluster, n, seed=0):
+    """Paired ΔPR-AUC (b − a) with a 95% percentile interval that resamples whole clusters (feature × region cells),
+    because months of the same cell are correlated. Both models always see the same resample."""
+    _, c = np.unique(cluster, return_inverse=True); k = c.max() + 1
+    draws = np.random.default_rng(seed).multinomial(k, np.full(k, 1 / k), size=n)[:, c]
+    d = weighted_ap(y, s_b, draws) - weighted_ap(y, s_a, draws)
+    one = np.ones((1, len(c)))
+    lo, hi = np.nanpercentile(d, [2.5, 97.5])
+    return float(weighted_ap(y, s_b, one)[0] - weighted_ap(y, s_a, one)[0]), float(lo), float(hi)
+
+
 # ---------------------------------------------------------------- leakage checks
 def truncate_at(issues, voc, test_exec, cutoff):
     """What the world looked like at the end of month `cutoff`: later events removed, later resolutions unknown."""
@@ -71,9 +95,9 @@ def split_order_ok(panel, tr, va, te):
 
 
 def target_horizon_ok(panel, cfg):
-    """The last training row's target month must be before the first validation row's period."""
-    last_tr = pd.Period(cfg["split"]["train"][1], "M") + 1
-    return bool(str(last_tr) <= cfg["split"]["validation"][0])
+    """No target month of one split may fall inside the next split: train -> validation and validation -> test."""
+    s = cfg["split"]; nxt = lambda p: str(pd.Period(p, "M") + 1)
+    return bool(nxt(s["train"][1]) < s["validation"][0] and nxt(s["validation"][1]) < s["test"][0])
 
 
 def text_overlap(train_texts, test_texts):

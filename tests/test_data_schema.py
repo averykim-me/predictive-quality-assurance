@@ -4,7 +4,7 @@ from core.voc import SCOPES
 
 COLUMNS = {
     "tc": ["region", "tc_no", "feature", "subtopic", "title", "steps", "expected"],
-    "issues": ["key", "created", "resolved", "region", "type", "severity", "summary", "true_feature", "subtopic", "uncovered_theme"],
+    "issues": ["key", "created", "resolved", "region", "type", "severity", "summary", "true_feature", "subtopic", "uncovered_theme", "escaped"],
     "voc": ["voc_id", "created_at", "region", "user_id", "text", "text_template", "is_web", "cs_category",
             "true_feature", "true_scope", "observed_scope", "label_is_noisy"],
     "test_exec": ["period", "region", "tc_no", "executions", "failures", "flaky"],
@@ -52,3 +52,9 @@ def test_label_noise_function():
     y = np.array(["defect", "policy", "howto"] * 2000)
     obs, noisy = apply_label_noise(y, 0.25, np.random.default_rng(0))
     assert abs(noisy.mean() - 0.25) < 0.02 and (obs[noisy] != y[noisy]).all() and (obs[~noisy] == y[~noisy]).all()
+
+
+def test_label_noise_does_not_truncate_a_single_label():
+    from core.voc import apply_label_noise
+    obs = [apply_label_noise(["howto"], 1.0, np.random.default_rng(i))[0][0] for i in range(20)]
+    assert set(obs) == {"defect", "policy"}

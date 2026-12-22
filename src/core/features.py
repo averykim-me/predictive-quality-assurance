@@ -65,12 +65,11 @@ class Grid:
     def __init__(self, features, regions, periods):
         self.F, self.R, self.P = list(features), list(regions), list(periods)
         self.shape = (len(self.F), len(self.R), len(self.P))
-        self.fi = {f: i for i, f in enumerate(self.F)}; self.ri = {r: i for i, r in enumerate(self.R)}
         self.pi = {p: i for i, p in enumerate(self.P)}
 
     def idx(self, feature, region, period):
-        m = lambda d, s: np.array([d.get(x, -1) for x in s], dtype=int)
-        return m(self.fi, feature), m(self.ri, region), m(self.pi, period)
+        m = lambda names, s: pd.Index(names).get_indexer(pd.Index(np.asarray(s, dtype=object)))   # -1 if unknown
+        return m(self.F, feature), m(self.R, region), m(self.P, period)
 
     def count(self, feature, region, period, w=None):
         return _cube(self.shape, *self.idx(feature, region, period), w)

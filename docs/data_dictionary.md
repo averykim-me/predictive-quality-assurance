@@ -1,6 +1,6 @@
 # Data Dictionary
 
-Everything here is **synthetic**. It is produced by `sample/generate_sample_data.py` and contains no real customer, company or service data.
+Everything here is **synthetic**. It is produced by `src/core/simulate.py` (written to disk by `sample/generate_sample_data.py`) and contains no real customer, company or service data.
 Columns marked *ground truth* exist only because the data is generated. Models never use them as inputs; they are used only for targets and scoring.
 
 ## Raw files (`sample/data/`)
@@ -9,7 +9,7 @@ Columns marked *ground truth* exist only because the data is generated. Models n
 | Column | Observed / truth | Description |
 |---|---|---|
 | `key` | observed | `LH-<n>`, unique, ordered by `created` |
-| `created` | observed | creation date (YYYY-MM-DD) |
+| `created` | observed | date the issue was filed (YYYY-MM-DD). For an escaped bug this is 14 days or more after the bug was introduced |
 | `resolved` | observed | resolution date; empty if still open on 2026-12-31 |
 | `region` | *ground truth* | the true region. The observed region is the `[R<n>]` tag in `summary` (missing for 25% of issues) |
 | `type` | observed | `bug` or `task` |
@@ -17,6 +17,7 @@ Columns marked *ground truth* exist only because the data is generated. Models n
 | `summary` | observed | title; 12% of bug titles are vague (`screen issue reported by QA: …`) |
 | `true_feature`, `subtopic` | *ground truth* | the feature and subtopic the issue was generated for |
 | `uncovered_theme` | *ground truth* | R4 bug in a subtopic that has no R4 TC (coverage-gap label) |
+| `escaped` | *ground truth* | regression testing missed this bug, so it was filed only after customers could meet it. Always `False` unless `ESCAPE_RATE` > 0 |
 
 ### `voc.csv` — customer inquiries
 | Column | Observed / truth | Description |
@@ -41,6 +42,12 @@ Columns marked *ground truth* exist only because the data is generated. Models n
 - `tc.csv`: regression TCs per region (`region`, `tc_no`, `feature`, `subtopic`, `title`, `steps`, `expected`). The R4 TCs omit 4 subtopics on purpose.
 - `test_runs.csv`: one R4 release-candidate run per browser project (`status` = passed / flaky).
 - `feature_map.csv`: `feature_id` ↔ `qa_feature` ↔ `cs_category`. It is one-to-one, and `tests/test_feature_mapping.py` checks this.
+
+### Kept in memory only
+`simulate()` also returns two truths that are never written to disk and are used only by `sample/run_power.py`: `hidden` (h per cell-month, for the ceiling) and `bugs_introduced` (every bug by the month it was introduced, filed or not).
+
+### Random streams
+Each purpose (test cases, bugs, test executions, VOC counts, VOC text, labels, escapes) has its own generator seeded by (seed, purpose, cell). Runs that differ only in a VOC setting therefore share identical QA files. `tests/test_random_streams.py` checks this.
 
 ## Integrated panel (`sample/out/integrated_panel.csv`)
 
@@ -92,7 +99,7 @@ The source of truth is `DATA_DICTIONARY` in `src/core/features.py`.
 
 ## Leakage rules (checked on every seed, `tests/test_no_future_leakage.py` and `integration.json → leakage_checks`)
 1. **Future invariance:** rebuild the panel after deleting every event after month `c` and blanking resolutions after `c`. Every input for months ≤ `c` must be unchanged. The test also confirms that the check catches a deliberately leaky feature.
-2. **Target:** the target uses only month `t+1`. The last training target month (2025-07) is no later than the first validation month.
+2. **Target:** the target uses only month `t+1`. No target month falls inside the next split: 2025-06 and 2025-12 are left out for this reason.
 3. **Split:** chronological, train < validation < test, with no overlap. Thresholds and Platt calibration are fit on validation, and models on train only.
 4. **Preprocessing:** scalers live inside the sklearn pipeline fit on training rows. The TF-IDF for the feature classifier is fit on TC text only, and the one for the scope classifier on training-period VOC only.
-5. **Duplicates:** issue keys and VOC ids are unique. The exact-text overlap of VOC between train and test is reported: about 57% for template text vs about 12% for diverse text, which shows why template-only results overstate generalization.
+5. **Duplicates:** issue keys and VOC ids are unique. The exact-text overlap of VOC between train and test is reported: about 60% for template text vs about 13% for diverse text, which shows why template-only results overstate generalization.

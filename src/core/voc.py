@@ -45,12 +45,12 @@ INFORMAL = [("please", "pls"), ("you", "u"), ("cannot", "can't"), ("I can't", "i
 
 def apply_label_noise(true_scope, rate, rng):
     """Return (observed_scope, label_is_noisy). With probability `rate` the label is changed to a different scope."""
-    true_scope = np.asarray(true_scope)
+    true_scope = np.asarray(true_scope, dtype=object)          # object: a fixed-width dtype would truncate longer scopes
     flip = rng.random(len(true_scope)) < rate
     observed = true_scope.copy()
     for i in np.where(flip)[0]:
         observed[i] = rng.choice([s for s in SCOPES if s != true_scope[i]])
-    return observed, observed != true_scope
+    return observed, (observed != true_scope).astype(bool)
 
 
 def template_text(scope, phrase, symptom, rng):

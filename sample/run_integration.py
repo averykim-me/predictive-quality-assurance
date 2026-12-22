@@ -8,7 +8,7 @@
   E4  test prioritization: A weighted / B extended weights / C ML risk (QA+VOC) / random
   Leakage checks are run on every seed and recorded.
 
-Environment: SAMPLE_DATA, SAMPLE_OUT, SEED and VOC_SIGNAL (recorded only; the data is already generated).
+Environment: SAMPLE_DATA, SAMPLE_OUT, SEED, VOC_SIGNAL, ESCAPE_RATE and ESCAPE_LINK (recorded only; the data is already generated).
 """
 import os, sys, json
 import numpy as np, pandas as pd, yaml
@@ -22,7 +22,7 @@ from core.embed import encode
 from core.risk_model import models
 from core.voc import SCOPES, apply_label_noise, rule_scope
 from core.features import Grid, build_integrated_panel, FEATURE_SETS, QA_FEATS, VOC_FEATS, CONTEXT_FEATS
-from core.evaluation import (chrono_split, best_f1_threshold, score_all, paired_bootstrap_delta, future_invariance,
+from core.evaluation import (chrono_split, best_f1_threshold, score_all, paired_bootstrap_delta, cluster_bootstrap_delta, future_invariance,
                              split_order_ok, target_horizon_ok, text_overlap)
 from core.priority import prioritize_and_score
 
@@ -39,7 +39,8 @@ REG = ["R1", "R2", "R3", "R4"]; LAUNCH = {"R1": "2023-01", "R2": "2023-07", "R3"
 PERIODS = [str(p) for p in pd.period_range("2023-01", "2026-12", freq="M")]
 G = Grid(sorted(tc.feature.unique()), REG, PERIODS)
 TR_END, TE = CFG["split"]["train"][1], CFG["split"]["test"]
-R = {"meta": {"seed": SEED, "voc_signal": float(os.environ.get("VOC_SIGNAL", 1.0)), "config": CFG,
+R = {"meta": {"seed": SEED, "voc_signal": float(os.environ.get("VOC_SIGNAL", 1.0)),
+              "escape_rate": float(os.environ.get("ESCAPE_RATE", 0)), "escape_link": os.environ.get("ESCAPE_LINK", "linked"), "config": CFG,
               "n_issues": len(iss), "n_voc": len(voc), "voc_noise_observed": round(float(voc.label_is_noisy.mean()), 4)}}
 lr = lambda: LogisticRegression(max_iter=3000, C=4, class_weight="balanced")
 
@@ -125,10 +126,18 @@ P0 = panels["predicted"]; tr, va, te = chrono_split(P0, CFG)
 R["defect_prediction"] = {"n_train": int(tr.sum()), "n_val": int(va.sum()), "n_test": int(te.sum()),
                           "pos_rate_test": round(float(P0.loc[te, "target_defect"].mean()), 4), "results": E1}
 yte = P0.loc[te, "target_defect"].values
-R["delta_C_vs_A"] = {src: {m: paired_bootstrap_delta(yte, scores[(src, "A_qa_only", m)][te.values],
-                                                     scores[(src, "C_qa_voc", m)][te.values],
-                                                     CFG["models"]["bootstrap_resamples"], SEED)
-                           for m in ["logreg", "hgb"]} for src in panels}
+cell = (P0.feature + "|" + P0.region)[te].values
+
+
+def delta_ci(src, m):
+    """ci_* resamples whole feature × region cells. ci_row_* treats rows as independent and is kept only for comparison."""
+    a, c, n = scores[(src, "A_qa_only", m)][te.values], scores[(src, "C_qa_voc", m)][te.values], CFG["models"]["bootstrap_resamples"]
+    row = paired_bootstrap_delta(yte, a, c, n, SEED); d, lo, hi = cluster_bootstrap_delta(yte, a, c, cell, n, SEED)
+    return {"delta": round(d, 4), "ci_low": round(lo, 4), "ci_high": round(hi, 4),
+            "ci_row_low": row["ci_low"], "ci_row_high": row["ci_high"]}
+
+
+R["delta_C_vs_A"] = {src: {m: delta_ci(src, m) for m in ["logreg", "hgb"]} for src in panels}
 # sensitivity: QA regions taken from ground truth instead of tags
 Ptr = build(ISS_TRUE_REGION, voc, tex, *SOURCES["predicted"])
 R["sensitivity_true_qa_region"] = {exp: {m: run_exp(Ptr, exp, m)[0] for m in ["logreg", "hgb"]}
@@ -148,7 +157,7 @@ R["leakage_checks"] = {
     "future_invariance_changed_columns": {c: future_invariance(bld, ISS_OBS, voc_obs, tex, c, inputs)
                                           for c in [CFG["split"]["train"][1], CFG["split"]["validation"][1]]},
     "split_is_chronological": split_order_ok(P0, tr, va, te),
-    "train_targets_end_before_validation": target_horizon_ok(P0, CFG),
+    "targets_stay_inside_their_split": target_horizon_ok(P0, CFG),
     "scaler_fit_on_train_only": True,   # StandardScaler lives inside the sklearn Pipeline that is fit on train rows
     "issue_keys_unique": bool(iss.key.is_unique), "voc_ids_unique": bool(voc.voc_id.is_unique),
     "voc_exact_text_train_test_overlap": {"diverse": text_overlap(tr_txt, te_txt),
@@ -214,12 +223,12 @@ gap = pd.Series(np.divide(gap_sum, gap_n, out=np.zeros_like(gap_sum), where=gap_
 ps = out_panel.join(gap, on=["feature", "region", "period"])
 months = [p for p in PERIODS if TE[0] <= p <= TE[1]]
 pr = prioritize_and_score(tc, tex, ps, iss[iss.type == "bug"].assign(true_region=iss.region), CFG["business_impact"],
-                          CFG["priority"]["weights_b"], CFG["priority"]["top_n"], months, REG, SEED)
-rnd = pr[pr.method == "random"]
+                          CFG["priority"]["weights_b"], CFG["priority"]["top_n"], months, REG, SEED, CFG["priority"]["detect_p"])
+rnd = pr[(pr.method == "random") & (pr.detect_p == 1)]
 R["priority"] = {"n_region_months": len(rnd), "n_bugs_scored": int(rnd.n_bugs.sum()),
                  "n_bugs_uncatchable": int(rnd.n_uncatchable.sum()),
-                 "by_method": {f"{m}|{s}": v for (m, s), v in
-                               pr.groupby(["method", "strategy"])[["apfd", "top_n_detection"]].mean().round(4).iterrows()
+                 "by_method": {f"{m}|{s}|p={q:g}": v for (m, s, q), v in
+                               pr.groupby(["method", "strategy", "detect_p"])[["apfd", "top_n_catchable", "top_n_overall"]].mean().round(4).iterrows()
                                for v in [v.to_dict()]}}
 
 json.dump(R, open(os.path.join(OUTD, "integration.json"), "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))

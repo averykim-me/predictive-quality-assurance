@@ -8,8 +8,8 @@ prediction:
   as_of: end_of_period              # every input is known at 23:59 on the last day of month t
 
 split:                              # chronological, by the month of the feature row (target is month t+1)
-  train: ["2023-01", "2025-06"]
-  validation: ["2025-07", "2025-12"]  # threshold selection only; models are fit on train
+  train: ["2023-01", "2025-05"]      # 2025-06 is left out: its target month (2025-07) is a validation month
+  validation: ["2025-07", "2025-11"] # 2025-12 is left out for the same reason (its target is 2026-01); threshold selection only; models are fit on train
   test: ["2026-01", "2026-11"]        # 2026-12 has no t+1 label
 
 voc:
@@ -20,6 +20,7 @@ models:
   bootstrap_resamples: 500          # paired bootstrap on test rows for ΔPR-AUC (C − A)
 
 priority:
+  detect_p: [1.0, 0.35]             # chance that one TC run catches a bug in its subtopic; 0.35 is what the generator uses
   top_n: 20                         # test budget: TCs executed per region per month
   # Baseline B weights are fixed a priori (not tuned on test data). All inputs are min-max scaled per region-month.
   weights_b:
@@ -41,3 +42,29 @@ business_impact:
   REPORT: 0.6
   ACCOUNT: 0.5
   INTRO: 0.5
+
+power:                              # E5 data volume and E6 escaped bugs (sample/run_power.py)
+  worlds: 320                       # independent synthetic worlds (1 world = 40 feature × region cells, ~670 training rows)
+  first_seed: 1000                  # disjoint from the seeds of E1-E4
+  scales: [1, 2, 4, 8, 16, 32]      # worlds pooled into one dataset; train, validation and test all grow
+  max_replicates: 40                # datasets per scale (fewer when worlds run out: worlds / scale)
+  bootstrap_resamples: 300          # cluster bootstrap over cells, per dataset
+  scenarios:
+    signal0: {voc_signal: 0}        # negative control
+    signal1: {voc_signal: 1}
+    signal2: {voc_signal: 2}        # positive control
+    escape25: {voc_signal: 0, escape_rate: 0.25}
+    escape50: {voc_signal: 0, escape_rate: 0.50}
+    escape50_placebo: {voc_signal: 0, escape_rate: 0.50, escape_link: placebo}
+    escape75: {voc_signal: 0, escape_rate: 0.75}
+  sensitivity:                      # E6b: change one assumption at a time, each with its own placebo
+    scale: 8
+    worlds: 160                     # 20 datasets
+    base: {voc_signal: 0, escape_rate: 0.50}
+    settings:                       # defaults: escape_voc 2 inquiries per missed bug, file_delay 35 days
+      voc0.5: {escape_voc: 0.5}
+      voc1: {escape_voc: 1}
+      voc4: {escape_voc: 4}
+      delay7: {file_delay: 7}
+      delay14: {file_delay: 14}
+      delay56: {file_delay: 56}

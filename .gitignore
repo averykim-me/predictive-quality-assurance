@@ -3,5 +3,5 @@ models/
 __pycache__/
 .pytest_cache/
 sample/runs/
-sample/runs_signal*/
+sample/runs_*/
 .DS_Store

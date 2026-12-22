@@ -1,40 +1,36 @@
 key,summary,true_feature,subtopic,uncovered_theme,max_sim
-LH-682,[R4] trial pass and paid plan period merge has a horizontal scroll,MEMBERSHIP,overlap,True,0.825
-LH-653,[R4] legacy URL redirect is missing after login,HOME_NAV,redirect,True,0.833
-LH-642,[R4] receipt email field has a horizontal scroll,PAYMENT,receipt,True,0.837
-LH-652,[R4] receipt email field wraps into two lines,PAYMENT,receipt,True,0.838
-LH-623,[R4] subdomain redirect links to the wrong page,HOME_NAV,redirect,True,0.838
-LH-625,[R4] learning report calendar returns a 400 error,REPORT,calendar,True,0.842
-LH-695,language switcher wraps into two lines,HOME_NAV,locale,False,0.853
-LH-612,[R4] screen issue reported by QA: is missing after login,COUPON,wallet,False,0.857
-LH-678,[R4] footer links overlaps the button,HOME_NAV,footer,False,0.858
-LH-737,screen issue reported by QA: returns a 400 error,HOME_NAV,gnb,False,0.862
-LH-716,[R4] membership status card has a horizontal scroll,MEMBERSHIP,status,False,0.862
-LH-696,[R4] password reset mail keeps loading forever,AUTH,password,False,0.863
-LH-672,header links shows an incorrect amount,HOME_NAV,gnb,False,0.869
-LH-637,[R4] screen issue reported by QA: is not displayed,ACCOUNT,delete,False,0.869
-LH-600,[R4] customer review carousel wraps into two lines,INTRO,review,False,0.869
-LH-665,[R4] screen issue reported by QA: is not displayed,REPORT,calendar,True,0.869
-LH-749,[R4] country selector breaks on narrow mobile screens,HOME_NAV,locale,False,0.87
-LH-614,account deletion flow overlaps the button,ACCOUNT,delete,False,0.872
-LH-667,[R4] footer links breaks on narrow mobile screens,HOME_NAV,footer,False,0.876
-LH-592,coupon expiry label has a horizontal scroll,COUPON,wallet,False,0.876
-LH-675,[R4] screen issue reported by QA: shows the wrong language,AUTH,signup,False,0.876
-LH-688,[R4] account info page keeps loading forever,ACCOUNT,info,False,0.877
-LH-657,[R4] email sign-up form links to the wrong page,AUTH,signup,False,0.877
-LH-723,[R4] payment complete page is missing after login,PAYMENT,result,False,0.878
-LH-693,[R4] terms consent screen returns a 400 error,AUTH,signup,False,0.879
-LH-666,[R4] top navigation menu links to the wrong page,HOME_NAV,gnb,False,0.879
-LH-735,footer links is not displayed,HOME_NAV,footer,False,0.879
-LH-771,[R4] purchase Q&A wizard overlaps the button,PURCHASE,qna,False,0.88
-LH-713,screen issue reported by QA: shows untranslated text,MEMBERSHIP,overlap,True,0.88
-LH-584,top navigation menu shows untranslated text,HOME_NAV,gnb,False,0.881
-LH-607,[R4] terms consent screen shows an incorrect amount,AUTH,signup,False,0.882
-LH-724,card payment form links to the wrong page,PAYMENT,card,False,0.885
-LH-610,[R4] card input placeholder breaks on narrow mobile screens,PAYMENT,card,False,0.886
-LH-719,weekly report summary chart links to the wrong page,REPORT,summary,False,0.891
-LH-694,[R4] purchase Q&A wizard shows untranslated text,PURCHASE,qna,False,0.892
-LH-782,[R4] child count question is not displayed,PURCHASE,qna,False,0.893
-LH-725,purchase Q&A wizard breaks on narrow mobile screens,PURCHASE,qna,False,0.896
-LH-646,product guide section links to the wrong page,INTRO,faq,False,0.899
-LH-698,[R4] weekly report summary chart shows the wrong language,REPORT,summary,False,0.9
+LH-653,[R4] trial pass and paid plan period merge returns a 400 error,MEMBERSHIP,overlap,True,0.825
+LH-796,plan price cards wraps into two lines,PURCHASE,plans,False,0.849
+LH-622,legacy URL redirect is not displayed,HOME_NAV,redirect,True,0.851
+LH-618,[R4] top navigation menu has a horizontal scroll,HOME_NAV,gnb,False,0.858
+LH-677,[R4] plan price cards overlaps the button,PURCHASE,plans,False,0.859
+LH-641,[R4] refund policy text shows untranslated text,PAYMENT,receipt,True,0.863
+LH-608,[R4] screen issue reported by QA: has a horizontal scroll,ACCOUNT,info,False,0.865
+LH-727,intro video keeps loading forever,INTRO,hero,False,0.866
+LH-649,plan price cards is missing after login,PURCHASE,plans,False,0.866
+LH-704,screen issue reported by QA: is not displayed,HOME_NAV,footer,False,0.869
+LH-738,[R4] payment failure message breaks on narrow mobile screens,PAYMENT,result,False,0.871
+LH-648,[R4] customer review carousel keeps loading forever,INTRO,review,False,0.871
+LH-773,[R4] screen issue reported by QA: links to the wrong page,MESSAGING,push,False,0.871
+LH-741,[R4] purchase Q&A wizard wraps into two lines,PURCHASE,qna,False,0.872
+LH-614,[R4] customer review carousel returns a 400 error,INTRO,review,False,0.874
+LH-699,[R4] plan price cards breaks on narrow mobile screens,PURCHASE,plans,False,0.874
+LH-611,[R4] payment complete page overlaps the button,PAYMENT,result,False,0.874
+LH-661,[R4] membership status card shows an incorrect amount,MEMBERSHIP,status,False,0.874
+LH-597,[R4] FAQ accordion overlaps the button,INTRO,faq,False,0.874
+LH-617,[R4] welcome email links to the wrong page,MESSAGING,mail,False,0.876
+LH-694,password rule validation returns a 400 error,AUTH,password,False,0.876
+LH-749,[R4] coupon expiry label overlaps the button,COUPON,wallet,False,0.878
+LH-672,daily report message shows untranslated text,MESSAGING,push,False,0.878
+LH-593,[R4] screen issue reported by QA: shows the wrong language,MEMBERSHIP,overlap,True,0.883
+LH-619,[R4] screen issue reported by QA: shows the wrong language,MESSAGING,mail,False,0.883
+LH-585,[R4] footer links links to the wrong page,HOME_NAV,footer,False,0.884
+LH-629,[R4] footer company info keeps loading forever,HOME_NAV,footer,False,0.886
+LH-615,product guide section keeps loading forever,INTRO,faq,False,0.886
+LH-612,[R4] membership status card shows untranslated text,MEMBERSHIP,status,False,0.887
+LH-755,[R4] customer review carousel breaks on narrow mobile screens,INTRO,review,False,0.889
+LH-616,[R4] account deletion flow shows the wrong language,ACCOUNT,delete,False,0.891
+LH-682,[R4] membership period display links to the wrong page,MEMBERSHIP,status,False,0.892
+LH-652,[R4] membership period display links to the wrong page,MEMBERSHIP,status,False,0.892
+LH-640,[R4] purchase Q&A wizard shows an incorrect amount,PURCHASE,qna,False,0.892
+LH-744,coupon wallet page links to the wrong page,COUPON,wallet,False,0.907

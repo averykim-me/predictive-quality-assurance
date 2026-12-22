@@ -1,10 +1,13 @@
+import os
 import numpy as np
 import pytest
+import yaml
+from conftest import ROOT
 from core.evaluation import future_invariance, chrono_split, split_order_ok, target_horizon_ok
 from core.features import QA_FEATS, VOC_FEATS, CONTEXT_FEATS
 
 INPUTS = QA_FEATS + VOC_FEATS + CONTEXT_FEATS
-CFG = {"split": {"train": ["2023-01", "2025-06"], "validation": ["2025-07", "2025-12"], "test": ["2026-01", "2026-11"]}}
+CFG = yaml.safe_load(open(os.path.join(ROOT, "configs", "experiment_config.yaml")))    # the split the experiments really use
 
 
 @pytest.mark.parametrize("cutoff", ["2023-09", "2024-12", "2025-06", "2025-12", "2026-06"])
@@ -40,3 +43,9 @@ def test_split(data, build):
     tr, va, te = chrono_split(p, CFG)
     assert split_order_ok(p, tr, va, te) and target_horizon_ok(p, CFG)
     assert not (tr & va).any() and not (va & te).any() and p.loc[te, "target_defect"].notna().all()
+
+
+def test_horizon_check_rejects_a_target_inside_the_next_split():
+    s = CFG["split"]
+    assert not target_horizon_ok(None, {"split": {**s, "train": ["2023-01", "2025-06"]}})
+    assert not target_horizon_ok(None, {"split": {**s, "validation": ["2025-07", "2025-12"]}})

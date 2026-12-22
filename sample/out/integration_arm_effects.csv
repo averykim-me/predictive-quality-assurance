@@ -1,0 +1,10 @@
+arm,control,model,mean_effect_pr_auc,ci95_low,ci95_high,wins
+signal1,signal0,rule,0.0076,0.0032,0.0121,9/10
+signal1,signal0,logreg,0.0006,-0.01,0.0112,5/10
+signal1,signal0,hgb,0.0028,-0.0166,0.0222,5/10
+signal2,signal0,rule,0.0113,0.0048,0.0178,9/10
+signal2,signal0,logreg,0.0045,-0.0099,0.019,6/10
+signal2,signal0,hgb,0.0067,-0.0162,0.0296,6/10
+escape50,escape50_placebo,rule,0.0314,0.0201,0.0427,10/10
+escape50,escape50_placebo,logreg,0.0186,-0.0086,0.0457,7/10
+escape50,escape50_placebo,hgb,0.0254,-0.0015,0.0523,7/10

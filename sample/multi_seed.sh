@@ -1,18 +1,27 @@
 #!/bin/bash
-# Repeat generate + pipeline over seeds.
-#   sample/runs/seed_<n>/{data,out}           VOC_SIGNAL=1 (main), run_sample.py + run_integration.py
-#   sample/runs_signal<k>/seed_<n>/{data,out} controls (VOC_SIGNAL=0 negative, 2 positive), run_integration.py only
-# Override with SEEDS="1 2 3" and CONTROLS="0 2" (CONTROLS="" skips the controls).
+# Repeat generate + pipeline over seeds and arms, JOBS runs at a time.
+#   sample/runs/seed_<n>/{data,out}        main arm (VOC_SIGNAL=1): run_sample.py + run_integration.py
+#   sample/runs_<arm>/seed_<n>/{data,out}  other arms: run_integration.py only
+#     signal0 negative control | signal2 positive control | escape50, escape50_placebo missed bugs become VOC (VOC_SIGNAL=0)
+# Arms of one seed share test cases; the signal arms also share all QA data, and so do the two escape arms.
+# Override with SEEDS="1 2 3", ARMS="main signal0" and JOBS=2.
 cd "$(dirname "$0")/.."
-PY=${PYTHON:-.venv/bin/python}
-for s in ${SEEDS:-1 2 3 4 5 6 7 8 9 10}; do
-  d=sample/runs/seed_$s
-  SEED=$s SAMPLE_DATA=$d/data $PY sample/generate_sample_data.py
-  SAMPLE_DATA=$d/data SAMPLE_OUT=$d/out $PY sample/run_sample.py > /dev/null 2>&1 && echo "seed $s sample ok" || echo "seed $s sample FAILED"
-  SEED=$s SAMPLE_DATA=$d/data SAMPLE_OUT=$d/out $PY sample/run_integration.py 2>/dev/null | grep '^seed' || echo "seed $s integration FAILED"
-  for k in ${CONTROLS-0 2}; do
-    d=sample/runs_signal$k/seed_$s
-    SEED=$s VOC_SIGNAL=$k SAMPLE_DATA=$d/data $PY sample/generate_sample_data.py > /dev/null
-    SEED=$s VOC_SIGNAL=$k SAMPLE_DATA=$d/data SAMPLE_OUT=$d/out $PY sample/run_integration.py 2>/dev/null | grep '^seed' || echo "seed $s signal $k FAILED"
-  done
-done
+export PY=${PYTHON:-.venv/bin/python} OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+one() {
+  s=$1 arm=$2 d=sample/runs_$2/seed_$1
+  export SEED=$s VOC_SIGNAL=0 ESCAPE_RATE=0 ESCAPE_LINK=linked
+  case $arm in
+    main) d=sample/runs/seed_$s VOC_SIGNAL=1 ;;
+    signal*) VOC_SIGNAL=${arm#signal} ;;
+    escape50) ESCAPE_RATE=0.5 ;;
+    escape50_placebo) ESCAPE_RATE=0.5 ESCAPE_LINK=placebo ;;
+    *) echo "unknown arm $arm"; return 1 ;;
+  esac
+  export SAMPLE_DATA=$d/data SAMPLE_OUT=$d/out
+  mkdir -p "$d" && $PY sample/generate_sample_data.py > "$d/log.txt" 2>&1 || { echo "seed $s $arm generate FAILED"; return 1; }
+  if [ "$arm" = main ]; then $PY sample/run_sample.py >> "$d/log.txt" 2>&1 || { echo "seed $s sample FAILED"; return 1; }; fi
+  $PY sample/run_integration.py >> "$d/log.txt" 2>&1 && echo "$arm $(grep '^seed' "$d/log.txt")" || { echo "seed $s $arm integration FAILED"; return 1; }
+}
+export -f one
+for s in ${SEEDS:-1 2 3 4 5 6 7 8 9 10}; do for a in ${ARMS:-main signal0 signal2 escape50 escape50_placebo}; do echo "$s $a"; done; done |
+  xargs -P "${JOBS:-3}" -L 1 bash -c 'one $0 $1'

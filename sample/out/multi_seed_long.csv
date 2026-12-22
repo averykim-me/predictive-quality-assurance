@@ -1,491 +1,491 @@
 seed,step,model,metric,value
-1,① Feature classification,rule,accuracy,0.73
-1,① Feature classification,tfidf_lr,accuracy,0.905
-1,① Feature classification,embed_lr,accuracy,0.824
-1,① Feature classification,ensemble,accuracy,0.905
-1,①-b VOC defect,rule,recall_pos,0.403
-1,①-b VOC defect,rule,macro_f1,0.684
-1,①-b VOC defect,rule,macro_f1_vs_observed,0.59
-1,①-b VOC web,rule,macro_f1,0.951
-1,①-b VOC defect,ensemble,recall_pos,0.917
-1,①-b VOC defect,ensemble,macro_f1,0.907
-1,①-b VOC defect,ensemble,macro_f1_vs_observed,0.773
-1,①-b VOC web,ensemble,macro_f1,0.994
-1,② Coverage,embed_sim,pr_auc,0.833
-1,② Coverage,random,pr_auc,0.108
-1,② Coverage,embed_sim,roc_auc,0.939
-1,③ Time split (tag-assumed),random,pr_auc,0.156
-1,③ Time split (tag-assumed),rule,pr_auc,0.247
-1,③ Time split (tag-assumed),rule,roc_auc,0.611
-1,③ Time split (tag-assumed),logreg,pr_auc,0.218
-1,③ Time split (tag-assumed),logreg,roc_auc,0.558
-1,③ Time split (tag-assumed),hgb,pr_auc,0.145
-1,③ Time split (tag-assumed),hgb,roc_auc,0.421
-1,③ New region (tag-assumed),random,pr_auc,0.214
-1,③ New region (tag-assumed),rule,pr_auc,0.374
-1,③ New region (tag-assumed),rule,roc_auc,0.616
-1,③ New region (tag-assumed),rule,precision_at_3,0.333
-1,③ New region (tag-assumed),logreg,pr_auc,0.412
-1,③ New region (tag-assumed),logreg,roc_auc,0.698
-1,③ New region (tag-assumed),logreg,precision_at_3,0.4
-1,③ New region (tag-assumed),hgb,pr_auc,0.291
-1,③ New region (tag-assumed),hgb,roc_auc,0.583
-1,③ New region (tag-assumed),hgb,precision_at_3,0.4
-1,③ Time split (true region),random,pr_auc,0.146
-1,③ Time split (true region),rule,pr_auc,0.208
-1,③ Time split (true region),rule,roc_auc,0.618
-1,③ Time split (true region),logreg,pr_auc,0.185
-1,③ Time split (true region),logreg,roc_auc,0.563
-1,③ Time split (true region),hgb,pr_auc,0.129
-1,③ Time split (true region),hgb,roc_auc,0.454
-1,③ New region (true region),random,pr_auc,0.271
-1,③ New region (true region),rule,pr_auc,0.389
-1,③ New region (true region),rule,roc_auc,0.527
-1,③ New region (true region),rule,precision_at_3,0.278
-1,③ New region (true region),logreg,pr_auc,0.437
-1,③ New region (true region),logreg,roc_auc,0.611
-1,③ New region (true region),logreg,precision_at_3,0.333
-1,③ New region (true region),hgb,pr_auc,0.404
-1,③ New region (true region),hgb,roc_auc,0.63
-1,③ New region (true region),hgb,precision_at_3,0.333
-10,① Feature classification,rule,accuracy,0.733
-10,① Feature classification,tfidf_lr,accuracy,0.935
-10,① Feature classification,embed_lr,accuracy,0.812
-10,① Feature classification,ensemble,accuracy,0.935
-10,①-b VOC defect,rule,recall_pos,0.404
-10,①-b VOC defect,rule,macro_f1,0.683
-10,①-b VOC defect,rule,macro_f1_vs_observed,0.59
-10,①-b VOC web,rule,macro_f1,0.953
-10,①-b VOC defect,ensemble,recall_pos,0.927
-10,①-b VOC defect,ensemble,macro_f1,0.911
-10,①-b VOC defect,ensemble,macro_f1_vs_observed,0.776
-10,①-b VOC web,ensemble,macro_f1,0.994
+1,① Feature classification,rule,accuracy,0.669
+1,① Feature classification,tfidf_lr,accuracy,0.867
+1,① Feature classification,embed_lr,accuracy,0.806
+1,① Feature classification,ensemble,accuracy,0.871
+1,①-b VOC defect,rule,recall_pos,0.391
+1,①-b VOC defect,rule,macro_f1,0.688
+1,①-b VOC defect,rule,macro_f1_vs_observed,0.588
+1,①-b VOC web,rule,macro_f1,0.953
+1,①-b VOC defect,ensemble,recall_pos,0.937
+1,①-b VOC defect,ensemble,macro_f1,0.917
+1,①-b VOC defect,ensemble,macro_f1_vs_observed,0.778
+1,①-b VOC web,ensemble,macro_f1,0.995
+1,② Coverage,embed_sim,pr_auc,1.0
+1,② Coverage,random,pr_auc,0.103
+1,② Coverage,embed_sim,roc_auc,1.0
+1,③ Time split (tag-assumed),random,pr_auc,0.177
+1,③ Time split (tag-assumed),rule,pr_auc,0.29
+1,③ Time split (tag-assumed),rule,roc_auc,0.624
+1,③ Time split (tag-assumed),logreg,pr_auc,0.273
+1,③ Time split (tag-assumed),logreg,roc_auc,0.595
+1,③ Time split (tag-assumed),hgb,pr_auc,0.219
+1,③ Time split (tag-assumed),hgb,roc_auc,0.545
+1,③ New region (tag-assumed),random,pr_auc,0.243
+1,③ New region (tag-assumed),rule,pr_auc,0.232
+1,③ New region (tag-assumed),rule,roc_auc,0.454
+1,③ New region (tag-assumed),rule,precision_at_3,0.19
+1,③ New region (tag-assumed),logreg,pr_auc,0.423
+1,③ New region (tag-assumed),logreg,roc_auc,0.597
+1,③ New region (tag-assumed),logreg,precision_at_3,0.286
+1,③ New region (tag-assumed),hgb,pr_auc,0.38
+1,③ New region (tag-assumed),hgb,roc_auc,0.613
+1,③ New region (tag-assumed),hgb,precision_at_3,0.381
+1,③ Time split (true region),random,pr_auc,0.167
+1,③ Time split (true region),rule,pr_auc,0.271
+1,③ Time split (true region),rule,roc_auc,0.59
+1,③ Time split (true region),logreg,pr_auc,0.204
+1,③ Time split (true region),logreg,roc_auc,0.514
+1,③ Time split (true region),hgb,pr_auc,0.159
+1,③ Time split (true region),hgb,roc_auc,0.469
+1,③ New region (true region),random,pr_auc,0.3
+1,③ New region (true region),rule,pr_auc,0.346
+1,③ New region (true region),rule,roc_auc,0.546
+1,③ New region (true region),rule,precision_at_3,0.286
+1,③ New region (true region),logreg,pr_auc,0.495
+1,③ New region (true region),logreg,roc_auc,0.636
+1,③ New region (true region),logreg,precision_at_3,0.381
+1,③ New region (true region),hgb,pr_auc,0.462
+1,③ New region (true region),hgb,roc_auc,0.629
+1,③ New region (true region),hgb,precision_at_3,0.286
+10,① Feature classification,rule,accuracy,0.672
+10,① Feature classification,tfidf_lr,accuracy,0.845
+10,① Feature classification,embed_lr,accuracy,0.814
+10,① Feature classification,ensemble,accuracy,0.834
+10,①-b VOC defect,rule,recall_pos,0.401
+10,①-b VOC defect,rule,macro_f1,0.705
+10,①-b VOC defect,rule,macro_f1_vs_observed,0.605
+10,①-b VOC web,rule,macro_f1,0.952
+10,①-b VOC defect,ensemble,recall_pos,0.931
+10,①-b VOC defect,ensemble,macro_f1,0.925
+10,①-b VOC defect,ensemble,macro_f1_vs_observed,0.79
+10,①-b VOC web,ensemble,macro_f1,0.995
 10,② Coverage,embed_sim,pr_auc,1.0
-10,② Coverage,random,pr_auc,0.12
+10,② Coverage,random,pr_auc,0.037
 10,② Coverage,embed_sim,roc_auc,1.0
-10,③ Time split (tag-assumed),random,pr_auc,0.146
-10,③ Time split (tag-assumed),rule,pr_auc,0.218
-10,③ Time split (tag-assumed),rule,roc_auc,0.613
-10,③ Time split (tag-assumed),logreg,pr_auc,0.268
-10,③ Time split (tag-assumed),logreg,roc_auc,0.617
-10,③ Time split (tag-assumed),hgb,pr_auc,0.144
-10,③ Time split (tag-assumed),hgb,roc_auc,0.48
-10,③ New region (tag-assumed),random,pr_auc,0.229
-10,③ New region (tag-assumed),rule,pr_auc,0.292
-10,③ New region (tag-assumed),rule,roc_auc,0.549
+10,③ Time split (tag-assumed),random,pr_auc,0.156
+10,③ Time split (tag-assumed),rule,pr_auc,0.199
+10,③ Time split (tag-assumed),rule,roc_auc,0.527
+10,③ Time split (tag-assumed),logreg,pr_auc,0.206
+10,③ Time split (tag-assumed),logreg,roc_auc,0.556
+10,③ Time split (tag-assumed),hgb,pr_auc,0.189
+10,③ Time split (tag-assumed),hgb,roc_auc,0.558
+10,③ New region (tag-assumed),random,pr_auc,0.243
+10,③ New region (tag-assumed),rule,pr_auc,0.249
+10,③ New region (tag-assumed),rule,roc_auc,0.494
 10,③ New region (tag-assumed),rule,precision_at_3,0.286
-10,③ New region (tag-assumed),logreg,pr_auc,0.245
-10,③ New region (tag-assumed),logreg,roc_auc,0.495
-10,③ New region (tag-assumed),logreg,precision_at_3,0.19
-10,③ New region (tag-assumed),hgb,pr_auc,0.275
-10,③ New region (tag-assumed),hgb,roc_auc,0.501
-10,③ New region (tag-assumed),hgb,precision_at_3,0.19
-10,③ Time split (true region),random,pr_auc,0.142
-10,③ Time split (true region),rule,pr_auc,0.177
-10,③ Time split (true region),rule,roc_auc,0.575
-10,③ Time split (true region),logreg,pr_auc,0.199
-10,③ Time split (true region),logreg,roc_auc,0.559
-10,③ Time split (true region),hgb,pr_auc,0.157
-10,③ Time split (true region),hgb,roc_auc,0.558
-10,③ New region (true region),random,pr_auc,0.243
-10,③ New region (true region),rule,pr_auc,0.29
-10,③ New region (true region),rule,roc_auc,0.538
-10,③ New region (true region),rule,precision_at_3,0.333
-10,③ New region (true region),logreg,pr_auc,0.261
-10,③ New region (true region),logreg,roc_auc,0.502
-10,③ New region (true region),logreg,precision_at_3,0.19
-10,③ New region (true region),hgb,pr_auc,0.259
-10,③ New region (true region),hgb,roc_auc,0.468
+10,③ New region (tag-assumed),logreg,pr_auc,0.274
+10,③ New region (tag-assumed),logreg,roc_auc,0.552
+10,③ New region (tag-assumed),logreg,precision_at_3,0.286
+10,③ New region (tag-assumed),hgb,pr_auc,0.323
+10,③ New region (tag-assumed),hgb,roc_auc,0.548
+10,③ New region (tag-assumed),hgb,precision_at_3,0.238
+10,③ Time split (true region),random,pr_auc,0.156
+10,③ Time split (true region),rule,pr_auc,0.189
+10,③ Time split (true region),rule,roc_auc,0.522
+10,③ Time split (true region),logreg,pr_auc,0.174
+10,③ Time split (true region),logreg,roc_auc,0.547
+10,③ Time split (true region),hgb,pr_auc,0.176
+10,③ Time split (true region),hgb,roc_auc,0.522
+10,③ New region (true region),random,pr_auc,0.257
+10,③ New region (true region),rule,pr_auc,0.263
+10,③ New region (true region),rule,roc_auc,0.487
+10,③ New region (true region),rule,precision_at_3,0.238
+10,③ New region (true region),logreg,pr_auc,0.274
+10,③ New region (true region),logreg,roc_auc,0.531
+10,③ New region (true region),logreg,precision_at_3,0.143
+10,③ New region (true region),hgb,pr_auc,0.322
+10,③ New region (true region),hgb,roc_auc,0.583
 10,③ New region (true region),hgb,precision_at_3,0.286
-2,① Feature classification,rule,accuracy,0.703
-2,① Feature classification,tfidf_lr,accuracy,0.886
-2,① Feature classification,embed_lr,accuracy,0.806
-2,① Feature classification,ensemble,accuracy,0.894
-2,①-b VOC defect,rule,recall_pos,0.378
-2,①-b VOC defect,rule,macro_f1,0.685
-2,①-b VOC defect,rule,macro_f1_vs_observed,0.587
-2,①-b VOC web,rule,macro_f1,0.944
-2,①-b VOC defect,ensemble,recall_pos,0.929
-2,①-b VOC defect,ensemble,macro_f1,0.917
+2,① Feature classification,rule,accuracy,0.657
+2,① Feature classification,tfidf_lr,accuracy,0.888
+2,① Feature classification,embed_lr,accuracy,0.838
+2,① Feature classification,ensemble,accuracy,0.888
+2,①-b VOC defect,rule,recall_pos,0.377
+2,①-b VOC defect,rule,macro_f1,0.686
+2,①-b VOC defect,rule,macro_f1_vs_observed,0.59
+2,①-b VOC web,rule,macro_f1,0.95
+2,①-b VOC defect,ensemble,recall_pos,0.942
+2,①-b VOC defect,ensemble,macro_f1,0.91
 2,①-b VOC defect,ensemble,macro_f1_vs_observed,0.773
 2,①-b VOC web,ensemble,macro_f1,0.995
-2,② Coverage,embed_sim,pr_auc,0.924
-2,② Coverage,random,pr_auc,0.212
-2,② Coverage,embed_sim,roc_auc,0.978
-2,③ Time split (tag-assumed),random,pr_auc,0.152
-2,③ Time split (tag-assumed),rule,pr_auc,0.267
-2,③ Time split (tag-assumed),rule,roc_auc,0.666
-2,③ Time split (tag-assumed),logreg,pr_auc,0.299
-2,③ Time split (tag-assumed),logreg,roc_auc,0.653
-2,③ Time split (tag-assumed),hgb,pr_auc,0.232
-2,③ Time split (tag-assumed),hgb,roc_auc,0.586
-2,③ New region (tag-assumed),random,pr_auc,0.2
-2,③ New region (tag-assumed),rule,pr_auc,0.431
-2,③ New region (tag-assumed),rule,roc_auc,0.631
-2,③ New region (tag-assumed),rule,precision_at_3,0.381
-2,③ New region (tag-assumed),logreg,pr_auc,0.466
-2,③ New region (tag-assumed),logreg,roc_auc,0.656
-2,③ New region (tag-assumed),logreg,precision_at_3,0.381
-2,③ New region (tag-assumed),hgb,pr_auc,0.381
-2,③ New region (tag-assumed),hgb,roc_auc,0.645
+2,② Coverage,embed_sim,pr_auc,0.939
+2,② Coverage,random,pr_auc,0.273
+2,② Coverage,embed_sim,roc_auc,0.963
+2,③ Time split (tag-assumed),random,pr_auc,0.144
+2,③ Time split (tag-assumed),rule,pr_auc,0.165
+2,③ Time split (tag-assumed),rule,roc_auc,0.512
+2,③ Time split (tag-assumed),logreg,pr_auc,0.188
+2,③ Time split (tag-assumed),logreg,roc_auc,0.546
+2,③ Time split (tag-assumed),hgb,pr_auc,0.201
+2,③ Time split (tag-assumed),hgb,roc_auc,0.557
+2,③ New region (tag-assumed),random,pr_auc,0.186
+2,③ New region (tag-assumed),rule,pr_auc,0.334
+2,③ New region (tag-assumed),rule,roc_auc,0.633
+2,③ New region (tag-assumed),rule,precision_at_3,0.333
+2,③ New region (tag-assumed),logreg,pr_auc,0.251
+2,③ New region (tag-assumed),logreg,roc_auc,0.422
+2,③ New region (tag-assumed),logreg,precision_at_3,0.2
+2,③ New region (tag-assumed),hgb,pr_auc,0.329
+2,③ New region (tag-assumed),hgb,roc_auc,0.677
 2,③ New region (tag-assumed),hgb,precision_at_3,0.333
-2,③ Time split (true region),random,pr_auc,0.138
-2,③ Time split (true region),rule,pr_auc,0.2
-2,③ Time split (true region),rule,roc_auc,0.629
-2,③ Time split (true region),logreg,pr_auc,0.203
-2,③ Time split (true region),logreg,roc_auc,0.611
-2,③ Time split (true region),hgb,pr_auc,0.192
-2,③ Time split (true region),hgb,roc_auc,0.576
-2,③ New region (true region),random,pr_auc,0.314
-2,③ New region (true region),rule,pr_auc,0.458
-2,③ New region (true region),rule,roc_auc,0.618
-2,③ New region (true region),rule,precision_at_3,0.476
-2,③ New region (true region),logreg,pr_auc,0.532
-2,③ New region (true region),logreg,roc_auc,0.655
-2,③ New region (true region),logreg,precision_at_3,0.476
-2,③ New region (true region),hgb,pr_auc,0.601
-2,③ New region (true region),hgb,roc_auc,0.727
-2,③ New region (true region),hgb,precision_at_3,0.524
-3,① Feature classification,rule,accuracy,0.669
-3,① Feature classification,tfidf_lr,accuracy,0.901
-3,① Feature classification,embed_lr,accuracy,0.868
-3,① Feature classification,ensemble,accuracy,0.908
-3,①-b VOC defect,rule,recall_pos,0.389
-3,①-b VOC defect,rule,macro_f1,0.691
-3,①-b VOC defect,rule,macro_f1_vs_observed,0.588
-3,①-b VOC web,rule,macro_f1,0.944
-3,①-b VOC defect,ensemble,recall_pos,0.917
+2,③ Time split (true region),random,pr_auc,0.131
+2,③ Time split (true region),rule,pr_auc,0.127
+2,③ Time split (true region),rule,roc_auc,0.474
+2,③ Time split (true region),logreg,pr_auc,0.183
+2,③ Time split (true region),logreg,roc_auc,0.557
+2,③ Time split (true region),hgb,pr_auc,0.161
+2,③ Time split (true region),hgb,roc_auc,0.545
+2,③ New region (true region),random,pr_auc,0.271
+2,③ New region (true region),rule,pr_auc,0.439
+2,③ New region (true region),rule,roc_auc,0.666
+2,③ New region (true region),rule,precision_at_3,0.389
+2,③ New region (true region),logreg,pr_auc,0.428
+2,③ New region (true region),logreg,roc_auc,0.618
+2,③ New region (true region),logreg,precision_at_3,0.389
+2,③ New region (true region),hgb,pr_auc,0.502
+2,③ New region (true region),hgb,roc_auc,0.577
+2,③ New region (true region),hgb,precision_at_3,0.444
+3,① Feature classification,rule,accuracy,0.732
+3,① Feature classification,tfidf_lr,accuracy,0.882
+3,① Feature classification,embed_lr,accuracy,0.856
+3,① Feature classification,ensemble,accuracy,0.882
+3,①-b VOC defect,rule,recall_pos,0.381
+3,①-b VOC defect,rule,macro_f1,0.69
+3,①-b VOC defect,rule,macro_f1_vs_observed,0.584
+3,①-b VOC web,rule,macro_f1,0.943
+3,①-b VOC defect,ensemble,recall_pos,0.921
 3,①-b VOC defect,ensemble,macro_f1,0.916
-3,①-b VOC defect,ensemble,macro_f1_vs_observed,0.769
-3,①-b VOC web,ensemble,macro_f1,0.998
-3,② Coverage,embed_sim,pr_auc,0.535
-3,② Coverage,random,pr_auc,0.174
-3,② Coverage,embed_sim,roc_auc,0.776
-3,③ Time split (tag-assumed),random,pr_auc,0.154
-3,③ Time split (tag-assumed),rule,pr_auc,0.2
-3,③ Time split (tag-assumed),rule,roc_auc,0.589
-3,③ Time split (tag-assumed),logreg,pr_auc,0.211
-3,③ Time split (tag-assumed),logreg,roc_auc,0.585
-3,③ Time split (tag-assumed),hgb,pr_auc,0.156
-3,③ Time split (tag-assumed),hgb,roc_auc,0.51
+3,①-b VOC defect,ensemble,macro_f1_vs_observed,0.757
+3,①-b VOC web,ensemble,macro_f1,0.997
+3,② Coverage,embed_sim,pr_auc,0.886
+3,② Coverage,random,pr_auc,0.156
+3,② Coverage,embed_sim,roc_auc,0.97
+3,③ Time split (tag-assumed),random,pr_auc,0.169
+3,③ Time split (tag-assumed),rule,pr_auc,0.215
+3,③ Time split (tag-assumed),rule,roc_auc,0.56
+3,③ Time split (tag-assumed),logreg,pr_auc,0.237
+3,③ Time split (tag-assumed),logreg,roc_auc,0.525
+3,③ Time split (tag-assumed),hgb,pr_auc,0.247
+3,③ Time split (tag-assumed),hgb,roc_auc,0.557
 3,③ New region (tag-assumed),random,pr_auc,0.171
-3,③ New region (tag-assumed),rule,pr_auc,0.488
-3,③ New region (tag-assumed),rule,roc_auc,0.716
-3,③ New region (tag-assumed),rule,precision_at_3,0.467
-3,③ New region (tag-assumed),logreg,pr_auc,0.339
-3,③ New region (tag-assumed),logreg,roc_auc,0.644
-3,③ New region (tag-assumed),logreg,precision_at_3,0.333
-3,③ New region (tag-assumed),hgb,pr_auc,0.283
-3,③ New region (tag-assumed),hgb,roc_auc,0.622
-3,③ New region (tag-assumed),hgb,precision_at_3,0.133
-3,③ Time split (true region),random,pr_auc,0.144
-3,③ Time split (true region),rule,pr_auc,0.183
-3,③ Time split (true region),rule,roc_auc,0.592
-3,③ Time split (true region),logreg,pr_auc,0.208
-3,③ Time split (true region),logreg,roc_auc,0.593
-3,③ Time split (true region),hgb,pr_auc,0.168
-3,③ Time split (true region),hgb,roc_auc,0.531
-3,③ New region (true region),random,pr_auc,0.2
-3,③ New region (true region),rule,pr_auc,0.425
-3,③ New region (true region),rule,roc_auc,0.698
-3,③ New region (true region),rule,precision_at_3,0.4
-3,③ New region (true region),logreg,pr_auc,0.437
-3,③ New region (true region),logreg,roc_auc,0.696
-3,③ New region (true region),logreg,precision_at_3,0.467
-3,③ New region (true region),hgb,pr_auc,0.313
-3,③ New region (true region),hgb,roc_auc,0.594
-3,③ New region (true region),hgb,precision_at_3,0.267
-4,① Feature classification,rule,accuracy,0.698
-4,① Feature classification,tfidf_lr,accuracy,0.892
-4,① Feature classification,embed_lr,accuracy,0.827
-4,① Feature classification,ensemble,accuracy,0.888
-4,①-b VOC defect,rule,recall_pos,0.391
-4,①-b VOC defect,rule,macro_f1,0.679
-4,①-b VOC defect,rule,macro_f1_vs_observed,0.587
-4,①-b VOC web,rule,macro_f1,0.949
-4,①-b VOC defect,ensemble,recall_pos,0.917
-4,①-b VOC defect,ensemble,macro_f1,0.915
-4,①-b VOC defect,ensemble,macro_f1_vs_observed,0.783
-4,①-b VOC web,ensemble,macro_f1,0.997
-4,② Coverage,embed_sim,pr_auc,1.0
-4,② Coverage,random,pr_auc,0.222
-4,② Coverage,embed_sim,roc_auc,1.0
-4,③ Time split (tag-assumed),random,pr_auc,0.14
-4,③ Time split (tag-assumed),rule,pr_auc,0.194
-4,③ Time split (tag-assumed),rule,roc_auc,0.631
-4,③ Time split (tag-assumed),logreg,pr_auc,0.199
-4,③ Time split (tag-assumed),logreg,roc_auc,0.511
-4,③ Time split (tag-assumed),hgb,pr_auc,0.141
-4,③ Time split (tag-assumed),hgb,roc_auc,0.471
-4,③ New region (tag-assumed),random,pr_auc,0.157
-4,③ New region (tag-assumed),rule,pr_auc,0.165
-4,③ New region (tag-assumed),rule,roc_auc,0.485
-4,③ New region (tag-assumed),rule,precision_at_3,0.267
-4,③ New region (tag-assumed),logreg,pr_auc,0.19
-4,③ New region (tag-assumed),logreg,roc_auc,0.479
-4,③ New region (tag-assumed),logreg,precision_at_3,0.267
-4,③ New region (tag-assumed),hgb,pr_auc,0.192
-4,③ New region (tag-assumed),hgb,roc_auc,0.535
-4,③ New region (tag-assumed),hgb,precision_at_3,0.267
-4,③ Time split (true region),random,pr_auc,0.138
-4,③ Time split (true region),rule,pr_auc,0.163
-4,③ Time split (true region),rule,roc_auc,0.581
-4,③ Time split (true region),logreg,pr_auc,0.14
-4,③ Time split (true region),logreg,roc_auc,0.471
-4,③ Time split (true region),hgb,pr_auc,0.128
-4,③ Time split (true region),hgb,roc_auc,0.464
-4,③ New region (true region),random,pr_auc,0.2
-4,③ New region (true region),rule,pr_auc,0.233
-4,③ New region (true region),rule,roc_auc,0.551
-4,③ New region (true region),rule,precision_at_3,0.333
-4,③ New region (true region),logreg,pr_auc,0.258
-4,③ New region (true region),logreg,roc_auc,0.587
-4,③ New region (true region),logreg,precision_at_3,0.278
-4,③ New region (true region),hgb,pr_auc,0.299
-4,③ New region (true region),hgb,roc_auc,0.638
-4,③ New region (true region),hgb,precision_at_3,0.278
-5,① Feature classification,rule,accuracy,0.717
-5,① Feature classification,tfidf_lr,accuracy,0.902
-5,① Feature classification,embed_lr,accuracy,0.87
-5,① Feature classification,ensemble,accuracy,0.914
-5,①-b VOC defect,rule,recall_pos,0.407
-5,①-b VOC defect,rule,macro_f1,0.7
-5,①-b VOC defect,rule,macro_f1_vs_observed,0.603
-5,①-b VOC web,rule,macro_f1,0.953
-5,①-b VOC defect,ensemble,recall_pos,0.909
-5,①-b VOC defect,ensemble,macro_f1,0.905
-5,①-b VOC defect,ensemble,macro_f1_vs_observed,0.764
-5,①-b VOC web,ensemble,macro_f1,0.995
-5,② Coverage,embed_sim,pr_auc,0.84
-5,② Coverage,random,pr_auc,0.206
-5,② Coverage,embed_sim,roc_auc,0.955
-5,③ Time split (tag-assumed),random,pr_auc,0.16
+3,③ New region (tag-assumed),rule,pr_auc,0.26
+3,③ New region (tag-assumed),rule,roc_auc,0.637
+3,③ New region (tag-assumed),rule,precision_at_3,0.278
+3,③ New region (tag-assumed),logreg,pr_auc,0.303
+3,③ New region (tag-assumed),logreg,roc_auc,0.44
+3,③ New region (tag-assumed),logreg,precision_at_3,0.222
+3,③ New region (tag-assumed),hgb,pr_auc,0.16
+3,③ New region (tag-assumed),hgb,roc_auc,0.397
+3,③ New region (tag-assumed),hgb,precision_at_3,0.111
+3,③ Time split (true region),random,pr_auc,0.148
+3,③ Time split (true region),rule,pr_auc,0.188
+3,③ Time split (true region),rule,roc_auc,0.571
+3,③ Time split (true region),logreg,pr_auc,0.176
+3,③ Time split (true region),logreg,roc_auc,0.494
+3,③ Time split (true region),hgb,pr_auc,0.186
+3,③ Time split (true region),hgb,roc_auc,0.549
+3,③ New region (true region),random,pr_auc,0.257
+3,③ New region (true region),rule,pr_auc,0.267
+3,③ New region (true region),rule,roc_auc,0.508
+3,③ New region (true region),rule,precision_at_3,0.333
+3,③ New region (true region),logreg,pr_auc,0.335
+3,③ New region (true region),logreg,roc_auc,0.507
+3,③ New region (true region),logreg,precision_at_3,0.5
+3,③ New region (true region),hgb,pr_auc,0.185
+3,③ New region (true region),hgb,roc_auc,0.256
+3,③ New region (true region),hgb,precision_at_3,0.111
+4,① Feature classification,rule,accuracy,0.719
+4,① Feature classification,tfidf_lr,accuracy,0.91
+4,① Feature classification,embed_lr,accuracy,0.888
+4,① Feature classification,ensemble,accuracy,0.914
+4,①-b VOC defect,rule,recall_pos,0.345
+4,①-b VOC defect,rule,macro_f1,0.68
+4,①-b VOC defect,rule,macro_f1_vs_observed,0.57
+4,①-b VOC web,rule,macro_f1,0.952
+4,①-b VOC defect,ensemble,recall_pos,0.937
+4,①-b VOC defect,ensemble,macro_f1,0.922
+4,①-b VOC defect,ensemble,macro_f1_vs_observed,0.777
+4,①-b VOC web,ensemble,macro_f1,0.995
+4,② Coverage,embed_sim,pr_auc,0.924
+4,② Coverage,random,pr_auc,0.162
+4,② Coverage,embed_sim,roc_auc,0.973
+4,③ Time split (tag-assumed),random,pr_auc,0.167
+4,③ Time split (tag-assumed),rule,pr_auc,0.266
+4,③ Time split (tag-assumed),rule,roc_auc,0.6
+4,③ Time split (tag-assumed),logreg,pr_auc,0.252
+4,③ Time split (tag-assumed),logreg,roc_auc,0.524
+4,③ Time split (tag-assumed),hgb,pr_auc,0.215
+4,③ Time split (tag-assumed),hgb,roc_auc,0.535
+4,③ New region (tag-assumed),random,pr_auc,0.229
+4,③ New region (tag-assumed),rule,pr_auc,0.371
+4,③ New region (tag-assumed),rule,roc_auc,0.59
+4,③ New region (tag-assumed),rule,precision_at_3,0.333
+4,③ New region (tag-assumed),logreg,pr_auc,0.604
+4,③ New region (tag-assumed),logreg,roc_auc,0.721
+4,③ New region (tag-assumed),logreg,precision_at_3,0.444
+4,③ New region (tag-assumed),hgb,pr_auc,0.436
+4,③ New region (tag-assumed),hgb,roc_auc,0.615
+4,③ New region (tag-assumed),hgb,precision_at_3,0.167
+4,③ Time split (true region),random,pr_auc,0.148
+4,③ Time split (true region),rule,pr_auc,0.177
+4,③ Time split (true region),rule,roc_auc,0.548
+4,③ Time split (true region),logreg,pr_auc,0.182
+4,③ Time split (true region),logreg,roc_auc,0.537
+4,③ Time split (true region),hgb,pr_auc,0.174
+4,③ Time split (true region),hgb,roc_auc,0.569
+4,③ New region (true region),random,pr_auc,0.314
+4,③ New region (true region),rule,pr_auc,0.499
+4,③ New region (true region),rule,roc_auc,0.636
+4,③ New region (true region),rule,precision_at_3,0.5
+4,③ New region (true region),logreg,pr_auc,0.39
+4,③ New region (true region),logreg,roc_auc,0.549
+4,③ New region (true region),logreg,precision_at_3,0.333
+4,③ New region (true region),hgb,pr_auc,0.575
+4,③ New region (true region),hgb,roc_auc,0.687
+4,③ New region (true region),hgb,precision_at_3,0.389
+5,① Feature classification,rule,accuracy,0.71
+5,① Feature classification,tfidf_lr,accuracy,0.881
+5,① Feature classification,embed_lr,accuracy,0.825
+5,① Feature classification,ensemble,accuracy,0.885
+5,①-b VOC defect,rule,recall_pos,0.387
+5,①-b VOC defect,rule,macro_f1,0.686
+5,①-b VOC defect,rule,macro_f1_vs_observed,0.598
+5,①-b VOC web,rule,macro_f1,0.952
+5,①-b VOC defect,ensemble,recall_pos,0.92
+5,①-b VOC defect,ensemble,macro_f1,0.92
+5,①-b VOC defect,ensemble,macro_f1_vs_observed,0.79
+5,①-b VOC web,ensemble,macro_f1,0.996
+5,② Coverage,embed_sim,pr_auc,0.95
+5,② Coverage,random,pr_auc,0.089
+5,② Coverage,embed_sim,roc_auc,0.994
+5,③ Time split (tag-assumed),random,pr_auc,0.15
 5,③ Time split (tag-assumed),rule,pr_auc,0.241
-5,③ Time split (tag-assumed),rule,roc_auc,0.605
-5,③ Time split (tag-assumed),logreg,pr_auc,0.225
-5,③ Time split (tag-assumed),logreg,roc_auc,0.585
-5,③ Time split (tag-assumed),hgb,pr_auc,0.165
-5,③ Time split (tag-assumed),hgb,roc_auc,0.495
-5,③ New region (tag-assumed),random,pr_auc,0.243
-5,③ New region (tag-assumed),rule,pr_auc,0.323
-5,③ New region (tag-assumed),rule,roc_auc,0.618
-5,③ New region (tag-assumed),rule,precision_at_3,0.278
-5,③ New region (tag-assumed),logreg,pr_auc,0.303
-5,③ New region (tag-assumed),logreg,roc_auc,0.563
-5,③ New region (tag-assumed),logreg,precision_at_3,0.389
-5,③ New region (tag-assumed),hgb,pr_auc,0.389
-5,③ New region (tag-assumed),hgb,roc_auc,0.673
-5,③ New region (tag-assumed),hgb,precision_at_3,0.389
-5,③ Time split (true region),random,pr_auc,0.15
-5,③ Time split (true region),rule,pr_auc,0.246
-5,③ Time split (true region),rule,roc_auc,0.63
-5,③ Time split (true region),logreg,pr_auc,0.252
-5,③ Time split (true region),logreg,roc_auc,0.626
-5,③ Time split (true region),hgb,pr_auc,0.15
-5,③ Time split (true region),hgb,roc_auc,0.492
-5,③ New region (true region),random,pr_auc,0.329
-5,③ New region (true region),rule,pr_auc,0.45
-5,③ New region (true region),rule,roc_auc,0.608
-5,③ New region (true region),rule,precision_at_3,0.5
-5,③ New region (true region),logreg,pr_auc,0.395
-5,③ New region (true region),logreg,roc_auc,0.584
-5,③ New region (true region),logreg,precision_at_3,0.444
-5,③ New region (true region),hgb,pr_auc,0.4
-5,③ New region (true region),hgb,roc_auc,0.582
-5,③ New region (true region),hgb,precision_at_3,0.389
-6,① Feature classification,rule,accuracy,0.691
-6,① Feature classification,tfidf_lr,accuracy,0.902
-6,① Feature classification,embed_lr,accuracy,0.809
-6,① Feature classification,ensemble,accuracy,0.902
-6,①-b VOC defect,rule,recall_pos,0.385
-6,①-b VOC defect,rule,macro_f1,0.672
-6,①-b VOC defect,rule,macro_f1_vs_observed,0.584
-6,①-b VOC web,rule,macro_f1,0.954
-6,①-b VOC defect,ensemble,recall_pos,0.929
-6,①-b VOC defect,ensemble,macro_f1,0.918
-6,①-b VOC defect,ensemble,macro_f1_vs_observed,0.784
+5,③ Time split (tag-assumed),rule,roc_auc,0.645
+5,③ Time split (tag-assumed),logreg,pr_auc,0.368
+5,③ Time split (tag-assumed),logreg,roc_auc,0.669
+5,③ Time split (tag-assumed),hgb,pr_auc,0.273
+5,③ Time split (tag-assumed),hgb,roc_auc,0.644
+5,③ New region (tag-assumed),random,pr_auc,0.229
+5,③ New region (tag-assumed),rule,pr_auc,0.386
+5,③ New region (tag-assumed),rule,roc_auc,0.579
+5,③ New region (tag-assumed),rule,precision_at_3,0.286
+5,③ New region (tag-assumed),logreg,pr_auc,0.352
+5,③ New region (tag-assumed),logreg,roc_auc,0.525
+5,③ New region (tag-assumed),logreg,precision_at_3,0.286
+5,③ New region (tag-assumed),hgb,pr_auc,0.339
+5,③ New region (tag-assumed),hgb,roc_auc,0.509
+5,③ New region (tag-assumed),hgb,precision_at_3,0.238
+5,③ Time split (true region),random,pr_auc,0.129
+5,③ Time split (true region),rule,pr_auc,0.184
+5,③ Time split (true region),rule,roc_auc,0.617
+5,③ Time split (true region),logreg,pr_auc,0.233
+5,③ Time split (true region),logreg,roc_auc,0.62
+5,③ Time split (true region),hgb,pr_auc,0.173
+5,③ Time split (true region),hgb,roc_auc,0.556
+5,③ New region (true region),random,pr_auc,0.286
+5,③ New region (true region),rule,pr_auc,0.415
+5,③ New region (true region),rule,roc_auc,0.578
+5,③ New region (true region),rule,precision_at_3,0.238
+5,③ New region (true region),logreg,pr_auc,0.426
+5,③ New region (true region),logreg,roc_auc,0.581
+5,③ New region (true region),logreg,precision_at_3,0.381
+5,③ New region (true region),hgb,pr_auc,0.556
+5,③ New region (true region),hgb,roc_auc,0.678
+5,③ New region (true region),hgb,precision_at_3,0.333
+6,① Feature classification,rule,accuracy,0.756
+6,① Feature classification,tfidf_lr,accuracy,0.914
+6,① Feature classification,embed_lr,accuracy,0.845
+6,① Feature classification,ensemble,accuracy,0.918
+6,①-b VOC defect,rule,recall_pos,0.404
+6,①-b VOC defect,rule,macro_f1,0.691
+6,①-b VOC defect,rule,macro_f1_vs_observed,0.592
+6,①-b VOC web,rule,macro_f1,0.956
+6,①-b VOC defect,ensemble,recall_pos,0.942
+6,①-b VOC defect,ensemble,macro_f1,0.92
+6,①-b VOC defect,ensemble,macro_f1_vs_observed,0.789
 6,①-b VOC web,ensemble,macro_f1,0.996
-6,② Coverage,embed_sim,pr_auc,0.917
-6,② Coverage,random,pr_auc,0.222
-6,② Coverage,embed_sim,roc_auc,0.964
-6,③ Time split (tag-assumed),random,pr_auc,0.123
-6,③ Time split (tag-assumed),rule,pr_auc,0.134
-6,③ Time split (tag-assumed),rule,roc_auc,0.536
-6,③ Time split (tag-assumed),logreg,pr_auc,0.151
-6,③ Time split (tag-assumed),logreg,roc_auc,0.586
-6,③ Time split (tag-assumed),hgb,pr_auc,0.181
-6,③ Time split (tag-assumed),hgb,roc_auc,0.608
-6,③ New region (tag-assumed),random,pr_auc,0.114
-6,③ New region (tag-assumed),rule,pr_auc,0.289
-6,③ New region (tag-assumed),rule,roc_auc,0.64
-6,③ New region (tag-assumed),rule,precision_at_3,0.167
-6,③ New region (tag-assumed),logreg,pr_auc,0.124
-6,③ New region (tag-assumed),logreg,roc_auc,0.462
-6,③ New region (tag-assumed),logreg,precision_at_3,0.167
-6,③ New region (tag-assumed),hgb,pr_auc,0.436
-6,③ New region (tag-assumed),hgb,roc_auc,0.794
-6,③ New region (tag-assumed),hgb,precision_at_3,0.333
-6,③ Time split (true region),random,pr_auc,0.112
-6,③ Time split (true region),rule,pr_auc,0.125
-6,③ Time split (true region),rule,roc_auc,0.552
-6,③ Time split (true region),logreg,pr_auc,0.111
-6,③ Time split (true region),logreg,roc_auc,0.464
-6,③ Time split (true region),hgb,pr_auc,0.174
-6,③ Time split (true region),hgb,roc_auc,0.571
-6,③ New region (true region),random,pr_auc,0.186
-6,③ New region (true region),rule,pr_auc,0.306
-6,③ New region (true region),rule,roc_auc,0.63
-6,③ New region (true region),rule,precision_at_3,0.267
-6,③ New region (true region),logreg,pr_auc,0.287
-6,③ New region (true region),logreg,roc_auc,0.595
-6,③ New region (true region),logreg,precision_at_3,0.267
-6,③ New region (true region),hgb,pr_auc,0.483
-6,③ New region (true region),hgb,roc_auc,0.68
-6,③ New region (true region),hgb,precision_at_3,0.533
-7,① Feature classification,rule,accuracy,0.682
-7,① Feature classification,tfidf_lr,accuracy,0.903
-7,① Feature classification,embed_lr,accuracy,0.841
+6,② Coverage,embed_sim,pr_auc,1.0
+6,② Coverage,random,pr_auc,0.094
+6,② Coverage,embed_sim,roc_auc,1.0
+6,③ Time split (tag-assumed),random,pr_auc,0.158
+6,③ Time split (tag-assumed),rule,pr_auc,0.214
+6,③ Time split (tag-assumed),rule,roc_auc,0.544
+6,③ Time split (tag-assumed),logreg,pr_auc,0.174
+6,③ Time split (tag-assumed),logreg,roc_auc,0.473
+6,③ Time split (tag-assumed),hgb,pr_auc,0.135
+6,③ Time split (tag-assumed),hgb,roc_auc,0.425
+6,③ New region (tag-assumed),random,pr_auc,0.257
+6,③ New region (tag-assumed),rule,pr_auc,0.408
+6,③ New region (tag-assumed),rule,roc_auc,0.558
+6,③ New region (tag-assumed),rule,precision_at_3,0.278
+6,③ New region (tag-assumed),logreg,pr_auc,0.451
+6,③ New region (tag-assumed),logreg,roc_auc,0.561
+6,③ New region (tag-assumed),logreg,precision_at_3,0.333
+6,③ New region (tag-assumed),hgb,pr_auc,0.492
+6,③ New region (tag-assumed),hgb,roc_auc,0.594
+6,③ New region (tag-assumed),hgb,precision_at_3,0.389
+6,③ Time split (true region),random,pr_auc,0.144
+6,③ Time split (true region),rule,pr_auc,0.192
+6,③ Time split (true region),rule,roc_auc,0.571
+6,③ Time split (true region),logreg,pr_auc,0.193
+6,③ Time split (true region),logreg,roc_auc,0.577
+6,③ Time split (true region),hgb,pr_auc,0.164
+6,③ Time split (true region),hgb,roc_auc,0.461
+6,③ New region (true region),random,pr_auc,0.271
+6,③ New region (true region),rule,pr_auc,0.426
+6,③ New region (true region),rule,roc_auc,0.545
+6,③ New region (true region),rule,precision_at_3,0.333
+6,③ New region (true region),logreg,pr_auc,0.472
+6,③ New region (true region),logreg,roc_auc,0.548
+6,③ New region (true region),logreg,precision_at_3,0.278
+6,③ New region (true region),hgb,pr_auc,0.372
+6,③ New region (true region),hgb,roc_auc,0.536
+6,③ New region (true region),hgb,precision_at_3,0.222
+7,① Feature classification,rule,accuracy,0.73
+7,① Feature classification,tfidf_lr,accuracy,0.899
+7,① Feature classification,embed_lr,accuracy,0.847
 7,① Feature classification,ensemble,accuracy,0.899
-7,①-b VOC defect,rule,recall_pos,0.391
-7,①-b VOC defect,rule,macro_f1,0.681
-7,①-b VOC defect,rule,macro_f1_vs_observed,0.587
-7,①-b VOC web,rule,macro_f1,0.942
-7,①-b VOC defect,ensemble,recall_pos,0.935
-7,①-b VOC defect,ensemble,macro_f1,0.912
-7,①-b VOC defect,ensemble,macro_f1_vs_observed,0.781
+7,①-b VOC defect,rule,recall_pos,0.387
+7,①-b VOC defect,rule,macro_f1,0.688
+7,①-b VOC defect,rule,macro_f1_vs_observed,0.591
+7,①-b VOC web,rule,macro_f1,0.946
+7,①-b VOC defect,ensemble,recall_pos,0.925
+7,①-b VOC defect,ensemble,macro_f1,0.915
+7,①-b VOC defect,ensemble,macro_f1_vs_observed,0.778
 7,①-b VOC web,ensemble,macro_f1,0.996
-7,② Coverage,embed_sim,pr_auc,0.624
-7,② Coverage,random,pr_auc,0.133
-7,② Coverage,embed_sim,roc_auc,0.798
-7,③ Time split (tag-assumed),random,pr_auc,0.142
-7,③ Time split (tag-assumed),rule,pr_auc,0.167
-7,③ Time split (tag-assumed),rule,roc_auc,0.568
-7,③ Time split (tag-assumed),logreg,pr_auc,0.167
-7,③ Time split (tag-assumed),logreg,roc_auc,0.528
-7,③ Time split (tag-assumed),hgb,pr_auc,0.174
-7,③ Time split (tag-assumed),hgb,roc_auc,0.567
-7,③ New region (tag-assumed),random,pr_auc,0.2
-7,③ New region (tag-assumed),rule,pr_auc,0.308
-7,③ New region (tag-assumed),rule,roc_auc,0.572
-7,③ New region (tag-assumed),rule,precision_at_3,0.467
-7,③ New region (tag-assumed),logreg,pr_auc,0.262
-7,③ New region (tag-assumed),logreg,roc_auc,0.56
-7,③ New region (tag-assumed),logreg,precision_at_3,0.4
-7,③ New region (tag-assumed),hgb,pr_auc,0.193
-7,③ New region (tag-assumed),hgb,roc_auc,0.427
-7,③ New region (tag-assumed),hgb,precision_at_3,0.267
-7,③ Time split (true region),random,pr_auc,0.133
-7,③ Time split (true region),rule,pr_auc,0.149
-7,③ Time split (true region),rule,roc_auc,0.553
-7,③ Time split (true region),logreg,pr_auc,0.142
-7,③ Time split (true region),logreg,roc_auc,0.511
-7,③ Time split (true region),hgb,pr_auc,0.143
-7,③ Time split (true region),hgb,roc_auc,0.491
-7,③ New region (true region),random,pr_auc,0.257
-7,③ New region (true region),rule,pr_auc,0.359
-7,③ New region (true region),rule,roc_auc,0.542
-7,③ New region (true region),rule,precision_at_3,0.381
-7,③ New region (true region),logreg,pr_auc,0.45
-7,③ New region (true region),logreg,roc_auc,0.671
+7,② Coverage,embed_sim,pr_auc,0.877
+7,② Coverage,random,pr_auc,0.176
+7,② Coverage,embed_sim,roc_auc,0.899
+7,③ Time split (tag-assumed),random,pr_auc,0.115
+7,③ Time split (tag-assumed),rule,pr_auc,0.163
+7,③ Time split (tag-assumed),rule,roc_auc,0.587
+7,③ Time split (tag-assumed),logreg,pr_auc,0.156
+7,③ Time split (tag-assumed),logreg,roc_auc,0.586
+7,③ Time split (tag-assumed),hgb,pr_auc,0.147
+7,③ Time split (tag-assumed),hgb,roc_auc,0.56
+7,③ New region (tag-assumed),random,pr_auc,0.229
+7,③ New region (tag-assumed),rule,pr_auc,0.481
+7,③ New region (tag-assumed),rule,roc_auc,0.672
+7,③ New region (tag-assumed),rule,precision_at_3,0.5
+7,③ New region (tag-assumed),logreg,pr_auc,0.544
+7,③ New region (tag-assumed),logreg,roc_auc,0.691
+7,③ New region (tag-assumed),logreg,precision_at_3,0.5
+7,③ New region (tag-assumed),hgb,pr_auc,0.274
+7,③ New region (tag-assumed),hgb,roc_auc,0.506
+7,③ New region (tag-assumed),hgb,precision_at_3,0.278
+7,③ Time split (true region),random,pr_auc,0.106
+7,③ Time split (true region),rule,pr_auc,0.146
+7,③ Time split (true region),rule,roc_auc,0.57
+7,③ Time split (true region),logreg,pr_auc,0.155
+7,③ Time split (true region),logreg,roc_auc,0.591
+7,③ Time split (true region),hgb,pr_auc,0.135
+7,③ Time split (true region),hgb,roc_auc,0.536
+7,③ New region (true region),random,pr_auc,0.286
+7,③ New region (true region),rule,pr_auc,0.495
+7,③ New region (true region),rule,roc_auc,0.661
+7,③ New region (true region),rule,precision_at_3,0.429
+7,③ New region (true region),logreg,pr_auc,0.526
+7,③ New region (true region),logreg,roc_auc,0.617
 7,③ New region (true region),logreg,precision_at_3,0.381
-7,③ New region (true region),hgb,pr_auc,0.472
-7,③ New region (true region),hgb,roc_auc,0.709
-7,③ New region (true region),hgb,precision_at_3,0.333
-8,① Feature classification,rule,accuracy,0.687
-8,① Feature classification,tfidf_lr,accuracy,0.888
-8,① Feature classification,embed_lr,accuracy,0.81
-8,① Feature classification,ensemble,accuracy,0.896
-8,①-b VOC defect,rule,recall_pos,0.396
-8,①-b VOC defect,rule,macro_f1,0.666
-8,①-b VOC defect,rule,macro_f1_vs_observed,0.577
-8,①-b VOC web,rule,macro_f1,0.946
-8,①-b VOC defect,ensemble,recall_pos,0.956
-8,①-b VOC defect,ensemble,macro_f1,0.92
-8,①-b VOC defect,ensemble,macro_f1_vs_observed,0.785
-8,①-b VOC web,ensemble,macro_f1,0.996
-8,② Coverage,embed_sim,pr_auc,0.833
-8,② Coverage,random,pr_auc,0.385
-8,② Coverage,embed_sim,roc_auc,0.825
-8,③ Time split (tag-assumed),random,pr_auc,0.144
-8,③ Time split (tag-assumed),rule,pr_auc,0.207
-8,③ Time split (tag-assumed),rule,roc_auc,0.609
-8,③ Time split (tag-assumed),logreg,pr_auc,0.176
-8,③ Time split (tag-assumed),logreg,roc_auc,0.481
-8,③ Time split (tag-assumed),hgb,pr_auc,0.196
-8,③ Time split (tag-assumed),hgb,roc_auc,0.521
-8,③ New region (tag-assumed),random,pr_auc,0.129
-8,③ New region (tag-assumed),rule,pr_auc,0.16
-8,③ New region (tag-assumed),rule,roc_auc,0.546
-8,③ New region (tag-assumed),rule,precision_at_3,0.267
-8,③ New region (tag-assumed),logreg,pr_auc,0.168
-8,③ New region (tag-assumed),logreg,roc_auc,0.581
-8,③ New region (tag-assumed),logreg,precision_at_3,0.2
-8,③ New region (tag-assumed),hgb,pr_auc,0.289
-8,③ New region (tag-assumed),hgb,roc_auc,0.674
-8,③ New region (tag-assumed),hgb,precision_at_3,0.267
+7,③ New region (true region),hgb,pr_auc,0.328
+7,③ New region (true region),hgb,roc_auc,0.524
+7,③ New region (true region),hgb,precision_at_3,0.238
+8,① Feature classification,rule,accuracy,0.689
+8,① Feature classification,tfidf_lr,accuracy,0.878
+8,① Feature classification,embed_lr,accuracy,0.822
+8,① Feature classification,ensemble,accuracy,0.878
+8,①-b VOC defect,rule,recall_pos,0.358
+8,①-b VOC defect,rule,macro_f1,0.673
+8,①-b VOC defect,rule,macro_f1_vs_observed,0.574
+8,①-b VOC web,rule,macro_f1,0.948
+8,①-b VOC defect,ensemble,recall_pos,0.921
+8,①-b VOC defect,ensemble,macro_f1,0.912
+8,①-b VOC defect,ensemble,macro_f1_vs_observed,0.771
+8,①-b VOC web,ensemble,macro_f1,0.994
+8,② Coverage,embed_sim,pr_auc,0.854
+8,② Coverage,random,pr_auc,0.261
+8,② Coverage,embed_sim,roc_auc,0.93
+8,③ Time split (tag-assumed),random,pr_auc,0.158
+8,③ Time split (tag-assumed),rule,pr_auc,0.184
+8,③ Time split (tag-assumed),rule,roc_auc,0.577
+8,③ Time split (tag-assumed),logreg,pr_auc,0.231
+8,③ Time split (tag-assumed),logreg,roc_auc,0.609
+8,③ Time split (tag-assumed),hgb,pr_auc,0.177
+8,③ Time split (tag-assumed),hgb,roc_auc,0.512
+8,③ New region (tag-assumed),random,pr_auc,0.2
+8,③ New region (tag-assumed),rule,pr_auc,0.659
+8,③ New region (tag-assumed),rule,roc_auc,0.8
+8,③ New region (tag-assumed),rule,precision_at_3,0.667
+8,③ New region (tag-assumed),logreg,pr_auc,0.424
+8,③ New region (tag-assumed),logreg,roc_auc,0.689
+8,③ New region (tag-assumed),logreg,precision_at_3,0.667
+8,③ New region (tag-assumed),hgb,pr_auc,0.548
+8,③ New region (tag-assumed),hgb,roc_auc,0.629
+8,③ New region (tag-assumed),hgb,precision_at_3,0.556
 8,③ Time split (true region),random,pr_auc,0.14
-8,③ Time split (true region),rule,pr_auc,0.191
-8,③ Time split (true region),rule,roc_auc,0.614
-8,③ Time split (true region),logreg,pr_auc,0.195
-8,③ Time split (true region),logreg,roc_auc,0.534
-8,③ Time split (true region),hgb,pr_auc,0.204
-8,③ Time split (true region),hgb,roc_auc,0.571
-8,③ New region (true region),random,pr_auc,0.157
-8,③ New region (true region),rule,pr_auc,0.27
-8,③ New region (true region),rule,roc_auc,0.584
-8,③ New region (true region),rule,precision_at_3,0.4
-8,③ New region (true region),logreg,pr_auc,0.477
-8,③ New region (true region),logreg,roc_auc,0.735
-8,③ New region (true region),logreg,precision_at_3,0.467
-8,③ New region (true region),hgb,pr_auc,0.417
-8,③ New region (true region),hgb,roc_auc,0.663
-8,③ New region (true region),hgb,precision_at_3,0.267
-9,① Feature classification,rule,accuracy,0.697
-9,① Feature classification,tfidf_lr,accuracy,0.908
-9,① Feature classification,embed_lr,accuracy,0.845
-9,① Feature classification,ensemble,accuracy,0.908
-9,①-b VOC defect,rule,recall_pos,0.373
-9,①-b VOC defect,rule,macro_f1,0.683
-9,①-b VOC defect,rule,macro_f1_vs_observed,0.595
-9,①-b VOC web,rule,macro_f1,0.958
-9,①-b VOC defect,ensemble,recall_pos,0.918
-9,①-b VOC defect,ensemble,macro_f1,0.91
-9,①-b VOC defect,ensemble,macro_f1_vs_observed,0.778
+8,③ Time split (true region),rule,pr_auc,0.143
+8,③ Time split (true region),rule,roc_auc,0.527
+8,③ Time split (true region),logreg,pr_auc,0.143
+8,③ Time split (true region),logreg,roc_auc,0.495
+8,③ Time split (true region),hgb,pr_auc,0.163
+8,③ Time split (true region),hgb,roc_auc,0.477
+8,③ New region (true region),random,pr_auc,0.243
+8,③ New region (true region),rule,pr_auc,0.706
+8,③ New region (true region),rule,roc_auc,0.836
+8,③ New region (true region),rule,precision_at_3,0.533
+8,③ New region (true region),logreg,pr_auc,0.589
+8,③ New region (true region),logreg,roc_auc,0.792
+8,③ New region (true region),logreg,precision_at_3,0.533
+8,③ New region (true region),hgb,pr_auc,0.605
+8,③ New region (true region),hgb,roc_auc,0.754
+8,③ New region (true region),hgb,precision_at_3,0.467
+9,① Feature classification,rule,accuracy,0.71
+9,① Feature classification,tfidf_lr,accuracy,0.939
+9,① Feature classification,embed_lr,accuracy,0.885
+9,① Feature classification,ensemble,accuracy,0.939
+9,①-b VOC defect,rule,recall_pos,0.343
+9,①-b VOC defect,rule,macro_f1,0.655
+9,①-b VOC defect,rule,macro_f1_vs_observed,0.549
+9,①-b VOC web,rule,macro_f1,0.94
+9,①-b VOC defect,ensemble,recall_pos,0.906
+9,①-b VOC defect,ensemble,macro_f1,0.902
+9,①-b VOC defect,ensemble,macro_f1_vs_observed,0.754
 9,①-b VOC web,ensemble,macro_f1,0.996
-9,② Coverage,embed_sim,pr_auc,0.9
-9,② Coverage,random,pr_auc,0.333
-9,② Coverage,embed_sim,roc_auc,0.929
-9,③ Time split (tag-assumed),random,pr_auc,0.158
-9,③ Time split (tag-assumed),rule,pr_auc,0.196
-9,③ Time split (tag-assumed),rule,roc_auc,0.592
-9,③ Time split (tag-assumed),logreg,pr_auc,0.236
-9,③ Time split (tag-assumed),logreg,roc_auc,0.539
-9,③ Time split (tag-assumed),hgb,pr_auc,0.234
-9,③ Time split (tag-assumed),hgb,roc_auc,0.593
-9,③ New region (tag-assumed),random,pr_auc,0.157
-9,③ New region (tag-assumed),rule,pr_auc,0.356
-9,③ New region (tag-assumed),rule,roc_auc,0.731
-9,③ New region (tag-assumed),rule,precision_at_3,0.278
-9,③ New region (tag-assumed),logreg,pr_auc,0.27
-9,③ New region (tag-assumed),logreg,roc_auc,0.67
-9,③ New region (tag-assumed),logreg,precision_at_3,0.222
-9,③ New region (tag-assumed),hgb,pr_auc,0.175
-9,③ New region (tag-assumed),hgb,roc_auc,0.43
-9,③ New region (tag-assumed),hgb,precision_at_3,0.111
-9,③ Time split (true region),random,pr_auc,0.162
-9,③ Time split (true region),rule,pr_auc,0.189
-9,③ Time split (true region),rule,roc_auc,0.567
-9,③ Time split (true region),logreg,pr_auc,0.186
-9,③ Time split (true region),logreg,roc_auc,0.508
-9,③ Time split (true region),hgb,pr_auc,0.159
-9,③ Time split (true region),hgb,roc_auc,0.487
-9,③ New region (true region),random,pr_auc,0.2
-9,③ New region (true region),rule,pr_auc,0.444
-9,③ New region (true region),rule,roc_auc,0.735
-9,③ New region (true region),rule,precision_at_3,0.286
-9,③ New region (true region),logreg,pr_auc,0.457
-9,③ New region (true region),logreg,roc_auc,0.698
-9,③ New region (true region),logreg,precision_at_3,0.238
-9,③ New region (true region),hgb,pr_auc,0.272
-9,③ New region (true region),hgb,roc_auc,0.487
-9,③ New region (true region),hgb,precision_at_3,0.19
+9,② Coverage,embed_sim,pr_auc,0.814
+9,② Coverage,random,pr_auc,0.194
+9,② Coverage,embed_sim,roc_auc,0.907
+9,③ Time split (tag-assumed),random,pr_auc,0.14
+9,③ Time split (tag-assumed),rule,pr_auc,0.156
+9,③ Time split (tag-assumed),rule,roc_auc,0.532
+9,③ Time split (tag-assumed),logreg,pr_auc,0.22
+9,③ Time split (tag-assumed),logreg,roc_auc,0.583
+9,③ Time split (tag-assumed),hgb,pr_auc,0.128
+9,③ Time split (tag-assumed),hgb,roc_auc,0.478
+9,③ New region (tag-assumed),random,pr_auc,0.257
+9,③ New region (tag-assumed),rule,pr_auc,0.291
+9,③ New region (tag-assumed),rule,roc_auc,0.459
+9,③ New region (tag-assumed),rule,precision_at_3,0.238
+9,③ New region (tag-assumed),logreg,pr_auc,0.315
+9,③ New region (tag-assumed),logreg,roc_auc,0.549
+9,③ New region (tag-assumed),logreg,precision_at_3,0.286
+9,③ New region (tag-assumed),hgb,pr_auc,0.333
+9,③ New region (tag-assumed),hgb,roc_auc,0.522
+9,③ New region (tag-assumed),hgb,precision_at_3,0.238
+9,③ Time split (true region),random,pr_auc,0.129
+9,③ Time split (true region),rule,pr_auc,0.131
+9,③ Time split (true region),rule,roc_auc,0.523
+9,③ Time split (true region),logreg,pr_auc,0.155
+9,③ Time split (true region),logreg,roc_auc,0.494
+9,③ Time split (true region),hgb,pr_auc,0.155
+9,③ Time split (true region),hgb,roc_auc,0.516
+9,③ New region (true region),random,pr_auc,0.286
+9,③ New region (true region),rule,pr_auc,0.303
+9,③ New region (true region),rule,roc_auc,0.473
+9,③ New region (true region),rule,precision_at_3,0.238
+9,③ New region (true region),logreg,pr_auc,0.406
+9,③ New region (true region),logreg,roc_auc,0.632
+9,③ New region (true region),logreg,precision_at_3,0.333
+9,③ New region (true region),hgb,pr_auc,0.412
+9,③ New region (true region),hgb,roc_auc,0.64
+9,③ New region (true region),hgb,precision_at_3,0.333
