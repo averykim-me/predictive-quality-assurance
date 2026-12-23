@@ -1,6 +1,7 @@
 """Chronological split, metrics (incl. calibration) and leakage checks."""
 import numpy as np
 import pandas as pd
+from scipy.stats import t as student
 from sklearn.metrics import (average_precision_score, roc_auc_score, precision_score, recall_score, f1_score,
                              brier_score_loss)
 
@@ -37,17 +38,6 @@ def score_all(y, s, thr, is_prob):
     return {k: round(float(v), 4) for k, v in out.items()}
 
 
-def paired_bootstrap_delta(y, s_a, s_b, n, seed=0):
-    """ΔPR-AUC (b − a) on the same test rows: point estimate and 95% percentile interval."""
-    y, s_a, s_b = map(np.asarray, (y, s_a, s_b)); rng = np.random.default_rng(seed)
-    W = np.array([np.bincount(rng.integers(0, len(y), len(y)), minlength=len(y)) for _ in range(n)])
-    pos = W @ y.astype(float); W = W[(pos > 0) & (pos < len(y))]
-    d = weighted_ap(y, s_b, W) - weighted_ap(y, s_a, W)
-    pt = average_precision_score(y, s_b) - average_precision_score(y, s_a)
-    return {"delta": round(float(pt), 4), "ci_low": round(float(np.percentile(d, 2.5)), 4),
-            "ci_high": round(float(np.percentile(d, 97.5)), 4)}
-
-
 def weighted_ap(y, s, W):
     """Average precision under each row of integer weights W (B × n). Equals sklearn's average_precision_score, ties included."""
     y, s = np.asarray(y, float), np.asarray(s, float)
@@ -61,15 +51,49 @@ def weighted_ap(y, s, W):
     return np.array(out)
 
 
+# ---------------------------------------------------------------- intervals: the only place where they are computed
+# One dataset  -> cluster_bootstrap_delta: resamples whole feature x region cells of the test set. Used only to decide "detected".
+# Many datasets or seeds -> mean_ci: Student t over the independent datasets. Used for every reported effect size.
 def cluster_bootstrap_delta(y, s_a, s_b, cluster, n, seed=0):
-    """Paired ΔPR-AUC (b − a) with a 95% percentile interval that resamples whole clusters (feature × region cells),
-    because months of the same cell are correlated. Both models always see the same resample."""
+    """Paired ΔPR-AUC (b − a) with a 95% percentile interval that resamples whole clusters (feature × region cells, separate for
+    every world), because months of the same cell are correlated. Both models always see the same resample. The models are not
+    refit, so the interval leaves out the variation that comes from the training data."""
     _, c = np.unique(cluster, return_inverse=True); k = c.max() + 1
-    draws = np.random.default_rng(seed).multinomial(k, np.full(k, 1 / k), size=n)[:, c]
-    d = weighted_ap(y, s_b, draws) - weighted_ap(y, s_a, draws)
+    draws = np.random.default_rng(seed).multinomial(k, np.full(k, 1 / k), size=n)
+    d = _cluster_ap(y, s_b, draws, c) - _cluster_ap(y, s_a, draws, c)
     one = np.ones((1, len(c)))
     lo, hi = np.nanpercentile(d, [2.5, 97.5])
     return float(weighted_ap(y, s_b, one)[0] - weighted_ap(y, s_a, one)[0]), float(lo), float(hi)
+
+
+def _cluster_ap(y, s, draws, code):
+    """weighted_ap for many resamples at once: draws is resamples × clusters, code the cluster of each row. Average precision is the
+    mean precision at the positives, so only their ranks matter. above[k, p] counts the rows of cluster k scored at least as high as
+    positive p; the counts of a resample are then sums over clusters. All counts are integers below 2^24, so float32 is exact."""
+    y, s = np.asarray(y).astype(bool), np.asarray(s, float); o = np.argsort(-s, kind="stable"); y, s, code = y[o], s[o], code[o]
+    at = np.searchsorted(-s, -s[y], side="right") - 1                   # last row tied with each positive
+    ends, inv = np.unique(at, return_inverse=True); step = np.searchsorted(ends, np.arange(len(s))); keep = step < len(ends)      # rows below the last positive never count
+    above = lambda m: np.cumsum(np.bincount(code[m] * len(ends) + step[m], minlength=draws.shape[1] * len(ends)).reshape(-1, len(ends)), axis=1).astype("float32")
+    w = draws.astype("float32"); n, tp = (w @ above(keep))[:, inv], (w @ above(keep & y))[:, inv]; own = w[:, code[y]].astype(float); total = own.sum(axis=1)
+    prec = np.divide(tp, n, out=np.zeros(n.shape), where=n > 0)
+    return np.divide((own * prec).sum(axis=1), total, out=np.full(len(w), np.nan), where=total > 0)
+
+
+def detected(ci_low):
+    """The detection rule: the whole 95% interval lies above 0. One side only, so 2.5% is nominal when the true difference is 0."""
+    return ci_low > 0
+
+
+def mean_ci(d):
+    """(mean, half width of the 95% Student t interval, n) over independent datasets or seeds."""
+    d = np.asarray(d, float); d = d[~np.isnan(d)]; n = len(d)
+    return d.mean(), student.ppf(0.975, n - 1) * d.std(ddof=1) / np.sqrt(n) if n > 1 else np.nan, n
+
+
+def wilson(k, n, z=1.96):
+    """95% interval of a share, such as the share of datasets with a detected gain."""
+    m = (k / n + z * z / (2 * n)) / (1 + z * z / n); h = z / (1 + z * z / n) * np.sqrt(k / n * (1 - k / n) / n + z * z / (4 * n * n))
+    return max(m - h, 0), min(m + h, 1)
 
 
 # ---------------------------------------------------------------- leakage checks

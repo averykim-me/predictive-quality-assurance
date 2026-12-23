@@ -7,6 +7,10 @@ Problems found along the way that **changed a result or the design**. Checks tha
 | 1 | [Shared random numbers](#1-changing-voc-also-changed-the-bugs) | the controls became comparable |
 | 2 | [Placebo leaked the future](#2-the-placebo-leaked-future-bugs-into-past-inquiries) | placebo rebuilt, missed-bug comparisons recomputed |
 | 3 | [A gain without a bug signal](#3-voc-won-in-a-control-without-a-bug-signal) | launch-aware baseline and pure-noise control added |
+| 12 | [Unfair QA baseline](#12-the-qa-baseline-lacked-known-variables) | main effect re-measured and slightly smaller |
+| 13 | [One date per inquiry](#13-inquiries-had-only-one-date) | main effect depends on the reporting lag |
+| 14 | [Worlds shared their settings](#14-independent-worlds-were-all-the-same-kind-of-product) | the full QA baseline is no longer called a complete control |
+| 15 | [Several interval rules](#15-intervals-were-computed-in-several-ways) | one rule for every experiment, all detection counts recomputed |
 | 4 | [One assumption behind the main result](#4-the-missed-bug-result-rested-on-one-assumption) | the main conclusion became conditional |
 | 5 | [Tests assumed to be perfect](#5-test-order-was-scored-as-if-tests-never-miss-a-bug) | claimed benefit of the test order became much smaller |
 | 6 | [Missing baseline](#6-the-risk-model-got-credit-for-plain-coverage) | the risk model is no longer credited with the gain |
@@ -34,10 +38,10 @@ Problems found along the way that **changed a result or the design**. Checks tha
 
 ### 3. VOC won in a control without a bug signal
 
-- **Problem:** in the control where VOC knows nothing about hidden instability, QA + VOC was still detected as better in 5 of 10 datasets at 32×. The first explanation, that VOC reveals how risky each feature is, was wrong: adding the feature name to both models did not remove the gain (7 of 10).
+- **Problem:** in the control where VOC knows nothing about hidden instability, QA + VOC was still detected as better in 6 of 10 datasets at 32×. The first explanation, that VOC reveals how risky each feature is, was wrong: adding the feature name to both models did not remove the gain (7 of 10).
 - **Judgment:** bugs and inquiries both rise after a launch. VOC carried launch-phase information that the QA model did not fully capture. This control was therefore never a "no information" condition.
 - **Change:** both models were also given the launch phase. A pure-noise control was added, and the old control was renamed `no_instability`.
-- **Result:** with feature name and launch phase, the gain is no longer detected (0 of 10). QA-only PR-AUC rises from 0.303 to 0.336, more than weak-signal VOC adds. The weak signal is no longer called detectable at 32×. Pure noise is detected in 1.3% of datasets, so the detection rule itself is not the source.
+- **Result:** with feature name and launch phase, the gain is no longer detected (0 of 10). QA-only PR-AUC rises from 0.303 to 0.336, more than weak-signal VOC adds. The weak signal is no longer called detectable at 32×. Pure noise is detected in 1.8% of datasets, so the detection rule itself is not the source.
 
 ### 4. The missed-bug result rested on one assumption
 
@@ -45,6 +49,34 @@ Problems found along the way that **changed a result or the design**. Checks tha
 - **Judgment:** both numbers were made up, so the size of the effect could not be reported without showing how much it depends on them.
 - **Change:** a sensitivity experiment (E6b) varies one assumption at a time.
 - **Result:** the effect is gone if bugs are filed within about a week (+0.001 ± 0.002), small at two weeks (+0.011 ± 0.003), and grows with the number of inquiries. The conclusion changed from "VOC helps with missed bugs" to "VOC helps if missed bugs are filed weeks later".
+
+### 12. The QA baseline lacked known variables
+
+- **Problem:** entry 3 showed that the launch phase was missing from the QA inputs, but the main result was still reported against the standard baseline. Other variables a QA team would know were missing as well.
+- **Judgment:** a gain over a weak baseline does not show that VOC is needed. The launch phase was also found on the same worlds that were used to check it.
+- **Change:** E8 gives both sides the missing variables, one group at a time and together, on 320 new worlds. The main comparison was fixed before the results were seen.
+- **Result:** the missed-bug link is worth +0.041 ± 0.004 instead of +0.049 ± 0.004 at 8×, and neither control is detected at 32× (0 of 10 each). Launch phase matters most. At the base size the extra variables hurt logistic regression unless its regularization is tuned.
+
+### 13. Inquiries had only one date
+
+- **Problem:** the data had a single inquiry date. It did not separate when a problem occurred, when support heard of it, and when the issue was filed.
+- **Judgment:** this assumed instant reporting, which favours VOC. It also hid which inquiries were already in the tracker and therefore no longer news.
+- **Change:** E10 separates the three dates and compares ways to count VOC, with checks that nothing is used before it is received.
+- **Result:** the receipt date stays the basis. Adding still open inquiries helps a little (+0.003 ± 0.001 at 8× with half of the links recorded). The value of the missed-bug link is +0.031 ± 0.003 with a 5-day lag and +0.013 ± 0.002 with 20 days.
+
+### 14. Independent worlds were all the same kind of product
+
+- **Problem:** pooling *k* worlds was described as having *k* products. Nobody had checked that the worlds are independent.
+- **Judgment:** independence has two parts: separate random numbers, and settings that differ as they would between real products.
+- **Change:** E11 tests the first part with seeds, random streams and permutation tests, and repeats the main comparison with risk levels, change rates and launch strength that differ per world.
+- **Result:** no shared randomness was found. The link keeps its value (+0.045 ± 0.004), but the placebo gains +0.004 ± 0.002 even with the full QA baseline and is detected in 5 of 40 datasets. The claim that a better QA baseline removes the false gain now applies only to similar products.
+
+### 15. Intervals were computed in several ways
+
+- **Problem:** E1 resampled both rows and cells, scripts used 300 or 500 resamples, and E5 and E6 used 1.96 where other experiments used Student t.
+- **Judgment:** detection counts of different experiments were not strictly comparable, and the "±" of E5 and E6 was too narrow (by about 13% with 10 datasets).
+- **Change:** one cluster bootstrap over cells with 1,000 resamples and one t-interval, both in `src/core/evaluation.py`. Everything was rerun.
+- **Result:** no effect size changed. 441 of 42,790 detection decisions (1.0%) in E5, E6 and E8–E10 changed, and no conclusion did.
 
 ## Test order
 

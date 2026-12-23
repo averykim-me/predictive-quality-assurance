@@ -1,0 +1,415 @@
+target,rows,baseline,model,scale,effect,of,against,mean,ci95_half,n
+filed,all,full,hgb,1,VOC vs control,escape50,escape50_placebo,0.034,0.0089,40
+filed,all,full,hgb,1,VOC vs control,signal1,no_instability,0.0008,0.0078,40
+filed,all,full,hgb,1,VOC vs control,no_instability,noise,0.0034,0.0104,40
+filed,all,full,hgb,8,VOC vs control,escape50,escape50_placebo,0.046,0.0049,40
+filed,all,full,hgb,8,VOC vs control,signal1,no_instability,-0.0007,0.0031,40
+filed,all,full,hgb,8,VOC vs control,no_instability,noise,0.0028,0.0037,40
+filed,all,full,hgb,32,VOC vs control,escape50,escape50_placebo,0.0459,0.0046,10
+filed,all,full,hgb,32,VOC vs control,signal1,no_instability,0.0021,0.0028,10
+filed,all,full,hgb,32,VOC vs control,no_instability,noise,-0.0003,0.002,10
+filed,all,full,logreg,1,VOC vs control,escape50,escape50_placebo,0.0387,0.0107,40
+filed,all,full,logreg,1,VOC vs control,signal1,no_instability,0.0024,0.0069,40
+filed,all,full,logreg,1,VOC vs control,no_instability,noise,0.0038,0.0064,40
+filed,all,full,logreg,8,VOC vs control,escape50,escape50_placebo,0.0409,0.004,40
+filed,all,full,logreg,8,VOC vs control,signal1,no_instability,0.0032,0.0015,40
+filed,all,full,logreg,8,VOC vs control,no_instability,noise,-0.0001,0.0014,40
+filed,all,full,logreg,32,VOC vs control,escape50,escape50_placebo,0.0414,0.0047,10
+filed,all,full,logreg,32,VOC vs control,signal1,no_instability,0.0032,0.0013,10
+filed,all,full,logreg,32,VOC vs control,no_instability,noise,0.0003,0.0012,10
+filed,all,full,logreg_tuned,1,VOC vs control,escape50,escape50_placebo,0.0563,0.014,40
+filed,all,full,logreg_tuned,1,VOC vs control,signal1,no_instability,0.0026,0.0075,40
+filed,all,full,logreg_tuned,1,VOC vs control,no_instability,noise,0.0047,0.0091,40
+filed,all,full,logreg_tuned,8,VOC vs control,escape50,escape50_placebo,0.0436,0.0041,40
+filed,all,full,logreg_tuned,8,VOC vs control,signal1,no_instability,0.0037,0.0018,40
+filed,all,full,logreg_tuned,8,VOC vs control,no_instability,noise,-0.0008,0.0018,40
+filed,all,full,logreg_tuned,32,VOC vs control,escape50,escape50_placebo,0.041,0.0047,10
+filed,all,full,logreg_tuned,32,VOC vs control,signal1,no_instability,0.0031,0.0012,10
+filed,all,full,logreg_tuned,32,VOC vs control,no_instability,noise,0.0004,0.0013,10
+filed,all,full,xgb,1,VOC vs control,escape50,escape50_placebo,0.0412,0.0104,40
+filed,all,full,xgb,1,VOC vs control,signal1,no_instability,-0.0013,0.0089,40
+filed,all,full,xgb,1,VOC vs control,no_instability,noise,-0.0022,0.0094,40
+filed,all,full,xgb,8,VOC vs control,escape50,escape50_placebo,0.045,0.0049,40
+filed,all,full,xgb,8,VOC vs control,signal1,no_instability,-0.0006,0.0029,40
+filed,all,full,xgb,8,VOC vs control,no_instability,noise,0.0019,0.003,40
+filed,all,full,xgb,32,VOC vs control,escape50,escape50_placebo,0.0458,0.0042,10
+filed,all,full,xgb,32,VOC vs control,signal1,no_instability,0.0023,0.0021,10
+filed,all,full,xgb,32,VOC vs control,no_instability,noise,0.0015,0.0033,10
+filed,all,full + customer-found,logreg,1,VOC vs control,escape50,escape50_placebo,0.0401,0.0115,40
+filed,all,full + customer-found,logreg,8,VOC vs control,escape50,escape50_placebo,0.0417,0.004,40
+filed,all,full + customer-found,logreg,32,VOC vs control,escape50,escape50_placebo,0.0422,0.0048,10
+filed,all,full - change,logreg,1,VOC vs control,escape50,escape50_placebo,0.0395,0.0111,40
+filed,all,full - change,logreg,1,VOC vs control,signal1,no_instability,0.0026,0.0068,40
+filed,all,full - change,logreg,1,VOC vs control,no_instability,noise,0.0041,0.007,40
+filed,all,full - change,logreg,8,VOC vs control,escape50,escape50_placebo,0.0405,0.0039,40
+filed,all,full - change,logreg,8,VOC vs control,signal1,no_instability,0.0031,0.0015,40
+filed,all,full - change,logreg,8,VOC vs control,no_instability,noise,0.0,0.0014,40
+filed,all,full - change,logreg,32,VOC vs control,escape50,escape50_placebo,0.0413,0.0047,10
+filed,all,full - change,logreg,32,VOC vs control,signal1,no_instability,0.0032,0.0013,10
+filed,all,full - change,logreg,32,VOC vs control,no_instability,noise,0.0002,0.0012,10
+filed,all,full - feature,logreg,1,VOC vs control,escape50,escape50_placebo,0.0438,0.0114,40
+filed,all,full - feature,logreg,1,VOC vs control,signal1,no_instability,0.0016,0.0069,40
+filed,all,full - feature,logreg,1,VOC vs control,no_instability,noise,0.0054,0.0078,40
+filed,all,full - feature,logreg,8,VOC vs control,escape50,escape50_placebo,0.0463,0.0041,40
+filed,all,full - feature,logreg,8,VOC vs control,signal1,no_instability,0.0044,0.0014,40
+filed,all,full - feature,logreg,8,VOC vs control,no_instability,noise,0.0009,0.0016,40
+filed,all,full - feature,logreg,32,VOC vs control,escape50,escape50_placebo,0.0465,0.0048,10
+filed,all,full - feature,logreg,32,VOC vs control,signal1,no_instability,0.0044,0.0013,10
+filed,all,full - feature,logreg,32,VOC vs control,no_instability,noise,0.0004,0.0012,10
+filed,all,full - history,logreg,1,VOC vs control,escape50,escape50_placebo,0.0379,0.0108,40
+filed,all,full - history,logreg,1,VOC vs control,signal1,no_instability,0.0024,0.0067,40
+filed,all,full - history,logreg,1,VOC vs control,no_instability,noise,0.005,0.0076,40
+filed,all,full - history,logreg,8,VOC vs control,escape50,escape50_placebo,0.0409,0.004,40
+filed,all,full - history,logreg,8,VOC vs control,signal1,no_instability,0.0031,0.0016,40
+filed,all,full - history,logreg,8,VOC vs control,no_instability,noise,0.0001,0.0015,40
+filed,all,full - history,logreg,32,VOC vs control,escape50,escape50_placebo,0.0414,0.0047,10
+filed,all,full - history,logreg,32,VOC vs control,signal1,no_instability,0.0031,0.0014,10
+filed,all,full - history,logreg,32,VOC vs control,no_instability,noise,0.0004,0.0012,10
+filed,all,full - launch,logreg,1,VOC vs control,escape50,escape50_placebo,0.0401,0.0114,40
+filed,all,full - launch,logreg,1,VOC vs control,signal1,no_instability,0.0063,0.008,40
+filed,all,full - launch,logreg,1,VOC vs control,no_instability,noise,0.0039,0.0063,40
+filed,all,full - launch,logreg,8,VOC vs control,escape50,escape50_placebo,0.0435,0.004,40
+filed,all,full - launch,logreg,8,VOC vs control,signal1,no_instability,0.0041,0.0015,40
+filed,all,full - launch,logreg,8,VOC vs control,no_instability,noise,0.0009,0.0013,40
+filed,all,full - launch,logreg,32,VOC vs control,escape50,escape50_placebo,0.0446,0.0049,10
+filed,all,full - launch,logreg,32,VOC vs control,signal1,no_instability,0.0043,0.0014,10
+filed,all,full - launch,logreg,32,VOC vs control,no_instability,noise,0.0018,0.0009,10
+filed,all,full - release,logreg,1,VOC vs control,escape50,escape50_placebo,0.0389,0.0106,40
+filed,all,full - release,logreg,1,VOC vs control,signal1,no_instability,0.0022,0.0069,40
+filed,all,full - release,logreg,1,VOC vs control,no_instability,noise,0.0039,0.0066,40
+filed,all,full - release,logreg,8,VOC vs control,escape50,escape50_placebo,0.0407,0.0041,40
+filed,all,full - release,logreg,8,VOC vs control,signal1,no_instability,0.0032,0.0015,40
+filed,all,full - release,logreg,8,VOC vs control,no_instability,noise,-0.0001,0.0014,40
+filed,all,full - release,logreg,32,VOC vs control,escape50,escape50_placebo,0.041,0.0047,10
+filed,all,full - release,logreg,32,VOC vs control,signal1,no_instability,0.0033,0.0014,10
+filed,all,full - release,logreg,32,VOC vs control,no_instability,noise,0.0003,0.0012,10
+filed,all,"full, launch_6m",logreg,1,VOC vs control,escape50,escape50_placebo,0.0408,0.0114,40
+filed,all,"full, launch_6m",logreg,1,VOC vs control,signal1,no_instability,0.0032,0.0079,40
+filed,all,"full, launch_6m",logreg,1,VOC vs control,no_instability,noise,0.0063,0.0063,40
+filed,all,"full, launch_6m",logreg,8,VOC vs control,escape50,escape50_placebo,0.0428,0.0041,40
+filed,all,"full, launch_6m",logreg,8,VOC vs control,signal1,no_instability,0.0028,0.0018,40
+filed,all,"full, launch_6m",logreg,8,VOC vs control,no_instability,noise,0.0006,0.0015,40
+filed,all,"full, launch_6m",logreg,32,VOC vs control,escape50,escape50_placebo,0.0427,0.005,10
+filed,all,"full, launch_6m",logreg,32,VOC vs control,signal1,no_instability,0.0029,0.0016,10
+filed,all,"full, launch_6m",logreg,32,VOC vs control,no_instability,noise,0.0012,0.0012,10
+filed,all,"full, launch_log",logreg,1,VOC vs control,escape50,escape50_placebo,0.0434,0.0122,40
+filed,all,"full, launch_log",logreg,1,VOC vs control,signal1,no_instability,0.0051,0.008,40
+filed,all,"full, launch_log",logreg,1,VOC vs control,no_instability,noise,0.0069,0.0056,40
+filed,all,"full, launch_log",logreg,8,VOC vs control,escape50,escape50_placebo,0.0503,0.0046,40
+filed,all,"full, launch_log",logreg,8,VOC vs control,signal1,no_instability,0.0037,0.0019,40
+filed,all,"full, launch_log",logreg,8,VOC vs control,no_instability,noise,0.0,0.0018,40
+filed,all,"full, launch_log",logreg,32,VOC vs control,escape50,escape50_placebo,0.0503,0.0056,10
+filed,all,"full, launch_log",logreg,32,VOC vs control,signal1,no_instability,0.0044,0.0019,10
+filed,all,"full, launch_log",logreg,32,VOC vs control,no_instability,noise,0.0007,0.0015,10
+filed,all,standard,hgb,1,VOC vs control,escape50,escape50_placebo,0.0361,0.0097,40
+filed,all,standard,hgb,1,VOC vs control,signal1,no_instability,0.0027,0.0099,40
+filed,all,standard,hgb,1,VOC vs control,no_instability,noise,0.0017,0.0129,40
+filed,all,standard,hgb,8,VOC vs control,escape50,escape50_placebo,0.0506,0.0053,40
+filed,all,standard,hgb,8,VOC vs control,signal1,no_instability,0.0013,0.0028,40
+filed,all,standard,hgb,8,VOC vs control,no_instability,noise,0.0025,0.0046,40
+filed,all,standard,hgb,32,VOC vs control,escape50,escape50_placebo,0.0497,0.0039,10
+filed,all,standard,hgb,32,VOC vs control,signal1,no_instability,0.004,0.0023,10
+filed,all,standard,hgb,32,VOC vs control,no_instability,noise,-0.0015,0.0017,10
+filed,all,standard,logreg,1,VOC vs control,escape50,escape50_placebo,0.0454,0.0117,40
+filed,all,standard,logreg,1,VOC vs control,signal1,no_instability,0.0076,0.0061,40
+filed,all,standard,logreg,1,VOC vs control,no_instability,noise,0.0007,0.0082,40
+filed,all,standard,logreg,8,VOC vs control,escape50,escape50_placebo,0.0491,0.0039,40
+filed,all,standard,logreg,8,VOC vs control,signal1,no_instability,0.0054,0.0012,40
+filed,all,standard,logreg,8,VOC vs control,no_instability,noise,0.0036,0.0012,40
+filed,all,standard,logreg,32,VOC vs control,escape50,escape50_placebo,0.0503,0.0047,10
+filed,all,standard,logreg,32,VOC vs control,signal1,no_instability,0.0061,0.0015,10
+filed,all,standard,logreg,32,VOC vs control,no_instability,noise,0.0037,0.0011,10
+filed,all,standard,logreg_tuned,1,VOC vs control,escape50,escape50_placebo,0.058,0.0134,40
+filed,all,standard,logreg_tuned,1,VOC vs control,signal1,no_instability,0.0065,0.0056,40
+filed,all,standard,logreg_tuned,1,VOC vs control,no_instability,noise,0.0056,0.0085,40
+filed,all,standard,logreg_tuned,8,VOC vs control,escape50,escape50_placebo,0.0514,0.0038,40
+filed,all,standard,logreg_tuned,8,VOC vs control,signal1,no_instability,0.006,0.0014,40
+filed,all,standard,logreg_tuned,8,VOC vs control,no_instability,noise,0.0035,0.0014,40
+filed,all,standard,logreg_tuned,32,VOC vs control,escape50,escape50_placebo,0.0513,0.0048,10
+filed,all,standard,logreg_tuned,32,VOC vs control,signal1,no_instability,0.0066,0.0016,10
+filed,all,standard,logreg_tuned,32,VOC vs control,no_instability,noise,0.0037,0.0012,10
+filed,all,standard,rule,1,VOC vs control,escape50,escape50_placebo,0.0427,0.0067,40
+filed,all,standard,rule,1,VOC vs control,signal1,no_instability,0.0103,0.0034,40
+filed,all,standard,rule,1,VOC vs control,no_instability,noise,0.0109,0.0061,40
+filed,all,standard,rule,8,VOC vs control,escape50,escape50_placebo,0.0452,0.0023,40
+filed,all,standard,rule,8,VOC vs control,signal1,no_instability,0.0089,0.0009,40
+filed,all,standard,rule,8,VOC vs control,no_instability,noise,0.0105,0.0019,40
+filed,all,standard,rule,32,VOC vs control,escape50,escape50_placebo,0.0454,0.0032,10
+filed,all,standard,rule,32,VOC vs control,signal1,no_instability,0.0087,0.0012,10
+filed,all,standard,rule,32,VOC vs control,no_instability,noise,0.0105,0.0023,10
+filed,all,standard,xgb,1,VOC vs control,escape50,escape50_placebo,0.0352,0.012,40
+filed,all,standard,xgb,1,VOC vs control,signal1,no_instability,0.0005,0.0085,40
+filed,all,standard,xgb,1,VOC vs control,no_instability,noise,-0.0017,0.0096,40
+filed,all,standard,xgb,8,VOC vs control,escape50,escape50_placebo,0.05,0.0055,40
+filed,all,standard,xgb,8,VOC vs control,signal1,no_instability,0.0005,0.0034,40
+filed,all,standard,xgb,8,VOC vs control,no_instability,noise,0.0021,0.0035,40
+filed,all,standard,xgb,32,VOC vs control,escape50,escape50_placebo,0.0502,0.0036,10
+filed,all,standard,xgb,32,VOC vs control,signal1,no_instability,0.0034,0.0027,10
+filed,all,standard,xgb,32,VOC vs control,no_instability,noise,0.0008,0.0037,10
+filed,all,standard + change,logreg,1,VOC vs control,escape50,escape50_placebo,0.0462,0.0108,40
+filed,all,standard + change,logreg,1,VOC vs control,signal1,no_instability,0.0058,0.0064,40
+filed,all,standard + change,logreg,1,VOC vs control,no_instability,noise,0.0016,0.008,40
+filed,all,standard + change,logreg,8,VOC vs control,escape50,escape50_placebo,0.0482,0.0039,40
+filed,all,standard + change,logreg,8,VOC vs control,signal1,no_instability,0.0053,0.0013,40
+filed,all,standard + change,logreg,8,VOC vs control,no_instability,noise,0.0024,0.0012,40
+filed,all,standard + change,logreg,32,VOC vs control,escape50,escape50_placebo,0.0491,0.0049,10
+filed,all,standard + change,logreg,32,VOC vs control,signal1,no_instability,0.0058,0.0015,10
+filed,all,standard + change,logreg,32,VOC vs control,no_instability,noise,0.0023,0.0009,10
+filed,all,standard + feature,logreg,1,VOC vs control,escape50,escape50_placebo,0.0405,0.0115,40
+filed,all,standard + feature,logreg,1,VOC vs control,signal1,no_instability,0.0034,0.0061,40
+filed,all,standard + feature,logreg,1,VOC vs control,no_instability,noise,0.0055,0.009,40
+filed,all,standard + feature,logreg,8,VOC vs control,escape50,escape50_placebo,0.0449,0.0039,40
+filed,all,standard + feature,logreg,8,VOC vs control,signal1,no_instability,0.0047,0.0015,40
+filed,all,standard + feature,logreg,8,VOC vs control,no_instability,noise,0.0031,0.0014,40
+filed,all,standard + feature,logreg,32,VOC vs control,escape50,escape50_placebo,0.0462,0.0046,10
+filed,all,standard + feature,logreg,32,VOC vs control,signal1,no_instability,0.0048,0.0014,10
+filed,all,standard + feature,logreg,32,VOC vs control,no_instability,noise,0.0041,0.0008,10
+filed,all,standard + history,logreg,1,VOC vs control,escape50,escape50_placebo,0.0434,0.0118,40
+filed,all,standard + history,logreg,1,VOC vs control,signal1,no_instability,0.0074,0.0065,40
+filed,all,standard + history,logreg,1,VOC vs control,no_instability,noise,0.0029,0.0071,40
+filed,all,standard + history,logreg,8,VOC vs control,escape50,escape50_placebo,0.049,0.0039,40
+filed,all,standard + history,logreg,8,VOC vs control,signal1,no_instability,0.0051,0.0013,40
+filed,all,standard + history,logreg,8,VOC vs control,no_instability,noise,0.0028,0.0012,40
+filed,all,standard + history,logreg,32,VOC vs control,escape50,escape50_placebo,0.0499,0.0048,10
+filed,all,standard + history,logreg,32,VOC vs control,signal1,no_instability,0.0057,0.0016,10
+filed,all,standard + history,logreg,32,VOC vs control,no_instability,noise,0.0027,0.001,10
+filed,all,standard + launch,logreg,1,VOC vs control,escape50,escape50_placebo,0.0436,0.0119,40
+filed,all,standard + launch,logreg,1,VOC vs control,signal1,no_instability,0.0039,0.006,40
+filed,all,standard + launch,logreg,1,VOC vs control,no_instability,noise,0.0022,0.0085,40
+filed,all,standard + launch,logreg,8,VOC vs control,escape50,escape50_placebo,0.0457,0.004,40
+filed,all,standard + launch,logreg,8,VOC vs control,signal1,no_instability,0.0044,0.0013,40
+filed,all,standard + launch,logreg,8,VOC vs control,no_instability,noise,0.0011,0.0016,40
+filed,all,standard + launch,logreg,32,VOC vs control,escape50,escape50_placebo,0.0461,0.0048,10
+filed,all,standard + launch,logreg,32,VOC vs control,signal1,no_instability,0.0045,0.0013,10
+filed,all,standard + launch,logreg,32,VOC vs control,no_instability,noise,0.0004,0.0013,10
+filed,all,standard + release,logreg,1,VOC vs control,escape50,escape50_placebo,0.0445,0.012,40
+filed,all,standard + release,logreg,1,VOC vs control,signal1,no_instability,0.008,0.0061,40
+filed,all,standard + release,logreg,1,VOC vs control,no_instability,noise,0.0014,0.0082,40
+filed,all,standard + release,logreg,8,VOC vs control,escape50,escape50_placebo,0.049,0.0039,40
+filed,all,standard + release,logreg,8,VOC vs control,signal1,no_instability,0.0056,0.0012,40
+filed,all,standard + release,logreg,8,VOC vs control,no_instability,noise,0.0036,0.0012,40
+filed,all,standard + release,logreg,32,VOC vs control,escape50,escape50_placebo,0.0504,0.0048,10
+filed,all,standard + release,logreg,32,VOC vs control,signal1,no_instability,0.0061,0.0014,10
+filed,all,standard + release,logreg,32,VOC vs control,no_instability,noise,0.0038,0.0011,10
+filed,mature,full,hgb,1,VOC vs control,escape50,escape50_placebo,0.0347,0.0104,40
+filed,mature,full,hgb,1,VOC vs control,signal1,no_instability,-0.001,0.007,40
+filed,mature,full,hgb,1,VOC vs control,no_instability,noise,0.0046,0.01,40
+filed,mature,full,hgb,8,VOC vs control,escape50,escape50_placebo,0.0554,0.0064,40
+filed,mature,full,hgb,8,VOC vs control,signal1,no_instability,0.0017,0.0033,40
+filed,mature,full,hgb,8,VOC vs control,no_instability,noise,-0.0018,0.0032,40
+filed,mature,full,hgb,32,VOC vs control,escape50,escape50_placebo,0.0611,0.0059,10
+filed,mature,full,hgb,32,VOC vs control,signal1,no_instability,0.0037,0.0044,10
+filed,mature,full,hgb,32,VOC vs control,no_instability,noise,-0.0009,0.0026,10
+filed,mature,full,logreg,1,VOC vs control,escape50,escape50_placebo,0.0391,0.0132,40
+filed,mature,full,logreg,1,VOC vs control,signal1,no_instability,0.0062,0.0051,40
+filed,mature,full,logreg,1,VOC vs control,no_instability,noise,-0.0015,0.0067,40
+filed,mature,full,logreg,8,VOC vs control,escape50,escape50_placebo,0.0538,0.0049,40
+filed,mature,full,logreg,8,VOC vs control,signal1,no_instability,0.0029,0.0016,40
+filed,mature,full,logreg,8,VOC vs control,no_instability,noise,0.0005,0.0015,40
+filed,mature,full,logreg,32,VOC vs control,escape50,escape50_placebo,0.0548,0.0054,10
+filed,mature,full,logreg,32,VOC vs control,signal1,no_instability,0.0032,0.0018,10
+filed,mature,full,logreg,32,VOC vs control,no_instability,noise,0.0003,0.0016,10
+filed,mature,full,logreg_tuned,1,VOC vs control,escape50,escape50_placebo,0.0564,0.0145,40
+filed,mature,full,logreg_tuned,1,VOC vs control,signal1,no_instability,0.0035,0.006,40
+filed,mature,full,logreg_tuned,1,VOC vs control,no_instability,noise,-0.0015,0.0076,40
+filed,mature,full,logreg_tuned,8,VOC vs control,escape50,escape50_placebo,0.0577,0.0051,40
+filed,mature,full,logreg_tuned,8,VOC vs control,signal1,no_instability,0.0038,0.002,40
+filed,mature,full,logreg_tuned,8,VOC vs control,no_instability,noise,-0.0002,0.002,40
+filed,mature,full,logreg_tuned,32,VOC vs control,escape50,escape50_placebo,0.0549,0.0053,10
+filed,mature,full,logreg_tuned,32,VOC vs control,signal1,no_instability,0.0034,0.0018,10
+filed,mature,full,logreg_tuned,32,VOC vs control,no_instability,noise,0.0003,0.0017,10
+filed,mature,full,xgb,1,VOC vs control,escape50,escape50_placebo,0.038,0.0114,40
+filed,mature,full,xgb,1,VOC vs control,signal1,no_instability,0.0029,0.0067,40
+filed,mature,full,xgb,1,VOC vs control,no_instability,noise,-0.002,0.0085,40
+filed,mature,full,xgb,8,VOC vs control,escape50,escape50_placebo,0.0549,0.0065,40
+filed,mature,full,xgb,8,VOC vs control,signal1,no_instability,0.0028,0.003,40
+filed,mature,full,xgb,8,VOC vs control,no_instability,noise,-0.0021,0.0031,40
+filed,mature,full,xgb,32,VOC vs control,escape50,escape50_placebo,0.0622,0.0057,10
+filed,mature,full,xgb,32,VOC vs control,signal1,no_instability,0.0039,0.003,10
+filed,mature,full,xgb,32,VOC vs control,no_instability,noise,-0.0005,0.0025,10
+filed,mature,standard,hgb,1,VOC vs control,escape50,escape50_placebo,0.0352,0.013,40
+filed,mature,standard,hgb,1,VOC vs control,signal1,no_instability,0.0014,0.0085,40
+filed,mature,standard,hgb,1,VOC vs control,no_instability,noise,0.0026,0.0114,40
+filed,mature,standard,hgb,8,VOC vs control,escape50,escape50_placebo,0.0558,0.0059,40
+filed,mature,standard,hgb,8,VOC vs control,signal1,no_instability,0.0029,0.0027,40
+filed,mature,standard,hgb,8,VOC vs control,no_instability,noise,-0.0004,0.0042,40
+filed,mature,standard,hgb,32,VOC vs control,escape50,escape50_placebo,0.0645,0.0052,10
+filed,mature,standard,hgb,32,VOC vs control,signal1,no_instability,0.0047,0.0025,10
+filed,mature,standard,hgb,32,VOC vs control,no_instability,noise,-0.002,0.0023,10
+filed,mature,standard,logreg,1,VOC vs control,escape50,escape50_placebo,0.0485,0.0139,40
+filed,mature,standard,logreg,1,VOC vs control,signal1,no_instability,0.0065,0.0055,40
+filed,mature,standard,logreg,1,VOC vs control,no_instability,noise,-0.0024,0.0071,40
+filed,mature,standard,logreg,8,VOC vs control,escape50,escape50_placebo,0.0572,0.0044,40
+filed,mature,standard,logreg,8,VOC vs control,signal1,no_instability,0.006,0.001,40
+filed,mature,standard,logreg,8,VOC vs control,no_instability,noise,0.0032,0.0012,40
+filed,mature,standard,logreg,32,VOC vs control,escape50,escape50_placebo,0.0602,0.0051,10
+filed,mature,standard,logreg,32,VOC vs control,signal1,no_instability,0.0065,0.0014,10
+filed,mature,standard,logreg,32,VOC vs control,no_instability,noise,0.0038,0.0017,10
+filed,mature,standard,logreg_tuned,1,VOC vs control,escape50,escape50_placebo,0.0626,0.0135,40
+filed,mature,standard,logreg_tuned,1,VOC vs control,signal1,no_instability,0.0075,0.0071,40
+filed,mature,standard,logreg_tuned,1,VOC vs control,no_instability,noise,-0.0037,0.0071,40
+filed,mature,standard,logreg_tuned,8,VOC vs control,escape50,escape50_placebo,0.0616,0.0045,40
+filed,mature,standard,logreg_tuned,8,VOC vs control,signal1,no_instability,0.0075,0.0015,40
+filed,mature,standard,logreg_tuned,8,VOC vs control,no_instability,noise,0.0018,0.0015,40
+filed,mature,standard,logreg_tuned,32,VOC vs control,escape50,escape50_placebo,0.0623,0.0048,10
+filed,mature,standard,logreg_tuned,32,VOC vs control,signal1,no_instability,0.0074,0.0018,10
+filed,mature,standard,logreg_tuned,32,VOC vs control,no_instability,noise,0.0027,0.0021,10
+filed,mature,standard,rule,1,VOC vs control,escape50,escape50_placebo,0.0394,0.0053,40
+filed,mature,standard,rule,1,VOC vs control,signal1,no_instability,0.0095,0.0027,40
+filed,mature,standard,rule,1,VOC vs control,no_instability,noise,0.0012,0.0049,40
+filed,mature,standard,rule,8,VOC vs control,escape50,escape50_placebo,0.039,0.0023,40
+filed,mature,standard,rule,8,VOC vs control,signal1,no_instability,0.0078,0.0008,40
+filed,mature,standard,rule,8,VOC vs control,no_instability,noise,0.0012,0.002,40
+filed,mature,standard,rule,32,VOC vs control,escape50,escape50_placebo,0.039,0.0025,10
+filed,mature,standard,rule,32,VOC vs control,signal1,no_instability,0.0076,0.0007,10
+filed,mature,standard,rule,32,VOC vs control,no_instability,noise,0.0014,0.0016,10
+filed,mature,standard,xgb,1,VOC vs control,escape50,escape50_placebo,0.0368,0.013,40
+filed,mature,standard,xgb,1,VOC vs control,signal1,no_instability,-0.0006,0.0085,40
+filed,mature,standard,xgb,1,VOC vs control,no_instability,noise,0.0031,0.0097,40
+filed,mature,standard,xgb,8,VOC vs control,escape50,escape50_placebo,0.0574,0.0066,40
+filed,mature,standard,xgb,8,VOC vs control,signal1,no_instability,0.0023,0.003,40
+filed,mature,standard,xgb,8,VOC vs control,no_instability,noise,-0.0004,0.0031,40
+filed,mature,standard,xgb,32,VOC vs control,escape50,escape50_placebo,0.0654,0.0056,10
+filed,mature,standard,xgb,32,VOC vs control,signal1,no_instability,0.0043,0.0019,10
+filed,mature,standard,xgb,32,VOC vs control,no_instability,noise,-0.0012,0.0046,10
+introduced,all,full,logreg,1,VOC vs control,escape50,escape50_placebo,-0.0015,0.0065,40
+introduced,all,full,logreg,8,VOC vs control,escape50,escape50_placebo,-0.0005,0.0012,40
+introduced,all,full,logreg,32,VOC vs control,escape50,escape50_placebo,0.0003,0.0008,10
+introduced,all,standard,logreg,1,VOC vs control,escape50,escape50_placebo,-0.0057,0.0076,40
+introduced,all,standard,logreg,8,VOC vs control,escape50,escape50_placebo,0.0002,0.0012,40
+introduced,all,standard,logreg,32,VOC vs control,escape50,escape50_placebo,0.0013,0.0011,10
+introduced,mature,full,logreg,1,VOC vs control,escape50,escape50_placebo,0.0006,0.005,40
+introduced,mature,full,logreg,8,VOC vs control,escape50,escape50_placebo,-0.0007,0.0015,40
+introduced,mature,full,logreg,32,VOC vs control,escape50,escape50_placebo,0.0004,0.0008,10
+introduced,mature,standard,logreg,1,VOC vs control,escape50,escape50_placebo,-0.0023,0.0078,40
+introduced,mature,standard,logreg,8,VOC vs control,escape50,escape50_placebo,0.0001,0.0012,40
+introduced,mature,standard,logreg,32,VOC vs control,escape50,escape50_placebo,0.0008,0.0007,10
+filed,all,full,hgb,1,QA-only vs standard,full (escape50),standard,0.0027,0.0093,40
+filed,all,full,hgb,1,QA-only vs standard,full (no_instability),standard,0.0001,0.0091,40
+filed,all,full,hgb,8,QA-only vs standard,full (escape50),standard,0.0085,0.0037,40
+filed,all,full,hgb,8,QA-only vs standard,full (no_instability),standard,0.0065,0.0044,40
+filed,all,full,hgb,32,QA-only vs standard,full (escape50),standard,0.0068,0.0023,10
+filed,all,full,hgb,32,QA-only vs standard,full (no_instability),standard,0.0076,0.0033,10
+filed,all,full,logreg,1,QA-only vs standard,full (escape50),standard,-0.027,0.0142,40
+filed,all,full + customer-found,logreg,1,QA-only vs standard,full + customer-found (escape50),standard,-0.0295,0.0138,40
+filed,all,full - change,logreg,1,QA-only vs standard,full - change (escape50),standard,-0.0253,0.0139,40
+filed,all,full - feature,logreg,1,QA-only vs standard,full - feature (escape50),standard,-0.0121,0.0079,40
+filed,all,full - history,logreg,1,QA-only vs standard,full - history (escape50),standard,-0.02,0.0125,40
+filed,all,full - launch,logreg,1,QA-only vs standard,full - launch (escape50),standard,-0.0204,0.0133,40
+filed,all,full - release,logreg,1,QA-only vs standard,full - release (escape50),standard,-0.0274,0.014,40
+filed,all,"full, launch_6m",logreg,1,QA-only vs standard,"full, launch_6m (escape50)",standard,-0.0294,0.0146,40
+filed,all,"full, launch_log",logreg,1,QA-only vs standard,"full, launch_log (escape50)",standard,-0.0396,0.0175,40
+filed,all,standard + change,logreg,1,QA-only vs standard,standard + change (escape50),standard,-0.0035,0.0051,40
+filed,all,standard + feature,logreg,1,QA-only vs standard,standard + feature (escape50),standard,-0.0145,0.0117,40
+filed,all,standard + history,logreg,1,QA-only vs standard,standard + history (escape50),standard,-0.0044,0.0035,40
+filed,all,standard + launch,logreg,1,QA-only vs standard,standard + launch (escape50),standard,-0.0031,0.0064,40
+filed,all,standard + release,logreg,1,QA-only vs standard,standard + release (escape50),standard,0.0002,0.0016,40
+filed,all,full,logreg,1,QA-only vs standard,full (no_instability),standard,-0.017,0.0124,40
+filed,all,full - change,logreg,1,QA-only vs standard,full - change (no_instability),standard,-0.0156,0.0125,40
+filed,all,full - feature,logreg,1,QA-only vs standard,full - feature (no_instability),standard,-0.0058,0.0098,40
+filed,all,full - history,logreg,1,QA-only vs standard,full - history (no_instability),standard,-0.0111,0.011,40
+filed,all,full - launch,logreg,1,QA-only vs standard,full - launch (no_instability),standard,-0.0175,0.0112,40
+filed,all,full - release,logreg,1,QA-only vs standard,full - release (no_instability),standard,-0.0147,0.0121,40
+filed,all,"full, launch_6m",logreg,1,QA-only vs standard,"full, launch_6m (no_instability)",standard,-0.0277,0.0128,40
+filed,all,"full, launch_log",logreg,1,QA-only vs standard,"full, launch_log (no_instability)",standard,-0.0333,0.0147,40
+filed,all,standard + change,logreg,1,QA-only vs standard,standard + change (no_instability),standard,-0.0022,0.0035,40
+filed,all,standard + feature,logreg,1,QA-only vs standard,standard + feature (no_instability),standard,-0.011,0.0107,40
+filed,all,standard + history,logreg,1,QA-only vs standard,standard + history (no_instability),standard,-0.0035,0.0064,40
+filed,all,standard + launch,logreg,1,QA-only vs standard,standard + launch (no_instability),standard,0.0046,0.0078,40
+filed,all,standard + release,logreg,1,QA-only vs standard,standard + release (no_instability),standard,-0.0026,0.0027,40
+filed,all,full,logreg,8,QA-only vs standard,full (escape50),standard,0.0174,0.0036,40
+filed,all,full + customer-found,logreg,8,QA-only vs standard,full + customer-found (escape50),standard,0.0164,0.0035,40
+filed,all,full - change,logreg,8,QA-only vs standard,full - change (escape50),standard,0.0179,0.0036,40
+filed,all,full - feature,logreg,8,QA-only vs standard,full - feature (escape50),standard,0.0109,0.0031,40
+filed,all,full - history,logreg,8,QA-only vs standard,full - history (escape50),standard,0.0184,0.0036,40
+filed,all,full - launch,logreg,8,QA-only vs standard,full - launch (escape50),standard,0.0085,0.0019,40
+filed,all,full - release,logreg,8,QA-only vs standard,full - release (escape50),standard,0.0176,0.0037,40
+filed,all,"full, launch_6m",logreg,8,QA-only vs standard,"full, launch_6m (escape50)",standard,0.0125,0.0032,40
+filed,all,"full, launch_log",logreg,8,QA-only vs standard,"full, launch_log (escape50)",standard,-0.0009,0.0066,40
+filed,all,standard + change,logreg,8,QA-only vs standard,standard + change (escape50),standard,0.0021,0.0007,40
+filed,all,standard + feature,logreg,8,QA-only vs standard,standard + feature (escape50),standard,0.0055,0.0015,40
+filed,all,standard + history,logreg,8,QA-only vs standard,standard + history (escape50),standard,0.0009,0.0008,40
+filed,all,standard + launch,logreg,8,QA-only vs standard,standard + launch (escape50),standard,0.0114,0.0031,40
+filed,all,standard + release,logreg,8,QA-only vs standard,standard + release (escape50),standard,0.0002,0.0003,40
+filed,all,full,logreg,8,QA-only vs standard,full (no_instability),standard,0.028,0.0042,40
+filed,all,full - change,logreg,8,QA-only vs standard,full - change (no_instability),standard,0.0285,0.0041,40
+filed,all,full - feature,logreg,8,QA-only vs standard,full - feature (no_instability),standard,0.0212,0.0037,40
+filed,all,full - history,logreg,8,QA-only vs standard,full - history (no_instability),standard,0.0291,0.004,40
+filed,all,full - launch,logreg,8,QA-only vs standard,full - launch (no_instability),standard,0.0108,0.0022,40
+filed,all,full - release,logreg,8,QA-only vs standard,full - release (no_instability),standard,0.0282,0.0043,40
+filed,all,"full, launch_6m",logreg,8,QA-only vs standard,"full, launch_6m (no_instability)",standard,0.0157,0.0037,40
+filed,all,"full, launch_log",logreg,8,QA-only vs standard,"full, launch_log (no_instability)",standard,0.0026,0.0076,40
+filed,all,standard + change,logreg,8,QA-only vs standard,standard + change (no_instability),standard,0.0029,0.001,40
+filed,all,standard + feature,logreg,8,QA-only vs standard,standard + feature (no_instability),standard,0.0062,0.0016,40
+filed,all,standard + history,logreg,8,QA-only vs standard,standard + history (no_instability),standard,0.003,0.001,40
+filed,all,standard + launch,logreg,8,QA-only vs standard,standard + launch (no_instability),standard,0.0213,0.0036,40
+filed,all,standard + release,logreg,8,QA-only vs standard,standard + release (no_instability),standard,0.0,0.0003,40
+filed,all,full,logreg,32,QA-only vs standard,full (escape50),standard,0.0233,0.0033,10
+filed,all,full + customer-found,logreg,32,QA-only vs standard,full + customer-found (escape50),standard,0.0231,0.0032,10
+filed,all,full - change,logreg,32,QA-only vs standard,full - change (escape50),standard,0.0234,0.0034,10
+filed,all,full - feature,logreg,32,QA-only vs standard,full - feature (escape50),standard,0.0148,0.0017,10
+filed,all,full - history,logreg,32,QA-only vs standard,full - history (escape50),standard,0.0234,0.0031,10
+filed,all,full - launch,logreg,32,QA-only vs standard,full - launch (escape50),standard,0.0115,0.0023,10
+filed,all,full - release,logreg,32,QA-only vs standard,full - release (escape50),standard,0.0233,0.0034,10
+filed,all,"full, launch_6m",logreg,32,QA-only vs standard,"full, launch_6m (escape50)",standard,0.0183,0.0033,10
+filed,all,"full, launch_log",logreg,32,QA-only vs standard,"full, launch_log (escape50)",standard,0.0056,0.0056,10
+filed,all,standard + change,logreg,32,QA-only vs standard,standard + change (escape50),standard,0.0026,0.001,10
+filed,all,standard + feature,logreg,32,QA-only vs standard,standard + feature (escape50),standard,0.0072,0.0021,10
+filed,all,standard + history,logreg,32,QA-only vs standard,standard + history (escape50),standard,0.0016,0.0005,10
+filed,all,standard + launch,logreg,32,QA-only vs standard,standard + launch (escape50),standard,0.014,0.0014,10
+filed,all,standard + release,logreg,32,QA-only vs standard,standard + release (escape50),standard,0.0003,0.0003,10
+filed,all,full,logreg,32,QA-only vs standard,full (no_instability),standard,0.0337,0.004,10
+filed,all,full - change,logreg,32,QA-only vs standard,full - change (no_instability),standard,0.0336,0.004,10
+filed,all,full - feature,logreg,32,QA-only vs standard,full - feature (no_instability),standard,0.0248,0.0032,10
+filed,all,full - history,logreg,32,QA-only vs standard,full - history (no_instability),standard,0.0336,0.004,10
+filed,all,full - launch,logreg,32,QA-only vs standard,full - launch (no_instability),standard,0.0135,0.0023,10
+filed,all,full - release,logreg,32,QA-only vs standard,full - release (no_instability),standard,0.0336,0.0041,10
+filed,all,"full, launch_6m",logreg,32,QA-only vs standard,"full, launch_6m (no_instability)",standard,0.0215,0.0029,10
+filed,all,"full, launch_log",logreg,32,QA-only vs standard,"full, launch_log (no_instability)",standard,0.0076,0.0063,10
+filed,all,standard + change,logreg,32,QA-only vs standard,standard + change (no_instability),standard,0.0033,0.0014,10
+filed,all,standard + feature,logreg,32,QA-only vs standard,standard + feature (no_instability),standard,0.0072,0.0015,10
+filed,all,standard + history,logreg,32,QA-only vs standard,standard + history (no_instability),standard,0.0036,0.0006,10
+filed,all,standard + launch,logreg,32,QA-only vs standard,standard + launch (no_instability),standard,0.0237,0.0035,10
+filed,all,standard + release,logreg,32,QA-only vs standard,standard + release (no_instability),standard,-0.0,0.0003,10
+filed,all,full,logreg_tuned,1,QA-only vs standard,full (escape50),standard,-0.0017,0.0093,40
+filed,all,full,logreg_tuned,1,QA-only vs standard,full (no_instability),standard,0.0129,0.0093,40
+filed,all,full,logreg_tuned,8,QA-only vs standard,full (escape50),standard,0.0187,0.0033,40
+filed,all,full,logreg_tuned,8,QA-only vs standard,full (no_instability),standard,0.0298,0.0038,40
+filed,all,full,logreg_tuned,32,QA-only vs standard,full (escape50),standard,0.0236,0.0032,10
+filed,all,full,logreg_tuned,32,QA-only vs standard,full (no_instability),standard,0.0345,0.0044,10
+filed,all,full,xgb,1,QA-only vs standard,full (escape50),standard,0.0056,0.0097,40
+filed,all,full,xgb,1,QA-only vs standard,full (no_instability),standard,0.0004,0.0085,40
+filed,all,full,xgb,8,QA-only vs standard,full (escape50),standard,0.0089,0.0033,40
+filed,all,full,xgb,8,QA-only vs standard,full (no_instability),standard,0.0082,0.0032,40
+filed,all,full,xgb,32,QA-only vs standard,full (escape50),standard,0.0081,0.0013,10
+filed,all,full,xgb,32,QA-only vs standard,full (no_instability),standard,0.0105,0.0023,10
+filed,mature,full,hgb,1,QA-only vs standard,full (escape50),standard,0.0017,0.0084,40
+filed,mature,full,hgb,1,QA-only vs standard,full (no_instability),standard,-0.0032,0.0092,40
+filed,mature,full,hgb,8,QA-only vs standard,full (escape50),standard,0.0075,0.0027,40
+filed,mature,full,hgb,8,QA-only vs standard,full (no_instability),standard,0.0048,0.0036,40
+filed,mature,full,hgb,32,QA-only vs standard,full (escape50),standard,0.0058,0.0029,10
+filed,mature,full,hgb,32,QA-only vs standard,full (no_instability),standard,0.007,0.0042,10
+filed,mature,full,logreg,1,QA-only vs standard,full (escape50),standard,-0.0271,0.0143,40
+filed,mature,full,logreg,1,QA-only vs standard,full (no_instability),standard,-0.0208,0.0156,40
+filed,mature,full,logreg,8,QA-only vs standard,full (escape50),standard,0.0124,0.0038,40
+filed,mature,full,logreg,8,QA-only vs standard,full (no_instability),standard,0.0188,0.0043,40
+filed,mature,full,logreg,32,QA-only vs standard,full (escape50),standard,0.0203,0.0035,10
+filed,mature,full,logreg,32,QA-only vs standard,full (no_instability),standard,0.0241,0.0029,10
+filed,mature,full,logreg_tuned,1,QA-only vs standard,full (escape50),standard,-0.0115,0.01,40
+filed,mature,full,logreg_tuned,1,QA-only vs standard,full (no_instability),standard,-0.0006,0.0121,40
+filed,mature,full,logreg_tuned,8,QA-only vs standard,full (escape50),standard,0.0131,0.0033,40
+filed,mature,full,logreg_tuned,8,QA-only vs standard,full (no_instability),standard,0.0196,0.0041,40
+filed,mature,full,logreg_tuned,32,QA-only vs standard,full (escape50),standard,0.0197,0.0034,10
+filed,mature,full,logreg_tuned,32,QA-only vs standard,full (no_instability),standard,0.0243,0.0032,10
+filed,mature,full,xgb,1,QA-only vs standard,full (escape50),standard,0.0028,0.0099,40
+filed,mature,full,xgb,1,QA-only vs standard,full (no_instability),standard,-0.0026,0.0084,40
+filed,mature,full,xgb,8,QA-only vs standard,full (escape50),standard,0.0064,0.0027,40
+filed,mature,full,xgb,8,QA-only vs standard,full (no_instability),standard,0.0057,0.003,40
+filed,mature,full,xgb,32,QA-only vs standard,full (escape50),standard,0.0072,0.0027,10
+filed,mature,full,xgb,32,QA-only vs standard,full (no_instability),standard,0.0102,0.0036,10
+introduced,all,full,logreg,1,QA-only vs standard,full (escape50),standard,-0.0107,0.0144,40
+introduced,all,full,logreg,8,QA-only vs standard,full (escape50),standard,0.0296,0.0044,40
+introduced,all,full,logreg,32,QA-only vs standard,full (escape50),standard,0.0354,0.0045,10
+introduced,mature,full,logreg,1,QA-only vs standard,full (escape50),standard,-0.0181,0.0161,40
+introduced,mature,full,logreg,8,QA-only vs standard,full (escape50),standard,0.019,0.0044,40
+introduced,mature,full,logreg,32,QA-only vs standard,full (escape50),standard,0.0249,0.0035,10

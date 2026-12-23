@@ -16,7 +16,7 @@ import os, time
 import run_power as rp
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd
-from core.evaluation import chrono_split, cluster_bootstrap_delta
+from core.evaluation import chrono_split, cluster_bootstrap_delta, detected, wilson
 from core.risk_model import models
 N = rp.P["null_checks"]; ARMS = ["noise", "no_instability", "escape50_placebo", "escape50"]
 A, C, AWARE = rp.A, rp.C, rp.FEAT + rp.LAUNCH
@@ -38,8 +38,8 @@ def dataset(job):
     if arm == "noise":
         pairs["interval_check"] = (fit(A + rp.ALT), pairs["standard"][1])
     for m, (a, c) in pairs.items():
-        d, lo, hi = cluster_bootstrap_delta(y[te], a, c, p.cell[te].values, rp.P["bootstrap_resamples"], rep)
-        rows.append({"arm": arm, "inputs": m, "scale": scale, "replicate": rep, "delta": d, "above": lo > 0, "below": hi < 0})
+        d, lo, hi = cluster_bootstrap_delta(y[te], a, c, p.cell[te].values, rp.RESAMPLES, rep)
+        rows.append({"arm": arm, "inputs": m, "scale": scale, "replicate": rep, "delta": d, "above": detected(lo), "below": hi < 0})
     return rows
 
 
@@ -56,7 +56,7 @@ if __name__ == "__main__":
     s = pd.DataFrame(rows).groupby(["arm", "inputs", "scale"]).agg(datasets=("delta", "size"), mean_delta=("delta", "mean"),
                                                                     above=("above", "sum"), below=("below", "sum")).reset_index()
     s["rate_above"] = s.above / s.datasets
-    s[["rate_low", "rate_high"]] = [rp.wilson(k, m) for k, m in zip(s.above, s.datasets)]
+    s[["rate_low", "rate_high"]] = [wilson(k, m) for k, m in zip(s.above, s.datasets)]
     os.makedirs(rp.OUTD, exist_ok=True)
     s.round(4).to_csv(os.path.join(rp.OUTD, "null_checks.csv"), index=False)
     pd.DataFrame(cor).round(4).to_csv(os.path.join(rp.OUTD, "null_correlations.csv"), index=False)

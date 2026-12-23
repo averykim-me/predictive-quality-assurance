@@ -44,7 +44,7 @@ Columns marked *ground truth* exist only because the data is generated. Models n
 - `feature_map.csv`: `feature_id` ↔ `qa_feature` ↔ `cs_category`. It is one-to-one, and `tests/test_feature_mapping.py` checks this.
 
 ### Kept in memory only
-`simulate()` also returns two truths that are never written to disk and are used only by `sample/run_power.py`: `hidden` (h per cell-month, for the ceiling) and `bugs_introduced` (every bug by the month it was introduced, filed or not).
+`simulate()` also returns two truths that are never written to disk and are used only by `sample/run_power.py`: `hidden` (h per cell-month, for the ceiling) and `bugs_introduced` (every bug by the month it was introduced, filed or not). `voc_registered_at` holds the day the bug behind each inquiry is filed (empty if there is none) and is used only by E10.
 
 ### Random streams
 Each purpose (test cases, bugs, test executions, VOC counts, VOC text, labels, escapes) has its own generator seeded by (seed, purpose, cell). Runs that differ only in a VOC setting therefore share identical QA files. `tests/test_random_streams.py` checks this.
@@ -92,6 +92,37 @@ The CSV holds the `predicted` source, plus the out-of-sample logreg risk scores 
 
 The source of truth is `DATA_DICTIONARY` in `src/core/features.py`.
 **Feature sets:** A = QA + context, B = VOC + context, C = QA + VOC + context.
+
+### Extra QA variables (E8 only, not in the CSV)
+
+Built by `qa_extras` from the QA and context columns above. Source of truth: `EXTRA_DICTIONARY` in `src/core/features.py`.
+
+| Variable | Source | As-of / window | Definition |
+|---|---|---|---|
+| `launch_0_2` | context | launch calendar, known in advance | 1 if t+1 is one of the region's first 3 months (0-2 after launch) |
+| `launch_3_5` | context | launch calendar, known in advance | 1 if t+1 is 3-5 months after launch |
+| `launch_0_5` | context | launch calendar, known in advance | 1 if t+1 is 0-5 months after launch (alternative coding) |
+| `log_age_next` | context | launch calendar, known in advance | log(1 + months since launch at t+1) (alternative coding) |
+| `is_<FEATURE>` | context | static | one column per feature name |
+| `release_now` | context | month t | 1 if t is a quarterly release month |
+| `tasks_prev2` | QA | month t-2 | development tasks created in t-2 |
+| `region_tasks_now` | QA | month t | development tasks created in t in the whole region |
+| `bug_rate_since_launch` | QA | launch .. t | cumulative bugs / months since launch, launch month included |
+| `months_since_bug` | QA | launch .. t | months since the last month with a bug (0 = this month; region_age + 1 if none yet) |
+| `region_bugs_now` | QA | month t | bugs created in t in the whole region |
+
+One E8 variant also uses `customer_found_now` and `customer_found_cum`: filed bugs with `escaped` = true, in month t and since launch. `escaped` is ground truth, so this stands for an error-free "found by" field.
+
+### Inquiry dates and VOC timing variables (E10 only, not in the CSV)
+
+Built by `src/core/timing.py`. `occurred_at` is `created_at`, `received_at` adds a reporting lag, and `registered_at` is the filing date of the linked issue. A link is visible from the later of receipt and registration.
+
+| Variable | As-of / window | Definition |
+|---|---|---|
+| `voc_last14` | last 14 days of t | defect inquiries received |
+| `voc_pending_now` | end of t | defect inquiries received in t whose issue is not filed or linked yet |
+| `voc_pending_prev1` | end of t | defect inquiries received in t-1 whose issue is still not filed or linked |
+| `half_voc_pending_*` | as above | the same if only half of the links are ever recorded |
 
 **Candidates from the plan that are not implemented:**
 - `voc_complaint_count`: the generator has no separate complaint type, so it would duplicate `voc_defect_count`.

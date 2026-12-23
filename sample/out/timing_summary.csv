@@ -1,0 +1,117 @@
+setting,target,model,variant,arm,scale,datasets,pr_auc_qa,mean_delta,detected
+fast_filing,filed,logreg,all,linked,1,40,0.2815,-0.0008,4
+fast_filing,filed,logreg,all,linked,8,40,0.3267,0.0055,7
+fast_filing,filed,logreg,all,placebo,1,40,0.2815,-0.0052,1
+fast_filing,filed,logreg,all,placebo,8,40,0.3267,-0.0022,0
+fast_filing,filed,logreg,occurred,linked,1,40,0.2815,0.001,2
+fast_filing,filed,logreg,occurred,linked,8,40,0.3267,0.0033,4
+fast_filing,filed,logreg,occurred,placebo,1,40,0.2815,-0.0011,0
+fast_filing,filed,logreg,occurred,placebo,8,40,0.3267,-0.0012,0
+fast_filing,filed,logreg,occurred_leaky,linked,1,40,0.2815,0.0058,3
+fast_filing,filed,logreg,occurred_leaky,linked,8,40,0.3267,0.0074,12
+fast_filing,filed,logreg,occurred_leaky,placebo,1,40,0.2815,-0.0007,0
+fast_filing,filed,logreg,occurred_leaky,placebo,8,40,0.3267,-0.0013,0
+fast_filing,filed,logreg,received,linked,1,40,0.2815,0.0018,3
+fast_filing,filed,logreg,received,linked,8,40,0.3267,0.0032,5
+fast_filing,filed,logreg,received,placebo,1,40,0.2815,-0.0031,1
+fast_filing,filed,logreg,received,placebo,8,40,0.3267,-0.0013,0
+fast_filing,filed,logreg,received + pending,linked,1,40,0.2815,-0.0039,2
+fast_filing,filed,logreg,received + pending,linked,8,40,0.3267,0.0034,5
+fast_filing,filed,logreg,received + pending,placebo,1,40,0.2815,-0.0041,0
+fast_filing,filed,logreg,received + pending,placebo,8,40,0.3267,-0.0017,0
+fast_filing,filed,logreg,"received + pending, 50% linked",linked,1,40,0.2815,0.0004,0
+fast_filing,filed,logreg,"received + pending, 50% linked",linked,8,40,0.3267,0.003,6
+fast_filing,filed,logreg,"received + pending, 50% linked",placebo,1,40,0.2815,-0.0036,0
+fast_filing,filed,logreg,"received + pending, 50% linked",placebo,8,40,0.3267,-0.0018,0
+fast_filing,filed,logreg,received + recency,linked,1,40,0.2815,0.0034,3
+fast_filing,filed,logreg,received + recency,linked,8,40,0.3267,0.0054,6
+fast_filing,filed,logreg,received + recency,placebo,1,40,0.2815,-0.0073,0
+fast_filing,filed,logreg,received + recency,placebo,8,40,0.3267,-0.0018,0
+fast_filing,filed,logreg,registered,linked,1,40,0.2815,-0.004,0
+fast_filing,filed,logreg,registered,linked,8,40,0.3267,-0.0017,0
+fast_filing,filed,logreg,registered,placebo,1,40,0.2815,-0.0048,2
+fast_filing,filed,logreg,registered,placebo,8,40,0.3267,-0.0023,0
+main,filed,logreg,all,linked,1,40,0.283,0.0267,7
+main,filed,logreg,all,linked,8,40,0.3207,0.0363,37
+main,filed,logreg,all,placebo,1,40,0.283,-0.0087,0
+main,filed,logreg,all,placebo,8,40,0.3207,-0.0017,1
+main,filed,logreg,occurred,linked,1,40,0.283,0.0237,5
+main,filed,logreg,occurred,linked,8,40,0.3207,0.0303,36
+main,filed,logreg,occurred,placebo,1,40,0.283,-0.0052,0
+main,filed,logreg,occurred,placebo,8,40,0.3207,-0.0014,0
+main,filed,logreg,occurred_leaky,linked,1,40,0.283,0.0309,6
+main,filed,logreg,occurred_leaky,linked,8,40,0.3207,0.0393,39
+main,filed,logreg,occurred_leaky,placebo,1,40,0.283,-0.0074,0
+main,filed,logreg,occurred_leaky,placebo,8,40,0.3207,-0.0015,0
+main,filed,logreg,received,linked,1,40,0.283,0.023,9
+main,filed,logreg,received,linked,8,40,0.3207,0.0298,35
+main,filed,logreg,received,placebo,1,40,0.283,-0.0067,0
+main,filed,logreg,received,placebo,8,40,0.3207,-0.0017,0
+main,filed,logreg,received + pending,linked,1,40,0.283,0.0265,7
+main,filed,logreg,received + pending,linked,8,40,0.3207,0.0344,37
+main,filed,logreg,received + pending,placebo,1,40,0.283,-0.0087,0
+main,filed,logreg,received + pending,placebo,8,40,0.3207,-0.0019,0
+main,filed,logreg,"received + pending, 50% linked",linked,1,40,0.283,0.0256,6
+main,filed,logreg,"received + pending, 50% linked",linked,8,40,0.3207,0.0324,37
+main,filed,logreg,"received + pending, 50% linked",placebo,1,40,0.283,-0.0084,0
+main,filed,logreg,"received + pending, 50% linked",placebo,8,40,0.3207,-0.0023,0
+main,filed,logreg,received + recency,linked,1,40,0.283,0.0236,8
+main,filed,logreg,received + recency,linked,8,40,0.3207,0.0326,36
+main,filed,logreg,received + recency,placebo,1,40,0.283,-0.0085,0
+main,filed,logreg,received + recency,placebo,8,40,0.3207,-0.0019,0
+main,filed,logreg,registered,linked,1,40,0.283,-0.0034,0
+main,filed,logreg,registered,linked,8,40,0.3207,-0.002,1
+main,filed,logreg,registered,placebo,1,40,0.283,-0.0046,1
+main,filed,logreg,registered,placebo,8,40,0.3207,-0.0021,0
+main,filed,xgb,received,linked,1,40,0.2521,0.0264,9
+main,filed,xgb,received,linked,8,40,0.2968,0.0319,37
+main,filed,xgb,received,placebo,1,40,0.2521,-0.0026,1
+main,filed,xgb,received,placebo,8,40,0.2968,-0.0025,3
+main,filed,xgb,received + pending,linked,1,40,0.2521,0.0299,7
+main,filed,xgb,received + pending,linked,8,40,0.2968,0.0376,36
+main,filed,xgb,received + pending,placebo,1,40,0.2521,0.0018,1
+main,filed,xgb,received + pending,placebo,8,40,0.2968,-0.0024,1
+main,filed,xgb,"received + pending, 50% linked",linked,1,40,0.2521,0.0275,8
+main,filed,xgb,"received + pending, 50% linked",linked,8,40,0.2968,0.0342,32
+main,filed,xgb,"received + pending, 50% linked",placebo,1,40,0.2521,0.0016,2
+main,filed,xgb,"received + pending, 50% linked",placebo,8,40,0.2968,-0.0031,1
+main,introduced,logreg,received,linked,1,40,0.2877,-0.005,0
+main,introduced,logreg,received,linked,8,40,0.3266,-0.0022,0
+main,introduced,logreg,received,placebo,1,40,0.2877,-0.0046,0
+main,introduced,logreg,received,placebo,8,40,0.3266,-0.0015,0
+main,introduced,logreg,received + pending,linked,1,40,0.2877,-0.0073,1
+main,introduced,logreg,received + pending,linked,8,40,0.3266,-0.0024,0
+main,introduced,logreg,received + pending,placebo,1,40,0.2877,-0.0067,0
+main,introduced,logreg,received + pending,placebo,8,40,0.3266,-0.002,0
+slow_reporting,filed,logreg,all,linked,1,40,0.283,0.0101,2
+slow_reporting,filed,logreg,all,linked,8,40,0.3207,0.0164,21
+slow_reporting,filed,logreg,all,placebo,1,40,0.283,-0.01,0
+slow_reporting,filed,logreg,all,placebo,8,40,0.3207,-0.002,0
+slow_reporting,filed,logreg,occurred,linked,1,40,0.283,0.0108,4
+slow_reporting,filed,logreg,occurred,linked,8,40,0.3207,0.0146,19
+slow_reporting,filed,logreg,occurred,placebo,1,40,0.283,-0.0057,0
+slow_reporting,filed,logreg,occurred,placebo,8,40,0.3207,-0.0016,0
+slow_reporting,filed,logreg,occurred_leaky,linked,1,40,0.283,0.0302,7
+slow_reporting,filed,logreg,occurred_leaky,linked,8,40,0.3207,0.0384,38
+slow_reporting,filed,logreg,occurred_leaky,placebo,1,40,0.283,-0.007,0
+slow_reporting,filed,logreg,occurred_leaky,placebo,8,40,0.3207,-0.0015,0
+slow_reporting,filed,logreg,received,linked,1,40,0.283,0.009,3
+slow_reporting,filed,logreg,received,linked,8,40,0.3207,0.0113,17
+slow_reporting,filed,logreg,received,placebo,1,40,0.283,-0.0059,0
+slow_reporting,filed,logreg,received,placebo,8,40,0.3207,-0.0014,0
+slow_reporting,filed,logreg,received + pending,linked,1,40,0.283,0.0111,4
+slow_reporting,filed,logreg,received + pending,linked,8,40,0.3207,0.0143,17
+slow_reporting,filed,logreg,received + pending,placebo,1,40,0.283,-0.0058,0
+slow_reporting,filed,logreg,received + pending,placebo,8,40,0.3207,-0.0015,0
+slow_reporting,filed,logreg,"received + pending, 50% linked",linked,1,40,0.283,0.0127,5
+slow_reporting,filed,logreg,"received + pending, 50% linked",linked,8,40,0.3207,0.0128,17
+slow_reporting,filed,logreg,"received + pending, 50% linked",placebo,1,40,0.283,-0.0066,0
+slow_reporting,filed,logreg,"received + pending, 50% linked",placebo,8,40,0.3207,-0.0019,0
+slow_reporting,filed,logreg,received + recency,linked,1,40,0.283,0.0108,2
+slow_reporting,filed,logreg,received + recency,linked,8,40,0.3207,0.0127,16
+slow_reporting,filed,logreg,received + recency,placebo,1,40,0.283,-0.0059,0
+slow_reporting,filed,logreg,received + recency,placebo,8,40,0.3207,-0.0014,0
+slow_reporting,filed,logreg,registered,linked,1,40,0.283,-0.0043,1
+slow_reporting,filed,logreg,registered,linked,8,40,0.3207,-0.0022,0
+slow_reporting,filed,logreg,registered,placebo,1,40,0.283,-0.0057,0
+slow_reporting,filed,logreg,registered,placebo,8,40,0.3207,-0.0016,0

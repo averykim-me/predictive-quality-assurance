@@ -79,7 +79,7 @@ escape50_placebo,1,top_n_overall,D_expected_qa|expected,U_expected_no_risk|expec
 escape50_placebo,1,top_n_impact,D_expected_qa|expected,U_expected_no_risk|expected,-0.064,-0.1273,-0.0007,1/10
 escape50_placebo,1,apfd,E_expected_qa_voc|expected,D_expected_qa|expected,-0.002,-0.005,0.0011,1/10
 escape50_placebo,1,top_n_overall,E_expected_qa_voc|expected,D_expected_qa|expected,-0.0158,-0.0389,0.0074,3/10
-escape50_placebo,1,top_n_impact,E_expected_qa_voc|expected,D_expected_qa|expected,-0.0153,-0.0375,0.0068,4/10
+escape50_placebo,1,top_n_impact,E_expected_qa_voc|expected,D_expected_qa|expected,-0.0153,-0.0375,0.0069,4/10
 escape50_placebo,0.35,apfd,A_weighted|additional,coverage_only|-,0.0017,-0.0145,0.0178,6/10
 escape50_placebo,0.35,top_n_overall,A_weighted|additional,coverage_only|-,0.0147,-0.0003,0.0298,8/10
 escape50_placebo,0.35,top_n_impact,A_weighted|additional,coverage_only|-,0.0188,0.0041,0.0334,8/10
@@ -318,7 +318,7 @@ signal2,1,apfd,D_expected_qa|expected,coverage_only|-,-0.0109,-0.0277,0.0058,4/1
 signal2,1,top_n_overall,D_expected_qa|expected,coverage_only|-,-0.0454,-0.1285,0.0376,3/10
 signal2,1,top_n_impact,D_expected_qa|expected,coverage_only|-,-0.0431,-0.1241,0.0379,3/10
 signal2,1,apfd,E_expected_qa_voc|expected,coverage_only|-,-0.01,-0.0285,0.0085,3/10
-signal2,1,top_n_overall,E_expected_qa_voc|expected,coverage_only|-,-0.0568,-0.1383,0.0247,3/10
+signal2,1,top_n_overall,E_expected_qa_voc|expected,coverage_only|-,-0.0568,-0.1384,0.0247,3/10
 signal2,1,top_n_impact,E_expected_qa_voc|expected,coverage_only|-,-0.0541,-0.1355,0.0272,3/10
 signal2,1,apfd,U_expected_no_risk|expected,coverage_only|-,-0.0091,-0.0244,0.0062,3/10
 signal2,1,top_n_overall,U_expected_no_risk|expected,coverage_only|-,0.0255,-0.0257,0.0767,7/10

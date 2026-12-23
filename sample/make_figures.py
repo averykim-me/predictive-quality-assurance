@@ -6,6 +6,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np, pandas as pd
+from scipy.stats import t as student
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "out"); FIG = os.path.join(HERE, "..", "docs", "figures")
 os.makedirs(FIG, exist_ok=True)
 BLUE, ORANGE, AQUA, INK, MUTED, GRID = "#257de0", "#f47230", "#00b894", "#191919", "#666666", "#e6e6e6"
@@ -16,7 +17,7 @@ plt.rcParams.update({"font.family": ["Helvetica Neue", "Arial", "DejaVu Sans"], 
                      "figure.dpi": 160, "savefig.facecolor": "white"})
 rd = lambda n: pd.read_csv(os.path.join(OUT, n))
 S, CMP, PW, LINK = rd("integration_summary.csv"), rd("integration_comparisons.csv"), rd("power_summary.csv"), rd("power_link_effects.csv")
-T9 = 2.262 / np.sqrt(10)                       # half width of a 95% interval across 10 seeds, in standard deviations
+T9 = student.ppf(0.975, 9) / np.sqrt(10)        # half width of a 95% interval across 10 seeds, in standard deviations
 MARK = dict(marker="o", markersize=8, markeredgecolor="white", markeredgewidth=2, linewidth=2, solid_capstyle="round")
 
 

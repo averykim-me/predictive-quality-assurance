@@ -6,10 +6,10 @@ Tested on synthetic data for a fictional service, "LearnHub", where the true ans
 
 ## Key conclusions
 
-1. **VOC can provide additional information linked to bugs that QA missed.** With 8× the base data, inquiries linked to missed bugs add +0.047 ± 0.003 PR-AUC over a placebo (logistic regression).
+1. **VOC can provide additional information linked to bugs that QA missed.** With 8× the base data, inquiries linked to missed bugs add +0.047 ± 0.003 PR-AUC over a placebo (logistic regression). Against a fairer QA baseline, on new data, the gain is +0.041 ± 0.004. It stays at about +0.040 or more with every realistic definition of the launch phase ([E9](docs/results.md#e9--does-it-depend-on-how-the-launch-phase-is-defined)). It assumes that customers report at once: with a mean lag of 5 days it is +0.031, with 20 days +0.013 ([E10](docs/results.md#e10--which-date-of-an-inquiry-should-count)).
 2. **The added predictive power differs by model and is not confirmed for every model at the base size.** With 640 training rows and 10 seeds, it is clear for the rule (+0.041) and XGBoost (+0.033), but not for logistic regression, HistGradientBoosting or tuned XGBoost. With 8× the data, all four models tested there gain a similar amount (+0.044 to +0.049).
 3. **For newly introduced bugs, no meaningful gain or loss from VOC was found under the current experimental conditions.** Differences from the placebo stay within ±0.004 PR-AUC for every model and data size.
-4. **Evaluating VOC requires controlling for potentially confounding information such as the launch phase.** VOC carried launch-phase information that the QA model did not fully capture. Without that control, VOC looked useful in the largest datasets (32×) even when it was unrelated to individual bugs.
+4. **Evaluating VOC requires controlling for potentially confounding information such as the launch phase.** VOC carried launch-phase information that the QA model did not fully capture. Without that control, VOC looked useful in the largest datasets (32×) even when it was unrelated to individual bugs. With launch phase, feature name and other missing QA variables on both sides, that apparent gain disappears ([E8](docs/results.md#e8--is-the-qa-baseline-fair)). This holds only if all products have similar risk levels. If they differ, a small false gain remains (+0.004 ± 0.002), so a placebo comparison is still needed ([E11](docs/results.md#e11--are-the-synthetic-worlds-independent)).
 
 These conclusions concern prediction on synthetic data, where the link between missed bugs and inquiries was built in. They are not causal claims.
 
@@ -46,7 +46,7 @@ All limitations and next steps: [limitations](docs/limitations.md).
 
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q tests             # 48 tests, about 45 s
+.venv/bin/python -m pytest -q tests             # 68 tests, about 1 min
 .venv/bin/python sample/run_integration.py      # main experiments on the included sample data
 ```
 

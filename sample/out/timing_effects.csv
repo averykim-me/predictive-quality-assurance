@@ -1,0 +1,271 @@
+setting,target,model,scale,variant,effect,mean,ci95_half,n
+fast_filing,filed,logreg,1,received,gain over QA-only,0.0018,0.0063,40
+fast_filing,filed,logreg,1,received,placebo gain,-0.0031,0.0051,40
+fast_filing,filed,logreg,1,received,link,0.0049,0.0061,40
+fast_filing,filed,logreg,1,occurred_leaky,gain over QA-only,0.0058,0.0072,40
+fast_filing,filed,logreg,1,occurred_leaky,placebo gain,-0.0007,0.005,40
+fast_filing,filed,logreg,1,occurred_leaky,link,0.0064,0.0069,40
+fast_filing,filed,logreg,1,occurred_leaky,vs received,0.004,0.0037,40
+fast_filing,filed,logreg,1,occurred_leaky,"vs received, placebo",0.0025,0.0039,40
+fast_filing,filed,logreg,1,occurred,gain over QA-only,0.001,0.0075,40
+fast_filing,filed,logreg,1,occurred,placebo gain,-0.0011,0.005,40
+fast_filing,filed,logreg,1,occurred,link,0.0021,0.0076,40
+fast_filing,filed,logreg,1,occurred,vs received,-0.0008,0.0031,40
+fast_filing,filed,logreg,1,occurred,"vs received, placebo",0.002,0.0027,40
+fast_filing,filed,logreg,1,registered,gain over QA-only,-0.004,0.0046,40
+fast_filing,filed,logreg,1,registered,placebo gain,-0.0048,0.0065,40
+fast_filing,filed,logreg,1,registered,link,0.0008,0.0071,40
+fast_filing,filed,logreg,1,registered,vs received,-0.0058,0.0073,40
+fast_filing,filed,logreg,1,registered,"vs received, placebo",-0.0017,0.007,40
+fast_filing,filed,logreg,1,received + recency,gain over QA-only,0.0034,0.0072,40
+fast_filing,filed,logreg,1,received + recency,placebo gain,-0.0073,0.0056,40
+fast_filing,filed,logreg,1,received + recency,link,0.0107,0.0062,40
+fast_filing,filed,logreg,1,received + recency,vs received,0.0016,0.0027,40
+fast_filing,filed,logreg,1,received + recency,"vs received, placebo",-0.0042,0.0029,40
+fast_filing,filed,logreg,1,received + pending,gain over QA-only,-0.0039,0.0076,40
+fast_filing,filed,logreg,1,received + pending,placebo gain,-0.0041,0.0055,40
+fast_filing,filed,logreg,1,received + pending,link,0.0002,0.0074,40
+fast_filing,filed,logreg,1,received + pending,vs received,-0.0056,0.0045,40
+fast_filing,filed,logreg,1,received + pending,"vs received, placebo",-0.0009,0.0023,40
+fast_filing,filed,logreg,1,"received + pending, 50% linked",gain over QA-only,0.0004,0.0065,40
+fast_filing,filed,logreg,1,"received + pending, 50% linked",placebo gain,-0.0036,0.0059,40
+fast_filing,filed,logreg,1,"received + pending, 50% linked",link,0.004,0.0065,40
+fast_filing,filed,logreg,1,"received + pending, 50% linked",vs received,-0.0014,0.0024,40
+fast_filing,filed,logreg,1,"received + pending, 50% linked","vs received, placebo",-0.0004,0.0023,40
+fast_filing,filed,logreg,1,all,gain over QA-only,-0.0008,0.0089,40
+fast_filing,filed,logreg,1,all,placebo gain,-0.0052,0.0063,40
+fast_filing,filed,logreg,1,all,link,0.0044,0.008,40
+fast_filing,filed,logreg,1,all,vs received,-0.0026,0.005,40
+fast_filing,filed,logreg,1,all,"vs received, placebo",-0.0021,0.0046,40
+fast_filing,filed,logreg,8,received,gain over QA-only,0.0032,0.002,40
+fast_filing,filed,logreg,8,received,placebo gain,-0.0013,0.0011,40
+fast_filing,filed,logreg,8,received,link,0.0045,0.0018,40
+fast_filing,filed,logreg,8,occurred_leaky,gain over QA-only,0.0074,0.0024,40
+fast_filing,filed,logreg,8,occurred_leaky,placebo gain,-0.0013,0.0009,40
+fast_filing,filed,logreg,8,occurred_leaky,link,0.0088,0.002,40
+fast_filing,filed,logreg,8,occurred_leaky,vs received,0.0042,0.0009,40
+fast_filing,filed,logreg,8,occurred_leaky,"vs received, placebo",-0.0,0.0005,40
+fast_filing,filed,logreg,8,occurred,gain over QA-only,0.0033,0.002,40
+fast_filing,filed,logreg,8,occurred,placebo gain,-0.0012,0.0009,40
+fast_filing,filed,logreg,8,occurred,link,0.0045,0.0017,40
+fast_filing,filed,logreg,8,occurred,vs received,0.0001,0.0005,40
+fast_filing,filed,logreg,8,occurred,"vs received, placebo",0.0001,0.0004,40
+fast_filing,filed,logreg,8,registered,gain over QA-only,-0.0017,0.001,40
+fast_filing,filed,logreg,8,registered,placebo gain,-0.0023,0.0008,40
+fast_filing,filed,logreg,8,registered,link,0.0007,0.0012,40
+fast_filing,filed,logreg,8,registered,vs received,-0.0049,0.0017,40
+fast_filing,filed,logreg,8,registered,"vs received, placebo",-0.001,0.0013,40
+fast_filing,filed,logreg,8,received + recency,gain over QA-only,0.0054,0.0022,40
+fast_filing,filed,logreg,8,received + recency,placebo gain,-0.0018,0.0011,40
+fast_filing,filed,logreg,8,received + recency,link,0.0072,0.0019,40
+fast_filing,filed,logreg,8,received + recency,vs received,0.0022,0.001,40
+fast_filing,filed,logreg,8,received + recency,"vs received, placebo",-0.0004,0.0003,40
+fast_filing,filed,logreg,8,received + pending,gain over QA-only,0.0034,0.0024,40
+fast_filing,filed,logreg,8,received + pending,placebo gain,-0.0017,0.001,40
+fast_filing,filed,logreg,8,received + pending,link,0.0051,0.002,40
+fast_filing,filed,logreg,8,received + pending,vs received,0.0002,0.0008,40
+fast_filing,filed,logreg,8,received + pending,"vs received, placebo",-0.0004,0.0005,40
+fast_filing,filed,logreg,8,"received + pending, 50% linked",gain over QA-only,0.003,0.0022,40
+fast_filing,filed,logreg,8,"received + pending, 50% linked",placebo gain,-0.0018,0.001,40
+fast_filing,filed,logreg,8,"received + pending, 50% linked",link,0.0048,0.0019,40
+fast_filing,filed,logreg,8,"received + pending, 50% linked",vs received,-0.0002,0.0006,40
+fast_filing,filed,logreg,8,"received + pending, 50% linked","vs received, placebo",-0.0004,0.0005,40
+fast_filing,filed,logreg,8,all,gain over QA-only,0.0055,0.0025,40
+fast_filing,filed,logreg,8,all,placebo gain,-0.0022,0.001,40
+fast_filing,filed,logreg,8,all,link,0.0077,0.0021,40
+fast_filing,filed,logreg,8,all,vs received,0.0023,0.0013,40
+fast_filing,filed,logreg,8,all,"vs received, placebo",-0.0009,0.0007,40
+main,filed,logreg,1,received,gain over QA-only,0.023,0.0082,40
+main,filed,logreg,1,received,placebo gain,-0.0067,0.0054,40
+main,filed,logreg,1,received,link,0.0297,0.0081,40
+main,filed,logreg,1,occurred_leaky,gain over QA-only,0.0309,0.0088,40
+main,filed,logreg,1,occurred_leaky,placebo gain,-0.0074,0.0053,40
+main,filed,logreg,1,occurred_leaky,link,0.0383,0.0081,40
+main,filed,logreg,1,occurred_leaky,vs received,0.0079,0.0039,40
+main,filed,logreg,1,occurred_leaky,"vs received, placebo",-0.0007,0.0031,40
+main,filed,logreg,1,occurred,gain over QA-only,0.0237,0.0086,40
+main,filed,logreg,1,occurred,placebo gain,-0.0052,0.0053,40
+main,filed,logreg,1,occurred,link,0.0288,0.0079,40
+main,filed,logreg,1,occurred,vs received,0.0007,0.0028,40
+main,filed,logreg,1,occurred,"vs received, placebo",0.0015,0.0024,40
+main,filed,logreg,1,registered,gain over QA-only,-0.0034,0.0054,40
+main,filed,logreg,1,registered,placebo gain,-0.0046,0.0056,40
+main,filed,logreg,1,registered,link,0.0011,0.0071,40
+main,filed,logreg,1,registered,vs received,-0.0264,0.009,40
+main,filed,logreg,1,registered,"vs received, placebo",0.0021,0.0064,40
+main,filed,logreg,1,received + recency,gain over QA-only,0.0236,0.0082,40
+main,filed,logreg,1,received + recency,placebo gain,-0.0085,0.0056,40
+main,filed,logreg,1,received + recency,link,0.0321,0.0084,40
+main,filed,logreg,1,received + recency,vs received,0.0006,0.0033,40
+main,filed,logreg,1,received + recency,"vs received, placebo",-0.0018,0.0016,40
+main,filed,logreg,1,received + pending,gain over QA-only,0.0265,0.0089,40
+main,filed,logreg,1,received + pending,placebo gain,-0.0087,0.0058,40
+main,filed,logreg,1,received + pending,link,0.0352,0.0097,40
+main,filed,logreg,1,received + pending,vs received,0.0035,0.0035,40
+main,filed,logreg,1,received + pending,"vs received, placebo",-0.0021,0.0023,40
+main,filed,logreg,1,"received + pending, 50% linked",gain over QA-only,0.0256,0.0084,40
+main,filed,logreg,1,"received + pending, 50% linked",placebo gain,-0.0084,0.0056,40
+main,filed,logreg,1,"received + pending, 50% linked",link,0.034,0.0086,40
+main,filed,logreg,1,"received + pending, 50% linked",vs received,0.0026,0.0029,40
+main,filed,logreg,1,"received + pending, 50% linked","vs received, placebo",-0.0017,0.002,40
+main,filed,logreg,1,all,gain over QA-only,0.0267,0.0092,40
+main,filed,logreg,1,all,placebo gain,-0.0087,0.0061,40
+main,filed,logreg,1,all,link,0.0354,0.0083,40
+main,filed,logreg,1,all,vs received,0.0037,0.0049,40
+main,filed,logreg,1,all,"vs received, placebo",-0.002,0.0039,40
+main,filed,logreg,8,received,gain over QA-only,0.0298,0.0032,40
+main,filed,logreg,8,received,placebo gain,-0.0017,0.001,40
+main,filed,logreg,8,received,link,0.0314,0.0033,40
+main,filed,logreg,8,occurred_leaky,gain over QA-only,0.0393,0.0031,40
+main,filed,logreg,8,occurred_leaky,placebo gain,-0.0015,0.001,40
+main,filed,logreg,8,occurred_leaky,link,0.0408,0.0034,40
+main,filed,logreg,8,occurred_leaky,vs received,0.0095,0.0014,40
+main,filed,logreg,8,occurred_leaky,"vs received, placebo",0.0002,0.0005,40
+main,filed,logreg,8,occurred,gain over QA-only,0.0303,0.0031,40
+main,filed,logreg,8,occurred,placebo gain,-0.0014,0.0009,40
+main,filed,logreg,8,occurred,link,0.0317,0.0032,40
+main,filed,logreg,8,occurred,vs received,0.0005,0.0007,40
+main,filed,logreg,8,occurred,"vs received, placebo",0.0003,0.0004,40
+main,filed,logreg,8,registered,gain over QA-only,-0.002,0.001,40
+main,filed,logreg,8,registered,placebo gain,-0.0021,0.0009,40
+main,filed,logreg,8,registered,link,0.0001,0.0014,40
+main,filed,logreg,8,registered,vs received,-0.0318,0.0034,40
+main,filed,logreg,8,registered,"vs received, placebo",-0.0004,0.0014,40
+main,filed,logreg,8,received + recency,gain over QA-only,0.0326,0.0034,40
+main,filed,logreg,8,received + recency,placebo gain,-0.0019,0.0011,40
+main,filed,logreg,8,received + recency,link,0.0345,0.0034,40
+main,filed,logreg,8,received + recency,vs received,0.0028,0.0009,40
+main,filed,logreg,8,received + recency,"vs received, placebo",-0.0003,0.0004,40
+main,filed,logreg,8,received + pending,gain over QA-only,0.0344,0.0033,40
+main,filed,logreg,8,received + pending,placebo gain,-0.0019,0.001,40
+main,filed,logreg,8,received + pending,link,0.0363,0.0033,40
+main,filed,logreg,8,received + pending,vs received,0.0047,0.0011,40
+main,filed,logreg,8,received + pending,"vs received, placebo",-0.0002,0.0005,40
+main,filed,logreg,8,"received + pending, 50% linked",gain over QA-only,0.0324,0.0034,40
+main,filed,logreg,8,"received + pending, 50% linked",placebo gain,-0.0023,0.0011,40
+main,filed,logreg,8,"received + pending, 50% linked",link,0.0347,0.0034,40
+main,filed,logreg,8,"received + pending, 50% linked",vs received,0.0026,0.0009,40
+main,filed,logreg,8,"received + pending, 50% linked","vs received, placebo",-0.0006,0.0005,40
+main,filed,logreg,8,all,gain over QA-only,0.0363,0.0035,40
+main,filed,logreg,8,all,placebo gain,-0.0017,0.001,40
+main,filed,logreg,8,all,link,0.0379,0.0036,40
+main,filed,logreg,8,all,vs received,0.0065,0.0013,40
+main,filed,logreg,8,all,"vs received, placebo",-0.0,0.0006,40
+main,filed,xgb,1,received,gain over QA-only,0.0264,0.01,40
+main,filed,xgb,1,received,placebo gain,-0.0026,0.0069,40
+main,filed,xgb,1,received,link,0.029,0.0106,40
+main,filed,xgb,1,received + pending,gain over QA-only,0.0299,0.0107,40
+main,filed,xgb,1,received + pending,placebo gain,0.0018,0.0067,40
+main,filed,xgb,1,received + pending,link,0.0281,0.0098,40
+main,filed,xgb,1,received + pending,vs received,0.0035,0.0052,40
+main,filed,xgb,1,received + pending,"vs received, placebo",0.0044,0.0041,40
+main,filed,xgb,1,"received + pending, 50% linked",gain over QA-only,0.0275,0.0111,40
+main,filed,xgb,1,"received + pending, 50% linked",placebo gain,0.0016,0.0067,40
+main,filed,xgb,1,"received + pending, 50% linked",link,0.0259,0.0103,40
+main,filed,xgb,1,"received + pending, 50% linked",vs received,0.0011,0.0057,40
+main,filed,xgb,1,"received + pending, 50% linked","vs received, placebo",0.0042,0.0029,40
+main,filed,xgb,8,received,gain over QA-only,0.0319,0.0036,40
+main,filed,xgb,8,received,placebo gain,-0.0025,0.0024,40
+main,filed,xgb,8,received,link,0.0344,0.0043,40
+main,filed,xgb,8,received + pending,gain over QA-only,0.0376,0.0043,40
+main,filed,xgb,8,received + pending,placebo gain,-0.0024,0.0023,40
+main,filed,xgb,8,received + pending,link,0.04,0.0049,40
+main,filed,xgb,8,received + pending,vs received,0.0057,0.0018,40
+main,filed,xgb,8,received + pending,"vs received, placebo",0.0001,0.0014,40
+main,filed,xgb,8,"received + pending, 50% linked",gain over QA-only,0.0342,0.0042,40
+main,filed,xgb,8,"received + pending, 50% linked",placebo gain,-0.0031,0.0022,40
+main,filed,xgb,8,"received + pending, 50% linked",link,0.0373,0.0048,40
+main,filed,xgb,8,"received + pending, 50% linked",vs received,0.0023,0.0017,40
+main,filed,xgb,8,"received + pending, 50% linked","vs received, placebo",-0.0006,0.0014,40
+main,introduced,logreg,1,received,gain over QA-only,-0.005,0.0058,40
+main,introduced,logreg,1,received,placebo gain,-0.0046,0.0052,40
+main,introduced,logreg,1,received,link,-0.0004,0.0055,40
+main,introduced,logreg,1,received + pending,gain over QA-only,-0.0073,0.0058,40
+main,introduced,logreg,1,received + pending,placebo gain,-0.0067,0.0055,40
+main,introduced,logreg,1,received + pending,link,-0.0006,0.0068,40
+main,introduced,logreg,1,received + pending,vs received,-0.0024,0.0032,40
+main,introduced,logreg,1,received + pending,"vs received, placebo",-0.0021,0.0021,40
+main,introduced,logreg,8,received,gain over QA-only,-0.0022,0.001,40
+main,introduced,logreg,8,received,placebo gain,-0.0015,0.001,40
+main,introduced,logreg,8,received,link,-0.0007,0.0012,40
+main,introduced,logreg,8,received + pending,gain over QA-only,-0.0024,0.001,40
+main,introduced,logreg,8,received + pending,placebo gain,-0.002,0.001,40
+main,introduced,logreg,8,received + pending,link,-0.0004,0.0012,40
+main,introduced,logreg,8,received + pending,vs received,-0.0002,0.0004,40
+main,introduced,logreg,8,received + pending,"vs received, placebo",-0.0005,0.0004,40
+slow_reporting,filed,logreg,1,received,gain over QA-only,0.009,0.0055,40
+slow_reporting,filed,logreg,1,received,placebo gain,-0.0059,0.0048,40
+slow_reporting,filed,logreg,1,received,link,0.015,0.0066,40
+slow_reporting,filed,logreg,1,occurred_leaky,gain over QA-only,0.0302,0.009,40
+slow_reporting,filed,logreg,1,occurred_leaky,placebo gain,-0.007,0.0053,40
+slow_reporting,filed,logreg,1,occurred_leaky,link,0.0372,0.0082,40
+slow_reporting,filed,logreg,1,occurred_leaky,vs received,0.0211,0.0072,40
+slow_reporting,filed,logreg,1,occurred_leaky,"vs received, placebo",-0.0011,0.0047,40
+slow_reporting,filed,logreg,1,occurred,gain over QA-only,0.0108,0.0076,40
+slow_reporting,filed,logreg,1,occurred,placebo gain,-0.0057,0.0053,40
+slow_reporting,filed,logreg,1,occurred,link,0.0165,0.0084,40
+slow_reporting,filed,logreg,1,occurred,vs received,0.0017,0.0058,40
+slow_reporting,filed,logreg,1,occurred,"vs received, placebo",0.0002,0.0041,40
+slow_reporting,filed,logreg,1,registered,gain over QA-only,-0.0043,0.0052,40
+slow_reporting,filed,logreg,1,registered,placebo gain,-0.0057,0.0059,40
+slow_reporting,filed,logreg,1,registered,link,0.0013,0.0067,40
+slow_reporting,filed,logreg,1,registered,vs received,-0.0133,0.0065,40
+slow_reporting,filed,logreg,1,registered,"vs received, placebo",0.0003,0.0066,40
+slow_reporting,filed,logreg,1,received + recency,gain over QA-only,0.0108,0.0066,40
+slow_reporting,filed,logreg,1,received + recency,placebo gain,-0.0059,0.0049,40
+slow_reporting,filed,logreg,1,received + recency,link,0.0168,0.0079,40
+slow_reporting,filed,logreg,1,received + recency,vs received,0.0018,0.0032,40
+slow_reporting,filed,logreg,1,received + recency,"vs received, placebo",-0.0,0.0018,40
+slow_reporting,filed,logreg,1,received + pending,gain over QA-only,0.0111,0.0069,40
+slow_reporting,filed,logreg,1,received + pending,placebo gain,-0.0058,0.0049,40
+slow_reporting,filed,logreg,1,received + pending,link,0.0169,0.0082,40
+slow_reporting,filed,logreg,1,received + pending,vs received,0.0021,0.0035,40
+slow_reporting,filed,logreg,1,received + pending,"vs received, placebo",0.0002,0.002,40
+slow_reporting,filed,logreg,1,"received + pending, 50% linked",gain over QA-only,0.0127,0.0065,40
+slow_reporting,filed,logreg,1,"received + pending, 50% linked",placebo gain,-0.0066,0.0051,40
+slow_reporting,filed,logreg,1,"received + pending, 50% linked",link,0.0192,0.0076,40
+slow_reporting,filed,logreg,1,"received + pending, 50% linked",vs received,0.0036,0.0029,40
+slow_reporting,filed,logreg,1,"received + pending, 50% linked","vs received, placebo",-0.0006,0.0025,40
+slow_reporting,filed,logreg,1,all,gain over QA-only,0.0101,0.0085,40
+slow_reporting,filed,logreg,1,all,placebo gain,-0.01,0.0054,40
+slow_reporting,filed,logreg,1,all,link,0.0201,0.0088,40
+slow_reporting,filed,logreg,1,all,vs received,0.0011,0.0065,40
+slow_reporting,filed,logreg,1,all,"vs received, placebo",-0.004,0.0043,40
+slow_reporting,filed,logreg,8,received,gain over QA-only,0.0113,0.0022,40
+slow_reporting,filed,logreg,8,received,placebo gain,-0.0014,0.0008,40
+slow_reporting,filed,logreg,8,received,link,0.0126,0.0023,40
+slow_reporting,filed,logreg,8,occurred_leaky,gain over QA-only,0.0384,0.0031,40
+slow_reporting,filed,logreg,8,occurred_leaky,placebo gain,-0.0015,0.001,40
+slow_reporting,filed,logreg,8,occurred_leaky,link,0.0399,0.0034,40
+slow_reporting,filed,logreg,8,occurred_leaky,vs received,0.0271,0.0023,40
+slow_reporting,filed,logreg,8,occurred_leaky,"vs received, placebo",-0.0001,0.0009,40
+slow_reporting,filed,logreg,8,occurred,gain over QA-only,0.0146,0.0026,40
+slow_reporting,filed,logreg,8,occurred,placebo gain,-0.0016,0.0008,40
+slow_reporting,filed,logreg,8,occurred,link,0.0162,0.0025,40
+slow_reporting,filed,logreg,8,occurred,vs received,0.0034,0.0013,40
+slow_reporting,filed,logreg,8,occurred,"vs received, placebo",-0.0002,0.0007,40
+slow_reporting,filed,logreg,8,registered,gain over QA-only,-0.0022,0.0011,40
+slow_reporting,filed,logreg,8,registered,placebo gain,-0.0016,0.0009,40
+slow_reporting,filed,logreg,8,registered,link,-0.0006,0.0014,40
+slow_reporting,filed,logreg,8,registered,vs received,-0.0134,0.0024,40
+slow_reporting,filed,logreg,8,registered,"vs received, placebo",-0.0002,0.0012,40
+slow_reporting,filed,logreg,8,received + recency,gain over QA-only,0.0127,0.0023,40
+slow_reporting,filed,logreg,8,received + recency,placebo gain,-0.0014,0.0008,40
+slow_reporting,filed,logreg,8,received + recency,link,0.0141,0.0024,40
+slow_reporting,filed,logreg,8,received + recency,vs received,0.0015,0.0009,40
+slow_reporting,filed,logreg,8,received + recency,"vs received, placebo",0.0,0.0004,40
+slow_reporting,filed,logreg,8,received + pending,gain over QA-only,0.0143,0.0023,40
+slow_reporting,filed,logreg,8,received + pending,placebo gain,-0.0015,0.0008,40
+slow_reporting,filed,logreg,8,received + pending,link,0.0158,0.0024,40
+slow_reporting,filed,logreg,8,received + pending,vs received,0.003,0.0009,40
+slow_reporting,filed,logreg,8,received + pending,"vs received, placebo",-0.0001,0.0004,40
+slow_reporting,filed,logreg,8,"received + pending, 50% linked",gain over QA-only,0.0128,0.0024,40
+slow_reporting,filed,logreg,8,"received + pending, 50% linked",placebo gain,-0.0019,0.0009,40
+slow_reporting,filed,logreg,8,"received + pending, 50% linked",link,0.0147,0.0024,40
+slow_reporting,filed,logreg,8,"received + pending, 50% linked",vs received,0.0015,0.0008,40
+slow_reporting,filed,logreg,8,"received + pending, 50% linked","vs received, placebo",-0.0005,0.0004,40
+slow_reporting,filed,logreg,8,all,gain over QA-only,0.0164,0.0025,40
+slow_reporting,filed,logreg,8,all,placebo gain,-0.002,0.0008,40
+slow_reporting,filed,logreg,8,all,link,0.0183,0.0024,40
+slow_reporting,filed,logreg,8,all,vs received,0.0051,0.0013,40
+slow_reporting,filed,logreg,8,all,"vs received, placebo",-0.0006,0.0009,40

@@ -13,6 +13,7 @@ How the data is made, what is compared, and how it is measured. Results: [result
 - [Experiments](#experiments)
 - [Time-based validation and leakage checks](#time-based-validation-and-leakage-checks)
 - [Metrics](#metrics)
+- [Intervals](#intervals)
 
 ## Problem
 
@@ -108,6 +109,7 @@ The panel for the `predicted` source, with out-of-sample risk scores, is written
 - **VOC (8):** inquiries, defect inquiries in t and t-1, cumulative defect inquiries, defect growth rate, unique users, distinct scopes, keyword severity score.
 - **Context (2):** months since launch, whether t+1 is a release month (the release calendar is published in advance).
 - **Feature sets:** A = QA + context, B = VOC + context, C = QA + VOC + context.
+- **Extra QA variables (E8 only):** launch phase of the target month, feature name, release month, older and region-wide tasks, bug rate since launch, months since the last bug, region-wide bugs. They are not in A, so that E1 stays comparable (`EXTRA_DICTIONARY`).
 
 ## Models
 
@@ -135,11 +137,15 @@ The first four were fixed before looking at test results. Only XGBoost was tuned
 | E5b | Error rate of the detection rule | pure noise, no instability signal and placebo, on 1,600 separate worlds |
 | E6 | Missed bugs become VOC | `ESCAPE_RATE` = 25 / 50 / 75%, plus a placebo at 50%. E6b changes the inquiry volume and the filing delay one at a time |
 | E7 | Text representation | TF-IDF / sentence embeddings / both, on familiar wording, synonyms, Korean, few labels and unseen features |
+| E8 | Fairness of the QA baseline | QA variables on both sides: standard, one group added, all groups, one group removed, other codings of the launch phase. 320 new worlds at 1× / 8× / 32×. E8b repeats it on the 10 seeds |
+| E9 | Definition of the launch phase | 10 definitions, a data-driven choice and none, on 640 new worlds at 8× / 32×. E9b repeats it on the 10 seeds |
+| E10 | Dates of an inquiry | VOC counted by occurrence, receipt or registration date, with recent and still open inquiries, × reporting lag (5 / 20 days) and filing delay (35 / 14 days). 320 new worlds at 1× / 8× |
+| E11 | Independence of the worlds | seeds, random streams and permutation tests on 320 new worlds and their placebo partners; then the main comparison with risk levels, change rates and launch strength that differ per world (1× / 8×) |
 | Controls | pure noise, `VOC_SIGNAL` = 0 / 1 / 2, placebo | E1 is repeated with the same QA data and different VOC |
 
 E1–E4 and E7 run on **10 seeds** (data regenerated per seed). Values below are mean ± standard deviation. Paired differences use the same seed and the same test rows, and their 95% CI is computed across seeds with t(9). Settings are in `configs/experiment_config.yaml` and copied into every `integration.json`.
 
-**E5 and E6** use 320 separate synthetic worlds. Scale *k* pools *k* worlds into one dataset, like having *k* products, so training and test data both grow. Each scale has up to 40 datasets (20 at 16×, 10 at 32×). An effect counts as **detected** when the 95% interval from that single dataset lies above 0, using a bootstrap that resamples whole feature × region cells. Only one side of the interval counts, so the nominal rate is **2.5%** when the true difference is 0, not 5%. These runs skip the text classifiers and use the `observed` labels.
+**E5 and E6** use 320 separate synthetic worlds. Scale *k* pools *k* worlds into one dataset, so training and test data both grow. This is like *k* products of the same kind, since all worlds share the same risk levels and launch strength (E11 lets them differ). Each scale has up to 40 datasets (20 at 16×, 10 at 32×). An effect counts as **detected** when the 95% interval from that single dataset lies above 0, using the cluster bootstrap [below](#intervals). Only one side of the interval counts, so the nominal rate is **2.5%** when the true difference is 0, not 5%. These runs skip the text classifiers and use the `observed` labels.
 
 ## Time-based validation and leakage checks
 
@@ -168,3 +174,17 @@ E1–E4 and E7 run on **10 seeds** (data regenerated per seed). Values below are
 | Brier / ECE | calibration, before and after Platt scaling fit on validation |
 | Macro F1 | text classification with several classes |
 | APFD, top-N detection | prioritization: how early next month's bugs are caught by the test order. Top-N is reported for all bugs and for catchable bugs only (those with a TC on their subtopic) |
+
+## Intervals
+
+All experiments use the same two intervals, defined once in `src/core/evaluation.py`:
+
+| Question | Interval | Used for |
+|---|---|---|
+| Would this one dataset show the difference? | cluster bootstrap on the test set: whole world × feature × region cells are resampled 1,000 times, 2.5th to 97.5th percentile | "detected" and the detection rates |
+| How large is the effect? | Student t across datasets or seeds | every "±" and every 95% CI of a mean effect |
+
+- **Why cells:** the months of one cell are related, so single rows are not independent.
+- **Why 1,000 resamples:** at 1×, a different bootstrap seed changes 3.7% of the decisions with 300 resamples and 1.7% with 1,000.
+- **What the bootstrap leaves out:** models are not refitted, so it ignores the variation from training data. Its intervals are about 10% too narrow on average ([E11](results.md#e11--are-the-synthetic-worlds-independent)).
+- Detection rates get a Wilson interval. The number of resamples is set in `configs/experiment_config.yaml` (`intervals`), and a test fails if a script brings its own.

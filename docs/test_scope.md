@@ -1,6 +1,6 @@
 # What the tests cover, and what they do not
 
-`python -m pytest -q tests` runs 48 tests in about 45 seconds. They check the **data generator, inputs, metrics and control groups**. They do not check that the conclusions hold for real services.
+`python -m pytest -q tests` runs 68 tests in about a minute. They check the **data generator, inputs, metrics and control groups**. They do not check that the conclusions hold for real services.
 
 Tests run on small generated datasets. The error rate of the detection rule needs many more datasets, so it is measured by an experiment instead (`sample/run_null_checks.py`, E5b).
 
@@ -15,8 +15,11 @@ Tests run on small generated datasets. The error rate of the detection rule need
 | **Placebo: construction** | `test_controls.py` | QA data equals the linked arm; the inquiries come from an independent world; no inquiry is older than its bug; changing this world's bugs does not change the placebo | exact, a few seeds |
 | **Placebo: independence** | `test_controls.py` | past inquiries do not correlate with later bugs; this month's inquiries do not correlate with next month's bugs; average monthly volume matches the linked arm | statistical, 60 worlds |
 | **Pure noise** | `test_controls.py` | VOC rows are only reordered inside their own split; QA inputs and target are untouched; over 200 shuffles, no VOC column correlates with the target, region age or bug count | exact and statistical |
-| Metrics | `test_evaluation.py` | the fast PR-AUC, threshold search and row bootstrap equal scikit-learn; XGBoost weights positives as intended | exact |
+| Metrics | `test_evaluation.py` | the fast PR-AUC, and threshold search equal scikit-learn; the cluster bootstrap equals resampling cells by hand; the t-interval equals SciPy; no script defines its own interval; XGBoost weights positives as intended | exact |
 | Test order | `test_priority.py` | APFD and top-N by hand-worked examples and simulation; the expected-value order is optimal for every budget in a small case; the best-forecast rate predicts the right number of bugs (within 10%) | exact and statistical |
+| Extra QA variables (E8) | `test_baseline.py` | they do not change when the future is removed, equal a direct count, ignore VOC and the target; baselines differ by exactly one group; launch definitions describe the target month | exact, one dataset |
+| Inquiry dates (E10) | `test_timing.py` | dates are ordered and match real issues; no lag gives the old inputs; removing the future changes only the deliberately wrong definition; counts by hand; the placebo equals the generator's | exact, one dataset |
+| Independence checks (E11) | `test_independence.py` | the permutation test finds planted dependence and passes independent data; the seeds of all experiments are separate | statistical and exact |
 | Text comparison | `test_text_compare.py` | every phrase and symptom has a synonym and Korean version without reused content words; TF-IDF never sees test text | exact |
 
 ## How small a leak can the statistical tests find?
@@ -35,8 +38,8 @@ A weaker link than "fails above" would pass unnoticed. Passing means that no lin
 - **Real data.** Nothing here shows that real inquiries, bugs or tags behave like the generated ones.
 - **Whether the generator's assumptions are realistic:** risk levels, launch effect, 35% detection, filing delay, inquiries per missed bug.
 - **Shared risk and launch phase in the placebo and the `no_instability` control.** Both keep them on purpose. VOC can still carry launch-phase information there, so a detected gain is not by itself an error. Only the pure-noise control removes everything.
-- **The error rate of the detection rule.** E5b measures it: 2.9% (13 of 450 datasets) against a nominal 2.5%. It covers logistic regression only.
+- **The error rate of the detection rule.** E5b measures it: 3.1% (14 of 450 datasets) against a nominal 2.5%. It covers logistic regression only.
 - **Dependence that is not linear.** The placebo and noise tests use correlation. The construction tests do not have this limit.
 - **Model quality and conclusions.** No test fails if a model gets worse or a conclusion changes.
-- **The full pipeline.** `run_integration.py`, `run_power.py`, `run_null_checks.py`, the aggregation and the figures have no automated tests. The embedding model is not run by the tests either.
+- **The full pipeline.** `run_integration.py`, `run_power.py`, `run_null_checks.py`, `run_baseline.py`, `run_launch.py`, `run_timing.py`, `run_independence.py`, the aggregation and the figures have no automated tests. The embedding model is not run by the tests either.
 - **Leakage inside text.** Exact duplicates between training and test inquiries are reported by `run_integration.py`, not tested.

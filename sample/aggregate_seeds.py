@@ -6,8 +6,10 @@
                                              out/integration_priority_effects.csv, out/model_comparisons.csv,
                                              out/text_comparisons.csv, out/priority_comparisons.csv  (E1–E4 and E7)
 """
-import glob, json, os, re, numpy as np, pandas as pd
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "out")
+import glob, json, os, re, sys, numpy as np, pandas as pd
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "src"))
+from core.evaluation import detected, mean_ci
+OUT = os.path.join(HERE, "out")
 seed_of = lambda f: int(re.search(r"seed_(\d+)", f).group(1))
 
 # ------------------------------------------------------------------ first-version steps (results.json)
@@ -66,10 +68,9 @@ for f in sorted(glob.glob(os.path.join(HERE, "runs*", "seed_*", "out", "integrat
     for src, ms in R["delta_C_vs_A"].items():
         for m, d in ms.items():
             add("E1 ΔPR-AUC C−A (bootstrap)", src, m, "delta", d["delta"])
-            add("E1 ΔPR-AUC C−A (bootstrap)", src, m, "ci_excludes_0_positive", float(d["ci_low"] > 0))
+            add("E1 ΔPR-AUC C−A (bootstrap)", src, m, "ci_excludes_0_positive", float(detected(d["ci_low"])))
             add("E1 ΔPR-AUC C−A (bootstrap)", src, m, "ci_excludes_0_negative", float(d["ci_high"] < 0))
             add("E1 ΔPR-AUC C−A (bootstrap)", src, m, "ci_width_cells", d["ci_high"] - d["ci_low"])
-            add("E1 ΔPR-AUC C−A (bootstrap)", src, m, "ci_width_rows", d["ci_row_high"] - d["ci_row_low"])
     for exp, ms in R["sensitivity_true_qa_region"].items():
         for m, met in ms.items():
             add("E1 sensitivity: true QA region", exp, m, "pr_auc", met["pr_auc"])
@@ -108,7 +109,7 @@ if rows:
             for m in ["rule", "logreg", "hgb", "xgb", "xgb_tuned"]:
                 for other in ["B_voc_only", "C_qa_voc"]:
                     d = (ws[(f"{src}/{other}", m)] - ws[(f"{src}/A_qa_only", m)]).dropna(); n = len(d)
-                    half = 2.262 * d.std() / np.sqrt(n) if n == 10 else 1.96 * d.std() / np.sqrt(n)   # t(9) for 10 seeds
+                    half = mean_ci(d)[1]
                     comp.append({"arm": sig, "label_source": src, "model": m, "comparison": f"{other} − A_qa_only",
                                  "mean_delta_pr_auc": round(d.mean(), 4), "ci95_low": round(d.mean() - half, 4),
                                  "ci95_high": round(d.mean() + half, 4), "wins": f"{int((d > 0).sum())}/{n}"})
@@ -122,7 +123,7 @@ if rows:
         for m in ["rule", "logreg", "hgb", "xgb", "xgb_tuned"]:
             a, c = ("predicted/A_qa_only", m), ("predicted/C_qa_voc", m)
             assert np.allclose(w.loc[arm][a], w.loc[ctl][a]), "arms do not share QA data"
-            d = w.loc[arm][c] - w.loc[ctl][c]; n = len(d); half = (2.262 if n == 10 else 1.96) * d.std() / np.sqrt(n)
+            d = w.loc[arm][c] - w.loc[ctl][c]; n = len(d); half = mean_ci(d)[1]
             eff.append({"arm": arm, "control": ctl, "model": m, "mean_effect_pr_auc": round(d.mean(), 4), "ci95_low": round(d.mean() - half, 4),
                         "ci95_high": round(d.mean() + half, 4), "wins": f"{int((d > 0).sum())}/{n}"})
     eff = pd.DataFrame(eff); eff.to_csv(os.path.join(OUT, "integration_arm_effects.csv"), index=False)
@@ -135,7 +136,7 @@ if rows:
             for q in sorted({c.rsplit("|p=", 1)[1] for c in e4.columns.get_level_values(0)}):
                 for mt in ["apfd", "top_n_overall"]:
                     d = e4.loc[arm][(f"C_ml_qa_voc|{st}|p={q}", mt)] - e4.loc[arm][(f"A_weighted|{st}|p={q}", mt)]
-                    n = len(d); half = (2.262 if n == 10 else 1.96) * d.std() / np.sqrt(n)
+                    n = len(d); half = mean_ci(d)[1]
                     pri.append({"arm": arm, "strategy": st, "detect_p": q, "metric": mt, "mean_C_minus_A": round(d.mean(), 4),
                                 "ci95_low": round(d.mean() - half, 4), "ci95_high": round(d.mean() + half, 4), "wins": f"{int((d > 0).sum())}/{n}"})
     pri = pd.DataFrame(pri); pri.to_csv(os.path.join(OUT, "integration_priority_effects.csv"), index=False)
@@ -143,7 +144,7 @@ if rows:
 
     # Paired by seed, main arm only: are the models, text representations and test orders really different?
     def paired(d):
-        d = d.dropna(); n = len(d); half = (2.262 if n == 10 else 1.96) * d.std() / np.sqrt(n)
+        d = d.dropna(); n = len(d); half = mean_ci(d)[1]
         return {"mean_delta": round(d.mean(), 4), "ci95_low": round(d.mean() - half, 4), "ci95_high": round(d.mean() + half, 4),
                 "wins": f"{int((d > 0).sum())}/{n}"}
     ws = w.loc["signal1"]

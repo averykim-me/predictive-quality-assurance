@@ -1,0 +1,481 @@
+arm,target,rows,baseline,model,scale,datasets,n_train,n_test,pos_rate,pr_auc_qa,pr_auc_best,mean_delta,detected,ci95_half,rate_low,rate_high
+escape50,filed,all,full,hgb,1,40,640.0,400.0,0.1662,0.2483,,0.0306,6,0.0098,0.0706,0.2907
+escape50,filed,all,full,hgb,8,40,5120.0,3200.0,0.1663,0.2927,,0.0434,35,0.0052,0.7389,0.9454
+escape50,filed,all,full,hgb,32,10,20480.0,12800.0,0.1663,0.3234,,0.0453,10,0.0049,0.7225,1.0
+escape50,filed,all,full,logreg,1,40,640.0,400.0,0.1662,0.2722,,0.0327,10,0.012,0.1419,0.4019
+escape50,filed,all,full,logreg,8,40,5120.0,3200.0,0.1663,0.3219,,0.0395,37,0.0042,0.8014,0.9742
+escape50,filed,all,full,logreg,32,10,20480.0,12800.0,0.1663,0.3299,,0.0413,10,0.0048,0.7225,1.0
+escape50,filed,all,full,logreg_tuned,1,40,640.0,400.0,0.1662,0.2982,,0.0478,15,0.0142,0.2422,0.5297
+escape50,filed,all,full,logreg_tuned,8,40,5120.0,3200.0,0.1663,0.3234,,0.0418,38,0.0042,0.835,0.9862
+escape50,filed,all,full,logreg_tuned,32,10,20480.0,12800.0,0.1663,0.3302,,0.041,10,0.0048,0.7225,1.0
+escape50,filed,all,full,xgb,1,40,640.0,400.0,0.1662,0.2537,,0.0327,10,0.011,0.1419,0.4019
+escape50,filed,all,full,xgb,8,40,5120.0,3200.0,0.1663,0.2975,,0.0421,35,0.005,0.7389,0.9454
+escape50,filed,all,full,xgb,32,10,20480.0,12800.0,0.1663,0.3204,,0.0454,10,0.0049,0.7225,1.0
+escape50,filed,all,full + customer-found,logreg,1,40,640.0,400.0,0.1662,0.2696,,0.0347,9,0.0123,0.1232,0.375
+escape50,filed,all,full + customer-found,logreg,8,40,5120.0,3200.0,0.1663,0.3209,,0.04,37,0.0042,0.8014,0.9742
+escape50,filed,all,full + customer-found,logreg,32,10,20480.0,12800.0,0.1663,0.3297,,0.042,10,0.005,0.7225,1.0
+escape50,filed,all,full - change,logreg,1,40,640.0,400.0,0.1662,0.2738,,0.0337,9,0.0135,0.1232,0.375
+escape50,filed,all,full - change,logreg,8,40,5120.0,3200.0,0.1663,0.3224,,0.0391,37,0.0041,0.8014,0.9742
+escape50,filed,all,full - change,logreg,32,10,20480.0,12800.0,0.1663,0.33,,0.0411,10,0.0048,0.7225,1.0
+escape50,filed,all,full - feature,logreg,1,40,640.0,400.0,0.1662,0.287,,0.0383,11,0.0121,0.1611,0.4284
+escape50,filed,all,full - feature,logreg,8,40,5120.0,3200.0,0.1663,0.3154,,0.0458,39,0.0044,0.8712,0.9956
+escape50,filed,all,full - feature,logreg,32,10,20480.0,12800.0,0.1663,0.3214,,0.0469,10,0.005,0.7225,1.0
+escape50,filed,all,full - history,logreg,1,40,640.0,400.0,0.1662,0.2791,,0.0324,9,0.0121,0.1232,0.375
+escape50,filed,all,full - history,logreg,8,40,5120.0,3200.0,0.1663,0.3229,,0.0394,37,0.0042,0.8014,0.9742
+escape50,filed,all,full - history,logreg,32,10,20480.0,12800.0,0.1663,0.33,,0.0412,10,0.0048,0.7225,1.0
+escape50,filed,all,full - launch,logreg,1,40,640.0,400.0,0.1662,0.2787,,0.0325,14,0.0127,0.2213,0.5049
+escape50,filed,all,full - launch,logreg,8,40,5120.0,3200.0,0.1663,0.313,,0.0433,40,0.0041,0.9124,1.0
+escape50,filed,all,full - launch,logreg,32,10,20480.0,12800.0,0.1663,0.3182,,0.0457,10,0.005,0.7225,1.0
+escape50,filed,all,full - release,logreg,1,40,640.0,400.0,0.1662,0.2717,,0.0323,9,0.0121,0.1232,0.375
+escape50,filed,all,full - release,logreg,8,40,5120.0,3200.0,0.1663,0.3222,,0.0392,37,0.0042,0.8014,0.9742
+escape50,filed,all,full - release,logreg,32,10,20480.0,12800.0,0.1663,0.3299,,0.0409,10,0.0048,0.7225,1.0
+escape50,filed,all,"full, launch_6m",logreg,1,40,640.0,400.0,0.1662,0.2697,,0.036,13,0.0132,0.2008,0.4798
+escape50,filed,all,"full, launch_6m",logreg,8,40,5120.0,3200.0,0.1663,0.317,,0.0419,38,0.0042,0.835,0.9862
+escape50,filed,all,"full, launch_6m",logreg,32,10,20480.0,12800.0,0.1663,0.3249,,0.0433,10,0.0049,0.7225,1.0
+escape50,filed,all,"full, launch_log",logreg,1,40,640.0,400.0,0.1662,0.2596,,0.0402,13,0.0149,0.2008,0.4798
+escape50,filed,all,"full, launch_log",logreg,8,40,5120.0,3200.0,0.1663,0.3036,,0.0494,40,0.0048,0.9124,1.0
+escape50,filed,all,"full, launch_log",logreg,32,10,20480.0,12800.0,0.1663,0.3122,,0.051,10,0.0058,0.7225,1.0
+escape50,filed,all,standard,hgb,1,40,640.0,400.0,0.1662,0.2456,,0.0361,9,0.0102,0.1232,0.375
+escape50,filed,all,standard,hgb,8,40,5120.0,3200.0,0.1663,0.2842,,0.0482,38,0.0055,0.835,0.9862
+escape50,filed,all,standard,hgb,32,10,20480.0,12800.0,0.1663,0.3166,,0.0495,10,0.0046,0.7225,1.0
+escape50,filed,all,standard,logreg,1,40,640.0,400.0,0.1662,0.2991,,0.0392,14,0.0138,0.2213,0.5049
+escape50,filed,all,standard,logreg,8,40,5120.0,3200.0,0.1663,0.3045,,0.0511,40,0.0045,0.9124,1.0
+escape50,filed,all,standard,logreg,32,10,20480.0,12800.0,0.1663,0.3066,,0.0534,10,0.0048,0.7225,1.0
+escape50,filed,all,standard,logreg_tuned,1,40,640.0,400.0,0.1662,0.2999,,0.0531,15,0.0146,0.2422,0.5297
+escape50,filed,all,standard,logreg_tuned,8,40,5120.0,3200.0,0.1663,0.3047,,0.0529,40,0.0046,0.9124,1.0
+escape50,filed,all,standard,logreg_tuned,32,10,20480.0,12800.0,0.1663,0.3066,,0.0544,10,0.0048,0.7225,1.0
+escape50,filed,all,standard,rule,1,40,640.0,400.0,0.1662,0.2357,,0.0537,28,0.0065,0.5457,0.8193
+escape50,filed,all,standard,rule,8,40,5120.0,3200.0,0.1663,0.2296,,0.0558,40,0.0032,0.9124,1.0
+escape50,filed,all,standard,rule,32,10,20480.0,12800.0,0.1663,0.2281,,0.0559,10,0.003,0.7225,1.0
+escape50,filed,all,standard,xgb,1,40,640.0,400.0,0.1662,0.2481,,0.0354,8,0.0112,0.105,0.3476
+escape50,filed,all,standard,xgb,8,40,5120.0,3200.0,0.1663,0.2886,,0.0475,39,0.0056,0.8712,0.9956
+escape50,filed,all,standard,xgb,32,10,20480.0,12800.0,0.1663,0.3123,,0.0485,10,0.0044,0.7225,1.0
+escape50,filed,all,standard + change,logreg,1,40,640.0,400.0,0.1662,0.2956,,0.0385,14,0.0128,0.2213,0.5049
+escape50,filed,all,standard + change,logreg,8,40,5120.0,3200.0,0.1663,0.3067,,0.0489,40,0.0045,0.9124,1.0
+escape50,filed,all,standard + change,logreg,32,10,20480.0,12800.0,0.1663,0.3093,,0.0511,10,0.0051,0.7225,1.0
+escape50,filed,all,standard + feature,logreg,1,40,640.0,400.0,0.1662,0.2846,,0.0338,13,0.0135,0.2008,0.4798
+escape50,filed,all,standard + feature,logreg,8,40,5120.0,3200.0,0.1663,0.3101,,0.0462,40,0.0042,0.9124,1.0
+escape50,filed,all,standard + feature,logreg,32,10,20480.0,12800.0,0.1663,0.3139,,0.0487,10,0.0046,0.7225,1.0
+escape50,filed,all,standard + history,logreg,1,40,640.0,400.0,0.1662,0.2947,,0.0387,14,0.0131,0.2213,0.5049
+escape50,filed,all,standard + history,logreg,8,40,5120.0,3200.0,0.1663,0.3055,,0.0503,40,0.0044,0.9124,1.0
+escape50,filed,all,standard + history,logreg,32,10,20480.0,12800.0,0.1663,0.3083,,0.0525,10,0.0049,0.7225,1.0
+escape50,filed,all,standard + launch,logreg,1,40,640.0,400.0,0.1662,0.296,,0.0372,11,0.0128,0.1611,0.4284
+escape50,filed,all,standard + launch,logreg,8,40,5120.0,3200.0,0.1663,0.3159,,0.0451,39,0.0043,0.8712,0.9956
+escape50,filed,all,standard + launch,logreg,32,10,20480.0,12800.0,0.1663,0.3206,,0.0465,10,0.0049,0.7225,1.0
+escape50,filed,all,standard + release,logreg,1,40,640.0,400.0,0.1662,0.2993,,0.0386,13,0.0139,0.2008,0.4798
+escape50,filed,all,standard + release,logreg,8,40,5120.0,3200.0,0.1663,0.3047,,0.051,40,0.0045,0.9124,1.0
+escape50,filed,all,standard + release,logreg,32,10,20480.0,12800.0,0.1663,0.3069,,0.0535,10,0.0048,0.7225,1.0
+escape50,filed,mature,full,hgb,1,40,640.0,350.0,0.1416,0.18,,0.0329,7,0.0116,0.0875,0.3195
+escape50,filed,mature,full,hgb,8,40,5120.0,2800.0,0.1403,0.1861,,0.0536,38,0.0061,0.835,0.9862
+escape50,filed,mature,full,hgb,32,10,20480.0,11200.0,0.1403,0.2108,,0.0609,10,0.0059,0.7225,1.0
+escape50,filed,mature,full,logreg,1,40,640.0,350.0,0.1416,0.1974,,0.0357,9,0.0136,0.1232,0.375
+escape50,filed,mature,full,logreg,8,40,5120.0,2800.0,0.1403,0.2099,,0.0527,38,0.0049,0.835,0.9862
+escape50,filed,mature,full,logreg,32,10,20480.0,11200.0,0.1403,0.2181,,0.0545,10,0.0054,0.7225,1.0
+escape50,filed,mature,full,logreg_tuned,1,40,640.0,350.0,0.1416,0.2177,,0.0511,13,0.0153,0.2008,0.4798
+escape50,filed,mature,full,logreg_tuned,8,40,5120.0,2800.0,0.1403,0.2117,,0.0553,39,0.0051,0.8712,0.9956
+escape50,filed,mature,full,logreg_tuned,32,10,20480.0,11200.0,0.1403,0.2184,,0.0545,10,0.0053,0.7225,1.0
+escape50,filed,mature,full,xgb,1,40,640.0,350.0,0.1416,0.186,,0.0338,7,0.0123,0.0875,0.3195
+escape50,filed,mature,full,xgb,8,40,5120.0,2800.0,0.1403,0.1891,,0.0528,36,0.0063,0.7695,0.9604
+escape50,filed,mature,full,xgb,32,10,20480.0,11200.0,0.1403,0.2052,,0.0609,10,0.0052,0.7225,1.0
+escape50,filed,mature,standard,hgb,1,40,640.0,350.0,0.1416,0.1783,,0.0373,8,0.011,0.105,0.3476
+escape50,filed,mature,standard,hgb,8,40,5120.0,2800.0,0.1403,0.1786,,0.0569,38,0.006,0.835,0.9862
+escape50,filed,mature,standard,hgb,32,10,20480.0,11200.0,0.1403,0.205,,0.0642,10,0.0052,0.7225,1.0
+escape50,filed,mature,standard,logreg,1,40,640.0,350.0,0.1416,0.2245,,0.0441,10,0.0147,0.1419,0.4019
+escape50,filed,mature,standard,logreg,8,40,5120.0,2800.0,0.1403,0.1975,,0.0595,40,0.0047,0.9124,1.0
+escape50,filed,mature,standard,logreg,32,10,20480.0,11200.0,0.1403,0.1978,,0.063,10,0.0054,0.7225,1.0
+escape50,filed,mature,standard,logreg_tuned,1,40,640.0,350.0,0.1416,0.2292,,0.0528,10,0.0149,0.1419,0.4019
+escape50,filed,mature,standard,logreg_tuned,8,40,5120.0,2800.0,0.1403,0.1986,,0.0621,39,0.005,0.8712,0.9956
+escape50,filed,mature,standard,logreg_tuned,32,10,20480.0,11200.0,0.1403,0.1986,,0.0642,10,0.0051,0.7225,1.0
+escape50,filed,mature,standard,rule,1,40,640.0,350.0,0.1416,0.1953,,0.0377,19,0.0052,0.3294,0.625
+escape50,filed,mature,standard,rule,8,40,5120.0,2800.0,0.1403,0.1771,,0.0368,40,0.0024,0.9124,1.0
+escape50,filed,mature,standard,rule,32,10,20480.0,11200.0,0.1403,0.1756,,0.0364,10,0.0023,0.7225,1.0
+escape50,filed,mature,standard,xgb,1,40,640.0,350.0,0.1416,0.1833,,0.0369,8,0.0117,0.105,0.3476
+escape50,filed,mature,standard,xgb,8,40,5120.0,2800.0,0.1403,0.1827,,0.0564,38,0.0062,0.835,0.9862
+escape50,filed,mature,standard,xgb,32,10,20480.0,11200.0,0.1403,0.198,,0.0628,10,0.0067,0.7225,1.0
+escape50,introduced,all,full,logreg,1,40,640.0,400.0,0.1593,0.2802,,-0.0096,0,0.0062,0.0,0.0876
+escape50,introduced,all,full,logreg,8,40,5120.0,3200.0,0.1596,0.331,,-0.0019,0,0.001,0.0,0.0876
+escape50,introduced,all,full,logreg,32,10,20480.0,12800.0,0.1596,0.338,,-0.0001,0,0.0007,0.0,0.2775
+escape50,introduced,all,standard,logreg,1,40,640.0,400.0,0.1593,0.2909,,-0.0112,0,0.0088,0.0,0.0876
+escape50,introduced,all,standard,logreg,8,40,5120.0,3200.0,0.1596,0.3014,,0.0027,4,0.0016,0.0396,0.2305
+escape50,introduced,all,standard,logreg,32,10,20480.0,12800.0,0.1596,0.3025,,0.0049,8,0.0015,0.4902,0.9433
+escape50,introduced,mature,full,logreg,1,40,640.0,350.0,0.1369,0.2041,,-0.0064,0,0.0053,0.0,0.0876
+escape50,introduced,mature,full,logreg,8,40,5120.0,2800.0,0.1362,0.2198,,-0.0012,2,0.0014,0.0138,0.165
+escape50,introduced,mature,full,logreg,32,10,20480.0,11200.0,0.1362,0.2254,,0.0001,1,0.0007,0.0179,0.4042
+escape50,introduced,mature,standard,logreg,1,40,640.0,350.0,0.1369,0.2222,,-0.0088,0,0.0077,0.0,0.0876
+escape50,introduced,mature,standard,logreg,8,40,5120.0,2800.0,0.1362,0.2009,,0.0032,5,0.0015,0.0546,0.2611
+escape50,introduced,mature,standard,logreg,32,10,20480.0,11200.0,0.1362,0.2006,,0.0042,6,0.0012,0.3127,0.8318
+escape50_placebo,filed,all,full,hgb,1,40,640.0,400.0,0.1662,0.2483,,-0.0034,0,0.0078,0.0,0.0876
+escape50_placebo,filed,all,full,hgb,8,40,5120.0,3200.0,0.1663,0.2927,,-0.0027,1,0.0028,0.0044,0.1288
+escape50_placebo,filed,all,full,hgb,32,10,20480.0,12800.0,0.1663,0.3234,,-0.0006,1,0.001,0.0179,0.4042
+escape50_placebo,filed,all,full,logreg,1,40,640.0,400.0,0.1662,0.2722,,-0.006,1,0.0065,0.0044,0.1288
+escape50_placebo,filed,all,full,logreg,8,40,5120.0,3200.0,0.1663,0.3219,,-0.0014,0,0.0008,0.0,0.0876
+escape50_placebo,filed,all,full,logreg,32,10,20480.0,12800.0,0.1663,0.3299,,-0.0001,0,0.0003,0.0,0.2775
+escape50_placebo,filed,all,full,logreg_tuned,1,40,640.0,400.0,0.1662,0.2982,,-0.0085,1,0.009,0.0044,0.1288
+escape50_placebo,filed,all,full,logreg_tuned,8,40,5120.0,3200.0,0.1663,0.3234,,-0.0018,0,0.0009,0.0,0.0876
+escape50_placebo,filed,all,full,logreg_tuned,32,10,20480.0,12800.0,0.1663,0.3302,,-0.0001,0,0.0003,0.0,0.2775
+escape50_placebo,filed,all,full,xgb,1,40,640.0,400.0,0.1662,0.2537,,-0.0085,1,0.0074,0.0044,0.1288
+escape50_placebo,filed,all,full,xgb,8,40,5120.0,3200.0,0.1663,0.2975,,-0.0028,1,0.002,0.0044,0.1288
+escape50_placebo,filed,all,full,xgb,32,10,20480.0,12800.0,0.1663,0.3204,,-0.0004,0,0.0019,0.0,0.2775
+escape50_placebo,filed,all,full + customer-found,logreg,1,40,640.0,400.0,0.1662,0.2696,,-0.0053,1,0.0063,0.0044,0.1288
+escape50_placebo,filed,all,full + customer-found,logreg,8,40,5120.0,3200.0,0.1663,0.3209,,-0.0016,0,0.0008,0.0,0.0876
+escape50_placebo,filed,all,full + customer-found,logreg,32,10,20480.0,12800.0,0.1663,0.3297,,-0.0002,0,0.0004,0.0,0.2775
+escape50_placebo,filed,all,full - change,logreg,1,40,640.0,400.0,0.1662,0.2738,,-0.0058,1,0.0067,0.0044,0.1288
+escape50_placebo,filed,all,full - change,logreg,8,40,5120.0,3200.0,0.1663,0.3224,,-0.0015,0,0.0008,0.0,0.0876
+escape50_placebo,filed,all,full - change,logreg,32,10,20480.0,12800.0,0.1663,0.33,,-0.0001,0,0.0004,0.0,0.2775
+escape50_placebo,filed,all,full - feature,logreg,1,40,640.0,400.0,0.1662,0.287,,-0.0055,1,0.007,0.0044,0.1288
+escape50_placebo,filed,all,full - feature,logreg,8,40,5120.0,3200.0,0.1663,0.3154,,-0.0004,1,0.0011,0.0044,0.1288
+escape50_placebo,filed,all,full - feature,logreg,32,10,20480.0,12800.0,0.1663,0.3214,,0.0004,0,0.0007,0.0,0.2775
+escape50_placebo,filed,all,full - history,logreg,1,40,640.0,400.0,0.1662,0.2791,,-0.0055,1,0.0066,0.0044,0.1288
+escape50_placebo,filed,all,full - history,logreg,8,40,5120.0,3200.0,0.1663,0.3229,,-0.0015,0,0.0008,0.0,0.0876
+escape50_placebo,filed,all,full - history,logreg,32,10,20480.0,12800.0,0.1663,0.33,,-0.0001,0,0.0004,0.0,0.2775
+escape50_placebo,filed,all,full - launch,logreg,1,40,640.0,400.0,0.1662,0.2787,,-0.0076,1,0.0066,0.0044,0.1288
+escape50_placebo,filed,all,full - launch,logreg,8,40,5120.0,3200.0,0.1663,0.313,,-0.0002,0,0.0009,0.0,0.0876
+escape50_placebo,filed,all,full - launch,logreg,32,10,20480.0,12800.0,0.1663,0.3182,,0.0012,2,0.0006,0.0567,0.5098
+escape50_placebo,filed,all,full - release,logreg,1,40,640.0,400.0,0.1662,0.2717,,-0.0066,1,0.0066,0.0044,0.1288
+escape50_placebo,filed,all,full - release,logreg,8,40,5120.0,3200.0,0.1663,0.3222,,-0.0015,0,0.0008,0.0,0.0876
+escape50_placebo,filed,all,full - release,logreg,32,10,20480.0,12800.0,0.1663,0.3299,,-0.0,0,0.0004,0.0,0.2775
+escape50_placebo,filed,all,"full, launch_6m",logreg,1,40,640.0,400.0,0.1662,0.2697,,-0.0049,1,0.0063,0.0044,0.1288
+escape50_placebo,filed,all,"full, launch_6m",logreg,8,40,5120.0,3200.0,0.1663,0.317,,-0.0009,0,0.0009,0.0,0.0876
+escape50_placebo,filed,all,"full, launch_6m",logreg,32,10,20480.0,12800.0,0.1663,0.3249,,0.0005,0,0.0004,0.0,0.2775
+escape50_placebo,filed,all,"full, launch_log",logreg,1,40,640.0,400.0,0.1662,0.2596,,-0.0032,1,0.0067,0.0044,0.1288
+escape50_placebo,filed,all,"full, launch_log",logreg,8,40,5120.0,3200.0,0.1663,0.3036,,-0.001,1,0.0011,0.0044,0.1288
+escape50_placebo,filed,all,"full, launch_log",logreg,32,10,20480.0,12800.0,0.1663,0.3122,,0.0007,3,0.0008,0.1078,0.6032
+escape50_placebo,filed,all,standard,hgb,1,40,640.0,400.0,0.1662,0.2456,,-0.0001,0,0.0088,0.0,0.0876
+escape50_placebo,filed,all,standard,hgb,8,40,5120.0,3200.0,0.1663,0.2842,,-0.0023,2,0.0031,0.0138,0.165
+escape50_placebo,filed,all,standard,hgb,32,10,20480.0,12800.0,0.1663,0.3166,,-0.0002,0,0.0015,0.0,0.2775
+escape50_placebo,filed,all,standard,logreg,1,40,640.0,400.0,0.1662,0.2991,,-0.0061,0,0.0065,0.0,0.0876
+escape50_placebo,filed,all,standard,logreg,8,40,5120.0,3200.0,0.1663,0.3045,,0.0019,3,0.0013,0.0258,0.1986
+escape50_placebo,filed,all,standard,logreg,32,10,20480.0,12800.0,0.1663,0.3066,,0.0031,4,0.0005,0.1682,0.6873
+escape50_placebo,filed,all,standard,logreg_tuned,1,40,640.0,400.0,0.1662,0.2999,,-0.0049,0,0.0074,0.0,0.0876
+escape50_placebo,filed,all,standard,logreg_tuned,8,40,5120.0,3200.0,0.1663,0.3047,,0.0016,2,0.0017,0.0138,0.165
+escape50_placebo,filed,all,standard,logreg_tuned,32,10,20480.0,12800.0,0.1663,0.3066,,0.0031,5,0.0005,0.2366,0.7634
+escape50_placebo,filed,all,standard,rule,1,40,640.0,400.0,0.1662,0.2357,,0.011,1,0.0064,0.0044,0.1288
+escape50_placebo,filed,all,standard,rule,8,40,5120.0,3200.0,0.1663,0.2296,,0.0106,14,0.0022,0.2213,0.5049
+escape50_placebo,filed,all,standard,rule,32,10,20480.0,12800.0,0.1663,0.2281,,0.0105,9,0.0023,0.5958,0.9821
+escape50_placebo,filed,all,standard,xgb,1,40,640.0,400.0,0.1662,0.2481,,0.0001,2,0.0076,0.0138,0.165
+escape50_placebo,filed,all,standard,xgb,8,40,5120.0,3200.0,0.1663,0.2886,,-0.0025,1,0.0024,0.0044,0.1288
+escape50_placebo,filed,all,standard,xgb,32,10,20480.0,12800.0,0.1663,0.3123,,-0.0017,0,0.0021,0.0,0.2775
+escape50_placebo,filed,all,standard + change,logreg,1,40,640.0,400.0,0.1662,0.2956,,-0.0076,0,0.0066,0.0,0.0876
+escape50_placebo,filed,all,standard + change,logreg,8,40,5120.0,3200.0,0.1663,0.3067,,0.0007,2,0.0012,0.0138,0.165
+escape50_placebo,filed,all,standard + change,logreg,32,10,20480.0,12800.0,0.1663,0.3093,,0.002,2,0.0007,0.0567,0.5098
+escape50_placebo,filed,all,standard + feature,logreg,1,40,640.0,400.0,0.1662,0.2846,,-0.0068,1,0.008,0.0044,0.1288
+escape50_placebo,filed,all,standard + feature,logreg,8,40,5120.0,3200.0,0.1663,0.3101,,0.0013,2,0.001,0.0138,0.165
+escape50_placebo,filed,all,standard + feature,logreg,32,10,20480.0,12800.0,0.1663,0.3139,,0.0026,2,0.0006,0.0567,0.5098
+escape50_placebo,filed,all,standard + history,logreg,1,40,640.0,400.0,0.1662,0.2947,,-0.0047,0,0.007,0.0,0.0876
+escape50_placebo,filed,all,standard + history,logreg,8,40,5120.0,3200.0,0.1663,0.3055,,0.0013,4,0.0014,0.0396,0.2305
+escape50_placebo,filed,all,standard + history,logreg,32,10,20480.0,12800.0,0.1663,0.3083,,0.0026,3,0.0007,0.1078,0.6032
+escape50_placebo,filed,all,standard + launch,logreg,1,40,640.0,400.0,0.1662,0.296,,-0.0064,0,0.0063,0.0,0.0876
+escape50_placebo,filed,all,standard + launch,logreg,8,40,5120.0,3200.0,0.1663,0.3159,,-0.0006,1,0.001,0.0044,0.1288
+escape50_placebo,filed,all,standard + launch,logreg,32,10,20480.0,12800.0,0.1663,0.3206,,0.0004,1,0.0007,0.0179,0.4042
+escape50_placebo,filed,all,standard + release,logreg,1,40,640.0,400.0,0.1662,0.2993,,-0.0059,0,0.0063,0.0,0.0876
+escape50_placebo,filed,all,standard + release,logreg,8,40,5120.0,3200.0,0.1663,0.3047,,0.002,3,0.0013,0.0258,0.1986
+escape50_placebo,filed,all,standard + release,logreg,32,10,20480.0,12800.0,0.1663,0.3069,,0.0031,4,0.0005,0.1682,0.6873
+escape50_placebo,filed,mature,full,hgb,1,40,640.0,350.0,0.1416,0.18,,-0.0018,0,0.0061,0.0,0.0876
+escape50_placebo,filed,mature,full,hgb,8,40,5120.0,2800.0,0.1403,0.1861,,-0.0018,1,0.0028,0.0044,0.1288
+escape50_placebo,filed,mature,full,hgb,32,10,20480.0,11200.0,0.1403,0.2108,,-0.0002,0,0.0015,0.0,0.2775
+escape50_placebo,filed,mature,full,logreg,1,40,640.0,350.0,0.1416,0.1974,,-0.0034,2,0.0055,0.0138,0.165
+escape50_placebo,filed,mature,full,logreg,8,40,5120.0,2800.0,0.1403,0.2099,,-0.0011,0,0.0008,0.0,0.0876
+escape50_placebo,filed,mature,full,logreg,32,10,20480.0,11200.0,0.1403,0.2181,,-0.0003,0,0.0006,0.0,0.2775
+escape50_placebo,filed,mature,full,logreg_tuned,1,40,640.0,350.0,0.1416,0.2177,,-0.0053,0,0.0095,0.0,0.0876
+escape50_placebo,filed,mature,full,logreg_tuned,8,40,5120.0,2800.0,0.1403,0.2117,,-0.0024,0,0.0013,0.0,0.0876
+escape50_placebo,filed,mature,full,logreg_tuned,32,10,20480.0,11200.0,0.1403,0.2184,,-0.0004,0,0.0005,0.0,0.2775
+escape50_placebo,filed,mature,full,xgb,1,40,640.0,350.0,0.1416,0.186,,-0.0042,1,0.0068,0.0044,0.1288
+escape50_placebo,filed,mature,full,xgb,8,40,5120.0,2800.0,0.1403,0.1891,,-0.0021,2,0.0027,0.0138,0.165
+escape50_placebo,filed,mature,full,xgb,32,10,20480.0,11200.0,0.1403,0.2052,,-0.0013,1,0.0028,0.0179,0.4042
+escape50_placebo,filed,mature,standard,hgb,1,40,640.0,350.0,0.1416,0.1783,,0.0021,1,0.0079,0.0044,0.1288
+escape50_placebo,filed,mature,standard,hgb,8,40,5120.0,2800.0,0.1403,0.1786,,0.001,1,0.0028,0.0044,0.1288
+escape50_placebo,filed,mature,standard,hgb,32,10,20480.0,11200.0,0.1403,0.205,,-0.0004,0,0.0019,0.0,0.2775
+escape50_placebo,filed,mature,standard,logreg,1,40,640.0,350.0,0.1416,0.2245,,-0.0045,1,0.0055,0.0044,0.1288
+escape50_placebo,filed,mature,standard,logreg,8,40,5120.0,2800.0,0.1403,0.1975,,0.0023,4,0.0009,0.0396,0.2305
+escape50_placebo,filed,mature,standard,logreg,32,10,20480.0,11200.0,0.1403,0.1978,,0.0028,5,0.0006,0.2366,0.7634
+escape50_placebo,filed,mature,standard,logreg_tuned,1,40,640.0,350.0,0.1416,0.2292,,-0.0098,0,0.0067,0.0,0.0876
+escape50_placebo,filed,mature,standard,logreg_tuned,8,40,5120.0,2800.0,0.1403,0.1986,,0.0005,0,0.0015,0.0,0.0876
+escape50_placebo,filed,mature,standard,logreg_tuned,32,10,20480.0,11200.0,0.1403,0.1986,,0.0019,1,0.0009,0.0179,0.4042
+escape50_placebo,filed,mature,standard,rule,1,40,640.0,350.0,0.1416,0.1953,,-0.0017,0,0.0057,0.0,0.0876
+escape50_placebo,filed,mature,standard,rule,8,40,5120.0,2800.0,0.1403,0.1771,,-0.0022,0,0.0015,0.0,0.0876
+escape50_placebo,filed,mature,standard,rule,32,10,20480.0,11200.0,0.1403,0.1756,,-0.0026,0,0.0014,0.0,0.2775
+escape50_placebo,filed,mature,standard,xgb,1,40,640.0,350.0,0.1416,0.1833,,0.0001,1,0.0073,0.0044,0.1288
+escape50_placebo,filed,mature,standard,xgb,8,40,5120.0,2800.0,0.1403,0.1827,,-0.0009,1,0.0026,0.0044,0.1288
+escape50_placebo,filed,mature,standard,xgb,32,10,20480.0,11200.0,0.1403,0.198,,-0.0025,0,0.003,0.0,0.2775
+escape50_placebo,introduced,all,full,logreg,1,40,640.0,400.0,0.1593,0.2802,,-0.0082,0,0.0039,0.0,0.0876
+escape50_placebo,introduced,all,full,logreg,8,40,5120.0,3200.0,0.1596,0.331,,-0.0014,1,0.0008,0.0044,0.1288
+escape50_placebo,introduced,all,full,logreg,32,10,20480.0,12800.0,0.1596,0.338,,-0.0005,0,0.0008,0.0,0.2775
+escape50_placebo,introduced,all,standard,logreg,1,40,640.0,400.0,0.1593,0.2909,,-0.0054,0,0.0064,0.0,0.0876
+escape50_placebo,introduced,all,standard,logreg,8,40,5120.0,3200.0,0.1596,0.3014,,0.0026,1,0.001,0.0044,0.1288
+escape50_placebo,introduced,all,standard,logreg,32,10,20480.0,12800.0,0.1596,0.3025,,0.0036,4,0.001,0.1682,0.6873
+escape50_placebo,introduced,mature,full,logreg,1,40,640.0,350.0,0.1369,0.2041,,-0.0071,0,0.0044,0.0,0.0876
+escape50_placebo,introduced,mature,full,logreg,8,40,5120.0,2800.0,0.1362,0.2198,,-0.0005,0,0.0009,0.0,0.0876
+escape50_placebo,introduced,mature,full,logreg,32,10,20480.0,11200.0,0.1362,0.2254,,-0.0004,0,0.0007,0.0,0.2775
+escape50_placebo,introduced,mature,standard,logreg,1,40,640.0,350.0,0.1369,0.2222,,-0.0065,0,0.0051,0.0,0.0876
+escape50_placebo,introduced,mature,standard,logreg,8,40,5120.0,2800.0,0.1362,0.2009,,0.0031,5,0.001,0.0546,0.2611
+escape50_placebo,introduced,mature,standard,logreg,32,10,20480.0,11200.0,0.1362,0.2006,,0.0034,7,0.0013,0.3968,0.8922
+no_instability,filed,all,full,hgb,1,40,640.0,400.0,0.1593,0.2502,0.388,-0.0009,2,0.0092,0.0138,0.165
+no_instability,filed,all,full,hgb,8,40,5120.0,3200.0,0.1596,0.3011,0.379,-0.0028,0,0.0024,0.0,0.0876
+no_instability,filed,all,full,hgb,32,10,20480.0,12800.0,0.1596,0.3345,0.3775,-0.0012,0,0.0017,0.0,0.2775
+no_instability,filed,all,full,logreg,1,40,640.0,400.0,0.1593,0.2802,0.388,-0.0072,1,0.0058,0.0044,0.1288
+no_instability,filed,all,full,logreg,8,40,5120.0,3200.0,0.1596,0.3321,0.379,-0.0025,0,0.0012,0.0,0.0876
+no_instability,filed,all,full,logreg,32,10,20480.0,12800.0,0.1596,0.339,0.3775,-0.0004,0,0.0007,0.0,0.2775
+no_instability,filed,all,full,logreg_tuned,1,40,640.0,400.0,0.1593,0.3078,0.388,-0.0065,0,0.0066,0.0,0.0876
+no_instability,filed,all,full,logreg_tuned,8,40,5120.0,3200.0,0.1596,0.3327,0.379,-0.0026,0,0.0015,0.0,0.0876
+no_instability,filed,all,full,logreg_tuned,32,10,20480.0,12800.0,0.1596,0.3392,0.3775,-0.0004,0,0.0009,0.0,0.2775
+no_instability,filed,all,full,xgb,1,40,640.0,400.0,0.1593,0.2524,0.388,-0.0019,1,0.0087,0.0044,0.1288
+no_instability,filed,all,full,xgb,8,40,5120.0,3200.0,0.1596,0.3057,0.379,-0.0026,0,0.0029,0.0,0.0876
+no_instability,filed,all,full,xgb,32,10,20480.0,12800.0,0.1596,0.3317,0.3775,-0.0024,0,0.0025,0.0,0.2775
+no_instability,filed,all,full - change,logreg,1,40,640.0,400.0,0.1593,0.2815,0.388,-0.0071,0,0.0057,0.0,0.0876
+no_instability,filed,all,full - change,logreg,8,40,5120.0,3200.0,0.1596,0.3326,0.379,-0.0024,0,0.0011,0.0,0.0876
+no_instability,filed,all,full - change,logreg,32,10,20480.0,12800.0,0.1596,0.339,0.3775,-0.0005,0,0.0007,0.0,0.2775
+no_instability,filed,all,full - feature,logreg,1,40,640.0,400.0,0.1593,0.2913,0.388,-0.0072,1,0.0069,0.0044,0.1288
+no_instability,filed,all,full - feature,logreg,8,40,5120.0,3200.0,0.1596,0.3253,0.379,-0.0014,0,0.0012,0.0,0.0876
+no_instability,filed,all,full - feature,logreg,32,10,20480.0,12800.0,0.1596,0.3302,0.3775,-0.0002,1,0.0009,0.0179,0.4042
+no_instability,filed,all,full - history,logreg,1,40,640.0,400.0,0.1593,0.286,0.388,-0.0073,1,0.006,0.0044,0.1288
+no_instability,filed,all,full - history,logreg,8,40,5120.0,3200.0,0.1596,0.3332,0.379,-0.0025,0,0.0012,0.0,0.0876
+no_instability,filed,all,full - history,logreg,32,10,20480.0,12800.0,0.1596,0.339,0.3775,-0.0004,0,0.0008,0.0,0.2775
+no_instability,filed,all,full - launch,logreg,1,40,640.0,400.0,0.1593,0.2797,0.388,-0.01,0,0.0061,0.0,0.0876
+no_instability,filed,all,full - launch,logreg,8,40,5120.0,3200.0,0.1596,0.3149,0.379,-0.0009,0,0.0011,0.0,0.0876
+no_instability,filed,all,full - launch,logreg,32,10,20480.0,12800.0,0.1596,0.3189,0.3775,0.0012,1,0.0009,0.0179,0.4042
+no_instability,filed,all,full - release,logreg,1,40,640.0,400.0,0.1593,0.2824,0.388,-0.0075,0,0.0059,0.0,0.0876
+no_instability,filed,all,full - release,logreg,8,40,5120.0,3200.0,0.1596,0.3324,0.379,-0.0026,0,0.0012,0.0,0.0876
+no_instability,filed,all,full - release,logreg,32,10,20480.0,12800.0,0.1596,0.339,0.3775,-0.0004,0,0.0007,0.0,0.2775
+no_instability,filed,all,"full, launch_6m",logreg,1,40,640.0,400.0,0.1593,0.2695,0.388,-0.0053,0,0.0064,0.0,0.0876
+no_instability,filed,all,"full, launch_6m",logreg,8,40,5120.0,3200.0,0.1596,0.3199,0.379,-0.0018,1,0.0014,0.0044,0.1288
+no_instability,filed,all,"full, launch_6m",logreg,32,10,20480.0,12800.0,0.1596,0.3269,0.3775,0.0004,0,0.0008,0.0,0.2775
+no_instability,filed,all,"full, launch_log",logreg,1,40,640.0,400.0,0.1593,0.2638,0.388,-0.007,0,0.0052,0.0,0.0876
+no_instability,filed,all,"full, launch_log",logreg,8,40,5120.0,3200.0,0.1596,0.3067,0.379,-0.0019,1,0.0016,0.0044,0.1288
+no_instability,filed,all,"full, launch_log",logreg,32,10,20480.0,12800.0,0.1596,0.313,0.3775,0.0001,1,0.0009,0.0179,0.4042
+no_instability,filed,all,standard,hgb,1,40,640.0,400.0,0.1593,0.2501,0.388,-0.0025,2,0.0115,0.0138,0.165
+no_instability,filed,all,standard,hgb,8,40,5120.0,3200.0,0.1596,0.2946,0.379,-0.0039,0,0.0031,0.0,0.0876
+no_instability,filed,all,standard,hgb,32,10,20480.0,12800.0,0.1596,0.327,0.3775,-0.0014,1,0.0025,0.0179,0.4042
+no_instability,filed,all,standard,logreg,1,40,640.0,400.0,0.1593,0.2972,0.388,-0.0129,0,0.008,0.0,0.0876
+no_instability,filed,all,standard,logreg,8,40,5120.0,3200.0,0.1596,0.3042,0.379,0.0018,1,0.0011,0.0044,0.1288
+no_instability,filed,all,standard,logreg,32,10,20480.0,12800.0,0.1596,0.3054,0.3775,0.0031,3,0.001,0.1078,0.6032
+no_instability,filed,all,standard,logreg_tuned,1,40,640.0,400.0,0.1593,0.2949,0.388,-0.0052,0,0.0062,0.0,0.0876
+no_instability,filed,all,standard,logreg_tuned,8,40,5120.0,3200.0,0.1596,0.3029,0.379,0.0022,1,0.0012,0.0044,0.1288
+no_instability,filed,all,standard,logreg_tuned,32,10,20480.0,12800.0,0.1596,0.3047,0.3775,0.0031,2,0.0011,0.0567,0.5098
+no_instability,filed,all,standard,rule,1,40,640.0,400.0,0.1593,0.2244,0.388,0.0078,2,0.0042,0.0138,0.165
+no_instability,filed,all,standard,rule,8,40,5120.0,3200.0,0.1596,0.2142,0.379,0.0071,17,0.0012,0.2851,0.5781
+no_instability,filed,all,standard,rule,32,10,20480.0,12800.0,0.1596,0.2128,0.3775,0.0071,8,0.0014,0.4902,0.9433
+no_instability,filed,all,standard,xgb,1,40,640.0,400.0,0.1593,0.252,0.388,-0.0031,1,0.0098,0.0044,0.1288
+no_instability,filed,all,standard,xgb,8,40,5120.0,3200.0,0.1596,0.2975,0.379,-0.0026,1,0.003,0.0044,0.1288
+no_instability,filed,all,standard,xgb,32,10,20480.0,12800.0,0.1596,0.3212,0.3775,-0.0018,0,0.002,0.0,0.2775
+no_instability,filed,all,standard + change,logreg,1,40,640.0,400.0,0.1593,0.295,0.388,-0.0121,0,0.0071,0.0,0.0876
+no_instability,filed,all,standard + change,logreg,8,40,5120.0,3200.0,0.1596,0.307,0.379,0.0003,0,0.001,0.0,0.0876
+no_instability,filed,all,standard + change,logreg,32,10,20480.0,12800.0,0.1596,0.3087,0.3775,0.0017,1,0.0009,0.0179,0.4042
+no_instability,filed,all,standard + feature,logreg,1,40,640.0,400.0,0.1593,0.2861,0.388,-0.0084,0,0.0071,0.0,0.0876
+no_instability,filed,all,standard + feature,logreg,8,40,5120.0,3200.0,0.1596,0.3103,0.379,0.0012,1,0.0013,0.0044,0.1288
+no_instability,filed,all,standard + feature,logreg,32,10,20480.0,12800.0,0.1596,0.3125,0.3775,0.0036,4,0.0009,0.1682,0.6873
+no_instability,filed,all,standard + history,logreg,1,40,640.0,400.0,0.1593,0.2937,0.388,-0.0139,0,0.0071,0.0,0.0876
+no_instability,filed,all,standard + history,logreg,8,40,5120.0,3200.0,0.1596,0.3072,0.379,0.0005,0,0.0011,0.0,0.0876
+no_instability,filed,all,standard + history,logreg,32,10,20480.0,12800.0,0.1596,0.309,0.3775,0.0021,1,0.001,0.0179,0.4042
+no_instability,filed,all,standard + launch,logreg,1,40,640.0,400.0,0.1593,0.3017,0.388,-0.0104,1,0.0061,0.0044,0.1288
+no_instability,filed,all,standard + launch,logreg,8,40,5120.0,3200.0,0.1596,0.3255,0.379,-0.0014,0,0.0013,0.0,0.0876
+no_instability,filed,all,standard + launch,logreg,32,10,20480.0,12800.0,0.1596,0.3291,0.3775,-0.0002,1,0.0009,0.0179,0.4042
+no_instability,filed,all,standard + release,logreg,1,40,640.0,400.0,0.1593,0.2945,0.388,-0.0119,0,0.0082,0.0,0.0876
+no_instability,filed,all,standard + release,logreg,8,40,5120.0,3200.0,0.1596,0.3042,0.379,0.0016,2,0.0011,0.0138,0.165
+no_instability,filed,all,standard + release,logreg,32,10,20480.0,12800.0,0.1596,0.3053,0.3775,0.0031,3,0.001,0.1078,0.6032
+no_instability,filed,mature,full,hgb,1,40,640.0,350.0,0.1369,0.1782,0.3056,0.0019,0,0.0068,0.0,0.0876
+no_instability,filed,mature,full,hgb,8,40,5120.0,2800.0,0.1362,0.1939,0.2722,-0.0039,1,0.0029,0.0044,0.1288
+no_instability,filed,mature,full,hgb,32,10,20480.0,11200.0,0.1362,0.2221,0.2699,-0.0019,0,0.0027,0.0,0.2775
+no_instability,filed,mature,full,logreg,1,40,640.0,350.0,0.1369,0.2017,0.3056,-0.0074,1,0.0052,0.0044,0.1288
+no_instability,filed,mature,full,logreg,8,40,5120.0,2800.0,0.1362,0.2217,0.2722,-0.0015,0,0.0014,0.0,0.0876
+no_instability,filed,mature,full,logreg,32,10,20480.0,11200.0,0.1362,0.2268,0.2699,-0.0004,0,0.0008,0.0,0.2775
+no_instability,filed,mature,full,logreg_tuned,1,40,640.0,350.0,0.1369,0.2237,0.3056,-0.0127,0,0.0097,0.0,0.0876
+no_instability,filed,mature,full,logreg_tuned,8,40,5120.0,2800.0,0.1362,0.2226,0.2722,-0.0024,0,0.0018,0.0,0.0876
+no_instability,filed,mature,full,logreg_tuned,32,10,20480.0,11200.0,0.1362,0.2272,0.2699,-0.0003,0,0.0009,0.0,0.2775
+no_instability,filed,mature,full,xgb,1,40,640.0,350.0,0.1369,0.1816,0.3056,0.0002,1,0.0076,0.0044,0.1288
+no_instability,filed,mature,full,xgb,8,40,5120.0,2800.0,0.1362,0.1963,0.2722,-0.0037,0,0.0033,0.0,0.0876
+no_instability,filed,mature,full,xgb,32,10,20480.0,11200.0,0.1362,0.2173,0.2699,-0.0038,0,0.0033,0.0,0.2775
+no_instability,filed,mature,standard,hgb,1,40,640.0,350.0,0.1369,0.1815,0.3056,-0.0,3,0.0109,0.0258,0.1986
+no_instability,filed,mature,standard,hgb,8,40,5120.0,2800.0,0.1362,0.1891,0.2722,-0.0045,2,0.0036,0.0138,0.165
+no_instability,filed,mature,standard,hgb,32,10,20480.0,11200.0,0.1362,0.2151,0.2699,-0.0015,1,0.0031,0.0179,0.4042
+no_instability,filed,mature,standard,logreg,1,40,640.0,350.0,0.1369,0.2225,0.3056,-0.0127,0,0.0072,0.0,0.0876
+no_instability,filed,mature,standard,logreg,8,40,5120.0,2800.0,0.1362,0.2029,0.2722,0.0025,5,0.0011,0.0546,0.2611
+no_instability,filed,mature,standard,logreg,32,10,20480.0,11200.0,0.1362,0.2027,0.2699,0.0035,6,0.0015,0.3127,0.8318
+no_instability,filed,mature,standard,logreg_tuned,1,40,640.0,350.0,0.1369,0.2242,0.3056,-0.0139,0,0.0066,0.0,0.0876
+no_instability,filed,mature,standard,logreg_tuned,8,40,5120.0,2800.0,0.1362,0.203,0.2722,0.0014,3,0.0015,0.0258,0.1986
+no_instability,filed,mature,standard,logreg_tuned,32,10,20480.0,11200.0,0.1362,0.2028,0.2699,0.0027,4,0.0018,0.1682,0.6873
+no_instability,filed,mature,standard,rule,1,40,640.0,350.0,0.1369,0.188,0.3056,-0.0011,0,0.0038,0.0,0.0876
+no_instability,filed,mature,standard,rule,8,40,5120.0,2800.0,0.1362,0.1668,0.2722,-0.0007,0,0.0011,0.0,0.0876
+no_instability,filed,mature,standard,rule,32,10,20480.0,11200.0,0.1362,0.1653,0.2699,-0.0007,0,0.0014,0.0,0.2775
+no_instability,filed,mature,standard,xgb,1,40,640.0,350.0,0.1369,0.1842,0.3056,-0.0,2,0.0088,0.0138,0.165
+no_instability,filed,mature,standard,xgb,8,40,5120.0,2800.0,0.1362,0.1906,0.2722,-0.0023,1,0.0029,0.0044,0.1288
+no_instability,filed,mature,standard,xgb,32,10,20480.0,11200.0,0.1362,0.2071,0.2699,-0.0026,0,0.0036,0.0,0.2775
+noise,filed,all,full,hgb,1,40,640.0,400.0,0.1593,0.2502,0.388,-0.0043,2,0.0092,0.0138,0.165
+noise,filed,all,full,hgb,8,40,5120.0,3200.0,0.1596,0.3011,0.379,-0.0056,0,0.0032,0.0,0.0876
+noise,filed,all,full,hgb,32,10,20480.0,12800.0,0.1596,0.3345,0.3775,-0.0009,0,0.001,0.0,0.2775
+noise,filed,all,full,logreg,1,40,640.0,400.0,0.1593,0.2802,0.388,-0.011,0,0.0062,0.0,0.0876
+noise,filed,all,full,logreg,8,40,5120.0,3200.0,0.1596,0.3321,0.379,-0.0024,0,0.0008,0.0,0.0876
+noise,filed,all,full,logreg,32,10,20480.0,12800.0,0.1596,0.339,0.3775,-0.0008,0,0.0007,0.0,0.2775
+noise,filed,all,full,logreg_tuned,1,40,640.0,400.0,0.1593,0.3078,0.388,-0.0112,1,0.0079,0.0044,0.1288
+noise,filed,all,full,logreg_tuned,8,40,5120.0,3200.0,0.1596,0.3327,0.379,-0.0018,0,0.0007,0.0,0.0876
+noise,filed,all,full,logreg_tuned,32,10,20480.0,12800.0,0.1596,0.3392,0.3775,-0.0008,0,0.0007,0.0,0.2775
+noise,filed,all,full,xgb,1,40,640.0,400.0,0.1593,0.2524,0.388,0.0003,1,0.006,0.0044,0.1288
+noise,filed,all,full,xgb,8,40,5120.0,3200.0,0.1596,0.3057,0.379,-0.0045,1,0.0028,0.0044,0.1288
+noise,filed,all,full,xgb,32,10,20480.0,12800.0,0.1596,0.3317,0.3775,-0.0039,0,0.0036,0.0,0.2775
+noise,filed,all,full - change,logreg,1,40,640.0,400.0,0.1593,0.2815,0.388,-0.0112,0,0.0069,0.0,0.0876
+noise,filed,all,full - change,logreg,8,40,5120.0,3200.0,0.1596,0.3326,0.379,-0.0024,0,0.0008,0.0,0.0876
+noise,filed,all,full - change,logreg,32,10,20480.0,12800.0,0.1596,0.339,0.3775,-0.0007,0,0.0007,0.0,0.2775
+noise,filed,all,full - feature,logreg,1,40,640.0,400.0,0.1593,0.2913,0.388,-0.0126,0,0.0066,0.0,0.0876
+noise,filed,all,full - feature,logreg,8,40,5120.0,3200.0,0.1596,0.3253,0.379,-0.0024,0,0.0009,0.0,0.0876
+noise,filed,all,full - feature,logreg,32,10,20480.0,12800.0,0.1596,0.3302,0.3775,-0.0007,0,0.0005,0.0,0.2775
+noise,filed,all,full - history,logreg,1,40,640.0,400.0,0.1593,0.286,0.388,-0.0123,0,0.0063,0.0,0.0876
+noise,filed,all,full - history,logreg,8,40,5120.0,3200.0,0.1596,0.3332,0.379,-0.0026,0,0.0008,0.0,0.0876
+noise,filed,all,full - history,logreg,32,10,20480.0,12800.0,0.1596,0.339,0.3775,-0.0008,0,0.0006,0.0,0.2775
+noise,filed,all,full - launch,logreg,1,40,640.0,400.0,0.1593,0.2797,0.388,-0.0139,0,0.0058,0.0,0.0876
+noise,filed,all,full - launch,logreg,8,40,5120.0,3200.0,0.1596,0.3149,0.379,-0.0019,0,0.0007,0.0,0.0876
+noise,filed,all,full - launch,logreg,32,10,20480.0,12800.0,0.1596,0.3189,0.3775,-0.0006,0,0.0005,0.0,0.2775
+noise,filed,all,full - release,logreg,1,40,640.0,400.0,0.1593,0.2824,0.388,-0.0114,0,0.0066,0.0,0.0876
+noise,filed,all,full - release,logreg,8,40,5120.0,3200.0,0.1596,0.3324,0.379,-0.0024,0,0.0008,0.0,0.0876
+noise,filed,all,full - release,logreg,32,10,20480.0,12800.0,0.1596,0.339,0.3775,-0.0007,0,0.0007,0.0,0.2775
+noise,filed,all,"full, launch_6m",logreg,1,40,640.0,400.0,0.1593,0.2695,0.388,-0.0116,0,0.0061,0.0,0.0876
+noise,filed,all,"full, launch_6m",logreg,8,40,5120.0,3200.0,0.1596,0.3199,0.379,-0.0024,0,0.0008,0.0,0.0876
+noise,filed,all,"full, launch_6m",logreg,32,10,20480.0,12800.0,0.1596,0.3269,0.3775,-0.0008,0,0.0007,0.0,0.2775
+noise,filed,all,"full, launch_log",logreg,1,40,640.0,400.0,0.1593,0.2638,0.388,-0.0139,0,0.0051,0.0,0.0876
+noise,filed,all,"full, launch_log",logreg,8,40,5120.0,3200.0,0.1596,0.3067,0.379,-0.0019,0,0.0009,0.0,0.0876
+noise,filed,all,"full, launch_log",logreg,32,10,20480.0,12800.0,0.1596,0.313,0.3775,-0.0006,0,0.0006,0.0,0.2775
+noise,filed,all,standard,hgb,1,40,640.0,400.0,0.1593,0.2501,0.388,-0.0043,0,0.0082,0.0,0.0876
+noise,filed,all,standard,hgb,8,40,5120.0,3200.0,0.1596,0.2946,0.379,-0.0065,1,0.004,0.0044,0.1288
+noise,filed,all,standard,hgb,32,10,20480.0,12800.0,0.1596,0.327,0.3775,0.0001,1,0.0015,0.0179,0.4042
+noise,filed,all,standard,logreg,1,40,640.0,400.0,0.1593,0.2972,0.388,-0.0136,0,0.0062,0.0,0.0876
+noise,filed,all,standard,logreg,8,40,5120.0,3200.0,0.1596,0.3042,0.379,-0.0018,0,0.0008,0.0,0.0876
+noise,filed,all,standard,logreg,32,10,20480.0,12800.0,0.1596,0.3054,0.3775,-0.0006,0,0.0004,0.0,0.2775
+noise,filed,all,standard,logreg_tuned,1,40,640.0,400.0,0.1593,0.2949,0.388,-0.0108,0,0.0055,0.0,0.0876
+noise,filed,all,standard,logreg_tuned,8,40,5120.0,3200.0,0.1596,0.3029,0.379,-0.0013,0,0.001,0.0,0.0876
+noise,filed,all,standard,logreg_tuned,32,10,20480.0,12800.0,0.1596,0.3047,0.3775,-0.0007,0,0.0004,0.0,0.2775
+noise,filed,all,standard,rule,1,40,640.0,400.0,0.1593,0.2244,0.388,-0.0031,0,0.0036,0.0,0.0876
+noise,filed,all,standard,rule,8,40,5120.0,3200.0,0.1596,0.2142,0.379,-0.0034,0,0.0014,0.0,0.0876
+noise,filed,all,standard,rule,32,10,20480.0,12800.0,0.1596,0.2128,0.3775,-0.0034,0,0.0016,0.0,0.2775
+noise,filed,all,standard,xgb,1,40,640.0,400.0,0.1593,0.252,0.388,-0.0014,1,0.0091,0.0044,0.1288
+noise,filed,all,standard,xgb,8,40,5120.0,3200.0,0.1596,0.2975,0.379,-0.0046,0,0.0036,0.0,0.0876
+noise,filed,all,standard,xgb,32,10,20480.0,12800.0,0.1596,0.3212,0.3775,-0.0026,0,0.0038,0.0,0.2775
+noise,filed,all,standard + change,logreg,1,40,640.0,400.0,0.1593,0.295,0.388,-0.0137,0,0.0067,0.0,0.0876
+noise,filed,all,standard + change,logreg,8,40,5120.0,3200.0,0.1596,0.307,0.379,-0.0021,0,0.0007,0.0,0.0876
+noise,filed,all,standard + change,logreg,32,10,20480.0,12800.0,0.1596,0.3087,0.3775,-0.0006,0,0.0004,0.0,0.2775
+noise,filed,all,standard + feature,logreg,1,40,640.0,400.0,0.1593,0.2861,0.388,-0.0138,0,0.0065,0.0,0.0876
+noise,filed,all,standard + feature,logreg,8,40,5120.0,3200.0,0.1596,0.3103,0.379,-0.0019,0,0.0008,0.0,0.0876
+noise,filed,all,standard + feature,logreg,32,10,20480.0,12800.0,0.1596,0.3125,0.3775,-0.0005,0,0.0004,0.0,0.2775
+noise,filed,all,standard + history,logreg,1,40,640.0,400.0,0.1593,0.2937,0.388,-0.0168,0,0.007,0.0,0.0876
+noise,filed,all,standard + history,logreg,8,40,5120.0,3200.0,0.1596,0.3072,0.379,-0.0022,0,0.0008,0.0,0.0876
+noise,filed,all,standard + history,logreg,32,10,20480.0,12800.0,0.1596,0.309,0.3775,-0.0006,0,0.0004,0.0,0.2775
+noise,filed,all,standard + launch,logreg,1,40,640.0,400.0,0.1593,0.3017,0.388,-0.0126,0,0.0073,0.0,0.0876
+noise,filed,all,standard + launch,logreg,8,40,5120.0,3200.0,0.1596,0.3255,0.379,-0.0025,0,0.0009,0.0,0.0876
+noise,filed,all,standard + launch,logreg,32,10,20480.0,12800.0,0.1596,0.3291,0.3775,-0.0006,0,0.0005,0.0,0.2775
+noise,filed,all,standard + release,logreg,1,40,640.0,400.0,0.1593,0.2945,0.388,-0.0133,0,0.0061,0.0,0.0876
+noise,filed,all,standard + release,logreg,8,40,5120.0,3200.0,0.1596,0.3042,0.379,-0.002,0,0.0007,0.0,0.0876
+noise,filed,all,standard + release,logreg,32,10,20480.0,12800.0,0.1596,0.3053,0.3775,-0.0007,0,0.0004,0.0,0.2775
+noise,filed,mature,full,hgb,1,40,640.0,350.0,0.1369,0.1782,0.3056,-0.0026,0,0.0069,0.0,0.0876
+noise,filed,mature,full,hgb,8,40,5120.0,2800.0,0.1362,0.1939,0.2722,-0.0021,0,0.0022,0.0,0.0876
+noise,filed,mature,full,hgb,32,10,20480.0,11200.0,0.1362,0.2221,0.2699,-0.001,0,0.0018,0.0,0.2775
+noise,filed,mature,full,logreg,1,40,640.0,350.0,0.1369,0.2017,0.3056,-0.0059,0,0.0049,0.0,0.0876
+noise,filed,mature,full,logreg,8,40,5120.0,2800.0,0.1362,0.2217,0.2722,-0.002,0,0.001,0.0,0.0876
+noise,filed,mature,full,logreg,32,10,20480.0,11200.0,0.1362,0.2268,0.2699,-0.0007,0,0.001,0.0,0.2775
+noise,filed,mature,full,logreg_tuned,1,40,640.0,350.0,0.1369,0.2237,0.3056,-0.0112,0,0.0097,0.0,0.0876
+noise,filed,mature,full,logreg_tuned,8,40,5120.0,2800.0,0.1362,0.2226,0.2722,-0.0022,0,0.0011,0.0,0.0876
+noise,filed,mature,full,logreg_tuned,32,10,20480.0,11200.0,0.1362,0.2272,0.2699,-0.0006,0,0.0011,0.0,0.2775
+noise,filed,mature,full,xgb,1,40,640.0,350.0,0.1369,0.1816,0.3056,0.0022,0,0.0066,0.0,0.0876
+noise,filed,mature,full,xgb,8,40,5120.0,2800.0,0.1362,0.1963,0.2722,-0.0016,0,0.0026,0.0,0.0876
+noise,filed,mature,full,xgb,32,10,20480.0,11200.0,0.1362,0.2173,0.2699,-0.0033,0,0.003,0.0,0.2775
+noise,filed,mature,standard,hgb,1,40,640.0,350.0,0.1369,0.1815,0.3056,-0.0026,0,0.0066,0.0,0.0876
+noise,filed,mature,standard,hgb,8,40,5120.0,2800.0,0.1362,0.1891,0.2722,-0.0041,1,0.0034,0.0044,0.1288
+noise,filed,mature,standard,hgb,32,10,20480.0,11200.0,0.1362,0.2151,0.2699,0.0005,1,0.0019,0.0179,0.4042
+noise,filed,mature,standard,logreg,1,40,640.0,350.0,0.1369,0.2225,0.3056,-0.0103,0,0.0051,0.0,0.0876
+noise,filed,mature,standard,logreg,8,40,5120.0,2800.0,0.1362,0.2029,0.2722,-0.0007,0,0.0008,0.0,0.0876
+noise,filed,mature,standard,logreg,32,10,20480.0,11200.0,0.1362,0.2027,0.2699,-0.0003,0,0.0005,0.0,0.2775
+noise,filed,mature,standard,logreg_tuned,1,40,640.0,350.0,0.1369,0.2242,0.3056,-0.0103,0,0.0054,0.0,0.0876
+noise,filed,mature,standard,logreg_tuned,8,40,5120.0,2800.0,0.1362,0.203,0.2722,-0.0004,0,0.0007,0.0,0.0876
+noise,filed,mature,standard,logreg_tuned,32,10,20480.0,11200.0,0.1362,0.2028,0.2699,-0.0,1,0.0008,0.0179,0.4042
+noise,filed,mature,standard,rule,1,40,640.0,350.0,0.1369,0.188,0.3056,-0.0023,0,0.0036,0.0,0.0876
+noise,filed,mature,standard,rule,8,40,5120.0,2800.0,0.1362,0.1668,0.2722,-0.0018,0,0.0014,0.0,0.0876
+noise,filed,mature,standard,rule,32,10,20480.0,11200.0,0.1362,0.1653,0.2699,-0.0021,0,0.0014,0.0,0.2775
+noise,filed,mature,standard,xgb,1,40,640.0,350.0,0.1369,0.1842,0.3056,-0.0031,0,0.0096,0.0,0.0876
+noise,filed,mature,standard,xgb,8,40,5120.0,2800.0,0.1362,0.1906,0.2722,-0.0018,0,0.0029,0.0,0.0876
+noise,filed,mature,standard,xgb,32,10,20480.0,11200.0,0.1362,0.2071,0.2699,-0.0014,0,0.0045,0.0,0.2775
+signal1,filed,all,full,hgb,1,40,640.0,400.0,0.1593,0.2502,0.388,-0.0002,2,0.0083,0.0138,0.165
+signal1,filed,all,full,hgb,8,40,5120.0,3200.0,0.1596,0.3011,0.379,-0.0035,0,0.0021,0.0,0.0876
+signal1,filed,all,full,hgb,32,10,20480.0,12800.0,0.1596,0.3345,0.3775,0.0009,1,0.0014,0.0179,0.4042
+signal1,filed,all,full,logreg,1,40,640.0,400.0,0.1593,0.2802,0.388,-0.0048,1,0.0076,0.0044,0.1288
+signal1,filed,all,full,logreg,8,40,5120.0,3200.0,0.1596,0.3321,0.379,0.0007,3,0.0013,0.0258,0.1986
+signal1,filed,all,full,logreg,32,10,20480.0,12800.0,0.1596,0.339,0.3775,0.0028,4,0.0014,0.1682,0.6873
+signal1,filed,all,full,logreg_tuned,1,40,640.0,400.0,0.1593,0.3078,0.388,-0.0039,2,0.0099,0.0138,0.165
+signal1,filed,all,full,logreg_tuned,8,40,5120.0,3200.0,0.1596,0.3327,0.379,0.001,3,0.0018,0.0258,0.1986
+signal1,filed,all,full,logreg_tuned,32,10,20480.0,12800.0,0.1596,0.3392,0.3775,0.0027,3,0.0014,0.1078,0.6032
+signal1,filed,all,full,xgb,1,40,640.0,400.0,0.1593,0.2524,0.388,-0.0032,3,0.0107,0.0258,0.1986
+signal1,filed,all,full,xgb,8,40,5120.0,3200.0,0.1596,0.3057,0.379,-0.0032,0,0.0026,0.0,0.0876
+signal1,filed,all,full,xgb,32,10,20480.0,12800.0,0.1596,0.3317,0.3775,-0.0001,0,0.0022,0.0,0.2775
+signal1,filed,all,full - change,logreg,1,40,640.0,400.0,0.1593,0.2815,0.388,-0.0045,1,0.0079,0.0044,0.1288
+signal1,filed,all,full - change,logreg,8,40,5120.0,3200.0,0.1596,0.3326,0.379,0.0008,4,0.0013,0.0396,0.2305
+signal1,filed,all,full - change,logreg,32,10,20480.0,12800.0,0.1596,0.339,0.3775,0.0028,3,0.0013,0.1078,0.6032
+signal1,filed,all,full - feature,logreg,1,40,640.0,400.0,0.1593,0.2913,0.388,-0.0056,2,0.0088,0.0138,0.165
+signal1,filed,all,full - feature,logreg,8,40,5120.0,3200.0,0.1596,0.3253,0.379,0.0029,6,0.0017,0.0706,0.2907
+signal1,filed,all,full - feature,logreg,32,10,20480.0,12800.0,0.1596,0.3302,0.3775,0.0041,5,0.0015,0.2366,0.7634
+signal1,filed,all,full - history,logreg,1,40,640.0,400.0,0.1593,0.286,0.388,-0.0049,1,0.0071,0.0044,0.1288
+signal1,filed,all,full - history,logreg,8,40,5120.0,3200.0,0.1596,0.3332,0.379,0.0006,5,0.0015,0.0546,0.2611
+signal1,filed,all,full - history,logreg,32,10,20480.0,12800.0,0.1596,0.339,0.3775,0.0027,4,0.0014,0.1682,0.6873
+signal1,filed,all,full - launch,logreg,1,40,640.0,400.0,0.1593,0.2797,0.388,-0.0037,1,0.0088,0.0044,0.1288
+signal1,filed,all,full - launch,logreg,8,40,5120.0,3200.0,0.1596,0.3149,0.379,0.0031,3,0.0013,0.0258,0.1986
+signal1,filed,all,full - launch,logreg,32,10,20480.0,12800.0,0.1596,0.3189,0.3775,0.0056,5,0.0014,0.2366,0.7634
+signal1,filed,all,full - release,logreg,1,40,640.0,400.0,0.1593,0.2824,0.388,-0.0054,1,0.0077,0.0044,0.1288
+signal1,filed,all,full - release,logreg,8,40,5120.0,3200.0,0.1596,0.3324,0.379,0.0006,4,0.0013,0.0396,0.2305
+signal1,filed,all,full - release,logreg,32,10,20480.0,12800.0,0.1596,0.339,0.3775,0.0029,4,0.0014,0.1682,0.6873
+signal1,filed,all,"full, launch_6m",logreg,1,40,640.0,400.0,0.1593,0.2695,0.388,-0.0021,1,0.0081,0.0044,0.1288
+signal1,filed,all,"full, launch_6m",logreg,8,40,5120.0,3200.0,0.1596,0.3199,0.379,0.001,2,0.0014,0.0138,0.165
+signal1,filed,all,"full, launch_6m",logreg,32,10,20480.0,12800.0,0.1596,0.3269,0.3775,0.0033,3,0.0015,0.1078,0.6032
+signal1,filed,all,"full, launch_log",logreg,1,40,640.0,400.0,0.1593,0.2638,0.388,-0.0019,1,0.0083,0.0044,0.1288
+signal1,filed,all,"full, launch_log",logreg,8,40,5120.0,3200.0,0.1596,0.3067,0.379,0.0018,7,0.002,0.0875,0.3195
+signal1,filed,all,"full, launch_log",logreg,32,10,20480.0,12800.0,0.1596,0.313,0.3775,0.0045,5,0.0021,0.2366,0.7634
+signal1,filed,all,standard,hgb,1,40,640.0,400.0,0.1593,0.2501,0.388,0.0002,1,0.0083,0.0044,0.1288
+signal1,filed,all,standard,hgb,8,40,5120.0,3200.0,0.1596,0.2946,0.379,-0.0027,1,0.0029,0.0044,0.1288
+signal1,filed,all,standard,hgb,32,10,20480.0,12800.0,0.1596,0.327,0.3775,0.0026,1,0.0023,0.0179,0.4042
+signal1,filed,all,standard,logreg,1,40,640.0,400.0,0.1593,0.2972,0.388,-0.0053,2,0.0096,0.0138,0.165
+signal1,filed,all,standard,logreg,8,40,5120.0,3200.0,0.1596,0.3042,0.379,0.0072,7,0.0016,0.0875,0.3195
+signal1,filed,all,standard,logreg,32,10,20480.0,12800.0,0.1596,0.3054,0.3775,0.0092,8,0.002,0.4902,0.9433
+signal1,filed,all,standard,logreg_tuned,1,40,640.0,400.0,0.1593,0.2949,0.388,0.0014,2,0.0095,0.0138,0.165
+signal1,filed,all,standard,logreg_tuned,8,40,5120.0,3200.0,0.1596,0.3029,0.379,0.0082,10,0.0019,0.1419,0.4019
+signal1,filed,all,standard,logreg_tuned,32,10,20480.0,12800.0,0.1596,0.3047,0.3775,0.0096,8,0.0021,0.4902,0.9433
+signal1,filed,all,standard,rule,1,40,640.0,400.0,0.1593,0.2244,0.388,0.018,6,0.005,0.0706,0.2907
+signal1,filed,all,standard,rule,8,40,5120.0,3200.0,0.1596,0.2142,0.379,0.0161,36,0.0016,0.7695,0.9604
+signal1,filed,all,standard,rule,32,10,20480.0,12800.0,0.1596,0.2128,0.3775,0.0159,10,0.0019,0.7225,1.0
+signal1,filed,all,standard,xgb,1,40,640.0,400.0,0.1593,0.252,0.388,-0.0025,1,0.0111,0.0044,0.1288
+signal1,filed,all,standard,xgb,8,40,5120.0,3200.0,0.1596,0.2975,0.379,-0.0021,3,0.0031,0.0258,0.1986
+signal1,filed,all,standard,xgb,32,10,20480.0,12800.0,0.1596,0.3212,0.3775,0.0016,1,0.0023,0.0179,0.4042
+signal1,filed,all,standard + change,logreg,1,40,640.0,400.0,0.1593,0.295,0.388,-0.0063,1,0.009,0.0044,0.1288
+signal1,filed,all,standard + change,logreg,8,40,5120.0,3200.0,0.1596,0.307,0.379,0.0056,8,0.0017,0.105,0.3476
+signal1,filed,all,standard + change,logreg,32,10,20480.0,12800.0,0.1596,0.3087,0.3775,0.0075,7,0.0021,0.3968,0.8922
+signal1,filed,all,standard + feature,logreg,1,40,640.0,400.0,0.1593,0.2861,0.388,-0.005,0,0.0086,0.0,0.0876
+signal1,filed,all,standard + feature,logreg,8,40,5120.0,3200.0,0.1596,0.3103,0.379,0.0059,6,0.0014,0.0706,0.2907
+signal1,filed,all,standard + feature,logreg,32,10,20480.0,12800.0,0.1596,0.3125,0.3775,0.0084,8,0.0016,0.4902,0.9433
+signal1,filed,all,standard + history,logreg,1,40,640.0,400.0,0.1593,0.2937,0.388,-0.0065,2,0.0091,0.0138,0.165
+signal1,filed,all,standard + history,logreg,8,40,5120.0,3200.0,0.1596,0.3072,0.379,0.0056,7,0.0016,0.0875,0.3195
+signal1,filed,all,standard + history,logreg,32,10,20480.0,12800.0,0.1596,0.309,0.3775,0.0078,8,0.002,0.4902,0.9433
+signal1,filed,all,standard + launch,logreg,1,40,640.0,400.0,0.1593,0.3017,0.388,-0.0065,1,0.0077,0.0044,0.1288
+signal1,filed,all,standard + launch,logreg,8,40,5120.0,3200.0,0.1596,0.3255,0.379,0.003,8,0.0017,0.105,0.3476
+signal1,filed,all,standard + launch,logreg,32,10,20480.0,12800.0,0.1596,0.3291,0.3775,0.0043,5,0.0015,0.2366,0.7634
+signal1,filed,all,standard + release,logreg,1,40,640.0,400.0,0.1593,0.2945,0.388,-0.004,0,0.0098,0.0,0.0876
+signal1,filed,all,standard + release,logreg,8,40,5120.0,3200.0,0.1596,0.3042,0.379,0.0072,6,0.0017,0.0706,0.2907
+signal1,filed,all,standard + release,logreg,32,10,20480.0,12800.0,0.1596,0.3053,0.3775,0.0092,8,0.002,0.4902,0.9433
+signal1,filed,mature,full,hgb,1,40,640.0,350.0,0.1369,0.1782,0.3056,0.001,0,0.0055,0.0,0.0876
+signal1,filed,mature,full,hgb,8,40,5120.0,2800.0,0.1362,0.1939,0.2722,-0.0022,1,0.003,0.0044,0.1288
+signal1,filed,mature,full,hgb,32,10,20480.0,11200.0,0.1362,0.2221,0.2699,0.0018,2,0.0026,0.0567,0.5098
+signal1,filed,mature,full,logreg,1,40,640.0,350.0,0.1369,0.2017,0.3056,-0.0012,1,0.006,0.0044,0.1288
+signal1,filed,mature,full,logreg,8,40,5120.0,2800.0,0.1362,0.2217,0.2722,0.0014,0,0.0016,0.0,0.0876
+signal1,filed,mature,full,logreg,32,10,20480.0,11200.0,0.1362,0.2268,0.2699,0.0028,2,0.0021,0.0567,0.5098
+signal1,filed,mature,full,logreg_tuned,1,40,640.0,350.0,0.1369,0.2237,0.3056,-0.0092,1,0.0122,0.0044,0.1288
+signal1,filed,mature,full,logreg_tuned,8,40,5120.0,2800.0,0.1362,0.2226,0.2722,0.0015,1,0.002,0.0044,0.1288
+signal1,filed,mature,full,logreg_tuned,32,10,20480.0,11200.0,0.1362,0.2272,0.2699,0.0031,2,0.0021,0.0567,0.5098
+signal1,filed,mature,full,xgb,1,40,640.0,350.0,0.1369,0.1816,0.3056,0.0031,2,0.0082,0.0138,0.165
+signal1,filed,mature,full,xgb,8,40,5120.0,2800.0,0.1362,0.1963,0.2722,-0.0009,2,0.0029,0.0138,0.165
+signal1,filed,mature,full,xgb,32,10,20480.0,11200.0,0.1362,0.2173,0.2699,0.0001,2,0.0036,0.0567,0.5098
+signal1,filed,mature,standard,hgb,1,40,640.0,350.0,0.1369,0.1815,0.3056,0.0014,2,0.0092,0.0138,0.165
+signal1,filed,mature,standard,hgb,8,40,5120.0,2800.0,0.1362,0.1891,0.2722,-0.0016,1,0.0032,0.0044,0.1288
+signal1,filed,mature,standard,hgb,32,10,20480.0,11200.0,0.1362,0.2151,0.2699,0.0033,2,0.0025,0.0567,0.5098
+signal1,filed,mature,standard,logreg,1,40,640.0,350.0,0.1369,0.2225,0.3056,-0.0063,0,0.0086,0.0,0.0876
+signal1,filed,mature,standard,logreg,8,40,5120.0,2800.0,0.1362,0.2029,0.2722,0.0085,11,0.0018,0.1611,0.4284
+signal1,filed,mature,standard,logreg,32,10,20480.0,11200.0,0.1362,0.2027,0.2699,0.0101,10,0.0025,0.7225,1.0
+signal1,filed,mature,standard,logreg_tuned,1,40,640.0,350.0,0.1369,0.2242,0.3056,-0.0064,0,0.0097,0.0,0.0876
+signal1,filed,mature,standard,logreg_tuned,8,40,5120.0,2800.0,0.1362,0.203,0.2722,0.0089,13,0.0021,0.2008,0.4798
+signal1,filed,mature,standard,logreg_tuned,32,10,20480.0,11200.0,0.1362,0.2028,0.2699,0.0101,9,0.0027,0.5958,0.9821
+signal1,filed,mature,standard,rule,1,40,640.0,350.0,0.1369,0.188,0.3056,0.0084,1,0.0039,0.0044,0.1288
+signal1,filed,mature,standard,rule,8,40,5120.0,2800.0,0.1362,0.1668,0.2722,0.0071,13,0.0013,0.2008,0.4798
+signal1,filed,mature,standard,rule,32,10,20480.0,11200.0,0.1362,0.1653,0.2699,0.0069,9,0.0015,0.5958,0.9821
+signal1,filed,mature,standard,xgb,1,40,640.0,350.0,0.1369,0.1842,0.3056,-0.0007,2,0.0111,0.0138,0.165
+signal1,filed,mature,standard,xgb,8,40,5120.0,2800.0,0.1362,0.1906,0.2722,0.0001,3,0.0029,0.0258,0.1986
+signal1,filed,mature,standard,xgb,32,10,20480.0,11200.0,0.1362,0.2071,0.2699,0.0016,0,0.0033,0.0,0.2775

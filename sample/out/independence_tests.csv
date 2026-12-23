@@ -1,0 +1,39 @@
+variable,check,observed,expected,null_sd,z,p
+bugs,any pair of worlds,0.0008,0.0008,0.0,-0.5897,0.5425
+bugs,closest pair of worlds,0.1555,0.1441,0.0098,1.1666,0.2008
+bugs,neighbouring seeds,-0.0033,-0.0016,0.0015,-1.1472,0.2428
+bugs,world and its placebo,-0.0033,-0.0015,0.0016,-1.1173,0.2637
+bugs,worlds of one dataset,-0.0022,-0.0016,0.0008,-0.6946,0.4995
+bugs,cells inside a world,0.9559,0.9991,0.0532,-0.8114,0.4126
+tasks,any pair of worlds,0.0008,0.0008,0.0,0.7357,0.4545
+tasks,closest pair of worlds,0.1375,0.1324,0.0077,0.6592,0.5145
+tasks,neighbouring seeds,-0.0042,-0.0016,0.0016,-1.6657,0.1069
+tasks,world and its placebo,-0.0021,-0.0015,0.0016,-0.4194,0.6793
+tasks,worlds of one dataset,-0.0033,-0.0016,0.0008,-2.0006,0.044
+tasks,cells inside a world,0.9518,1.0005,0.0549,-0.8862,0.3796
+defect inquiries,any pair of worlds,0.0008,0.0008,0.0,-1.227,0.2348
+defect inquiries,closest pair of worlds,0.1363,0.137,0.009,-0.0823,0.9411
+defect inquiries,neighbouring seeds,-0.0019,-0.0016,0.0016,-0.187,0.8561
+defect inquiries,world and its placebo,-0.004,-0.0015,0.0015,-1.5668,0.1179
+defect inquiries,worlds of one dataset,-0.002,-0.0015,0.0009,-0.524,0.6004
+defect inquiries,cells inside a world,0.9835,1.0008,0.0551,-0.3142,0.7473
+other inquiries,any pair of worlds,0.0008,0.0008,0.0,-1.1676,0.2388
+other inquiries,closest pair of worlds,0.1226,0.1292,0.0069,-0.95,0.3177
+other inquiries,neighbouring seeds,-0.0013,-0.0016,0.0015,0.1523,0.8941
+other inquiries,world and its placebo,-0.0034,-0.0015,0.0016,-1.2132,0.2228
+other inquiries,worlds of one dataset,-0.0015,-0.0016,0.0008,0.062,0.9421
+other inquiries,cells inside a world,1.0288,1.0002,0.0537,0.5335,0.5834
+test failures,any pair of worlds,0.0008,0.0008,0.0,0.8666,0.3956
+test failures,closest pair of worlds,0.1563,0.1512,0.0108,0.4722,0.6324
+test failures,neighbouring seeds,-0.0056,-0.0016,0.0015,-2.5999,0.009
+test failures,world and its placebo,-0.0008,-0.0016,0.0016,0.4538,0.6603
+test failures,worlds of one dataset,-0.0027,-0.0016,0.0008,-1.4217,0.1528
+test failures,cells inside a world,0.9733,1.0003,0.0531,-0.5088,0.6124
+hidden instability,any pair of worlds,0.0016,0.0016,0.0,-1.5834,0.1099
+hidden instability,closest pair of worlds,0.1994,0.1849,0.01,1.4613,0.1159
+hidden instability,neighbouring seeds,-0.0031,-0.0017,0.0022,-0.6559,0.5135
+hidden instability,world and its placebo,-0.0035,-0.0015,0.0023,-0.8958,0.3516
+hidden instability,worlds of one dataset,-0.0022,-0.0016,0.0012,-0.5255,0.5754
+hidden instability,cells inside a world,1.0467,0.9987,0.0544,0.8813,0.3846
+missed-bug inquiries vs next month's bugs,own world (must depend),,,,141.252,0.0005
+missed-bug inquiries vs next month's bugs,placebo partner,,,,0.1159,0.9025

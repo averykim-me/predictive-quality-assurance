@@ -16,8 +16,8 @@ voc:
   noise_levels: [0.0, 0.05, 0.15, 0.25]   # probability that the observed scope differs from true_scope
   default_noise: 0.15
 
-models:
-  bootstrap_resamples: 500          # paired bootstrap on test rows for ΔPR-AUC (C − A)
+intervals:                          # used by every experiment (src/core/evaluation.py)
+  bootstrap_resamples: 1000         # cluster bootstrap over feature × region cells, within one dataset
 
 priority:
   detect_p: [1.0, 0.35]             # chance that one TC run catches a bug in its subtopic; 0.35 is what the generator uses
@@ -50,7 +50,6 @@ power:                              # E5 data volume and E6 escaped bugs (sample
   first_seed: 1000                  # disjoint from the seeds of E1-E4
   scales: [1, 2, 4, 8, 16, 32]      # worlds pooled into one dataset; train, validation and test all grow
   max_replicates: 40                # datasets per scale (fewer when worlds run out: worlds / scale)
-  bootstrap_resamples: 300          # cluster bootstrap over cells, per dataset
   scenarios:
     noise: {voc_signal: 0, shuffle: true}   # pure-noise control: VOC rows shuffled, no information at all
     no_instability: {voc_signal: 0}  # VOC knows nothing about h, but its volume still follows risk and launch phase
@@ -76,3 +75,45 @@ power:                              # E5 data volume and E6 escaped bugs (sample
       delay7: {file_delay: 7}
       delay14: {file_delay: 14}
       delay56: {file_delay: 56}
+
+baseline:                           # E8: is the QA baseline fair? (sample/run_baseline.py)
+  worlds: 320
+  first_seed: 40000                 # new worlds: the launch-phase problem was found on the E5 worlds
+  scales: [1, 8, 32]                # base size, size of the main claim, size where the controls looked useful
+  max_replicates: 40
+  # Fixed before the first run. Everything else in E8 is secondary.
+  primary: {baseline: full, model: logreg, scale: 8, target: filed, comparison: escape50 minus escape50_placebo}
+  logreg_c_grid: [0.001, 0.01, 0.1, 1.0]   # logreg_tuned: chosen by validation PR-AUC, separately for QA-only and QA + VOC
+
+launch_definition:                  # E9: does the result depend on how the launch phase is defined? (sample/run_launch.py)
+  worlds: 640
+  first_seed: 60000                 # new worlds: two of the definitions were already tried on the E8 worlds
+  scales: [8, 32]
+  max_replicates: 80
+  # Fixed before the first run. Logreg, filed bugs, escape50 minus escape50_placebo at 8x:
+  # the effect "holds" only if the 95% interval is above 0 for the WORST realistic definition.
+  # Residual confounding = mean gain of QA + VOC over QA-only in no_instability and escape50_placebo at 32x.
+
+voc_timing:                         # E10: occurrence, receipt and registration date of an inquiry (sample/run_timing.py)
+  worlds: 320
+  first_seed: 80000                 # new worlds
+  scales: [1, 8]
+  max_replicates: 40
+  settings:                         # reporting lag: mean days from occurrence to receipt; file_delay as in E6b
+    main: {lag: 5, file_delay: 35}
+    slow_reporting: {lag: 20, file_delay: 35}
+    fast_filing: {lag: 5, file_delay: 14}
+  # Fixed before the first run. Full QA baseline, logreg, filed bugs, 8x, setting `main`: the definition is "improved" only if
+  # "received + pending, 50% linked" beats "received" in PR-AUC in the linked arm (95% interval above 0) and not in the placebo arm.
+
+independence:                       # E11: are the worlds independent units? (sample/run_independence.py)
+  worlds: 320                       # plus their 320 placebo partners
+  first_seed: 100000                # new worlds
+  permutations: 1000
+  planted_shares: [0.01, 0.02, 0.05, 0.1]
+  # Fixed before the first run. Dependence is reported if any p-value is below 0.05 / number of checks (Bonferroni).
+  # Part 2: every world gets its own base risks, change rates and launch strength. The missed-bug effect holds if the 95%
+  # interval of escape50 minus placebo (full QA baseline, logreg, filed, 8x) is above 0.
+  vary: 0.5
+  scales: [1, 8]
+  max_replicates: 40

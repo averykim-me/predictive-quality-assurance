@@ -18,6 +18,13 @@ FEATURE_SETS = {"A_qa_only": QA_FEATS + CONTEXT_FEATS,
                 "B_voc_only": VOC_FEATS + CONTEXT_FEATS,
                 "C_qa_voc": QA_FEATS + VOC_FEATS + CONTEXT_FEATS}
 
+# E8: QA variables missing from set A. All are derived from set A's own columns, the feature name and the launch calendar.
+QA_EXTRA = {"launch": ["launch_0_2", "launch_3_5"],
+            "release": ["release_now"],
+            "change": ["tasks_prev2", "region_tasks_now"],
+            "history": ["bug_rate_since_launch", "months_since_bug", "region_bugs_now"]}      # "feature" (one-hot name) is added by qa_extras
+LAUNCH_ALT = {"launch_6m": ["launch_0_5"], "launch_log": ["log_age_next"]}      # other ways to code the launch phase
+
 # name: (source, as-of / window, definition)
 DATA_DICTIONARY = {
     "region_age": ("context", "end of t", "months since the region's planned launch month (0 = launch month)"),
@@ -44,6 +51,19 @@ DATA_DICTIONARY = {
     "voc_category_count": ("VOC", "month t", "distinct scopes among inquiries in t"),
     "voc_severity_score": ("VOC", "month t", "sum of keyword severity (1–3) over defect inquiries in t"),
     "target_defect": ("target", "month t+1", "1 if >= 1 bug with true feature and true region is created in t+1"),
+}
+EXTRA_DICTIONARY = {
+    "launch_0_2": ("context", "launch calendar, known in advance", "1 if t+1 is one of the region's first 3 months (0-2 after launch)"),
+    "launch_3_5": ("context", "launch calendar, known in advance", "1 if t+1 is 3-5 months after launch"),
+    "launch_0_5": ("context", "launch calendar, known in advance", "1 if t+1 is 0-5 months after launch (alternative coding)"),
+    "log_age_next": ("context", "launch calendar, known in advance", "log(1 + months since launch at t+1) (alternative coding)"),
+    "is_<FEATURE>": ("context", "static", "one column per feature name"),
+    "release_now": ("context", "month t", "1 if t is a quarterly release month"),
+    "tasks_prev2": ("QA", "month t-2", "development tasks created in t-2"),
+    "region_tasks_now": ("QA", "month t", "development tasks created in t in the whole region"),
+    "bug_rate_since_launch": ("QA", "launch .. t", "cumulative bugs / months since launch, launch month included"),
+    "months_since_bug": ("QA", "launch .. t", "months since the last month with a bug (0 = this month; region_age + 1 if none yet)"),
+    "region_bugs_now": ("QA", "month t", "bugs created in t in the whole region"),
 }
 
 
@@ -164,3 +184,50 @@ def shuffle_voc(panel, cfg, rng):
         r = np.where(g == i)[0]; new[r] = v[rng.permutation(r)]
     out[VOC_FEATS] = new
     return out
+
+
+def qa_extras(panel, features, release_months=("03", "06", "09", "11")):
+    """Adds the E8 variables (EXTRA_DICTIONARY) to an integrated panel. Uses QA and context columns only, never VOC or the target."""
+    p = panel.sort_values(["feature", "region", "period"]).copy(); g = p.groupby(["feature", "region"]); nxt = p.region_age + 1
+    p["launch_0_2"], p["launch_3_5"], p["launch_0_5"] = (nxt < 3).astype(int), nxt.between(3, 5).astype(int), (nxt < 6).astype(int)
+    p["log_age_next"] = np.log1p(nxt)
+    p["release_now"] = p.period.str[5:].isin(release_months).astype(int)
+    p["tasks_prev2"] = g.tasks_prev1.shift(1).fillna(0)
+    region = p.groupby(["region", "period"])
+    p["region_tasks_now"], p["region_bugs_now"] = region.tasks_now.transform("sum"), region.qa_issue_count.transform("sum")
+    p["bug_rate_since_launch"] = p.historical_defect_count / (p.region_age + 1)
+    last = p.region_age.where(p.qa_issue_count > 0).groupby([p.feature, p.region]).ffill()
+    p["months_since_bug"] = (p.region_age - last).fillna(p.region_age + 1)
+    for f in features:
+        p[f"is_{f}"] = (p.feature == f).astype(int)
+    return p.loc[panel.index]
+
+
+def qa_baselines(features):
+    """E8 baselines: name -> QA-only inputs. `standard` is set A, `full` adds every group; one group is added to `standard`
+    or removed from `full` at a time, and the launch phase is also coded in two other ways."""
+    groups = {**QA_EXTRA, "feature": [f"is_{f}" for f in features]}; std = FEATURE_SETS["A_qa_only"]
+    full = lambda skip=None: std + [c for k, v in groups.items() if k != skip for c in v]
+    return {"standard": std, **{f"standard + {k}": std + v for k, v in groups.items()}, "full": full(),
+            **{f"full - {k}": full(k) for k in groups}, **{f"full, {k}": full("launch") + v for k, v in LAUNCH_ALT.items()}}
+
+
+# E9: launch-phase definitions. "exact" uses the generator's own steps, and "quarters" contains them by luck; the rest a team could pick.
+LAUNCH_DEFS = {"exact": lambda n: {"d0": n < 3, "d1": (n >= 3) & (n < 6)},
+               "none": lambda n: {},                                          # only region_age, which is part of set A
+               "flag_3m": lambda n: {"d0": n < 3},
+               "flag_4m": lambda n: {"d0": n < 4},                            # also: a 6-month flag with the launch dated 2 months too early
+               "flag_6m": lambda n: {"d0": n < 6},
+               "flag_8m": lambda n: {"d0": n < 8},                            # also: a 6-month flag with the launch dated 2 months too late
+               "flag_12m": lambda n: {"d0": n < 12},
+               "steps_4_9": lambda n: {"d0": n < 4, "d1": (n >= 4) & (n < 9)},  # right idea, wrong boundaries
+               "quarters": lambda n: {f"d{k}": n // 3 == k for k in range(4)},
+               "log": lambda n: {"d0": np.log1p(n)},
+               "decay": lambda n: {"d0": np.exp(-n / 6)}}
+NOT_REALISTIC = ("exact", "quarters", "none")
+
+
+def launch_columns(region_age, name):
+    """Launch-phase inputs for the target month (t+1) under one definition. Launch dates are known in advance."""
+    n = np.asarray(region_age, float) + 1
+    return pd.DataFrame({f"{name}_{k}": np.asarray(v, float) for k, v in LAUNCH_DEFS[name](n).items()}, index=getattr(region_age, "index", None))

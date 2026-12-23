@@ -7,7 +7,7 @@
 - **Predictive, not causal.** Every comparison shows how much information VOC adds to a prediction. None shows that one thing causes another.
 - **Synthetic data.** The generator's assumptions (how VOC relates to defects, noise levels, text patterns) determine the results. The controls show what this pipeline can and cannot detect under those assumptions. They are not evidence about real services.
 - **Low statistical power at the base size.** Seed-to-seed spread is often as large as the effects being compared. E5 measures this directly.
-- **More data in E5 means more independent products.** A longer history of one product would add correlated rows and probably needs more of them.
+- **More data in E5 means more independent products of the same kind.** All worlds share risk levels, change rates, launch strength and launch dates. E11 varies all but the launch dates: the missed-bug effect holds, but the full QA baseline no longer removes the placebo gain completely. A longer history of one product would add correlated rows and probably needs more of them.
 - **E6 depends on assumed numbers,** and E6b shows how strongly. Issues are also filed on schedule whether or not anyone complained, while in reality an inquiry often triggers the filing.
 - **E5 and E6 skip the text classifiers.** With predicted labels the effect is smaller (see E1).
 - **The VOC text is still generated.** It mixes templates with paraphrases, typos and ambiguity, but real inquiries are longer, multilingual and more varied. No LLM was used to generate text.
@@ -17,11 +17,14 @@
 - **One embedding model and one tuned model family.** A larger embedding model, or tuning every model, could change RQ3 and RQ4.
 - **Bug subtopics are random within a feature** in this data. Real bugs cluster, so real test history could say more about where to test.
 - **Prioritization** assumes every test run has the same, independent 35% chance of catching a bug. Real tests differ, and repeated runs of similar tests tend to miss the same bugs. All TCs are treated as equally long.
+- **E1–E9 and E11 assume that customers report a problem on the day it occurs.** E10 shows that a realistic lag shrinks the missed-bug effect. The lags (5 and 20 days), the share of recorded links and their being free of errors are assumptions.
+- **The full QA baseline (E8) is fair only within this data.** Its launch phase uses the generator's own steps. E9 shows that the main result also holds with other definitions, but the true launch effect has only one shape in this data. Planned work for the next month, code changes and tester effort do not exist in the data.
+- **Detection counts are slightly optimistic.** The bootstrap within a dataset does not refit the models, so its intervals are about 10% too narrow on average (E11). Effect sizes and their "±" are not affected.
 
 ## Next steps
 
-- **Check real data for the missed-bug link first:** how often does an inquiry come before the issue is filed, and by how long? E6b suggests that VOC adds little if the typical delay is under two weeks.
-- **Add the launch phase to the standard QA features.** E5 shows that it helps more than weak-signal VOC. It is not in feature set A yet, so that E1 stays comparable.
+- **Check real data for the missed-bug link first:** how often does an inquiry come before the issue is filed, and by how long? This needs the receipt date, the issue key and the filing date of each inquiry, and the occurrence date if it is asked for. E6b suggests that VOC adds little if the typical delay is under two weeks.
+- **Use the full QA baseline (E8) by default, with tuned regularization.** Feature set A stays as it is, so that E1 remains comparable.
 - **Fewer, pre-registered VOC features** (for example, defect count and growth only) to reduce variance in small data. The feature set must be fixed before looking at test results.
 - **Systematic label noise** and real-world-like VOC: longer, multilingual inquiries, with any generator documented and never presented as real data.
 - **Public real data** with the same adapter structure: open-source issue trackers and app-store reviews.

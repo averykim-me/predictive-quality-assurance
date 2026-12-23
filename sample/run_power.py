@@ -30,12 +30,12 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..
 sys.path.insert(0, os.path.join(ROOT, "src"))
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd, yaml
-from core.evaluation import chrono_split, cluster_bootstrap_delta, weighted_ap
+from core.evaluation import chrono_split, cluster_bootstrap_delta, detected, mean_ci, weighted_ap, wilson
 from core.features import Grid, build_integrated_panel, shuffle_voc, FEATURE_SETS, VOC_FEATS
 from core.risk_model import models
 from core.simulate import simulate, FEATURES, FEATURE_MAP, REGIONS, PERIODS
 
-CFG = yaml.safe_load(open(os.path.join(ROOT, "configs", "experiment_config.yaml"))); P = CFG["power"]
+CFG = yaml.safe_load(open(os.path.join(ROOT, "configs", "experiment_config.yaml"))); P = CFG["power"]; RESAMPLES = CFG["intervals"]["bootstrap_resamples"]
 OUTD = os.environ.get("SAMPLE_OUT", os.path.join(HERE, "out"))
 G = Grid(sorted(FEATURES), list(REGIONS), PERIODS); CS = {v[1]: k for k, v in FEATURE_MAP.items()}
 A, C = FEATURE_SETS["A_qa_only"], FEATURE_SETS["C_qa_voc"]
@@ -98,16 +98,11 @@ def dataset(job):
             if SCEN[name].get("shuffle"):
                 S["interval_check"] = (fit("logreg", A + ALT), S["logreg"][1])
             for m, (a, c) in S.items():
-                d, lo, hi = cluster_bootstrap_delta(y, a, c, p.cell[te].values, P["bootstrap_resamples"], rep)
+                d, lo, hi = cluster_bootstrap_delta(y, a, c, p.cell[te].values, RESAMPLES, rep)
                 rows.append({"scenario": name, "scale": scale, "replicate": rep, "target": target, "model": m, "n_train": int(tr.sum()),
                              "n_test": int(te.sum()), "pos_rate": y.mean(), "pr_auc_A": weighted_ap(y, a, np.ones((1, len(y))))[0],
                              "delta": d, "ci_low": lo, "ci_high": hi})
     return rows
-
-
-def wilson(k, n, z=1.96):
-    m = (k / n + z * z / (2 * n)) / (1 + z * z / n); h = z / (1 + z * z / n) * np.sqrt(k / n * (1 - k / n) / n + z * z / (4 * n * n))
-    return max(m - h, 0), min(m + h, 1)
 
 
 if __name__ == "__main__":
@@ -130,7 +125,7 @@ if __name__ == "__main__":
                 todo += [(names, k, r, {n: [panels[(n, s)] for s in seeds[r * k:(r + 1) * k]] for n in names})
                          for r in range(min(P["max_replicates"], n_w // k))]
         df = pd.DataFrame([r for rows in ex.map(dataset, todo) for r in rows])
-    df["detected"], df["detected_worse"] = df.ci_low > 0, df.ci_high < 0
+    df["detected"], df["detected_worse"] = detected(df.ci_low), df.ci_high < 0
     key = ["scenario", "target", "model", "scale"]; df = df.sort_values(key + ["replicate"])
     g = df.groupby(key)
     s = g.agg(datasets=("delta", "size"), n_train=("n_train", "mean"), pos_rate=("pos_rate", "mean"), pr_auc_A=("pr_auc_A", "mean"),
@@ -144,9 +139,8 @@ if __name__ == "__main__":
     ix = df.set_index(["scenario", "target", "model", "scale", "replicate"]); eff = []
     for a, b in [("escape50", "escape50_placebo")] + [(f"{k}_linked", f"{k}_placebo") for k in SENS["settings"]]:
         x, y = ix.loc[a], ix.loc[b]; assert np.allclose(x.pr_auc_A, y.pr_auc_A), "arms do not share QA data"
-        g = (x.delta - y.delta).groupby(level=[0, 1, 2]).agg(["mean", "std", "size"]).reset_index()
-        eff.append(g.assign(scenario=a.replace("_linked", ""), ci95_half=1.96 * g["std"] / np.sqrt(g["size"])))
-    eff = pd.concat(eff).rename(columns={"mean": "timing_effect", "size": "datasets"})
-    eff[["scenario", "target", "model", "scale", "datasets", "timing_effect", "ci95_half"]].round(4).to_csv(
+        for k, d in (x.delta - y.delta).groupby(level=[0, 1, 2]):
+            m, half, n = mean_ci(d); eff.append({"scenario": a.replace("_linked", ""), **dict(zip(["target", "model", "scale"], k)), "datasets": n, "timing_effect": m, "ci95_half": half})
+    pd.DataFrame(eff).round(4).to_csv(
         os.path.join(OUTD, "power_link_effects.csv"), index=False)
     print(f"done in {time.time() - t0:.0f}s")

@@ -25,7 +25,7 @@ from core.embed import encode
 from core.risk_model import models, xgb_model, XGB_GRID
 from core.voc import SCOPES, apply_label_noise, rule_scope
 from core.features import Grid, build_integrated_panel, shuffle_voc, FEATURE_SETS, QA_FEATS, VOC_FEATS, CONTEXT_FEATS
-from core.evaluation import (chrono_split, best_f1_threshold, score_all, paired_bootstrap_delta, cluster_bootstrap_delta, future_invariance,
+from core.evaluation import (chrono_split, best_f1_threshold, score_all, cluster_bootstrap_delta, future_invariance,
                              split_order_ok, target_horizon_ok, text_overlap)
 from core.priority import prioritize_and_score, BUDGETS
 from core.simulate import simulate, best_forecast_rate
@@ -141,11 +141,10 @@ cell = (P0.feature + "|" + P0.region)[te].values
 
 
 def delta_ci(src, m):
-    """ci_* resamples whole feature × region cells. ci_row_* treats rows as independent and is kept only for comparison."""
-    a, c, n = scores[(src, "A_qa_only", m)][te.values], scores[(src, "C_qa_voc", m)][te.values], CFG["models"]["bootstrap_resamples"]
-    row = paired_bootstrap_delta(yte, a, c, n, SEED); d, lo, hi = cluster_bootstrap_delta(yte, a, c, cell, n, SEED)
-    return {"delta": round(d, 4), "ci_low": round(lo, 4), "ci_high": round(hi, 4),
-            "ci_row_low": row["ci_low"], "ci_row_high": row["ci_high"]}
+    """The same cluster bootstrap over feature × region cells as in every other experiment."""
+    a, c, n = scores[(src, "A_qa_only", m)][te.values], scores[(src, "C_qa_voc", m)][te.values], CFG["intervals"]["bootstrap_resamples"]
+    d, lo, hi = cluster_bootstrap_delta(yte, a, c, cell, n, SEED)
+    return {"delta": round(d, 4), "ci_low": round(lo, 4), "ci_high": round(hi, 4)}
 
 
 R["delta_C_vs_A"] = {src: {m: delta_ci(src, m) for m in ["logreg", "hgb", "xgb", "xgb_tuned"]} for src in panels}

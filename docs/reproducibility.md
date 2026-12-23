@@ -4,15 +4,19 @@
 
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q tests                 # 48 tests, about 45 s; scope: docs/test_scope.md
+.venv/bin/python -m pytest -q tests                 # 68 tests, about 1 min; scope: docs/test_scope.md
 .venv/bin/python sample/generate_sample_data.py     # sample/data/ (seed 42)
 .venv/bin/python sample/run_sample.py               # first-version steps → out/results.json, r4_coverage.csv, r4_smoke_priority.csv
 .venv/bin/python sample/run_integration.py          # E1–E4, E7 → out/integration.json, integrated_panel.csv
-# The next step and run_power.py took about 50 min when run at the same time (JOBS=3, WORKERS=4)
+# The next step and run_power.py took 50 to 85 min when run at the same time (JOBS=3, WORKERS=4)
 sample/multi_seed.sh                                # seeds 1–10 × 6 arms, 3 jobs in parallel (JOBS)
 .venv/bin/python sample/aggregate_seeds.py          # out/multi_seed_*.csv, out/integration_{long,summary,comparisons,arm_effects,priority_effects}.csv, {model,text,priority}_comparisons.csv
 .venv/bin/python sample/run_power.py                # E5–E6 → out/power_{long,summary,link_effects}.csv
 .venv/bin/python sample/run_null_checks.py         # E5b → out/null_{checks,correlations}.csv (about 18 min, WORKERS=6)
+.venv/bin/python sample/run_baseline.py             # E8 → out/baseline_{long,summary,effects,seeds}.csv (about 12 min, WORKERS=6; E8b needs multi_seed.sh)
+.venv/bin/python sample/run_launch.py               # E9 → out/launch_{long,summary,effects,seeds}.csv (about 12 min, WORKERS=6; E9b needs multi_seed.sh)
+.venv/bin/python sample/run_timing.py               # E10 → out/timing_{long,summary,effects}.csv (about 7 min, WORKERS=6)
+.venv/bin/python sample/run_independence.py         # E11 → out/independence_{seeds,tests,power,intervals,varied}.csv (about 5 min, WORKERS=6; needs the results of E8–E10)
 .venv/bin/python sample/make_figures.py             # docs/figures/*.png, drawn from the files in out/
 ```
 
@@ -40,7 +44,9 @@ src/core/
   voc.py                         label noise, VOC text styles, scope rule, severity
   simulate.py                    synthetic data generator with separate random streams
   features.py                    QA / VOC aggregation → integrated feature × region × month panel
-  evaluation.py                  chronological split, metrics, calibration, leakage checks
+  timing.py                      inquiry dates and VOC inputs by date (E10)
+  independence.py                permutation tests for dependence between worlds (E11)
+  evaluation.py                  chronological split, metrics, calibration, intervals, leakage checks
   priority.py                    test prioritization and APFD / top-N scoring
   text_compare.py                TF-IDF vs embeddings, with synonym and Korean wording
   risk_model.py                  models (logreg, HGB, XGBoost) and the first-version panel
@@ -50,6 +56,10 @@ sample/
   run_integration.py             E1–E4, E7 and leakage checks
   run_power.py                   E5–E6: data volume and missed bugs
   run_null_checks.py             E5b: error rate of the detection rule and placebo independence
+  run_baseline.py                E8: fairness of the QA baseline
+  run_launch.py                  E9: definitions of the launch phase
+  run_timing.py                  E10: occurrence, receipt and registration date of inquiries
+  run_independence.py            E11: independence of the worlds
   multi_seed.sh, aggregate_seeds.py
   make_figures.py                README figures
   data/                          seed 42 data

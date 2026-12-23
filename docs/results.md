@@ -1,6 +1,6 @@
 # Results
 
-Full tables and readings for each research question. Terms, experiment IDs (E1–E7) and metrics are explained in [methods.md](methods.md). All results come from synthetic data and describe prediction, not causes.
+Full tables and readings for each research question. Terms, experiment IDs (E1–E11) and metrics are explained in [methods.md](methods.md). All results come from synthetic data and describe prediction, not causes.
 
 - [RQ1 — Does VOC improve defect prediction? (E1)](#rq1--does-voc-improve-defect-prediction-e1)
   - [Gain from adding VOC](#gain-from-adding-voc)
@@ -8,6 +8,10 @@ Full tables and readings for each research question. Terms, experiment IDs (E1�
   - [E5 — How much data is needed?](#e5--how-much-data-is-needed)
   - [E5b — Does the detection rule keep its error rate?](#e5b--does-the-detection-rule-keep-its-error-rate)
   - [E6 — Missed bugs that become VOC](#e6--missed-bugs-that-become-voc)
+  - [E8 — Is the QA baseline fair?](#e8--is-the-qa-baseline-fair)
+  - [E9 — Does it depend on how the launch phase is defined?](#e9--does-it-depend-on-how-the-launch-phase-is-defined)
+  - [E10 — Which date of an inquiry should count?](#e10--which-date-of-an-inquiry-should-count)
+  - [E11 — Are the synthetic worlds independent?](#e11--are-the-synthetic-worlds-independent)
 - [RQ3 — Do boosted trees beat simpler models? (E1, E5)](#rq3--do-boosted-trees-beat-simpler-models-e1-e5)
 - [RQ4 — TF-IDF or sentence embeddings? (E7, E2, E3)](#rq4--tf-idf-or-sentence-embeddings-e7-e2-e3)
   - [E7 — Text representation](#e7--text-representation)
@@ -54,7 +58,7 @@ Every label source and B − A: `sample/out/integration_comparisons.csv`. Each a
 3. **VOC-only is below QA-only** for logreg in the main setting (−0.035 [−0.066, −0.004]).
 4. **Calibration:** raw ECE is 0.16 because `class_weight="balanced"` inflates probabilities. Platt scaling on validation brings it to **0.03** (Brier 0.17 → 0.13).
 5. **Sensitivity (true QA regions):** logreg A 0.287 vs C 0.280. Accurate region tags do not change the conclusion.
-6. **Single-dataset intervals** resample whole feature × region cells, since months of one cell are related. Here this barely matters: the average width for logreg is 0.081, against 0.084 when rows are resampled.
+6. **Single-dataset intervals** resample whole feature × region cells, since months of one cell are related ([one rule for all experiments](methods.md#intervals)). Here the unit barely matters: with `predicted` labels, the average width for logreg is 0.075, against 0.077 when single rows were resampled.
 
 ## RQ2 — When would VOC help, and how much data does it take? (E5, E6)
 
@@ -66,24 +70,24 @@ Share of datasets where QA + VOC is detected as better than QA-only (logreg):
 
 | Data (training rows) | Pure noise | No instability signal | Signal 1 | Signal 2 | Missed bugs 50% | Missed bugs, placebo |
 |---|---|---|---|---|---|---|
-| 1× (640) | 0% | 3% | 0% | 3% | 23% | 0% |
-| 2× (1,280) | 3% | 0% | 8% | 13% | 53% | 3% |
-| 4× (2,560) | 3% | 0% | 8% | 13% | 78% | 3% |
-| 8× (5,120) | 0% | 8% | 33% | 40% | 98% | 5% |
-| 16× (10,240) | 0% | 10% | 65% | 65% | 100% | 10% |
-| 32× (20,480) | 0% | 50% | 80% | 90% | 100% | 30% |
+| 1× (640) | 0% | 3% | 0% | 3% | 25% | 0% |
+| 2× (1,280) | 3% | 0% | 5% | 13% | 50% | 3% |
+| 4× (2,560) | 3% | 0% | 5% | 13% | 78% | 3% |
+| 8× (5,120) | 0% | 3% | 33% | 43% | 98% | 5% |
+| 16× (10,240) | 0% | 10% | 65% | 70% | 100% | 10% |
+| 32× (20,480) | 0% | 60% | 80% | 90% | 100% | 30% |
 
 Pure noise is not detected. Without an instability signal, and in the placebo, QA + VOC is still detected as better in part of the largest datasets. To find out what VOC carries there, both models were given more context:
 
 | At 32× (10 datasets) | Pure noise | No instability signal | Signal 1 | Signal 2 | Missed bugs 50% | Placebo | QA-only PR-AUC, no instability signal |
 |---|---|---|---|---|---|---|---|
-| As above | 0/10 | 5/10 | 8/10 | 9/10 | 10/10 | 3/10 | 0.303 |
-| + feature name | 0/10 | 7/10 | 8/10 | 9/10 | 10/10 | 4/10 | 0.310 |
+| As above | 0/10 | 6/10 | 8/10 | 9/10 | 10/10 | 3/10 | 0.303 |
+| + feature name | 0/10 | 7/10 | 8/10 | 8/10 | 10/10 | 4/10 | 0.310 |
 | **+ feature name and launch phase** | 0/10 | 0/10 | 3/10 | 6/10 | 10/10 | 0/10 | 0.336 |
 
 - **VOC carried launch-phase information that the QA model did not fully capture.** Bugs and inquiries both rise after a launch, so VOC volume also signals the launch phase. Once both models get the feature name and launch phase directly, neither control is detected any more (0/10 each). With the feature name alone they still are.
 - **A better QA baseline is worth more than weak-signal VOC.** Launch phase and feature name raise QA-only PR-AUC from 0.303 to 0.336. Against VOC without an instability signal, signal 1 adds +0.006 ± 0.002 and signal 2 adds +0.009 ± 0.002.
-- **With that baseline, the weak signal is not reliably detected even at 32×.** The missed-bug effect still is, in 95% of datasets at 8×.
+- **With that baseline, the weak signal is not reliably detected even at 32×.** The missed-bug effect still is, in 37 of 40 datasets at 8×.
 - **The ceiling is low.** Giving the model the hidden instability itself adds only +0.02, so no VOC feature about that instability could add much more.
 - Percentages at 16× and 32× rest on 20 and 10 datasets. Intervals are in `sample/out/power_summary.csv`.
 
@@ -93,18 +97,18 @@ Pure noise is not detected. Without an instability signal, and in the placebo, Q
 
 | Condition | 1× (200 datasets) | 8× (200) | 32× (50) |
 |---|---|---|---|
-| Interval check: two models with different noise | 4.5% | 0.5% | 6.0% |
-| Pure noise | 2.0% | 1.0% | 0.0% |
-| No instability signal | 2.0% | 6.5% | 44.0% |
-| No instability signal, launch-aware | 0.5% | 0.5% | 0.0% |
-| Placebo | 1.5% | 9.0% | 52.0% |
+| Interval check: two models with different noise | 4.5% | 1.0% | 6.0% |
+| Pure noise | 2.5% | 1.0% | 2.0% |
+| No instability signal | 2.5% | 6.0% | 44.0% |
+| No instability signal, launch-aware | 0.5% | 0.0% | 0.0% |
+| Placebo | 1.5% | 9.5% | 48.0% |
 | Placebo, launch-aware | 1.0% | 0.0% | 0.0% |
-| Missed bugs 50%, launch-aware | 22.5% | 96.5% | 100.0% |
+| Missed bugs 50%, launch-aware | 22.0% | 95.5% | 100.0% |
 
-- **The interval works as intended.** When neither model can be better, 13 of 450 datasets (2.9%) are detected, close to the nominal 2.5%.
-- **Pure noise is detected less often** (6 of 450, 1.3%), because useless inputs make a model slightly worse on average, so the true difference is a little below 0.
-- **The other two controls are not "no information" conditions.** With standard inputs they reach 44% and 52% at 32×. These detections are not errors of the interval. They disappear once both models know the launch phase.
-- E5b covers logistic regression only. In the smaller E5 sample, XGBoost detected pure noise in 11 of 190 datasets (5.8%), so its error rate may be somewhat above nominal.
+- **The interval works as intended.** When neither model can be better, 14 of 450 datasets (3.1%) are detected, close to the nominal 2.5%.
+- **Pure noise is detected less often** (8 of 450, 1.8%), because useless inputs make a model slightly worse on average, so the true difference is a little below 0.
+- **The other two controls are not "no information" conditions.** With standard inputs they reach 44% and 48% at 32×. These detections are not errors of the interval. They disappear once both models know the launch phase.
+- E5b covers logistic regression only. In the smaller E5 sample, XGBoost detected pure noise in 9 of 190 datasets (4.7%), so its error rate may be somewhat above nominal.
 
 ### E6 — Missed bugs that become VOC
 
@@ -120,7 +124,7 @@ Pure noise is not detected. Without an instability signal, and in the placebo, Q
 - **VOC works as an early warning for bugs already in production.** Compared with the placebo, the link to real missed bugs is worth +0.047 ± 0.003 for logreg and +0.044 ± 0.002 for the rule. It stays at +0.039 ± 0.003 for logreg when the model knows the feature and launch phase.
 - **It does not forecast new bugs.** For bugs introduced next month, no meaningful gain or loss was found (0.000 ± 0.001 for logreg). A few other cells exclude 0, such as the rule at 8× (+0.002) and XGBoost at 32× (+0.004), but they are about a tenth of the effect on filed bugs or less.
 - **Practical reading:** if this link exists, use a VOC spike to investigate now, not to predict next month's new defects.
-- The simple rule needs less data than logreg: it detects the gain in 95% of datasets at 2×. It also reacts to launch-phase information, though, so it is detected in the controls as well (8 of 10 placebo datasets at 32×).
+- The simple rule needs less data than logreg: it detects the gain in 39 of 40 datasets at 2×. It also reacts to launch-phase information, though, so it is detected in the controls as well (8 of 10 placebo datasets at 32×).
 
 **E6b — how much depends on the assumptions?** Value of the link (missed bugs minus placebo, logreg, 8× data), changing one assumption at a time. The defaults use 40 datasets, the others 20.
 
@@ -129,9 +133,143 @@ Pure noise is not detected. Without an instability signal, and in the placebo, Q
 | 7 days | +0.001 ± 0.002 | | 0.5 | +0.007 ± 0.003 |
 | 14 days | +0.011 ± 0.003 | | 1 | +0.019 ± 0.004 |
 | **35 days (default)** | **+0.047 ± 0.003** | | **2 (default)** | **+0.047 ± 0.003** |
-| 56 days | +0.049 ± 0.005 | | 4 | +0.101 ± 0.007 |
+| 56 days | +0.049 ± 0.005 | | 4 | +0.101 ± 0.008 |
 
 If bugs found by customers are filed within about a week, they are mostly in the tracker when the monthly prediction is made, and VOC adds nothing measurable. At two weeks the gain is small.
+
+### E8 — Is the QA baseline fair?
+
+> **It was not, but the main result survives.** With launch phase, feature name and other missing QA variables on both sides, the missed-bug link is still worth **+0.041 ± 0.004** at 8× (standard baseline: +0.049 ± 0.004). The gains in the control groups disappear, as long as all products share the same risk levels ([E11](#e11--are-the-synthetic-worlds-independent)).
+
+320 new worlds, not used in E5. Both sides always get the same QA variables. The main comparison (full baseline, logreg, 8×, missed bugs minus placebo) was fixed in the config before the results were seen. All other cells are secondary. "±" is the 95% half width across datasets.
+
+| Logreg | QA-only PR-AUC, no instability signal (8× / 32×) | Value of the missed-bug link (8×) | No instability signal, detected (32×) | Placebo, detected (32×) |
+|---|---|---|---|---|
+| Standard (set A) | 0.304 / 0.305 | +0.049 ± 0.004 | 3/10 | 4/10 |
+| + launch phase | 0.326 / 0.329 | +0.046 ± 0.004 | 1/10 | 1/10 |
+| + feature name | 0.310 / 0.312 | +0.045 ± 0.004 | 4/10 | 2/10 |
+| + change (older and region-wide tasks) | 0.307 / 0.309 | +0.048 ± 0.004 | 1/10 | 2/10 |
+| + history (bug rate, months since last bug, region-wide bugs) | 0.307 / 0.309 | +0.049 ± 0.004 | 1/10 | 3/10 |
+| + release month | 0.304 / 0.305 | +0.049 ± 0.004 | 3/10 | 4/10 |
+| **Full (all of them)** | **0.332 / 0.339** | **+0.041 ± 0.004** | **0/10** | **0/10** |
+| Full without launch phase | 0.315 / 0.319 | +0.044 ± 0.004 | 1/10 | 2/10 |
+| Full without feature name | 0.325 / 0.330 | +0.046 ± 0.004 | 1/10 | 0/10 |
+| Full, launch as one 6-month flag | 0.320 / 0.327 | +0.043 ± 0.004 | 0/10 | 0/10 |
+| Full, launch as log of months | 0.307 / 0.313 | +0.050 ± 0.005 | 1/10 | 3/10 |
+
+- **About a sixth of the VOC gain overlapped with missing QA variables.** On the same datasets, the link is worth 0.008 ± 0.002 less with the full baseline. It is still detected (QA + VOC against QA-only) in 37 of 40 datasets at 8×.
+- **Launch phase matters most, feature name second.** Removing change, history or release month from the full set changes QA-only PR-AUC by about 0.001 or less.
+- **How the launch phase is coded matters.** The best coding uses the generator's own 3- and 6-month steps, which a real team would not know. A single 6-month flag keeps about half of the full baseline's gain at 8×, and the log of months almost none. The missed-bug link is found with every coding.
+- **Weak-signal VOC adds almost nothing to a fair baseline:** +0.001 ± 0.001 over QA-only at 8× (detected in 3/40), while the QA variables themselves add +0.028 ± 0.004.
+- **There is still room for better QA data.** The generator's own bug rate reaches 0.378 at 32×. The full baseline closes about half of the distance from 0.305.
+- **It holds for other models.** Value of the link with the full baseline at 8×: HGB +0.046 ± 0.005, XGBoost +0.045 ± 0.005, logreg with tuned regularization +0.044 ± 0.004.
+- **It holds without launch months.** Scored only on target months 6 or more after launch, the link is worth +0.054 ± 0.005 (full, logreg, 8×). For the rule, the placebo gain of +0.011 over all months falls to −0.002 there, so that gain came from the launch months.
+- **Recording which bugs customers found does not replace VOC.** Giving QA an error-free "found by customers" flag on filed bugs leaves the link at +0.042 ± 0.004.
+- **New bugs are still not predicted:** −0.001 ± 0.001 for bugs introduced next month (full, logreg, 8×).
+
+**At the base size, more QA variables are not automatically better.** At 1×, the full set lowers QA-only PR-AUC of the fixed logreg by 0.017 ± 0.012 (no instability signal) and 0.027 ± 0.014 (missed bugs). With tuned regularization the loss is gone (+0.013 ± 0.009 and −0.002 ± 0.009).
+
+**E8b — the 10 seeds of E1 with predicted labels.** Value of the link with the standard → full baseline: XGBoost +0.033 ± 0.025 → +0.025 ± 0.021, logreg +0.019 ± 0.028 → +0.008 ± 0.027, HGB +0.015 ± 0.020 → +0.012 ± 0.023, tuned XGBoost +0.015 ± 0.028 → +0.007 ± 0.023. Only XGBoost excludes 0, as before. The rule has no full version.
+
+Files: `sample/out/baseline_{summary,effects,seeds}.csv`.
+
+### E9 — Does it depend on how the launch phase is defined?
+
+> **The missed-bug effect does not; the quality of the QA baseline does.** With every realistic definition the link is worth +0.040 to +0.051 PR-AUC at 8×. The worst case, a 4-month flag, still gives **+0.040 ± 0.003**.
+
+640 new worlds (80 datasets at 8×, 20 at 32×), logistic regression, full QA baseline of E8 with only the launch phase redefined. The criterion was fixed in the config before the results were seen: the effect holds only if the worst realistic definition stays above 0 at 8×.
+
+| Launch phase of the target month | Value of the missed-bug link (8×) | QA-only PR-AUC against no definition (8×) | Placebo: gain left at 32× | Detected at 32×: no instability signal / placebo |
+|---|---|---|---|---|
+| Exact steps of the generator (0–2, 3–5 months) | +0.041 ± 0.003 | +0.017 ± 0.002 | −0.000 ± 0.000 | 0/20, 0/20 |
+| Quarters since launch (contain the exact steps by luck) | +0.042 ± 0.003 | +0.015 ± 0.002 | −0.000 ± 0.000 | 0/20, 0/20 |
+| First 3 months | +0.042 ± 0.003 | +0.016 ± 0.002 | +0.000 ± 0.000 | 0/20, 1/20 |
+| **First 4 months (worst case)** | **+0.040 ± 0.003** | +0.008 ± 0.001 | −0.000 ± 0.000 | 0/20, 0/20 |
+| First 6 months | +0.043 ± 0.003 | +0.005 ± 0.001 | +0.000 ± 0.000 | 1/20, 1/20 |
+| First 8 months | +0.045 ± 0.003 | −0.000 ± 0.001 | +0.001 ± 0.001 | 4/20, 3/20 |
+| First 12 months | +0.043 ± 0.003 | −0.002 ± 0.001 | +0.001 ± 0.001 | 4/20, 4/20 |
+| Two steps with wrong boundaries (0–3, 4–8 months) | +0.040 ± 0.003 | +0.008 ± 0.001 | −0.000 ± 0.000 | 0/20, 0/20 |
+| Log of months | +0.051 ± 0.003 | −0.011 ± 0.004 | +0.000 ± 0.001 | 3/20, 1/20 |
+| Smooth decay | +0.050 ± 0.003 | −0.008 ± 0.004 | −0.000 ± 0.001 | 1/20, 1/20 |
+| Chosen by cross-validation in training data | +0.046 ± 0.003 | +0.012 ± 0.003 | +0.000 ± 0.001 | 0/20, 1/20 |
+| No definition, only months since launch | +0.043 ± 0.003 | reference | +0.001 ± 0.001 | 4/20, 3/20 |
+| No definition, HistGradientBoosting | +0.044 ± 0.003 | — | −0.001 ± 0.001 | 1/20, 2/20 |
+
+- **A launch date that is two months off is not a problem for the effect.** A 6-month flag then covers 4 or 8 months: +0.040 and +0.045.
+- **A flag that is too long controls too little.** With 8 or 12 months, as with no definition, the controls keep a gain of about 0.001 at 32× and are detected in 3–4 of 20 datasets. That is small next to the link, but as large as what weak-signal VOC adds in E8.
+- **A larger VOC gain is not better here.** Log and decay show the largest gains together with the weakest QA baselines. Report the QA-only score next to every VOC gain.
+- **Choosing the definition from the data is not safe by itself.** In the missed-bug data, cross-validation picked the decay in 36 of 80 datasets at 8×, although it does worse in the test period.
+- **At the base size the effect stays unconfirmed with every definition** (E9b, predicted labels, 10 seeds): +0.003 to +0.012 for logreg, and every interval includes 0.
+- **Practical choice:** a short flag (first 3–6 months) or quarters since launch. In this data that controls the confounding without knowing the true steps.
+- **Limit:** the true launch effect always has the same shape, two steps ending at 6 months. A slower or smoother effect in reality could favour other definitions.
+
+Files: `sample/out/launch_{summary,effects,seeds}.csv`.
+
+### E10 — Which date of an inquiry should count?
+
+> **Keep the receipt date, and add what is still open.** Counting inquiries that have no filed issue yet improves the prediction by **+0.003 ± 0.001** PR-AUC at 8× if half of the links are recorded, and +0.005 ± 0.001 if all are. The gain is real but small. The reporting lag matters more: the longer customers take to report, the less VOC is worth.
+
+E1–E9 have one inquiry date, so a problem is reported on the day it occurs. E10 separates three dates:
+- **Occurrence:** the customer meets the problem.
+- **Receipt:** support receives the inquiry, on average 5 days later (20 in the slow setting). Nothing is known before this day.
+- **Registration:** the tracker issue of its bug is filed.
+
+320 new worlds, 40 datasets at 8×, logreg on the full QA baseline of E8, bugs filed next month. The criterion was fixed in the config before the main run: "received + open, half of the links recorded" must beat the receipt date in the missed-bug arm and not in the placebo.
+
+| VOC counted by | Gain over QA-only: main | Against receipt date: main | Slow reporting (20 days) | Fast filing (14 days) |
+|---|---|---|---|---|
+| **Receipt date** (used so far) | +0.030 ± 0.003 | reference | reference | reference |
+| Occurrence date, received inquiries only | +0.030 ± 0.003 | +0.001 ± 0.001 | +0.003 ± 0.001 | +0.000 ± 0.001 |
+| Registration date | −0.002 ± 0.001 | −0.032 ± 0.003 | −0.013 ± 0.002 | −0.005 ± 0.002 |
+| Receipt + last 14 days of the month | +0.033 ± 0.003 | +0.003 ± 0.001 | +0.002 ± 0.001 | +0.002 ± 0.001 |
+| Receipt + open inquiries, all links recorded | +0.034 ± 0.003 | +0.005 ± 0.001 | +0.003 ± 0.001 | +0.000 ± 0.001 |
+| **Receipt + open inquiries, half recorded** | +0.032 ± 0.003 | **+0.003 ± 0.001** | +0.002 ± 0.001 | −0.000 ± 0.001 |
+| Occurrence + last 14 days + open (all links) | +0.036 ± 0.004 | +0.006 ± 0.001 | +0.005 ± 0.001 | +0.002 ± 0.001 |
+| *Occurrence date, future inquiries included (wrong)* | *+0.039 ± 0.003* | *+0.010 ± 0.001* | *+0.027 ± 0.002* | *+0.004 ± 0.001* |
+
+- **No definition improves the placebo,** so the improvements come from the link to this world's bugs. XGBoost agrees: +0.002 ± 0.002 with half of the links, +0.006 ± 0.002 with all.
+- **The reporting lag costs more than any definition wins back.** Against the placebo, the receipt date is worth +0.031 ± 0.003 with a 5-day lag and +0.013 ± 0.002 with 20 days. E8 found +0.041 ± 0.004 without a lag, on other worlds.
+- **Never date VOC by registration.** It then repeats what the tracker already says, and its value is gone.
+- **Occurrence dates are a leakage trap.** Counting an inquiry in the month the problem occurred, although it arrived later, raises the apparent gain from +0.011 to +0.038 with slow reporting. Occurrence dates are safe only if inquiries not yet received are left out.
+- **Without any link to issues, the last-14-days count does about as well** as half-recorded links. It needs only the receipt date.
+- **With fast filing (14 days) there is little to win.** VOC is worth only +0.005 ± 0.002 there, as in E6b.
+- **At the base size no improvement is confirmed** in the main setting (half of the links: +0.003 ± 0.003, 40 datasets).
+- **New bugs are still not predicted:** −0.000 ± 0.001 against the placebo with open inquiries.
+
+Files: `sample/out/timing_{summary,effects}.csv`.
+
+### E11 — Are the synthetic worlds independent?
+
+> **Their random numbers are; their settings are not.** No dependence between worlds was found. But every world shares the same risk levels, change rates and launch strength, so the worlds act as repeated runs of one kind of product. When these differ between worlds, the missed-bug link keeps its value (**+0.045 ± 0.004** at 8×), but the placebo gains a little again even with the full QA baseline.
+
+**Part 1 — is anything shared between worlds?** 320 new worlds and their 320 placebo partners.
+
+| Check | Compared | Found |
+|---|---|---|
+| World seeds used by two experiments | 120 pairs of experiments | 0 |
+| Identical random streams | 29,448 (all streams of 3 worlds); 120,054 (first cell of all 7,062 worlds) | 0 |
+| Worlds with identical content | 640 | 0 |
+| Dependence between worlds or cells (permutation tests, 6 variables × 6 checks) | 36 tests | 0 below the pre-set limit of 0.0014 |
+
+- **The smallest p-value is 0.009** (test failures, neighbouring seeds, correlation −0.006). With 36 tests one value this small is not unusual.
+- **The test can find dependence.** Copying 2% of the monthly bug counts from the neighbouring world gives 5.6 standard errors, and 5% gives 16. A 1% copy (2.3 standard errors) would pass unnoticed.
+- **The intended link is there and only there.** Missed-bug inquiries follow their own world's bugs (141 standard errors), not those of the placebo partner (0.1).
+- **Results of separate datasets agree with independence.** Neighbouring datasets are uncorrelated within 2 standard errors, and E8 and E9 give the same link on different worlds (+0.041 each).
+
+**Part 2 — what if products differ?** Same worlds' seeds, but each world draws its own risk level per feature, change rates and launch strength. Launch dates stay the same. The criterion was fixed before the run: the link must be above 0 at 8× with the full baseline.
+
+| Logreg, 8×, 40 datasets | Value of the link | Placebo gain | Placebo detected | Placebo gain in E8 (same settings everywhere) |
+|---|---|---|---|---|
+| Standard baseline | +0.051 ± 0.004 | +0.010 ± 0.003 | 17/40 | +0.002 ± 0.001, 3/40 |
+| **Full baseline** | **+0.045 ± 0.004** | **+0.004 ± 0.002** | **5/40** | −0.001 ± 0.001, 0/40 |
+| Full without feature name | +0.048 ± 0.004 | +0.006 ± 0.003 | 7/40 | — |
+
+- **The main result holds.** The link is detected (QA + VOC against QA-only) in 39 of 40 datasets.
+- **The full baseline is not a complete control when products differ.** Inquiry volume then also shows how risky each product's features are, and the feature name cannot carry that. Always compare with a placebo, not only with a better QA baseline.
+- **Intervals from a single dataset are slightly too narrow.** The real spread between datasets is 0.97 to 1.27 times what the bootstrap expects (1.1 on average), because the models are not refitted in the bootstrap. This affects detection counts, not the "±" values, which use the real spread.
+- **Results at different scales are not independent,** because 8× datasets reuse the worlds of the 1× datasets. Within one scale, no two datasets share a world.
+
+Files: `sample/out/independence_{seeds,tests,power,intervals,varied}.csv`.
 
 ## RQ3 — Do boosted trees beat simpler models? (E1, E5)
 
@@ -152,13 +290,13 @@ PR-AUC difference from logistic regression (main setting, 95% CI across 10 seeds
 
 | Data | Logreg PR-AUC | HGB PR-AUC | XGBoost PR-AUC | Detected: logreg | HGB | XGBoost |
 |---|---|---|---|---|---|---|
-| 1× | 0.282 | 0.234 | 0.237 | 1/40 | 0/40 | 1/40 |
-| 8× | 0.301 | 0.290 | 0.293 | 3/40 | 3/40 | 2/40 |
+| 1× | 0.282 | 0.234 | 0.237 | 1/40 | 0/40 | 2/40 |
+| 8× | 0.301 | 0.290 | 0.293 | 1/40 | 3/40 | 2/40 |
 | 16× | 0.302 | 0.320 | 0.308 | 2/20 | 1/20 | 1/20 |
-| 32× | 0.302 | 0.325 | 0.320 | 5/10 | 1/10 | 0/10 |
+| 32× | 0.302 | 0.325 | 0.320 | 6/10 | 1/10 | 0/10 |
 
 - HGB leads from 16× and XGBoost clearly at 32×. The trees also gain less from VOC without an instability signal, probably because they can learn the launch phase from `region_age`, while logistic regression needs it as a separate input. With that input, logistic regression reaches 0.336 at 32×, above both.
-- **The missed-bug result does not depend on the model.** At 8×, the link is worth +0.049 ± 0.004 for XGBoost and +0.048 ± 0.005 for HGB, against +0.047 ± 0.003 for logistic regression.
+- **The missed-bug result does not depend on the model.** At 8×, the link is worth +0.049 ± 0.005 for XGBoost and +0.048 ± 0.005 for HGB, against +0.047 ± 0.003 for logistic regression.
 - **Practical reading:** with a few hundred rows, start with logistic regression. From about 1,300 rows (2×), also give it the launch phase and feature name: QA-only PR-AUC rises from 0.298 to 0.317 there, but not at 1× (0.282 to 0.283). Consider boosted trees at around 10,000 rows or more.
 
 ## RQ4 — TF-IDF or sentence embeddings? (E7, E2, E3)

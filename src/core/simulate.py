@@ -113,18 +113,25 @@ def make_tcs(seed):
 
 
 def simulate(seed, voc_signal=1.0, voc_noise=0.15, escape_rate=0.0, escape_link="linked",
-             escape_voc=2.0, file_delay=35.0):
-    """Returns {tc, issues, voc, test_exec, test_runs, feature_map} plus three in-memory truths that are never written:
+             escape_voc=2.0, file_delay=35.0, vary=0.0, vary_seed=None):
+    """Returns {tc, issues, voc, test_exec, test_runs, feature_map} plus in-memory truths that are never written:
     `hidden` (h per cell-month), `bugs_introduced` (every bug by the month it was introduced, filed or not) and
-    `escape_inquiries` (the extra inquiries of escape mode, with the day their bug appeared)."""
+    `escape_inquiries` (the extra inquiries of escape mode, with the day their bug appeared). `voc_registered_at` holds, per row of
+    `voc`, the day the inquiry's bug is filed (empty if it has none); used only by core/timing.py."""
     # escape_voc: expected inquiries per escaped bug at USAGE = 1. file_delay: mean days until an escaped bug is filed,
     # 40% of it fixed and 60% exponential.
+    # vary > 0: this world gets its own base risks and change rates (log-normal factors with mean 1) and its own launch strength.
+    # By default every world shares the values in FEATURES. A placebo world must have the parameters of the world it stands in for.
     assert escape_link in ("linked", "placebo")
+    vary_seed = seed if vary_seed is None else vary_seed
+    launch_power = stream(vary_seed, "vary_launch").uniform(0.5, 1.5) if vary else 1.0
     tc = make_tcs(seed)
     tc_flaky = np.where(stream(seed, "tc_flaky").random(len(tc)) < 0.08, 0.15, 0.005)   # a few TCs are inherently flaky
     tc_sub, tc_no = tc.subtopic.values, tc.tc_no.values
     issues, execs, voc, hidden, intro, esc_voc = [], [], [], [], [], []
     for fi, (f, (risk, chg, subs)) in enumerate(FEATURES.items()):
+        if vary:
+            risk, chg = np.array([risk, chg]) * np.exp(vary * stream(vary_seed, "vary", fi).normal(size=2) - vary ** 2 / 2)
         for ri, (reg, start) in enumerate(REGIONS.items()):
             r_h, r_bug, r_exec, r_esc, r_escv = (stream(seed, n, fi, ri) for n in ("hidden", "issues", "exec", "escape", "escape_voc"))
             t0 = PERIODS.index(start); sub_names = list(subs)
@@ -135,7 +142,7 @@ def simulate(seed, voc_signal=1.0, voc_noise=0.15, escape_rate=0.0, escape_link=
                 h = RHO * h + r_h.normal(0, SIGMA)
                 hidden.append((f, reg, p, h))
                 eh = np.exp(h - H_CORR); age = t - t0
-                launch = 3.0 if age < 3 else (1.5 if age < 6 else 1.0)            # new region = more change
+                launch = (3.0 if age < 3 else (1.5 if age < 6 else 1.0)) ** launch_power   # new region = more change
                 n_tasks = r_bug.poisson(0.35 * chg * RELEASE[p] * launch)
                 n_bugs = r_bug.poisson(0.12 * risk * RELEASE[p] * launch * (1 + 0.8 * prev_tasks + 0.5 * n_tasks) * eh)
                 bug_subs = set()                                                  # subtopics where testing can see a bug
@@ -166,6 +173,7 @@ def simulate(seed, voc_signal=1.0, voc_noise=0.15, escape_rate=0.0, escape_link=
                                     if day > END:
                                         continue
                                     q = _inquiry_text(r_escv, r_escv, f, reg, day.strftime("%Y-%m-%d"), "defect", voc_noise, phrase, sym)
+                                    q["registered_at"] = created.strftime("%Y-%m-%d")      # when its bug is filed; may lie after the end of the data
                                     esc_voc.append({**q, "bug_day": day0.strftime("%Y-%m-%d")})
                                     if escape_link == "linked":
                                         voc.append(q)
@@ -199,11 +207,12 @@ def simulate(seed, voc_signal=1.0, voc_noise=0.15, escape_rate=0.0, escape_link=
 
     esc_voc = pd.DataFrame(esc_voc)
     if escape_link == "placebo" and escape_rate > 0:
-        esc_voc = simulate(seed + PLACEBO_SEED, voc_signal, voc_noise, escape_rate, "linked", escape_voc, file_delay)["escape_inquiries"]
+        esc_voc = simulate(seed + PLACEBO_SEED, voc_signal, voc_noise, escape_rate, "linked", escape_voc, file_delay, vary, vary_seed)["escape_inquiries"]
         voc += esc_voc.drop(columns="bug_day").to_dict("records")
     issues = pd.DataFrame(issues).sort_values("created", kind="stable").reset_index(drop=True)
     issues.insert(0, "key", [f"LH-{i+1}" for i in range(len(issues))])
     voc = pd.DataFrame(voc).sort_values("created_at", kind="stable").reset_index(drop=True)
+    registered = voc.pop("registered_at") if "registered_at" in voc else pd.Series(np.nan, index=voc.index, dtype=object)
     voc.insert(0, "voc_id", [f"VOC-{i+1:04d}" for i in range(len(voc))])
     execs = pd.DataFrame(execs, columns=["period", "region", "tc_no", "executions", "failures", "flaky"])
     execs = execs.sort_values(["period", "region", "tc_no"]).reset_index(drop=True)
@@ -215,7 +224,7 @@ def simulate(seed, voc_signal=1.0, voc_noise=0.15, escape_rate=0.0, escape_link=
             runs.append({"tc_no": no, "project": proj, "status": "flaky" if fl else "passed", "retries": int(fl)})
     fmap = pd.DataFrame([{"feature_id": v[0], "qa_feature": k, "cs_category": v[1]} for k, v in FEATURE_MAP.items()])
     return {"tc": tc, "issues": issues, "voc": voc, "test_exec": execs, "test_runs": pd.DataFrame(runs), "feature_map": fmap,
-            "escape_inquiries": esc_voc,
+            "escape_inquiries": esc_voc, "voc_registered_at": registered,
             "hidden": pd.DataFrame(hidden, columns=["feature", "region", "period", "h"]),
             "bugs_introduced": pd.DataFrame(intro, columns=["feature", "region", "period"])}
 
