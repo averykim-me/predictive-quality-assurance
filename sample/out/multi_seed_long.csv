@@ -21,6 +21,8 @@ seed,step,model,metric,value
 1,③ Time split (tag-assumed),logreg,roc_auc,0.595
 1,③ Time split (tag-assumed),hgb,pr_auc,0.219
 1,③ Time split (tag-assumed),hgb,roc_auc,0.545
+1,③ Time split (tag-assumed),xgb,pr_auc,0.217
+1,③ Time split (tag-assumed),xgb,roc_auc,0.576
 1,③ New region (tag-assumed),random,pr_auc,0.243
 1,③ New region (tag-assumed),rule,pr_auc,0.232
 1,③ New region (tag-assumed),rule,roc_auc,0.454
@@ -31,6 +33,9 @@ seed,step,model,metric,value
 1,③ New region (tag-assumed),hgb,pr_auc,0.38
 1,③ New region (tag-assumed),hgb,roc_auc,0.613
 1,③ New region (tag-assumed),hgb,precision_at_3,0.381
+1,③ New region (tag-assumed),xgb,pr_auc,0.388
+1,③ New region (tag-assumed),xgb,roc_auc,0.666
+1,③ New region (tag-assumed),xgb,precision_at_3,0.286
 1,③ Time split (true region),random,pr_auc,0.167
 1,③ Time split (true region),rule,pr_auc,0.271
 1,③ Time split (true region),rule,roc_auc,0.59
@@ -38,6 +43,8 @@ seed,step,model,metric,value
 1,③ Time split (true region),logreg,roc_auc,0.514
 1,③ Time split (true region),hgb,pr_auc,0.159
 1,③ Time split (true region),hgb,roc_auc,0.469
+1,③ Time split (true region),xgb,pr_auc,0.165
+1,③ Time split (true region),xgb,roc_auc,0.488
 1,③ New region (true region),random,pr_auc,0.3
 1,③ New region (true region),rule,pr_auc,0.346
 1,③ New region (true region),rule,roc_auc,0.546
@@ -48,6 +55,9 @@ seed,step,model,metric,value
 1,③ New region (true region),hgb,pr_auc,0.462
 1,③ New region (true region),hgb,roc_auc,0.629
 1,③ New region (true region),hgb,precision_at_3,0.286
+1,③ New region (true region),xgb,pr_auc,0.465
+1,③ New region (true region),xgb,roc_auc,0.645
+1,③ New region (true region),xgb,precision_at_3,0.286
 10,① Feature classification,rule,accuracy,0.672
 10,① Feature classification,tfidf_lr,accuracy,0.845
 10,① Feature classification,embed_lr,accuracy,0.814
@@ -70,6 +80,8 @@ seed,step,model,metric,value
 10,③ Time split (tag-assumed),logreg,roc_auc,0.556
 10,③ Time split (tag-assumed),hgb,pr_auc,0.189
 10,③ Time split (tag-assumed),hgb,roc_auc,0.558
+10,③ Time split (tag-assumed),xgb,pr_auc,0.229
+10,③ Time split (tag-assumed),xgb,roc_auc,0.589
 10,③ New region (tag-assumed),random,pr_auc,0.243
 10,③ New region (tag-assumed),rule,pr_auc,0.249
 10,③ New region (tag-assumed),rule,roc_auc,0.494
@@ -80,6 +92,9 @@ seed,step,model,metric,value
 10,③ New region (tag-assumed),hgb,pr_auc,0.323
 10,③ New region (tag-assumed),hgb,roc_auc,0.548
 10,③ New region (tag-assumed),hgb,precision_at_3,0.238
+10,③ New region (tag-assumed),xgb,pr_auc,0.297
+10,③ New region (tag-assumed),xgb,roc_auc,0.537
+10,③ New region (tag-assumed),xgb,precision_at_3,0.143
 10,③ Time split (true region),random,pr_auc,0.156
 10,③ Time split (true region),rule,pr_auc,0.189
 10,③ Time split (true region),rule,roc_auc,0.522
@@ -87,6 +102,8 @@ seed,step,model,metric,value
 10,③ Time split (true region),logreg,roc_auc,0.547
 10,③ Time split (true region),hgb,pr_auc,0.176
 10,③ Time split (true region),hgb,roc_auc,0.522
+10,③ Time split (true region),xgb,pr_auc,0.188
+10,③ Time split (true region),xgb,roc_auc,0.532
 10,③ New region (true region),random,pr_auc,0.257
 10,③ New region (true region),rule,pr_auc,0.263
 10,③ New region (true region),rule,roc_auc,0.487
@@ -97,6 +114,9 @@ seed,step,model,metric,value
 10,③ New region (true region),hgb,pr_auc,0.322
 10,③ New region (true region),hgb,roc_auc,0.583
 10,③ New region (true region),hgb,precision_at_3,0.286
+10,③ New region (true region),xgb,pr_auc,0.304
+10,③ New region (true region),xgb,roc_auc,0.577
+10,③ New region (true region),xgb,precision_at_3,0.333
 2,① Feature classification,rule,accuracy,0.657
 2,① Feature classification,tfidf_lr,accuracy,0.888
 2,① Feature classification,embed_lr,accuracy,0.838
@@ -119,6 +139,8 @@ seed,step,model,metric,value
 2,③ Time split (tag-assumed),logreg,roc_auc,0.546
 2,③ Time split (tag-assumed),hgb,pr_auc,0.201
 2,③ Time split (tag-assumed),hgb,roc_auc,0.557
+2,③ Time split (tag-assumed),xgb,pr_auc,0.192
+2,③ Time split (tag-assumed),xgb,roc_auc,0.529
 2,③ New region (tag-assumed),random,pr_auc,0.186
 2,③ New region (tag-assumed),rule,pr_auc,0.334
 2,③ New region (tag-assumed),rule,roc_auc,0.633
@@ -129,6 +151,9 @@ seed,step,model,metric,value
 2,③ New region (tag-assumed),hgb,pr_auc,0.329
 2,③ New region (tag-assumed),hgb,roc_auc,0.677
 2,③ New region (tag-assumed),hgb,precision_at_3,0.333
+2,③ New region (tag-assumed),xgb,pr_auc,0.296
+2,③ New region (tag-assumed),xgb,roc_auc,0.615
+2,③ New region (tag-assumed),xgb,precision_at_3,0.333
 2,③ Time split (true region),random,pr_auc,0.131
 2,③ Time split (true region),rule,pr_auc,0.127
 2,③ Time split (true region),rule,roc_auc,0.474
@@ -136,6 +161,8 @@ seed,step,model,metric,value
 2,③ Time split (true region),logreg,roc_auc,0.557
 2,③ Time split (true region),hgb,pr_auc,0.161
 2,③ Time split (true region),hgb,roc_auc,0.545
+2,③ Time split (true region),xgb,pr_auc,0.143
+2,③ Time split (true region),xgb,roc_auc,0.529
 2,③ New region (true region),random,pr_auc,0.271
 2,③ New region (true region),rule,pr_auc,0.439
 2,③ New region (true region),rule,roc_auc,0.666
@@ -146,6 +173,9 @@ seed,step,model,metric,value
 2,③ New region (true region),hgb,pr_auc,0.502
 2,③ New region (true region),hgb,roc_auc,0.577
 2,③ New region (true region),hgb,precision_at_3,0.444
+2,③ New region (true region),xgb,pr_auc,0.477
+2,③ New region (true region),xgb,roc_auc,0.609
+2,③ New region (true region),xgb,precision_at_3,0.444
 3,① Feature classification,rule,accuracy,0.732
 3,① Feature classification,tfidf_lr,accuracy,0.882
 3,① Feature classification,embed_lr,accuracy,0.856
@@ -168,6 +198,8 @@ seed,step,model,metric,value
 3,③ Time split (tag-assumed),logreg,roc_auc,0.525
 3,③ Time split (tag-assumed),hgb,pr_auc,0.247
 3,③ Time split (tag-assumed),hgb,roc_auc,0.557
+3,③ Time split (tag-assumed),xgb,pr_auc,0.238
+3,③ Time split (tag-assumed),xgb,roc_auc,0.571
 3,③ New region (tag-assumed),random,pr_auc,0.171
 3,③ New region (tag-assumed),rule,pr_auc,0.26
 3,③ New region (tag-assumed),rule,roc_auc,0.637
@@ -178,6 +210,9 @@ seed,step,model,metric,value
 3,③ New region (tag-assumed),hgb,pr_auc,0.16
 3,③ New region (tag-assumed),hgb,roc_auc,0.397
 3,③ New region (tag-assumed),hgb,precision_at_3,0.111
+3,③ New region (tag-assumed),xgb,pr_auc,0.202
+3,③ New region (tag-assumed),xgb,roc_auc,0.555
+3,③ New region (tag-assumed),xgb,precision_at_3,0.167
 3,③ Time split (true region),random,pr_auc,0.148
 3,③ Time split (true region),rule,pr_auc,0.188
 3,③ Time split (true region),rule,roc_auc,0.571
@@ -185,6 +220,8 @@ seed,step,model,metric,value
 3,③ Time split (true region),logreg,roc_auc,0.494
 3,③ Time split (true region),hgb,pr_auc,0.186
 3,③ Time split (true region),hgb,roc_auc,0.549
+3,③ Time split (true region),xgb,pr_auc,0.181
+3,③ Time split (true region),xgb,roc_auc,0.55
 3,③ New region (true region),random,pr_auc,0.257
 3,③ New region (true region),rule,pr_auc,0.267
 3,③ New region (true region),rule,roc_auc,0.508
@@ -195,6 +232,9 @@ seed,step,model,metric,value
 3,③ New region (true region),hgb,pr_auc,0.185
 3,③ New region (true region),hgb,roc_auc,0.256
 3,③ New region (true region),hgb,precision_at_3,0.111
+3,③ New region (true region),xgb,pr_auc,0.263
+3,③ New region (true region),xgb,roc_auc,0.506
+3,③ New region (true region),xgb,precision_at_3,0.111
 4,① Feature classification,rule,accuracy,0.719
 4,① Feature classification,tfidf_lr,accuracy,0.91
 4,① Feature classification,embed_lr,accuracy,0.888
@@ -217,6 +257,8 @@ seed,step,model,metric,value
 4,③ Time split (tag-assumed),logreg,roc_auc,0.524
 4,③ Time split (tag-assumed),hgb,pr_auc,0.215
 4,③ Time split (tag-assumed),hgb,roc_auc,0.535
+4,③ Time split (tag-assumed),xgb,pr_auc,0.235
+4,③ Time split (tag-assumed),xgb,roc_auc,0.577
 4,③ New region (tag-assumed),random,pr_auc,0.229
 4,③ New region (tag-assumed),rule,pr_auc,0.371
 4,③ New region (tag-assumed),rule,roc_auc,0.59
@@ -227,6 +269,9 @@ seed,step,model,metric,value
 4,③ New region (tag-assumed),hgb,pr_auc,0.436
 4,③ New region (tag-assumed),hgb,roc_auc,0.615
 4,③ New region (tag-assumed),hgb,precision_at_3,0.167
+4,③ New region (tag-assumed),xgb,pr_auc,0.348
+4,③ New region (tag-assumed),xgb,roc_auc,0.557
+4,③ New region (tag-assumed),xgb,precision_at_3,0.111
 4,③ Time split (true region),random,pr_auc,0.148
 4,③ Time split (true region),rule,pr_auc,0.177
 4,③ Time split (true region),rule,roc_auc,0.548
@@ -234,6 +279,8 @@ seed,step,model,metric,value
 4,③ Time split (true region),logreg,roc_auc,0.537
 4,③ Time split (true region),hgb,pr_auc,0.174
 4,③ Time split (true region),hgb,roc_auc,0.569
+4,③ Time split (true region),xgb,pr_auc,0.185
+4,③ Time split (true region),xgb,roc_auc,0.58
 4,③ New region (true region),random,pr_auc,0.314
 4,③ New region (true region),rule,pr_auc,0.499
 4,③ New region (true region),rule,roc_auc,0.636
@@ -244,6 +291,9 @@ seed,step,model,metric,value
 4,③ New region (true region),hgb,pr_auc,0.575
 4,③ New region (true region),hgb,roc_auc,0.687
 4,③ New region (true region),hgb,precision_at_3,0.389
+4,③ New region (true region),xgb,pr_auc,0.518
+4,③ New region (true region),xgb,roc_auc,0.635
+4,③ New region (true region),xgb,precision_at_3,0.333
 5,① Feature classification,rule,accuracy,0.71
 5,① Feature classification,tfidf_lr,accuracy,0.881
 5,① Feature classification,embed_lr,accuracy,0.825
@@ -266,6 +316,8 @@ seed,step,model,metric,value
 5,③ Time split (tag-assumed),logreg,roc_auc,0.669
 5,③ Time split (tag-assumed),hgb,pr_auc,0.273
 5,③ Time split (tag-assumed),hgb,roc_auc,0.644
+5,③ Time split (tag-assumed),xgb,pr_auc,0.228
+5,③ Time split (tag-assumed),xgb,roc_auc,0.598
 5,③ New region (tag-assumed),random,pr_auc,0.229
 5,③ New region (tag-assumed),rule,pr_auc,0.386
 5,③ New region (tag-assumed),rule,roc_auc,0.579
@@ -276,6 +328,9 @@ seed,step,model,metric,value
 5,③ New region (tag-assumed),hgb,pr_auc,0.339
 5,③ New region (tag-assumed),hgb,roc_auc,0.509
 5,③ New region (tag-assumed),hgb,precision_at_3,0.238
+5,③ New region (tag-assumed),xgb,pr_auc,0.377
+5,③ New region (tag-assumed),xgb,roc_auc,0.551
+5,③ New region (tag-assumed),xgb,precision_at_3,0.286
 5,③ Time split (true region),random,pr_auc,0.129
 5,③ Time split (true region),rule,pr_auc,0.184
 5,③ Time split (true region),rule,roc_auc,0.617
@@ -283,6 +338,8 @@ seed,step,model,metric,value
 5,③ Time split (true region),logreg,roc_auc,0.62
 5,③ Time split (true region),hgb,pr_auc,0.173
 5,③ Time split (true region),hgb,roc_auc,0.556
+5,③ Time split (true region),xgb,pr_auc,0.159
+5,③ Time split (true region),xgb,roc_auc,0.556
 5,③ New region (true region),random,pr_auc,0.286
 5,③ New region (true region),rule,pr_auc,0.415
 5,③ New region (true region),rule,roc_auc,0.578
@@ -293,6 +350,9 @@ seed,step,model,metric,value
 5,③ New region (true region),hgb,pr_auc,0.556
 5,③ New region (true region),hgb,roc_auc,0.678
 5,③ New region (true region),hgb,precision_at_3,0.333
+5,③ New region (true region),xgb,pr_auc,0.556
+5,③ New region (true region),xgb,roc_auc,0.682
+5,③ New region (true region),xgb,precision_at_3,0.476
 6,① Feature classification,rule,accuracy,0.756
 6,① Feature classification,tfidf_lr,accuracy,0.914
 6,① Feature classification,embed_lr,accuracy,0.845
@@ -315,6 +375,8 @@ seed,step,model,metric,value
 6,③ Time split (tag-assumed),logreg,roc_auc,0.473
 6,③ Time split (tag-assumed),hgb,pr_auc,0.135
 6,③ Time split (tag-assumed),hgb,roc_auc,0.425
+6,③ Time split (tag-assumed),xgb,pr_auc,0.149
+6,③ Time split (tag-assumed),xgb,roc_auc,0.461
 6,③ New region (tag-assumed),random,pr_auc,0.257
 6,③ New region (tag-assumed),rule,pr_auc,0.408
 6,③ New region (tag-assumed),rule,roc_auc,0.558
@@ -325,6 +387,9 @@ seed,step,model,metric,value
 6,③ New region (tag-assumed),hgb,pr_auc,0.492
 6,③ New region (tag-assumed),hgb,roc_auc,0.594
 6,③ New region (tag-assumed),hgb,precision_at_3,0.389
+6,③ New region (tag-assumed),xgb,pr_auc,0.42
+6,③ New region (tag-assumed),xgb,roc_auc,0.576
+6,③ New region (tag-assumed),xgb,precision_at_3,0.389
 6,③ Time split (true region),random,pr_auc,0.144
 6,③ Time split (true region),rule,pr_auc,0.192
 6,③ Time split (true region),rule,roc_auc,0.571
@@ -332,6 +397,8 @@ seed,step,model,metric,value
 6,③ Time split (true region),logreg,roc_auc,0.577
 6,③ Time split (true region),hgb,pr_auc,0.164
 6,③ Time split (true region),hgb,roc_auc,0.461
+6,③ Time split (true region),xgb,pr_auc,0.155
+6,③ Time split (true region),xgb,roc_auc,0.473
 6,③ New region (true region),random,pr_auc,0.271
 6,③ New region (true region),rule,pr_auc,0.426
 6,③ New region (true region),rule,roc_auc,0.545
@@ -342,6 +409,9 @@ seed,step,model,metric,value
 6,③ New region (true region),hgb,pr_auc,0.372
 6,③ New region (true region),hgb,roc_auc,0.536
 6,③ New region (true region),hgb,precision_at_3,0.222
+6,③ New region (true region),xgb,pr_auc,0.435
+6,③ New region (true region),xgb,roc_auc,0.591
+6,③ New region (true region),xgb,precision_at_3,0.222
 7,① Feature classification,rule,accuracy,0.73
 7,① Feature classification,tfidf_lr,accuracy,0.899
 7,① Feature classification,embed_lr,accuracy,0.847
@@ -364,6 +434,8 @@ seed,step,model,metric,value
 7,③ Time split (tag-assumed),logreg,roc_auc,0.586
 7,③ Time split (tag-assumed),hgb,pr_auc,0.147
 7,③ Time split (tag-assumed),hgb,roc_auc,0.56
+7,③ Time split (tag-assumed),xgb,pr_auc,0.157
+7,③ Time split (tag-assumed),xgb,roc_auc,0.556
 7,③ New region (tag-assumed),random,pr_auc,0.229
 7,③ New region (tag-assumed),rule,pr_auc,0.481
 7,③ New region (tag-assumed),rule,roc_auc,0.672
@@ -374,6 +446,9 @@ seed,step,model,metric,value
 7,③ New region (tag-assumed),hgb,pr_auc,0.274
 7,③ New region (tag-assumed),hgb,roc_auc,0.506
 7,③ New region (tag-assumed),hgb,precision_at_3,0.278
+7,③ New region (tag-assumed),xgb,pr_auc,0.249
+7,③ New region (tag-assumed),xgb,roc_auc,0.466
+7,③ New region (tag-assumed),xgb,precision_at_3,0.333
 7,③ Time split (true region),random,pr_auc,0.106
 7,③ Time split (true region),rule,pr_auc,0.146
 7,③ Time split (true region),rule,roc_auc,0.57
@@ -381,6 +456,8 @@ seed,step,model,metric,value
 7,③ Time split (true region),logreg,roc_auc,0.591
 7,③ Time split (true region),hgb,pr_auc,0.135
 7,③ Time split (true region),hgb,roc_auc,0.536
+7,③ Time split (true region),xgb,pr_auc,0.12
+7,③ Time split (true region),xgb,roc_auc,0.525
 7,③ New region (true region),random,pr_auc,0.286
 7,③ New region (true region),rule,pr_auc,0.495
 7,③ New region (true region),rule,roc_auc,0.661
@@ -391,6 +468,9 @@ seed,step,model,metric,value
 7,③ New region (true region),hgb,pr_auc,0.328
 7,③ New region (true region),hgb,roc_auc,0.524
 7,③ New region (true region),hgb,precision_at_3,0.238
+7,③ New region (true region),xgb,pr_auc,0.382
+7,③ New region (true region),xgb,roc_auc,0.554
+7,③ New region (true region),xgb,precision_at_3,0.286
 8,① Feature classification,rule,accuracy,0.689
 8,① Feature classification,tfidf_lr,accuracy,0.878
 8,① Feature classification,embed_lr,accuracy,0.822
@@ -413,6 +493,8 @@ seed,step,model,metric,value
 8,③ Time split (tag-assumed),logreg,roc_auc,0.609
 8,③ Time split (tag-assumed),hgb,pr_auc,0.177
 8,③ Time split (tag-assumed),hgb,roc_auc,0.512
+8,③ Time split (tag-assumed),xgb,pr_auc,0.166
+8,③ Time split (tag-assumed),xgb,roc_auc,0.499
 8,③ New region (tag-assumed),random,pr_auc,0.2
 8,③ New region (tag-assumed),rule,pr_auc,0.659
 8,③ New region (tag-assumed),rule,roc_auc,0.8
@@ -423,6 +505,9 @@ seed,step,model,metric,value
 8,③ New region (tag-assumed),hgb,pr_auc,0.548
 8,③ New region (tag-assumed),hgb,roc_auc,0.629
 8,③ New region (tag-assumed),hgb,precision_at_3,0.556
+8,③ New region (tag-assumed),xgb,pr_auc,0.654
+8,③ New region (tag-assumed),xgb,roc_auc,0.795
+8,③ New region (tag-assumed),xgb,precision_at_3,0.778
 8,③ Time split (true region),random,pr_auc,0.14
 8,③ Time split (true region),rule,pr_auc,0.143
 8,③ Time split (true region),rule,roc_auc,0.527
@@ -430,6 +515,8 @@ seed,step,model,metric,value
 8,③ Time split (true region),logreg,roc_auc,0.495
 8,③ Time split (true region),hgb,pr_auc,0.163
 8,③ Time split (true region),hgb,roc_auc,0.477
+8,③ Time split (true region),xgb,pr_auc,0.167
+8,③ Time split (true region),xgb,roc_auc,0.475
 8,③ New region (true region),random,pr_auc,0.243
 8,③ New region (true region),rule,pr_auc,0.706
 8,③ New region (true region),rule,roc_auc,0.836
@@ -440,6 +527,9 @@ seed,step,model,metric,value
 8,③ New region (true region),hgb,pr_auc,0.605
 8,③ New region (true region),hgb,roc_auc,0.754
 8,③ New region (true region),hgb,precision_at_3,0.467
+8,③ New region (true region),xgb,pr_auc,0.731
+8,③ New region (true region),xgb,roc_auc,0.822
+8,③ New region (true region),xgb,precision_at_3,0.533
 9,① Feature classification,rule,accuracy,0.71
 9,① Feature classification,tfidf_lr,accuracy,0.939
 9,① Feature classification,embed_lr,accuracy,0.885
@@ -462,6 +552,8 @@ seed,step,model,metric,value
 9,③ Time split (tag-assumed),logreg,roc_auc,0.583
 9,③ Time split (tag-assumed),hgb,pr_auc,0.128
 9,③ Time split (tag-assumed),hgb,roc_auc,0.478
+9,③ Time split (tag-assumed),xgb,pr_auc,0.149
+9,③ Time split (tag-assumed),xgb,roc_auc,0.519
 9,③ New region (tag-assumed),random,pr_auc,0.257
 9,③ New region (tag-assumed),rule,pr_auc,0.291
 9,③ New region (tag-assumed),rule,roc_auc,0.459
@@ -472,6 +564,9 @@ seed,step,model,metric,value
 9,③ New region (tag-assumed),hgb,pr_auc,0.333
 9,③ New region (tag-assumed),hgb,roc_auc,0.522
 9,③ New region (tag-assumed),hgb,precision_at_3,0.238
+9,③ New region (tag-assumed),xgb,pr_auc,0.395
+9,③ New region (tag-assumed),xgb,roc_auc,0.583
+9,③ New region (tag-assumed),xgb,precision_at_3,0.286
 9,③ Time split (true region),random,pr_auc,0.129
 9,③ Time split (true region),rule,pr_auc,0.131
 9,③ Time split (true region),rule,roc_auc,0.523
@@ -479,6 +574,8 @@ seed,step,model,metric,value
 9,③ Time split (true region),logreg,roc_auc,0.494
 9,③ Time split (true region),hgb,pr_auc,0.155
 9,③ Time split (true region),hgb,roc_auc,0.516
+9,③ Time split (true region),xgb,pr_auc,0.17
+9,③ Time split (true region),xgb,roc_auc,0.525
 9,③ New region (true region),random,pr_auc,0.286
 9,③ New region (true region),rule,pr_auc,0.303
 9,③ New region (true region),rule,roc_auc,0.473
@@ -489,3 +586,6 @@ seed,step,model,metric,value
 9,③ New region (true region),hgb,pr_auc,0.412
 9,③ New region (true region),hgb,roc_auc,0.64
 9,③ New region (true region),hgb,precision_at_3,0.333
+9,③ New region (true region),xgb,pr_auc,0.5
+9,③ New region (true region),xgb,roc_auc,0.673
+9,③ New region (true region),xgb,precision_at_3,0.381

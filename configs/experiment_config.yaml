@@ -21,6 +21,8 @@ models:
 
 priority:
   detect_p: [1.0, 0.35]             # chance that one TC run catches a bug in its subtopic; 0.35 is what the generator uses
+  plan_p: 0.35                      # detection chance assumed by the expected-value orders D, E and U
+  plan_p_alt: [0.15, 0.7]           # wrong assumptions, to see how much D depends on it
   top_n: 20                         # test budget: TCs executed per region per month
   # Baseline B weights are fixed a priori (not tuned on test data). All inputs are min-max scaled per region-month.
   weights_b:
@@ -50,13 +52,19 @@ power:                              # E5 data volume and E6 escaped bugs (sample
   max_replicates: 40                # datasets per scale (fewer when worlds run out: worlds / scale)
   bootstrap_resamples: 300          # cluster bootstrap over cells, per dataset
   scenarios:
-    signal0: {voc_signal: 0}        # negative control
+    noise: {voc_signal: 0, shuffle: true}   # pure-noise control: VOC rows shuffled, no information at all
+    no_instability: {voc_signal: 0}  # VOC knows nothing about h, but its volume still follows risk and launch phase
     signal1: {voc_signal: 1}
     signal2: {voc_signal: 2}        # positive control
     escape25: {voc_signal: 0, escape_rate: 0.25}
     escape50: {voc_signal: 0, escape_rate: 0.50}
-    escape50_placebo: {voc_signal: 0, escape_rate: 0.50, escape_link: placebo}
+    escape50_placebo: {voc_signal: 0, escape_rate: 0.50, escape_link: placebo}   # inquiries of an independent world
     escape75: {voc_signal: 0, escape_rate: 0.75}
+  null_checks:                      # E5b: error rates of the detection rule (sample/run_null_checks.py)
+    worlds: 1600
+    first_seed: 20000               # disjoint from E5 and E6
+    scales: [1, 8, 32]
+    max_replicates: 200
   sensitivity:                      # E6b: change one assumption at a time, each with its own placebo
     scale: 8
     worlds: 160                     # 20 datasets

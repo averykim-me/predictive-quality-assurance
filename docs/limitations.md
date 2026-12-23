@@ -1,0 +1,28 @@
+# Limitations and next steps
+
+## Limitations
+
+- **The missed-bug link was built into the data.** The result shows that the pipeline can find such a link, not that real services have one.
+- "QA + VOC beats QA-only" does not by itself mean that VOC warned of bugs. Here VOC also carried launch-phase information that the QA model did not fully capture. These are differences in prediction, not causal effects. A control group and a strong QA baseline are both needed.
+- **Predictive, not causal.** Every comparison shows how much information VOC adds to a prediction. None shows that one thing causes another.
+- **Synthetic data.** The generator's assumptions (how VOC relates to defects, noise levels, text patterns) determine the results. The controls show what this pipeline can and cannot detect under those assumptions. They are not evidence about real services.
+- **Low statistical power at the base size.** Seed-to-seed spread is often as large as the effects being compared. E5 measures this directly.
+- **More data in E5 means more independent products.** A longer history of one product would add correlated rows and probably needs more of them.
+- **E6 depends on assumed numbers,** and E6b shows how strongly. Issues are also filed on schedule whether or not anyone complained, while in reality an inquiry often triggers the filing.
+- **E5 and E6 skip the text classifiers.** With predicted labels the effect is smaller (see E1).
+- **The VOC text is still generated.** It mixes templates with paraphrases, typos and ambiguity, but real inquiries are longer, multilingual and more varied. No LLM was used to generate text.
+- **Uniform label noise.** Real tagging errors are systematic (for example, payment defects tagged as refund requests). Systematic noise would likely hurt more than E2 shows.
+- **Region tags.** The QA side uses the "untagged = home region" assumption. The sensitivity run shows that this does not change the VOC conclusion here.
+- **Bug titles share the test cases' wording.** Feature classification, coverage-gap detection and everything built on them would do worse on differently worded reports. E7 measures this only with hand-written synonyms and Korean.
+- **One embedding model and one tuned model family.** A larger embedding model, or tuning every model, could change RQ3 and RQ4.
+- **Bug subtopics are random within a feature** in this data. Real bugs cluster, so real test history could say more about where to test.
+- **Prioritization** assumes every test run has the same, independent 35% chance of catching a bug. Real tests differ, and repeated runs of similar tests tend to miss the same bugs. All TCs are treated as equally long.
+
+## Next steps
+
+- **Check real data for the missed-bug link first:** how often does an inquiry come before the issue is filed, and by how long? E6b suggests that VOC adds little if the typical delay is under two weeks.
+- **Add the launch phase to the standard QA features.** E5 shows that it helps more than weak-signal VOC. It is not in feature set A yet, so that E1 stays comparable.
+- **Fewer, pre-registered VOC features** (for example, defect count and growth only) to reduce variance in small data. The feature set must be fixed before looking at test results.
+- **Systematic label noise** and real-world-like VOC: longer, multilingual inquiries, with any generator documented and never presented as real data.
+- **Public real data** with the same adapter structure: open-source issue trackers and app-store reviews.
+- **Optional:** a dashboard for risk, priority and coverage gaps.

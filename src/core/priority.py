@@ -6,6 +6,11 @@ test history and cost. Scores:
   B  fixed weights over risk_QA, impact, VOC growth, TC fail history, coverage gap and flakiness
   C  0.6·risk_QA+VOC + 0.4·impact                     (ML risk from the integrated model)
 Each score is turned into an order two ways: "total" (sort by score) and "additional" (coverage-aware greedy).
+A fourth family skips the weights and maximizes the expected number of bugs caught (`expected_order`):
+  D  expected bugs from risk_QA    E  expected bugs from risk_QA+VOC    U  the same expected bugs for every feature
+Reference orders: random, coverage_only (random order, one TC of every subtopic first), best_forecast (the generator's own bug
+rate, i.e. the best any risk model could know at the end of month t) and oracle (knows next month's bugs).
+coverage_only and U use no risk model, so A–E have to beat them before risk prediction can be said to help.
 Utility is scored against next-month true bugs. Each run of a TC on the bug's (feature, subtopic) catches it with
 probability detect_p, independently, and the expected value is computed exactly. Bugs in subtopics that have no TC cannot
 be caught by any order: `top_n_catchable` leaves them out of the denominator, `top_n_overall` counts them as missed.
@@ -50,28 +55,57 @@ def order_tcs(score, keys, strategy):
     return first + rest
 
 
-def evaluate_order(order_subtopics, bugs, top_n, detect_p=1.0):
+def expected_order(rate, keys, plan_p, tie):
+    """Order that maximizes the expected number of bugs caught within every budget, for a planned detection chance plan_p.
+    rate: {(feature, subtopic): expected bugs}. The j-th TC run on a subtopic only helps if the earlier ones missed the bug,
+    so it adds rate · plan_p · (1 − plan_p)^(j−1). These gains shrink with j, hence sorting them is the greedy optimum."""
+    seen, gain = {}, np.empty(len(keys))
+    for i in np.argsort(-np.asarray(tie), kind="stable"):
+        k = keys[i]; gain[i] = rate.get(k, 0.0) * plan_p * (1 - plan_p) ** seen.get(k, 0); seen[k] = seen.get(k, 0) + 1
+    return list(np.lexsort((-np.asarray(tie), -gain)))
+
+
+def subtopic_rates(p_defect, tcs):
+    """Expected bugs per (feature, subtopic): the feature's calibrated P(>=1 bug) as a Poisson rate, −ln(1 − p),
+    shared equally by the subtopics that have a TC (the model does not know which subtopic will fail)."""
+    subs = tcs.groupby("feature").subtopic.unique()
+    lam = -np.log1p(-np.clip(p_defect.reindex(subs.index).fillna(0).values, 0, 0.99))
+    return {(f, x): l / len(ss) for f, ss, l in zip(subs.index, subs, lam) for x in ss}
+
+
+BUDGETS = (5, 10, 20, 40, 60, 80)
+
+
+def evaluate_order(order_subtopics, bugs, top_n, detect_p=1.0, impact=None):
     """order_subtopics: list of (feature, subtopic) in execution order; bugs: list of (feature, subtopic), one per bug.
-    A bug that no TC catches counts as found at position n + 1 in APFD. Metrics without a catchable bug are NaN."""
+    A bug that no TC catches counts as found at position n + 1 in APFD. Metrics without a catchable bug are NaN.
+    top_n_impact weights each bug by its feature's business impact; found_at_N is top_n_overall at other budgets."""
     pos = {}
     for p, key in enumerate(order_subtopics, 1):
         pos.setdefault(key, []).append(p)
-    n, exp_pos, topn = len(order_subtopics), [], []
+    n, exp_pos, topn, runs = len(order_subtopics), [], [], []
     for b in bugs:
         if b in pos:
             p = np.array(pos[b]); miss = (1 - detect_p) ** np.arange(len(p))          # P(all earlier runs missed it)
             exp_pos.append((detect_p * miss * p).sum() + (1 - detect_p) ** len(p) * (n + 1))
             topn.append(1 - (1 - detect_p) ** (p <= top_n).sum())
-    m = len(topn)
+        runs.append([sum(p <= N for p in pos.get(b, ())) for N in (top_n, *BUDGETS)])
+    m = len(topn); caught = 1 - (1 - detect_p) ** np.array(runs, float)                    # bugs × budgets
+    w = np.array([impact[f] for f, _ in bugs]) if impact else np.ones(len(bugs))
     return {"apfd": 1 - sum(exp_pos) / (n * m) + 1 / (2 * n) if m else np.nan,
             "top_n_catchable": float(np.mean(topn)) if m else np.nan, "top_n_overall": sum(topn) / len(bugs),
+            "top_n_impact": float((w * caught[:, 0]).sum() / w.sum()), **dict(zip([f"found_at_{N}" for N in BUDGETS], caught[:, 1:].mean(0))),
             "n_bugs": m, "n_uncatchable": len(bugs) - m}
 
 
-def prioritize_and_score(tc, test_exec, panel_scores, bugs_true, impact, weights_b, top_n, months, regions, seed=0, detect_ps=(1.0,)):
-    """panel_scores: rows (feature, region, period) with risk_A, risk_C, voc_growth_rate, coverage_gap.
+def prioritize_and_score(tc, test_exec, panel_scores, bugs_true, impact, weights_b, top_n, months, regions, seed=0, detect_ps=(1.0,),
+                         plan_p=0.35, plan_p_alt=(), true_rate=None):
+    """panel_scores: rows (feature, region, period) with risk_A, risk_C, voc_growth_rate, coverage_gap,
+    and p_A, p_C (the same risks calibrated on validation, needed for expected bug counts). plan_p: detection chance the
+    expected-value orders assume; plan_p_alt: wrong assumptions to test D with.
+    true_rate: {(feature, region, period t): expected bugs in t + 1 given the hidden state at t}, for best_forecast.
     bugs_true: true bugs with true_feature, true_region, subtopic, created."""
-    rng = np.random.default_rng(seed); res = []
+    rng, rng2 = np.random.default_rng(seed), np.random.default_rng([seed, 1]); res = []
     bmonth = bugs_true.created.str[:7]
     for t in months:
         nxt = str(pd.Period(t, "M") + 1); hist = tc_history(test_exec, t)
@@ -103,7 +137,7 @@ def prioritize_and_score(tc, test_exec, panel_scores, bugs_true, impact, weights
                 if name == "random":                                   # expected value over 20 random orders
                     orders = [[keys[i] for i in rng.permutation(len(keys))] for _ in range(20)]
                     for q in detect_ps:
-                        es = [evaluate_order(o, bugs, top_n, q) for o in orders]
+                        es = [evaluate_order(o, bugs, top_n, q, impact) for o in orders]
                         e = {k: float(np.mean([x[k] for x in es])) for k in es[0]}
                         res.append({"period": t, "region": r, "method": name, "strategy": "-", "detect_p": q, **e})
                     continue
@@ -111,5 +145,25 @@ def prioritize_and_score(tc, test_exec, panel_scores, bugs_true, impact, weights
                     idx = order_tcs(np.asarray(s) + tie, keys, strategy)
                     for q in detect_ps:
                         res.append({"period": t, "region": r, "method": name, "strategy": strategy, "detect_p": q,
-                                    **evaluate_order([keys[i] for i in idx], bugs, top_n, q)})
+                                    **evaluate_order([keys[i] for i in idx], bugs, top_n, q, impact)})
+            def record(name, strategy, q, idx):
+                res.append({"period": t, "region": r, "method": name, "strategy": strategy, "detect_p": q,
+                            **evaluate_order([keys[i] for i in idx], bugs, top_n, q, impact)})
+            cov = [order_tcs(rng2.random(len(keys)), keys, "additional") for _ in range(20)]
+            for q in detect_ps:                                        # expected value over 20 random coverage-first orders
+                es = [evaluate_order([keys[i] for i in o], bugs, top_n, q, impact) for o in cov]
+                res.append({"period": t, "region": r, "method": "coverage_only", "strategy": "-", "detect_p": q,
+                            **{k: float(np.mean([x[k] for x in es])) for k in es[0]}})
+            rates = {"D_expected_qa": subtopic_rates(fv.p_A, tcs), "E_expected_qa_voc": subtopic_rates(fv.p_C, tcs),
+                     "U_expected_no_risk": subtopic_rates(fv.p_A * 0 + 0.15, tcs)}
+            if true_rate is not None:
+                n_sub = tcs.groupby("feature").subtopic.nunique()
+                rates["best_forecast"] = {k: true_rate[(k[0], r, t)] / n_sub[k[0]] for k in set(keys)}
+            truth = {k: bugs.count(k) for k in set(bugs)}
+            for q in detect_ps:
+                for name, rate in rates.items():
+                    record(name, "expected", q, expected_order(rate, keys, plan_p, tie))
+                for alt in plan_p_alt:
+                    record("D_expected_qa", f"expected, planned p={alt:g}", q, expected_order(rates["D_expected_qa"], keys, alt, tie))
+                record("oracle", "expected", q, expected_order(truth, keys, min(q, 0.99), tie))
     return pd.DataFrame(res)

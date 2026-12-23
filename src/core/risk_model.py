@@ -9,7 +9,7 @@ Inputs : only information available at the end of the current period (no leakage
   - feature_bug_rate_cum                                 (all regions)
   - tc_count                                             (TC coverage proxy for feature × region)
   - region_age                                           (periods since region's first ticket)
-Models : baseline rule (bugs_now + tasks_now), Logistic Regression, HistGradientBoosting.
+Models : baseline rule (bugs_now + tasks_now), Logistic Regression, HistGradientBoosting, XGBoost.
 """
 import numpy as np
 import pandas as pd
@@ -17,6 +17,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+from xgboost import XGBClassifier
 
 FEATS = ["bugs_now", "bugs_prev1", "bugs_prev2", "bugs_cum", "tasks_now", "tasks_prev1",
          "other_region_bugs_now", "other_region_bugs_cum", "feature_bug_rate_cum", "tc_count", "region_age"]
@@ -59,11 +60,29 @@ def build_panel(issues: pd.DataFrame, tc_counts: dict, regions, features, period
     return df
 
 
+class BalancedXGB(XGBClassifier):
+    """XGBoost with positives weighted by n_negative / n_positive, the counterpart of class_weight="balanced"."""
+    def fit(self, X, y, **kw):
+        y = np.asarray(y).astype(int); self.set_params(scale_pos_weight=(y == 0).sum() / max((y == 1).sum(), 1))
+        return super().fit(X, y, **kw)
+
+
+def xgb_model(max_depth=3, n_estimators=300):
+    """Same depth, learning rate and number of trees as HGB. min_child_weight and subsampling limit overfitting on a few
+    hundred rows. All values were fixed before looking at test results."""
+    return BalancedXGB(max_depth=max_depth, n_estimators=n_estimators, learning_rate=0.05, min_child_weight=5, subsample=0.8,
+                       colsample_bytree=0.8, reg_lambda=1.0, tree_method="hist", n_jobs=1, random_state=0)
+
+
+XGB_GRID = [(d, n) for d in (1, 2, 3) for n in (50, 150, 300)]        # for xgb_tuned: chosen by validation PR-AUC
+
+
 def models():
     return {
         "logreg": make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, class_weight="balanced")),
         "hgb": HistGradientBoostingClassifier(max_depth=3, learning_rate=0.05, max_iter=300,
                                               class_weight="balanced", random_state=0),
+        "xgb": xgb_model(),
     }
 
 

@@ -13,8 +13,10 @@ def chrono_split(panel, cfg):
 
 def best_f1_threshold(y, s):
     """Threshold chosen on validation only."""
-    cand = np.unique(s)
-    f1 = [f1_score(y, s >= t, zero_division=0) for t in cand]
+    y, s = np.asarray(y, float), np.asarray(s, float)
+    cand, first = np.unique(np.sort(s), return_index=True); o = np.argsort(s, kind="stable")
+    tp = y.sum() - np.r_[0, np.cumsum(y[o])][first]                   # positives scored >= each candidate
+    f1 = 2 * tp / np.maximum(len(s) - first + y.sum(), 1)              # 2tp / (predicted + actual), same as f1_score
     return float(cand[int(np.argmax(f1))])
 
 
@@ -37,11 +39,10 @@ def score_all(y, s, thr, is_prob):
 
 def paired_bootstrap_delta(y, s_a, s_b, n, seed=0):
     """ΔPR-AUC (b − a) on the same test rows: point estimate and 95% percentile interval."""
-    y, s_a, s_b = map(np.asarray, (y, s_a, s_b)); rng = np.random.default_rng(seed); d = []
-    for _ in range(n):
-        i = rng.integers(0, len(y), len(y))
-        if y[i].any() and not y[i].all():
-            d.append(average_precision_score(y[i], s_b[i]) - average_precision_score(y[i], s_a[i]))
+    y, s_a, s_b = map(np.asarray, (y, s_a, s_b)); rng = np.random.default_rng(seed)
+    W = np.array([np.bincount(rng.integers(0, len(y), len(y)), minlength=len(y)) for _ in range(n)])
+    pos = W @ y.astype(float); W = W[(pos > 0) & (pos < len(y))]
+    d = weighted_ap(y, s_b, W) - weighted_ap(y, s_a, W)
     pt = average_precision_score(y, s_b) - average_precision_score(y, s_a)
     return {"delta": round(float(pt), 4), "ci_low": round(float(np.percentile(d, 2.5)), 4),
             "ci_high": round(float(np.percentile(d, 97.5)), 4)}

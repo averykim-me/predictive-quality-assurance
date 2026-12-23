@@ -3,7 +3,10 @@
 Scale k pools k independent worlds into one dataset (think k products, or k times as many feature × region cells).
 On every dataset, A (QA-only) and C (QA + VOC) are fit on train and compared on the same test rows. "Detected" means
 that the 95% interval of ΔPR-AUC from that single dataset (cluster bootstrap over cells) lies above 0.
-Power is the share of datasets where that happens. In the negative control and the placebo it is a false-positive rate.
+Power is the share of datasets where that happens. Only one side of the interval counts, so the nominal rate is 2.5%, not
+5%, when the true difference is exactly 0. Only `noise` guarantees that VOC carries no information. `no_instability` has no
+signal about h, but its volume still follows risk and launch phase, so a detection there is not an error of the interval.
+`interval_check` compares two models that got different noise. Neither can be better, so it measures the interval itself.
 
 Text classifiers are skipped: QA uses the true feature with the tagged region, VOC uses the support category with the
 noisy human scope tag (the `observed` label source of E1). `ceiling` = A plus the hidden instability h_t itself, i.e.
@@ -28,7 +31,7 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd, yaml
 from core.evaluation import chrono_split, cluster_bootstrap_delta, weighted_ap
-from core.features import Grid, build_integrated_panel, FEATURE_SETS
+from core.features import Grid, build_integrated_panel, shuffle_voc, FEATURE_SETS, VOC_FEATS
 from core.risk_model import models
 from core.simulate import simulate, FEATURES, FEATURE_MAP, REGIONS, PERIODS
 
@@ -44,16 +47,21 @@ SCEN = dict(P["scenarios"]); SENS = P["sensitivity"]
 for k, v in SENS["settings"].items():
     for link in ("linked", "placebo"):
         SCEN[f"{k}_{link}"] = {**SENS["base"], **v, "escape_link": link}
+ALT = [f"alt_{c}" for c in VOC_FEATS]                              # a second, independent shuffle for interval_check
 FEAT = [f"is_{f}" for f in sorted(FEATURES)]; LAUNCH = ["launch_0_2", "launch_3_5"]
-VOC_KEYS = ("voc_signal", "escape_link", "escape_voc")          # scenarios that differ only in these share all QA data
+VOC_KEYS = ("voc_signal", "escape_link", "escape_voc", "shuffle")          # scenarios that differ only in these share all QA data
 
 
 def world_panel(job):
     name, seed = job
-    w = simulate(seed, **SCEN[name]); i, v, b = w["issues"], w["voc"], w["bugs_introduced"]
+    w = simulate(seed, **{k: v for k, v in SCEN[name].items() if k != "shuffle"}); i, v, b = w["issues"], w["voc"], w["bugs_introduced"]
     i = i.assign(feature=i.true_feature, true_region=i.region, region=i.summary.str.extract(r"^\[(R\d)\]")[0].fillna("R1"))
     p = build_integrated_panel(G, REGIONS, i, w["tc"], w["test_exec"], v.assign(feature=v.cs_category.map(CS), scope=v.observed_scope))
     p = p.merge(w["hidden"], on=["feature", "region", "period"], how="left", validate="1:1")
+    alt = []
+    if SCEN[name].get("shuffle"):
+        q = shuffle_voc(p, CFG, np.random.default_rng([seed, 12])); alt = ALT
+        p = shuffle_voc(p, CFG, np.random.default_rng([seed, 11])); p[ALT] = q[VOC_FEATS].values
     n = G.count(b.feature, b.region, b.period)
     f, r, t = G.idx(p.feature, p.region, p.period); last = t == len(PERIODS) - 1
     p["target_introduced"] = np.where(last, np.nan, n[f, r, np.minimum(t + 1, len(PERIODS) - 1)] > 0)
@@ -62,7 +70,7 @@ def world_panel(job):
         p[f"is_{f}"] = (p.feature == f).astype(int)
     nxt = p.region_age + 1                                      # the target month's launch phase; launch dates are known in advance
     p["launch_0_2"], p["launch_3_5"] = (nxt < 3).astype(int), nxt.between(3, 5).astype(int)
-    return p[["cell", "period", "target_defect", "target_introduced", "h"] + C + FEAT + LAUNCH]
+    return p[["cell", "period", "target_defect", "target_introduced", "h"] + C + alt + FEAT + LAUNCH]
 
 
 def dataset(job):
@@ -76,17 +84,19 @@ def dataset(job):
             ytr, y = p.loc[tr, col].astype(int), p.loc[te, col].astype(int).values
 
             def fit(m, X):
-                qa_only = not any(c.startswith("voc_") for c in X); key = (target, m, tuple(X))
+                qa_only = not any("voc_" in c for c in X); key = (target, m, tuple(X))
                 if qa_only and key in cache:
                     return cache[key]
                 s = models()[m].fit(p.loc[tr, X], ytr).predict_proba(p.loc[te, X])[:, 1]
                 if qa_only:
                     cache[key] = s
                 return s
-            S = {"rule": (rule_a(p[te]), rule_c(p[te])), **{m: (fit(m, A), fit(m, C)) for m in (("logreg", "hgb") if name in P["scenarios"] else ("logreg",))},   # HGB is slow, so E6b leaves it out
+            S = {"rule": (rule_a(p[te]), rule_c(p[te])), **{m: (fit(m, A), fit(m, C)) for m in (("logreg", "hgb", "xgb") if name in P["scenarios"] else ("logreg",))},   # E6b leaves the tree models out to save time
                  "logreg_feat": (fit("logreg", A + FEAT), fit("logreg", C + FEAT)),
                  "logreg_feat_launch": (fit("logreg", A + FEAT + LAUNCH), fit("logreg", C + FEAT + LAUNCH)),
                  "ceiling": (fit("logreg", A), fit("logreg", A + ["h"]))}
+            if SCEN[name].get("shuffle"):
+                S["interval_check"] = (fit("logreg", A + ALT), S["logreg"][1])
             for m, (a, c) in S.items():
                 d, lo, hi = cluster_bootstrap_delta(y, a, c, p.cell[te].values, P["bootstrap_resamples"], rep)
                 rows.append({"scenario": name, "scale": scale, "replicate": rep, "target": target, "model": m, "n_train": int(tr.sum()),
@@ -120,11 +130,11 @@ if __name__ == "__main__":
                 todo += [(names, k, r, {n: [panels[(n, s)] for s in seeds[r * k:(r + 1) * k]] for n in names})
                          for r in range(min(P["max_replicates"], n_w // k))]
         df = pd.DataFrame([r for rows in ex.map(dataset, todo) for r in rows])
-    df["detected"] = df.ci_low > 0
+    df["detected"], df["detected_worse"] = df.ci_low > 0, df.ci_high < 0
     key = ["scenario", "target", "model", "scale"]; df = df.sort_values(key + ["replicate"])
     g = df.groupby(key)
     s = g.agg(datasets=("delta", "size"), n_train=("n_train", "mean"), pos_rate=("pos_rate", "mean"), pr_auc_A=("pr_auc_A", "mean"),
-              mean_delta=("delta", "mean"), sd_delta=("delta", "std"), detected=("detected", "sum")).reset_index()
+              mean_delta=("delta", "mean"), sd_delta=("delta", "std"), detected=("detected", "sum"), detected_worse=("detected_worse", "sum")).reset_index()
     s["power"] = s.detected / s.datasets
     s[["power_low", "power_high"]] = [wilson(k, n) for k, n in zip(s.detected, s.datasets)]
     os.makedirs(OUTD, exist_ok=True)

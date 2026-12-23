@@ -1,0 +1,42 @@
+condition,metric,comparison,mean_delta,ci95_low,ci95_high,wins
+"coverage gap: bug titles, all",pr_auc,tfidf_word − tfidf_char,0.0604,-0.0165,0.1372,6/10
+"coverage gap: bug titles, all",pr_auc,embed − tfidf_char,0.0935,0.0089,0.1781,7/10
+"coverage gap: bug titles, korean",pr_auc,tfidf_word − tfidf_char,0.0,0.0,0.0,0/10
+"coverage gap: bug titles, korean",pr_auc,embed − tfidf_char,0.2496,0.0892,0.41,10/10
+"coverage gap: bug titles, same words as TCs",pr_auc,tfidf_word − tfidf_char,0.0131,-0.0059,0.0321,3/10
+"coverage gap: bug titles, same words as TCs",pr_auc,embed − tfidf_char,-0.0442,-0.0936,0.0051,1/10
+"coverage gap: bug titles, synonym",pr_auc,tfidf_word − tfidf_char,-0.0403,-0.0937,0.0131,3/10
+"coverage gap: bug titles, synonym",pr_auc,embed − tfidf_char,-0.0505,-0.1119,0.0109,3/10
+"feature: bug titles, all",macro_f1,tfidf_word − tfidf_char,0.0044,-0.0001,0.0089,6/10
+"feature: bug titles, all",macro_f1,embed − tfidf_char,-0.033,-0.0447,-0.0214,0/10
+"feature: bug titles, all",macro_f1,ensemble − tfidf_char,-0.0015,-0.0061,0.0032,5/10
+"feature: bug titles, korean",macro_f1,tfidf_word − tfidf_char,0.0,0.0,0.0,0/10
+"feature: bug titles, korean",macro_f1,embed − tfidf_char,0.6796,0.654,0.7053,10/10
+"feature: bug titles, korean",macro_f1,ensemble − tfidf_char,0.6748,0.6478,0.7019,10/10
+"feature: bug titles, same words as TCs",macro_f1,tfidf_word − tfidf_char,0.0,0.0,0.0,0/10
+"feature: bug titles, same words as TCs",macro_f1,embed − tfidf_char,-0.0423,-0.0562,-0.0285,0/10
+"feature: bug titles, same words as TCs",macro_f1,ensemble − tfidf_char,0.0,0.0,0.0,0/10
+"feature: bug titles, synonym",macro_f1,tfidf_word − tfidf_char,-0.0076,-0.018,0.0029,3/10
+"feature: bug titles, synonym",macro_f1,embed − tfidf_char,0.4888,0.4669,0.5107,10/10
+"feature: bug titles, synonym",macro_f1,ensemble − tfidf_char,0.2997,0.1751,0.4244,10/10
+feature: inquiries,macro_f1,tfidf_word − tfidf_char,0.0102,0.0025,0.0179,9/10
+feature: inquiries,macro_f1,embed − tfidf_char,-0.0965,-0.1161,-0.0769,0/10
+feature: inquiries,macro_f1,ensemble − tfidf_char,0.0005,-0.0079,0.009,6/10
+scope: 100 training labels,macro_f1,tfidf_word − tfidf_char,0.0307,-0.002,0.0635,9/10
+scope: 100 training labels,macro_f1,embed − tfidf_char,0.0655,0.029,0.102,8/10
+scope: 100 training labels,macro_f1,ensemble − tfidf_char,0.0264,0.0149,0.038,10/10
+scope: 200 training labels,macro_f1,tfidf_word − tfidf_char,0.0132,0.0012,0.0251,7/10
+scope: 200 training labels,macro_f1,embed − tfidf_char,0.0221,0.0094,0.0348,10/10
+scope: 200 training labels,macro_f1,ensemble − tfidf_char,0.0255,0.0168,0.0342,10/10
+scope: 400 training labels,macro_f1,tfidf_word − tfidf_char,0.0031,-0.011,0.0171,5/10
+scope: 400 training labels,macro_f1,embed − tfidf_char,0.0012,-0.0077,0.01,5/10
+scope: 400 training labels,macro_f1,ensemble − tfidf_char,0.0076,0.0034,0.0119,10/10
+scope: 50 training labels,macro_f1,tfidf_word − tfidf_char,0.0122,-0.008,0.0324,7/10
+scope: 50 training labels,macro_f1,embed − tfidf_char,0.0508,0.0205,0.0811,10/10
+scope: 50 training labels,macro_f1,ensemble − tfidf_char,0.0365,0.028,0.0451,10/10
+scope: all training labels,macro_f1,tfidf_word − tfidf_char,0.0013,-0.0028,0.0055,6/10
+scope: all training labels,macro_f1,embed − tfidf_char,-0.0063,-0.0129,0.0004,2/10
+scope: all training labels,macro_f1,ensemble − tfidf_char,0.003,-0.002,0.0079,6/10
+scope: unseen features,macro_f1,tfidf_word − tfidf_char,-0.0014,-0.0107,0.008,5/10
+scope: unseen features,macro_f1,embed − tfidf_char,-0.0024,-0.0181,0.0133,5/10
+scope: unseen features,macro_f1,ensemble − tfidf_char,0.0028,-0.0058,0.0115,6/10

@@ -1,0 +1,5 @@
+arm,correlation,standard_error,n
+noise,-0.0062,0.0046,48000
+no_instability,0.0094,0.0046,48000
+escape50_placebo,0.0036,0.0046,48000
+escape50,0.0015,0.0046,48000

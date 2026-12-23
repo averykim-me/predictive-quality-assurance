@@ -1,0 +1,13 @@
+inputs,comparison,mean_delta,ci95_low,ci95_high,wins
+A_qa_only,rule − logreg,-0.0696,-0.0908,-0.0483,0/10
+A_qa_only,hgb − logreg,-0.0253,-0.0469,-0.0038,2/10
+A_qa_only,xgb − logreg,-0.0251,-0.0531,0.0029,2/10
+A_qa_only,xgb_tuned − logreg,0.0011,-0.0334,0.0357,5/10
+B_voc_only,rule − logreg,-0.0601,-0.0788,-0.0414,0/10
+B_voc_only,hgb − logreg,0.0008,-0.0251,0.0267,3/10
+B_voc_only,xgb − logreg,-0.0238,-0.0507,0.0031,2/10
+B_voc_only,xgb_tuned − logreg,0.015,-0.0011,0.031,8/10
+C_qa_voc,rule − logreg,-0.0469,-0.0717,-0.0221,1/10
+C_qa_voc,hgb − logreg,-0.022,-0.0453,0.0013,3/10
+C_qa_voc,xgb − logreg,-0.0295,-0.0453,-0.0137,2/10
+C_qa_voc,xgb_tuned − logreg,0.0131,-0.0173,0.0434,6/10

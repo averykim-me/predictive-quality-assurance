@@ -67,7 +67,7 @@ def risk_eval(Pn):
         for m, c in models().items(): t[m] = c.fit(tr[FEATS], tr.y_next).predict_proba(t[FEATS])[:, 1]
         parts.append(t)
     T = pd.concat(parts); bt = {"n": len(T), "pos_rate": round(T.y_next.mean(), 3)}
-    for m in ["rule", "logreg", "hgb"]:
+    for m in ["rule", *models()]:
         bt[m] = score(T.y_next, T[m])
         bt[m]["precision_at_3"] = round(float(np.mean([g.nlargest(3, m).y_next.mean() for _, g in T.groupby("period") if g.y_next.any()])), 3)
     out["new_region_backtest"] = bt

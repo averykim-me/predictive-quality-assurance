@@ -1,0 +1,170 @@
+# Methods
+
+How the data is made, what is compared, and how it is measured. Results: [results.md](results.md).
+
+- [Problem](#problem)
+- [Research questions](#research-questions)
+- [Pipeline](#pipeline)
+- [Synthetic data](#synthetic-data)
+- [Data schema](#data-schema)
+- [Joining QA and VOC](#joining-qa-and-voc)
+- [Features](#features)
+- [Models](#models)
+- [Experiments](#experiments)
+- [Time-based validation and leakage checks](#time-based-validation-and-leakage-checks)
+- [Metrics](#metrics)
+
+## Problem
+
+QA history shows what testers found, but customers often hit problems first. VOC could therefore be an early defect signal. However:
+- Most inquiries are not defects (refunds, how-to questions).
+- Tags written by support agents are noisy.
+- Inquiry text is messy.
+
+An integrated model has to separate defect inquiries from the rest, map them onto the same feature taxonomy as QA, and use them only as information known at prediction time.
+
+## Research questions
+
+**Main question:** does adding VOC to QA data improve defect prediction and test prioritization, and under what conditions?
+
+| | Question | Compared | Experiment | Counts as "yes" when |
+|---|---|---|---|---|
+| RQ1 | Does VOC improve next-month defect prediction? | the same model with QA-only, VOC-only and QA + VOC inputs | E1, controls | the paired PR-AUC difference (QA + VOC − QA-only) is above 0 |
+| RQ2 | When would VOC help, and how much data does it take? | data volume, missed bugs that become VOC, filing delay | E5, E6 | most datasets of that size detect the gain, and the control groups do not |
+| RQ3 | Do boosted trees beat simpler models? | rule, logistic regression, HistGradientBoosting, XGBoost | E1, E5 | the paired difference from logistic regression is above 0 |
+| RQ4 | TF-IDF or sentence embeddings? | the same classifier on each text representation | E7, E2, E3 | the paired macro F1 difference excludes 0 |
+| RQ5 | Does risk prediction improve test order? | risk-based orders against orders that use no risk model | E4 | the paired difference from the coverage-only order is above 0 |
+
+"Above 0" means that the whole 95% interval across 10 seeds lies above 0. Many comparisons are made without correction, so an interval that only just excludes 0 is weak evidence.
+
+RQ1 uses the same rows and split for every input set: **A** QA-only, **B** VOC-only, **C** QA + VOC. Because the data is generated, controls with known content are possible:
+
+| Control | What VOC contains | What it is for |
+|---|---|---|
+| **Pure noise** (`noise`) | nothing: VOC rows are shuffled within each split | error rate of the method |
+| **No instability signal** (`no_instability`) | risk and launch phase through inquiry volume, nothing about hidden instability | what VOC adds without any warning of bugs |
+| **Placebo** (`escape50_placebo`) | the inquiries of an independent world with the same settings | what missed-bug VOC adds without the link to this world's bugs |
+| **Positive control** (`signal2`) | a stronger instability signal | whether an existing signal is found |
+
+These comparisons show how much **predictive information** VOC carries. They do not show causal effects.
+
+## Pipeline
+
+The pipeline learns from issue-tracker history, regression-test executions and customer-support inquiries (VOC). It does four things:
+
+1. Classifies bug titles and VOC text into product features, and VOC into defect / policy / how-to.
+2. Builds one **feature × region × month** panel that joins QA and VOC signals.
+3. Predicts which feature × region cells will have a defect **next month**.
+4. Turns risk into a **test execution order** for the next regression run.
+
+The first version of this project (steps ①–④ in `sample/run_sample.py`) is kept as-is. `sample/run_integration.py` adds the integrated QA + VOC experiments, leakage tests and controls. `sample/run_power.py` adds the data-volume and missed-bug experiments.
+
+## Synthetic data
+
+`src/core/simulate.py`, written to disk by `sample/generate_sample_data.py` (seed-controlled, reproducible):
+- **4 regions:** R1 (2023-01), R2 (2023-07), R3 (2024-06) and **R4, a new market launched 2026-05 (cold start)**. **10 features** with their own base risk and change rate. Quarterly major releases, and more change in the first 6 months after launch.
+- **Hidden instability** `h` per feature × region follows an AR(1) process: `h_t = 0.6·h_{t-1} + N(0, 0.5²)`. It is never written to disk. It drives:
+  - **bugs** ~ Poisson(risk × release × launch × (1 + workload) × e^h)
+  - **regression test failures**: a TC fails more when a bug is live in its subtopic and when h is high
+  - **defect VOC** ~ Poisson(0.5 × risk × launch × e^(VOC_SIGNAL·h)), mean-corrected so that the volume does not depend on `VOC_SIGNAL`. Policy and how-to VOC follow customer usage only.
+- **`VOC_SIGNAL`** sets how much VOC knows about h: **0 = no instability signal** (VOC still carries risk and launch-phase information), **1 = main setting**, **2 = positive control**.
+- **Missed bugs (`ESCAPE_RATE`, off by default):** testing misses a bug with this probability, or always if no TC covers its subtopic. A missed bug fails no test. Customers report it first (about 2 inquiries per bug in R1, mean delay 10 days), and the issue is filed about 5 weeks after the bug appeared. `ESCAPE_LINK=placebo` replaces these inquiries by those of an independent world with the same settings, so they follow the same risk and launch phase but no bug of this world.
+- **Pure noise (`VOC_SHUFFLE=1`):** whole VOC rows are shuffled within train, validation and test.
+- **Separate random streams:** each purpose has its own generator, so changing a VOC setting leaves test cases, bugs and test runs identical. Arms can be compared pairwise (`tests/test_random_streams.py`).
+- **Real-world noise:**
+  - 25% of issues have no region tag, and 12% of bug titles are vague.
+  - VOC labels are noisy (`VOC_NOISE`, default 15%).
+  - VOC text includes paraphrases, informal wording, typos, vague inquiries (no feature), ambiguous inquiries (no scope) and inquiries about two features.
+- **Coverage-gap ground truth:** 4 subtopics are deliberately left out of the R4 TCs (period merge, receipt, redirect, report calendar).
+
+## Data schema
+
+The full column and variable list with as-of times and windows is in **[`docs/data_dictionary.md`](data_dictionary.md)**. Key points:
+- **VOC keeps three label columns:**
+  - `true_scope`: the generator's reference label, used for evaluation
+  - `observed_scope`: the human tag after noise, used for training
+  - `label_is_noisy`: whether the two differ
+- **Feature taxonomies differ:** QA uses `HOME_NAV`, `PAYMENT`, …, while support uses `cs_category` (`Site navigation`, `Payment & refunds`, …). `sample/data/feature_map.csv` links them through a `feature_id`.
+- **Ground-truth columns** (`true_feature`, `true_scope`, issue `region`, `uncovered_theme`) are used only for targets and scoring.
+
+## Joining QA and VOC
+
+Join keys: **`feature` (via `feature_id`) × `region` × `period` (calendar month)**.
+- **QA side:** bugs and tasks use the predicted feature from the text classifier and the tagged region (untagged → R1, as is common in practice).
+- **VOC side:** the account region is reliable. The feature and scope come from one of three **label sources**, run as separate conditions:
+
+| Label source | VOC feature | VOC scope | Available in practice? |
+|---|---|---|---|
+| `oracle` | true feature | `true_scope` | no (upper bound) |
+| `observed` | `cs_category` → mapping | `observed_scope` (noisy tags) | yes, if support tags every inquiry |
+| `predicted` | classifier trained on TC text | classifier trained on training-period `observed_scope` | yes |
+
+The panel for the `predicted` source, with out-of-sample risk scores, is written to `sample/out/integrated_panel.csv`.
+
+## Features
+
+`src/core/features.py` defines every variable and its window in `DATA_DICTIONARY`:
+- **QA (13):** bugs in t, t-1 and t-2; critical bugs; cumulative bugs; tasks in t and t-1; open bugs at the end of t; same-feature bugs in other regions; TC count; executions; fail rate in t and over 3 months.
+- **VOC (8):** inquiries, defect inquiries in t and t-1, cumulative defect inquiries, defect growth rate, unique users, distinct scopes, keyword severity score.
+- **Context (2):** months since launch, whether t+1 is a release month (the release calendar is published in advance).
+- **Feature sets:** A = QA + context, B = VOC + context, C = QA + VOC + context.
+
+## Models
+
+E1 uses the same scorers for every input set:
+- **Rule:**
+  - A: `2·bugs + tasks + 0.5·other-region bugs`
+  - B: `defect VOC count`
+  - C: A's rule + defect VOC count
+- **Logistic regression:** standardized inputs, class-balanced.
+- **HistGradientBoosting (HGB):** depth 3, 300 trees, class-balanced.
+- **XGBoost:** same depth, learning rate and number of trees as HGB, with row and column subsampling, positives weighted by the class ratio.
+- **XGBoost (tuned):** depth (1–3) and number of trees (50 / 150 / 300) chosen by validation PR-AUC. The validation set has only 150 rows, so this choice is noisy.
+
+The first four were fixed before looking at test results. Only XGBoost was tuned, which favours it.
+
+## Experiments
+
+| ID | Experiment | What varies |
+|---|---|---|
+| E1 | Defect prediction | input set A/B/C × scorer × VOC label source. Plus a sensitivity run with true QA regions |
+| E2 | VOC label noise | 0 / 5 / 15 / 25% noise in the training labels. Scored against `true_scope`, plus the effect on C |
+| E3 | VOC realism | template text vs diverse text, label noise, unseen region (R4), unseen features (REPORT, MESSAGING) |
+| E4 | Test prioritization | priority formula A / B / C and expected-value orders D / E, against random, coverage-only, no-risk, best-forecast and oracle orders × chance that a test catches the bug (100% / 35%) |
+| E5 | Data volume | 1× to 32× the base data, for `VOC_SIGNAL` = 0 / 1 / 2 and pure noise |
+| E5b | Error rate of the detection rule | pure noise, no instability signal and placebo, on 1,600 separate worlds |
+| E6 | Missed bugs become VOC | `ESCAPE_RATE` = 25 / 50 / 75%, plus a placebo at 50%. E6b changes the inquiry volume and the filing delay one at a time |
+| E7 | Text representation | TF-IDF / sentence embeddings / both, on familiar wording, synonyms, Korean, few labels and unseen features |
+| Controls | pure noise, `VOC_SIGNAL` = 0 / 1 / 2, placebo | E1 is repeated with the same QA data and different VOC |
+
+E1–E4 and E7 run on **10 seeds** (data regenerated per seed). Values below are mean ± standard deviation. Paired differences use the same seed and the same test rows, and their 95% CI is computed across seeds with t(9). Settings are in `configs/experiment_config.yaml` and copied into every `integration.json`.
+
+**E5 and E6** use 320 separate synthetic worlds. Scale *k* pools *k* worlds into one dataset, like having *k* products, so training and test data both grow. Each scale has up to 40 datasets (20 at 16×, 10 at 32×). An effect counts as **detected** when the 95% interval from that single dataset lies above 0, using a bootstrap that resamples whole feature × region cells. Only one side of the interval counts, so the nominal rate is **2.5%** when the true difference is 0, not 5%. These runs skip the text classifiers and use the `observed` labels.
+
+## Time-based validation and leakage checks
+
+- **Prediction time:** end of month t. **Target:** ≥ 1 bug with true feature and true region in month t+1.
+- **Chronological split:**
+  - train: 2023-01 → 2025-05
+  - validation: 2025-07 → 2025-11 (used only to pick thresholds and fit Platt calibration)
+  - test: 2026-01 → 2026-11
+  - 2025-06 and 2025-12 are left out, because their target month belongs to the next split.
+  - Rows: 640 train / 150 validation / 400 test per seed.
+- **Leakage checks** (`tests/test_no_future_leakage.py`, recorded in every `integration.json`):
+  - **Future invariance:** delete all events after a cutoff and blank later resolutions; every input up to the cutoff must be unchanged. The test also checks that a deliberately leaky feature *is* caught.
+  - The target uses exactly month t+1.
+  - The split is chronological and non-overlapping, and no target month falls inside the next split. Scalers sit inside the pipeline fit on train. TF-IDF is fit only on TC text or on training-period VOC.
+  - Issue and VOC ids are unique.
+  - **Result:** all checks passed on 60/60 runs.
+- **Duplicate text:** 60% of test inquiries appear word for word in training with template text, against 13% with diverse text (see E3).
+
+## Metrics
+
+| Metric | Why |
+|---|---|
+| PR-AUC (primary) | positives are 13–18% of test rows |
+| Precision / Recall / F1 | at the F1-optimal threshold chosen on validation |
+| ROC-AUC | secondary ranking check |
+| Brier / ECE | calibration, before and after Platt scaling fit on validation |
+| Macro F1 | text classification with several classes |
+| APFD, top-N detection | prioritization: how early next month's bugs are caught by the test order. Top-N is reported for all bugs and for catchable bugs only (those with a TC on their subtopic) |

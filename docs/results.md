@@ -1,0 +1,329 @@
+# Results
+
+Full tables and readings for each research question. Terms, experiment IDs (E1–E7) and metrics are explained in [methods.md](methods.md). All results come from synthetic data and describe prediction, not causes.
+
+- [RQ1 — Does VOC improve defect prediction? (E1)](#rq1--does-voc-improve-defect-prediction-e1)
+  - [Gain from adding VOC](#gain-from-adding-voc)
+- [RQ2 — When would VOC help, and how much data does it take? (E5, E6)](#rq2--when-would-voc-help-and-how-much-data-does-it-take-e5-e6)
+  - [E5 — How much data is needed?](#e5--how-much-data-is-needed)
+  - [E5b — Does the detection rule keep its error rate?](#e5b--does-the-detection-rule-keep-its-error-rate)
+  - [E6 — Missed bugs that become VOC](#e6--missed-bugs-that-become-voc)
+- [RQ3 — Do boosted trees beat simpler models? (E1, E5)](#rq3--do-boosted-trees-beat-simpler-models-e1-e5)
+- [RQ4 — TF-IDF or sentence embeddings? (E7, E2, E3)](#rq4--tf-idf-or-sentence-embeddings-e7-e2-e3)
+  - [E7 — Text representation](#e7--text-representation)
+  - [E2 — VOC label noise](#e2--voc-label-noise)
+  - [E3 — VOC realism](#e3--voc-realism)
+- [RQ5 — Does risk prediction improve test order? (E4)](#rq5--does-risk-prediction-improve-test-order-e4)
+- [What changed when the placebo was fixed](#what-changed-when-the-placebo-was-fixed)
+- [First-version steps](#first-version-steps)
+
+## RQ1 — Does VOC improve defect prediction? (E1)
+
+> **Not measurably in the main setting.** When VOC and bugs share only a weak signal, no machine-learning model gains at the base size (640 training rows).
+
+![Models by input](figures/models_by_input.png)
+
+Main setting (`VOC_SIGNAL=1`, `predicted` labels), test set, 10 seeds.
+
+Random PR-AUC (positive rate) = 0.16 ± 0.01
+
+| Inputs | Rule PR-AUC | Logreg PR-AUC | HGB PR-AUC | XGBoost PR-AUC | XGBoost (tuned) PR-AUC | Logreg ROC-AUC | Logreg F1 |
+|---|---|---|---|---|---|---|---|
+| A QA-only | 0.217 ± 0.021 | 0.287 ± 0.032 | 0.262 ± 0.021 | 0.262 ± 0.034 | 0.288 ± 0.044 | 0.636 ± 0.033 | 0.309 ± 0.025 |
+| B VOC-only | 0.192 ± 0.030 | 0.252 ± 0.028 | 0.253 ± 0.033 | 0.228 ± 0.039 | 0.267 ± 0.036 | 0.594 ± 0.044 | 0.282 ± 0.038 |
+| C QA + VOC | 0.229 ± 0.023 | 0.276 ± 0.035 | 0.254 ± 0.021 | 0.247 ± 0.029 | 0.289 ± 0.041 | 0.626 ± 0.032 | 0.279 ± 0.036 |
+
+### Gain from adding VOC
+
+Paired ΔPR-AUC, QA + VOC minus QA-only (C − A), with `predicted` labels, 95% CI across 10 seeds and wins:
+
+| Arm | Rule | Logreg | HGB | XGBoost | XGBoost (tuned) |
+|---|---|---|---|---|---|
+| Pure noise | −0.005 [−0.011, +0.001] 3/10 | −0.004 [−0.014, +0.006] 6/10 | −0.008 [−0.024, +0.009] 5/10 | +0.001 [−0.021, +0.022] 6/10 | −0.004 [−0.020, +0.013] 7/10 |
+| No instability signal | +0.004 [−0.007, +0.016] 5/10 | −0.011 [−0.028, +0.005] 4/10 | −0.010 [−0.031, +0.011] 5/10 | −0.013 [−0.035, +0.009] 4/10 | +0.003 [−0.013, +0.018] 5/10 |
+| **Signal 1 (main)** | +0.012 [+0.000, +0.024] 8/10 | −0.011 [−0.027, +0.006] 3/10 | −0.007 [−0.025, +0.010] 3/10 | −0.015 [−0.044, +0.014] 4/10 | +0.001 [−0.025, +0.028] 4/10 |
+| Signal 2 (positive control) | +0.016 [+0.006, +0.025] 9/10 | −0.007 [−0.018, +0.004] 4/10 | −0.003 [−0.017, +0.011] 5/10 | −0.010 [−0.038, +0.017] 4/10 | +0.004 [−0.014, +0.022] 6/10 |
+| Missed bugs 50%, placebo | +0.004 [−0.011, +0.020] 7/10 | −0.010 [−0.026, +0.005] 4/10 | +0.005 [−0.015, +0.026] 5/10 | −0.006 [−0.024, +0.011] 5/10 | −0.001 [−0.024, +0.022] 6/10 |
+| **Missed bugs 50%** | **+0.046 [+0.026, +0.065] 9/10** | +0.008 [−0.028, +0.044] 5/10 | +0.020 [−0.005, +0.044] 7/10 | +0.026 [−0.004, +0.057] 7/10 | +0.014 [−0.019, +0.048] 6/10 |
+
+Every label source and B − A: `sample/out/integration_comparisons.csv`. Each arm against its control: `sample/out/integration_arm_effects.csv`.
+
+**Reading the results**
+1. **In the main setting the ML models gain nothing measurable from VOC**, and neither do they in the positive control. E5 shows why: this data size is far too small for an effect this weak.
+2. **Missed bugs change the picture, but only partly at this size.** The rule gains clearly. The machine-learning models gain with the `observed` labels (for example, logreg +0.031 [+0.005, +0.058] and XGBoost +0.046 [+0.008, +0.084]) but not with the `predicted` ones, so classifier errors cost part of the signal.
+3. **VOC-only is below QA-only** for logreg in the main setting (−0.035 [−0.066, −0.004]).
+4. **Calibration:** raw ECE is 0.16 because `class_weight="balanced"` inflates probabilities. Platt scaling on validation brings it to **0.03** (Brier 0.17 → 0.13).
+5. **Sensitivity (true QA regions):** logreg A 0.287 vs C 0.280. Accurate region tags do not change the conclusion.
+6. **Single-dataset intervals** resample whole feature × region cells, since months of one cell are related. Here this barely matters: the average width for logreg is 0.081, against 0.084 when rows are resampled.
+
+## RQ2 — When would VOC help, and how much data does it take? (E5, E6)
+
+> **When bugs missed by testing turn into inquiries and are filed weeks later.** The link is then worth about **+0.05 PR-AUC** (base ≈ 0.30), and takes about **8×** the base data to detect reliably. If those bugs are filed within about two weeks, the gain shrinks to +0.01 or less. It finds bugs that already exist, not new ones.
+
+### E5 — How much data is needed?
+
+Share of datasets where QA + VOC is detected as better than QA-only (logreg):
+
+| Data (training rows) | Pure noise | No instability signal | Signal 1 | Signal 2 | Missed bugs 50% | Missed bugs, placebo |
+|---|---|---|---|---|---|---|
+| 1× (640) | 0% | 3% | 0% | 3% | 23% | 0% |
+| 2× (1,280) | 3% | 0% | 8% | 13% | 53% | 3% |
+| 4× (2,560) | 3% | 0% | 8% | 13% | 78% | 3% |
+| 8× (5,120) | 0% | 8% | 33% | 40% | 98% | 5% |
+| 16× (10,240) | 0% | 10% | 65% | 65% | 100% | 10% |
+| 32× (20,480) | 0% | 50% | 80% | 90% | 100% | 30% |
+
+Pure noise is not detected. Without an instability signal, and in the placebo, QA + VOC is still detected as better in part of the largest datasets. To find out what VOC carries there, both models were given more context:
+
+| At 32× (10 datasets) | Pure noise | No instability signal | Signal 1 | Signal 2 | Missed bugs 50% | Placebo | QA-only PR-AUC, no instability signal |
+|---|---|---|---|---|---|---|---|
+| As above | 0/10 | 5/10 | 8/10 | 9/10 | 10/10 | 3/10 | 0.303 |
+| + feature name | 0/10 | 7/10 | 8/10 | 9/10 | 10/10 | 4/10 | 0.310 |
+| **+ feature name and launch phase** | 0/10 | 0/10 | 3/10 | 6/10 | 10/10 | 0/10 | 0.336 |
+
+- **VOC carried launch-phase information that the QA model did not fully capture.** Bugs and inquiries both rise after a launch, so VOC volume also signals the launch phase. Once both models get the feature name and launch phase directly, neither control is detected any more (0/10 each). With the feature name alone they still are.
+- **A better QA baseline is worth more than weak-signal VOC.** Launch phase and feature name raise QA-only PR-AUC from 0.303 to 0.336. Against VOC without an instability signal, signal 1 adds +0.006 ± 0.002 and signal 2 adds +0.009 ± 0.002.
+- **With that baseline, the weak signal is not reliably detected even at 32×.** The missed-bug effect still is, in 95% of datasets at 8×.
+- **The ceiling is low.** Giving the model the hidden instability itself adds only +0.02, so no VOC feature about that instability could add much more.
+- Percentages at 16× and 32× rest on 20 and 10 datasets. Intervals are in `sample/out/power_summary.csv`.
+
+### E5b — Does the detection rule keep its error rate?
+
+1,600 separate worlds, logreg. "Detected" means the interval lies above 0, so 2.5% is expected when the true difference is 0:
+
+| Condition | 1× (200 datasets) | 8× (200) | 32× (50) |
+|---|---|---|---|
+| Interval check: two models with different noise | 4.5% | 0.5% | 6.0% |
+| Pure noise | 2.0% | 1.0% | 0.0% |
+| No instability signal | 2.0% | 6.5% | 44.0% |
+| No instability signal, launch-aware | 0.5% | 0.5% | 0.0% |
+| Placebo | 1.5% | 9.0% | 52.0% |
+| Placebo, launch-aware | 1.0% | 0.0% | 0.0% |
+| Missed bugs 50%, launch-aware | 22.5% | 96.5% | 100.0% |
+
+- **The interval works as intended.** When neither model can be better, 13 of 450 datasets (2.9%) are detected, close to the nominal 2.5%.
+- **Pure noise is detected less often** (6 of 450, 1.3%), because useless inputs make a model slightly worse on average, so the true difference is a little below 0.
+- **The other two controls are not "no information" conditions.** With standard inputs they reach 44% and 52% at 32×. These detections are not errors of the interval. They disappear once both models know the launch phase.
+- E5b covers logistic regression only. In the smaller E5 sample, XGBoost detected pure noise in 11 of 190 datasets (5.8%), so its error rate may be somewhat above nominal.
+
+### E6 — Missed bugs that become VOC
+
+ΔPR-AUC, QA + VOC minus QA-only, at 8× data (40 datasets):
+
+| Setting | Bug **filed** next month: logreg | rule | Bug **introduced** next month: logreg | rule |
+|---|---|---|---|---|
+| Missed 25% | +0.020 | +0.033 | +0.001 | +0.009 |
+| **Missed 50%** | +0.049 | +0.054 | +0.002 | +0.009 |
+| Missed 50%, placebo | +0.001 | +0.009 | +0.002 | +0.008 |
+| Missed 75% | +0.082 | +0.076 | +0.002 | +0.010 |
+
+- **VOC works as an early warning for bugs already in production.** Compared with the placebo, the link to real missed bugs is worth +0.047 ± 0.003 for logreg and +0.044 ± 0.002 for the rule. It stays at +0.039 ± 0.003 for logreg when the model knows the feature and launch phase.
+- **It does not forecast new bugs.** For bugs introduced next month, no meaningful gain or loss was found (0.000 ± 0.001 for logreg). A few other cells exclude 0, such as the rule at 8× (+0.002) and XGBoost at 32× (+0.004), but they are about a tenth of the effect on filed bugs or less.
+- **Practical reading:** if this link exists, use a VOC spike to investigate now, not to predict next month's new defects.
+- The simple rule needs less data than logreg: it detects the gain in 95% of datasets at 2×. It also reacts to launch-phase information, though, so it is detected in the controls as well (8 of 10 placebo datasets at 32×).
+
+**E6b — how much depends on the assumptions?** Value of the link (missed bugs minus placebo, logreg, 8× data), changing one assumption at a time. The defaults use 40 datasets, the others 20.
+
+| Mean delay until filing | Effect | | Inquiries per missed bug | Effect |
+|---|---|---|---|---|
+| 7 days | +0.001 ± 0.002 | | 0.5 | +0.007 ± 0.003 |
+| 14 days | +0.011 ± 0.003 | | 1 | +0.019 ± 0.004 |
+| **35 days (default)** | **+0.047 ± 0.003** | | **2 (default)** | **+0.047 ± 0.003** |
+| 56 days | +0.049 ± 0.005 | | 4 | +0.101 ± 0.007 |
+
+If bugs found by customers are filed within about a week, they are mostly in the tracker when the monthly prediction is made, and VOC adds nothing measurable. At two weeks the gain is small.
+
+## RQ3 — Do boosted trees beat simpler models? (E1, E5)
+
+> **Not at the base size.** XGBoost and HistGradientBoosting do not beat logistic regression, and tuned XGBoost only ties with it. With 16–32× the data they overtake it, unless logistic regression is also told the launch phase.
+
+PR-AUC difference from logistic regression (main setting, 95% CI across 10 seeds, wins):
+
+| Inputs | Rule | HGB | XGBoost | XGBoost (tuned) |
+|---|---|---|---|---|
+| A QA-only | −0.070 [−0.091, −0.048] 0/10 | −0.025 [−0.047, −0.004] 2/10 | −0.025 [−0.053, +0.003] 2/10 | +0.001 [−0.033, +0.036] 5/10 |
+| B VOC-only | −0.060 [−0.079, −0.041] 0/10 | +0.001 [−0.025, +0.027] 3/10 | −0.024 [−0.051, +0.003] 2/10 | +0.015 [−0.001, +0.031] 8/10 |
+| C QA + VOC | −0.047 [−0.072, −0.022] 1/10 | −0.022 [−0.045, +0.001] 3/10 | −0.029 [−0.045, −0.014] 2/10 | +0.013 [−0.017, +0.043] 6/10 |
+
+- **No boosted model beats logistic regression.** With the same fixed settings as HGB, XGBoost is as good as HGB and leans below logistic regression.
+- **Tuning closes the gap but does not open a lead.** Tuned XGBoost was the only model given a parameter search, and its interval still includes 0 for every input set.
+- **Every learned model beats the rule** with QA-only inputs.
+- **With much more data, boosted trees overtake plain logistic regression.** QA-only PR-AUC, and how often QA + VOC is detected as better without an instability signal (E5):
+
+| Data | Logreg PR-AUC | HGB PR-AUC | XGBoost PR-AUC | Detected: logreg | HGB | XGBoost |
+|---|---|---|---|---|---|---|
+| 1× | 0.282 | 0.234 | 0.237 | 1/40 | 0/40 | 1/40 |
+| 8× | 0.301 | 0.290 | 0.293 | 3/40 | 3/40 | 2/40 |
+| 16× | 0.302 | 0.320 | 0.308 | 2/20 | 1/20 | 1/20 |
+| 32× | 0.302 | 0.325 | 0.320 | 5/10 | 1/10 | 0/10 |
+
+- HGB leads from 16× and XGBoost clearly at 32×. The trees also gain less from VOC without an instability signal, probably because they can learn the launch phase from `region_age`, while logistic regression needs it as a separate input. With that input, logistic regression reaches 0.336 at 32×, above both.
+- **The missed-bug result does not depend on the model.** At 8×, the link is worth +0.049 ± 0.004 for XGBoost and +0.048 ± 0.005 for HGB, against +0.047 ± 0.003 for logistic regression.
+- **Practical reading:** with a few hundred rows, start with logistic regression. From about 1,300 rows (2×), also give it the launch phase and feature name: QA-only PR-AUC rises from 0.298 to 0.317 there, but not at 1× (0.282 to 0.283). Consider boosted trees at around 10,000 rows or more.
+
+## RQ4 — TF-IDF or sentence embeddings? (E7, E2, E3)
+
+> **It depends on wording.** TF-IDF wins when reports use the same words as the test cases. Embeddings win with synonyms, another language, or 200 or fewer labels.
+
+![TF-IDF and embeddings](figures/text_representation.png)
+
+### E7 — Text representation
+
+Same texts, labels and classifier (logistic regression). Each representation gets its own regularization strength, chosen by cross-validation inside the training data. TF-IDF uses character 2–4-grams; word n-grams behave almost the same (`sample/out/text_comparisons.csv`). Embeddings come from `multilingual-e5-small`. "Both" averages the two probabilities, as the pipeline does.
+
+The generator writes bug titles with the test cases' own phrases, which favours TF-IDF. To test other wording, every phrase was restated by hand in English synonyms and in Korean (`src/core/text_compare.py`). The synonyms reuse none of the original content words. These are stress tests, not samples of how people really write.
+
+| Task | Condition | TF-IDF | Embeddings | Both | Embeddings − TF-IDF (95% CI) |
+|---|---|---|---|---|---|
+| Feature (macro F1) | Bug titles, same words as test cases | 1.000 ± 0.000 | 0.958 ± 0.019 | 1.000 ± 0.000 | −0.042 [−0.056, −0.029] |
+|  | Bug titles, English synonyms | 0.104 ± 0.018 | 0.593 ± 0.026 | 0.404 ± 0.174 | +0.489 [+0.467, +0.511] |
+|  | Bug titles, Korean | 0.027 ± 0.005 | 0.707 ± 0.034 | 0.702 ± 0.040 | +0.680 [+0.654, +0.705] |
+|  | Customer inquiries | 0.812 ± 0.019 | 0.715 ± 0.028 | 0.812 ± 0.021 | −0.097 [−0.116, −0.077] |
+| Scope (macro F1) | 50 labels | 0.671 ± 0.072 | 0.722 ± 0.072 | 0.708 ± 0.076 | +0.051 [+0.021, +0.081] |
+|  | 100 labels | 0.730 ± 0.083 | 0.796 ± 0.042 | 0.756 ± 0.071 | +0.066 [+0.029, +0.102] |
+|  | 200 labels | 0.836 ± 0.028 | 0.858 ± 0.032 | 0.862 ± 0.035 | +0.022 [+0.009, +0.035] |
+|  | 400 labels | 0.875 ± 0.019 | 0.876 ± 0.022 | 0.882 ± 0.018 | +0.001 [−0.008, +0.010] |
+|  | All training labels | 0.911 ± 0.011 | 0.905 ± 0.011 | 0.914 ± 0.009 | −0.006 [−0.013, +0.000] |
+|  | Unseen features | 0.897 ± 0.024 | 0.895 ± 0.017 | 0.900 ± 0.021 | −0.002 [−0.018, +0.013] |
+| Coverage gaps in R4 (PR-AUC) | All bug titles | 0.831 ± 0.122 | 0.924 ± 0.066 | — | +0.093 [+0.009, +0.178] |
+|  | Same words as test cases | 0.987 ± 0.027 | 0.943 ± 0.063 | — | −0.044 [−0.094, +0.005] |
+|  | English synonyms | 0.223 ± 0.068 | 0.173 ± 0.091 | — | −0.051 [−0.112, +0.011] |
+|  | Korean | 0.162 ± 0.084 | 0.411 ± 0.201 | — | +0.250 [+0.089, +0.410] |
+
+- **Familiar wording: TF-IDF is enough.** It is better on bug titles and inquiries that reuse the test cases' words, and runs without a neural model.
+- **New wording: only embeddings keep working.** TF-IDF falls to about chance level with synonyms and Korean. Embeddings drop too, but still identify most features.
+- **Few labels: embeddings help up to about 200 labeled inquiries.** From 400 on, the two are level.
+- **Combining is a safe default, not a cure.** It matches the better one on familiar text, but with synonyms it scores below embeddings alone, because TF-IDF pulls the average the wrong way. For multilingual or freely worded text, use embeddings alone.
+- **Coverage-gap detection is fragile.** Synonyms bring both methods close to the random level (0.16). The high score of step ② below holds only while bug titles and test cases share their wording.
+
+### E2 — VOC label noise
+
+Scope classifier, trained on observed labels and scored against `true_scope`:
+
+| Training-label noise | Macro F1 | Defect precision | Defect recall | Downstream C logreg PR-AUC |
+|---|---|---|---|---|
+| 0% | 0.918 ± 0.011 | 0.920 | 0.917 | 0.277 |
+| 5% | 0.921 ± 0.015 | 0.910 | 0.922 | 0.278 |
+| 15% | 0.913 ± 0.015 | 0.901 | 0.924 | 0.276 |
+| 25% | 0.896 ± 0.016 | 0.868 | 0.910 | 0.281 |
+
+- The classifier is robust up to about 15% uniform noise. Confusion matrices are in each `integration.json`.
+- **Scoring against noisy labels understates the model.** In the first version, VOC scope was scored against the noisy labels. The same ensemble scores 0.916 against true labels but only 0.776 against observed labels (`multi_seed_summary.csv`, ①-b).
+
+### E3 — VOC realism
+
+Scope macro F1, trained on the training period and tested on the test period:
+
+| Condition | ML macro F1 | ML defect recall | Rule macro F1 | Exact text overlap train↔test |
+|---|---|---|---|---|
+| 1 Template text, clean labels | 1.000 | 1.000 | 0.795 | 60% |
+| 2 Diverse text, clean labels | 0.918 ± 0.011 | 0.917 | 0.678 | 13% |
+| 3 Diverse text, 15% label noise | 0.909 ± 0.009 | 0.917 | 0.678 | 13% |
+| 4a Unseen region (train R1–R3, test R4) | 0.901 ± 0.026 | 0.916 | 0.676 | 12% |
+| 4b Unseen features (REPORT, MESSAGING) | 0.894 ± 0.021 | 0.908 | 0.687 | 6% |
+
+Template-only VOC gives a perfect score largely through memorization (60% of test texts are seen word for word in training). Results on template data should therefore not be read as generalization to real inquiries. About 12% of diverse inquiries are ambiguous by design, which keeps F1 below 1.
+
+## RQ5 — Does risk prediction improve test order? (E4)
+
+> **Not clearly.** Covering every subtopic first beats random order without any risk model. A new order that maximizes expected bugs caught finds them somewhat earlier, but mostly by spreading repeat tests. The risk model itself adds no clear gain when tests are imperfect, and neither does VOC in the main setting.
+
+![Test order](figures/test_order.png)
+
+Risk is how likely a feature is to have a defect. Priority is the execution order, which also weighs impact and test history. The two are kept separate.
+- **A:** `0.6·risk_QA + 0.4·impact`. This is the first-version baseline.
+- **B:** fixed a-priori weights (not tuned on test):
+  - risk 0.35, impact 0.20, VOC growth 0.10
+  - TC 3-month fail rate 0.20, coverage gap 0.10, flakiness −0.05
+- **C:** `0.6·risk_QA+VOC + 0.4·impact`.
+- **D / E:** order by expected bugs caught, with QA-only (D) or QA + VOC (E) risk. The calibrated risk is turned into expected bugs per subtopic. The *j*-th test on a subtopic then counts `rate · p · (1 − p)^(j−1)`, because it only helps if the earlier ones missed the bug. No weights are needed, only an assumed detection chance `p` (0.35).
+
+A, B and C are each turned into an order in two ways:
+- **total:** sort by score.
+- **additional:** coverage-aware greedy, i.e. the best TC of each not-yet-covered subtopic first.
+
+Reference orders show where a gain comes from:
+- **Coverage only:** every subtopic first, in random order, with no risk model.
+- **U:** the same method as D, but with equal risk for every feature.
+- **Best forecast:** uses the generator's true bug rate, so it is the most any risk model could know in advance.
+- **Oracle:** knows next month's bugs.
+
+Each region × test month with at least one next-month bug counts as one evaluation (28–33 per seed). The budget is N = 20 TCs. Two assumptions about detection are compared:
+- **100%:** any TC on the bug's subtopic catches it. This is the optimistic upper bound.
+- **35%:** each TC run catches it with a 35% chance. This is what the data generator uses for test failures.
+
+Bugs whose subtopic has no TC cannot be caught by any order. They count as missed in the top-20 columns.
+
+| Ordering | APFD (100%) | APFD (35%) | All next-month bugs caught in top 20 (100%) | (35%) |
+|---|---|---|---|---|
+| Random | 0.763 ± 0.017 | 0.447 ± 0.020 | 0.556 ± 0.030 | 0.241 ± 0.015 |
+| **Coverage only, no risk model** | 0.864 ± 0.005 | 0.467 ± 0.014 | 0.791 ± 0.022 | 0.277 ± 0.008 |
+| A, total | 0.559 ± 0.050 | 0.412 ± 0.037 | 0.286 ± 0.091 | 0.205 ± 0.069 |
+| B, total | 0.598 ± 0.053 | 0.423 ± 0.038 | 0.339 ± 0.080 | 0.219 ± 0.053 |
+| C, total (VOC) | 0.551 ± 0.045 | 0.406 ± 0.034 | 0.267 ± 0.081 | 0.194 ± 0.059 |
+| A, additional | 0.875 ± 0.013 | 0.466 ± 0.020 | 0.816 ± 0.035 | 0.285 ± 0.012 |
+| B, additional | 0.875 ± 0.015 | 0.469 ± 0.022 | 0.808 ± 0.051 | 0.283 ± 0.018 |
+| C, additional (VOC) | 0.872 ± 0.013 | 0.463 ± 0.020 | 0.804 ± 0.041 | 0.281 ± 0.014 |
+| U, expected bugs, equal risk | 0.855 ± 0.019 | 0.485 ± 0.012 | 0.817 ± 0.066 | 0.290 ± 0.023 |
+| **D, expected bugs, QA risk** | 0.853 ± 0.021 | 0.490 ± 0.011 | 0.746 ± 0.105 | 0.297 ± 0.034 |
+| E, expected bugs, QA + VOC risk | 0.852 ± 0.022 | 0.489 ± 0.011 | 0.740 ± 0.090 | 0.287 ± 0.031 |
+| Best forecast | n/a | 0.513 ± 0.025 | n/a | 0.331 ± 0.035 |
+| Oracle | 0.988 ± 0.001 | 0.726 ± 0.022 | 0.959 ± 0.020 | 0.721 ± 0.033 |
+
+Best forecast is planned for 35% detection, so it is no upper bound at 100%. U, D and E are planned for 35% as well.
+
+Paired differences at 35% detection (95% CI across 10 seeds):
+
+| Comparison | What it isolates | APFD | Caught in top 20 |
+|---|---|---|---|
+| Coverage only − random | covering every subtopic | +0.019 [+0.013, +0.025] | +0.036 [+0.028, +0.044] |
+| A, additional − coverage only | risk and impact on top of coverage | −0.001 [−0.015, +0.014] | +0.009 [−0.001, +0.018] |
+| D − coverage only | the new method as a whole | **+0.024 [+0.012, +0.036]** | +0.021 [−0.007, +0.048] |
+| D − U | the risk model inside the new method | +0.006 [−0.000, +0.012] | +0.007 [−0.010, +0.024] |
+| E − D | VOC | −0.001 [−0.005, +0.002] | −0.010 [−0.020, −0.000] |
+| Best forecast − D | room left for a better risk model | +0.022 [+0.006, +0.038] | +0.034 [−0.005, +0.072] |
+
+- **Coverage alone gives a clear gain, without any risk model.** Sorting by feature-level score (total) runs all of one feature's TCs together and does *worse than random*.
+- **The earlier claim about risk was too generous.** A beats random, but at 35% detection it is not clearly better than coverage only. At 100% its lead is small: +0.011 [+0.001, +0.021] APFD.
+- **The new order D is the best realistic one for finding bugs early when tests are imperfect.** Most of its gain comes from spreading repeat tests sensibly, since U gets +0.018 [+0.007, +0.028] without any risk model. In the top 20 its lead is not clear.
+- **D depends on the assumed detection chance.** If tests in fact always catch their bug, D planned for 35% catches fewer bugs in the top 20 than A (0.746 against 0.816). Planning for 70% gives 0.843 there and still 0.296 at 35%, so assuming too high looks safer here than too low. That was seen on test data, so it needs a fresh check.
+- **VOC does not improve the order in the main setting.** In the top 20 it even leans slightly negative. With 50% missed bugs it adds a very small APFD gain to D (+0.005 [+0.002, +0.008]), and nothing clear in the top 20.
+- **Even a perfect risk model would not do much better.** The best forecast catches 33% of bugs in the top 20, against 72% for the oracle. Most of that gap is chance: which subtopic breaks next month cannot be known in advance in this data.
+- **Weighting bugs by business impact does not change the picture** (`top_n_impact` in `sample/out/priority_comparisons.csv`).
+- **Leaving out uncatchable bugs flatters the result:** for A, additional, top-20 detection is 0.854 of catchable bugs and 0.816 of all bugs. The coverage step (②) lists candidate subtopics for those missing TCs.
+- `sample/out/r4_smoke_priority.csv` keeps the first version's R4 smoke list, with the flaky browser runs from the release candidate.
+
+## What changed when the placebo was fixed
+
+The first placebo moved this world's own inquiries to random months, which leaked future bugs into past inquiries ([decision 2](decisions.md#2-the-placebo-leaked-future-bugs-into-past-inquiries)). Only the placebo and comparisons with it changed. Every other condition gave identical numbers after the rerun.
+
+| | Before | After |
+|---|---|---|
+| Correlation of past inquiries with later bugs (1,600 worlds, SE 0.005) | +0.122 | +0.004 |
+| Placebo detected at 8× / 32× (logreg) | 21/40 / 10/10 | 2/40 / 3/10 |
+| Placebo detected at 32×, launch-aware | 8/10 | 0/10 |
+| Value of the link, bugs filed next month | +0.040 ± 0.003 | +0.047 ± 0.003 |
+| Value of the link, bugs introduced next month | −0.005 ± 0.001 | 0.000 ± 0.001 |
+| Value of the link, filing delay 7 / 14 days | −0.004 / +0.005 | +0.001 / +0.011 |
+
+- **The missed-bug effect was underestimated,** because the leaky placebo was too strong a comparison.
+- **One earlier finding was a product of the leak:** that VOC predicts newly introduced bugs slightly worse than the placebo. The difference is now zero.
+- **Limits of the new placebo:** it keeps shared risk and launch phase on purpose, so it isolates the link to individual bugs, not everything VOC knows. The tests would miss a correlation below about 0.07 ([test scope](test_scope.md)).
+
+## First-version steps
+
+The steps of the first project version on the regenerated data (`sample/out/multi_seed_summary.csv`):
+
+| Step | Metric | Rule | ML | ML wins vs rule |
+|---|---|---|---|---|
+| ① Feature classification (bug titles) | accuracy | 0.70 ± 0.03 | **0.89 ± 0.03** (ensemble) | 10/10 |
+| ①-b VOC is-defect (scored on true labels) | macro F1 | 0.68 ± 0.01 | **0.92 ± 0.01** | 10/10 |
+| ①-b VOC is-defect | defect recall | 0.38 ± 0.02 | **0.93 ± 0.01** | 10/10 |
+| ②-coverage gap detection (R4) | PR-AUC | random 0.15 ± 0.08 | **0.92 ± 0.07** | — |
+| ③ Time split (tag-assumed) | PR-AUC | 0.21 ± 0.05 | 0.23 ± 0.06 (logreg) | 6/10 |
+| ③ New region R4 (true region) | PR-AUC | 0.42 ± 0.13 | 0.43 ± 0.09 (logreg) | 7/10 |
+| ③ New region R4 (untagged → R1) | PR-AUC | 0.37 ± 0.13 | 0.39 ± 0.12 (logreg) | 7/10 |
+
+- The text steps (①, ②) remain clear ML wins.
+- For risk (③), ML only edges the rule, well within the seed-to-seed spread.
+- **Correction:** an earlier version recommended mandatory region tags as the cheapest improvement. The regenerated data does not support that. Lift over random for R4 is 1.58 ± 0.38 with true regions and 1.76 ± 0.49 with the "untagged = R1" assumption (true higher in 3/10 seeds).

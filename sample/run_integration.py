@@ -1,14 +1,17 @@
 """QA + VOC integration experiments on the synthetic sample. Writes out/integration.json and out/integrated_panel.csv.
 
-  E1  defect prediction: A QA-only / B VOC-only / C QA+VOC × rule / logreg / hgb, same split and same rows,
+  E1  defect prediction: A QA-only / B VOC-only / C QA+VOC × rule / logreg / hgb / xgb (+ xgb_tuned), same split and same rows,
       for three VOC label sources: oracle (true labels), observed (noisy human tags), predicted (classifiers)
   E2  VOC label noise sweep: scope classifier trained on observed labels at 0/5/15/25% noise, scored on true_scope,
       plus the downstream effect on C
   E3  VOC realism: template vs diverse text, label noise, unseen region, unseen features
-  E4  test prioritization: A weighted / B extended weights / C ML risk (QA+VOC) / random
+  E4  test prioritization: A weighted / B extended weights / C ML risk (QA+VOC) / D, E expected bugs caught, against
+      random, coverage-only, no-risk and oracle orders
+  E7  TF-IDF vs sentence embeddings (skipped with TEXT_COMPARE=0; it does not depend on the VOC arm)
   Leakage checks are run on every seed and recorded.
 
-Environment: SAMPLE_DATA, SAMPLE_OUT, SEED, VOC_SIGNAL, ESCAPE_RATE and ESCAPE_LINK (recorded only; the data is already generated).
+Environment: SAMPLE_DATA, SAMPLE_OUT, SEED, VOC_SIGNAL, ESCAPE_RATE and ESCAPE_LINK (recorded only; the data is already
+generated), VOC_SHUFFLE=1 (pure-noise control: VOC columns are shuffled within each split), TEXT_COMPARE.
 """
 import os, sys, json
 import numpy as np, pandas as pd, yaml
@@ -17,14 +20,16 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 from sklearn.linear_model import LogisticRegression
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import StratifiedKFold
-from sklearn.metrics import f1_score, recall_score, precision_score, confusion_matrix, accuracy_score
+from sklearn.metrics import average_precision_score, f1_score, recall_score, precision_score, confusion_matrix, accuracy_score
 from core.embed import encode
-from core.risk_model import models
+from core.risk_model import models, xgb_model, XGB_GRID
 from core.voc import SCOPES, apply_label_noise, rule_scope
-from core.features import Grid, build_integrated_panel, FEATURE_SETS, QA_FEATS, VOC_FEATS, CONTEXT_FEATS
+from core.features import Grid, build_integrated_panel, shuffle_voc, FEATURE_SETS, QA_FEATS, VOC_FEATS, CONTEXT_FEATS
 from core.evaluation import (chrono_split, best_f1_threshold, score_all, paired_bootstrap_delta, cluster_bootstrap_delta, future_invariance,
                              split_order_ok, target_horizon_ok, text_overlap)
-from core.priority import prioritize_and_score
+from core.priority import prioritize_and_score, BUDGETS
+from core.simulate import simulate, best_forecast_rate
+from core.text_compare import compare
 
 CFG = yaml.safe_load(open(os.path.join(ROOT, "configs", "experiment_config.yaml")))
 DATA = os.environ.get("SAMPLE_DATA", os.path.join(HERE, "data")); OUTD = os.environ.get("SAMPLE_OUT", os.path.join(HERE, "out"))
@@ -40,7 +45,8 @@ PERIODS = [str(p) for p in pd.period_range("2023-01", "2026-12", freq="M")]
 G = Grid(sorted(tc.feature.unique()), REG, PERIODS)
 TR_END, TE = CFG["split"]["train"][1], CFG["split"]["test"]
 R = {"meta": {"seed": SEED, "voc_signal": float(os.environ.get("VOC_SIGNAL", 1.0)),
-              "escape_rate": float(os.environ.get("ESCAPE_RATE", 0)), "escape_link": os.environ.get("ESCAPE_LINK", "linked"), "config": CFG,
+              "escape_rate": float(os.environ.get("ESCAPE_RATE", 0)), "escape_link": os.environ.get("ESCAPE_LINK", "linked"),
+              "voc_shuffled": os.environ.get("VOC_SHUFFLE", "0") == "1", "config": CFG,
               "n_issues": len(iss), "n_voc": len(voc), "voc_noise_observed": round(float(voc.label_is_noisy.mean()), 4)}}
 lr = lambda: LogisticRegression(max_iter=3000, C=4, class_weight="balanced")
 
@@ -88,7 +94,8 @@ SOURCES = {"oracle": (voc.true_feature.values, voc.true_scope.values),
 
 def build(issues, v, te, feature=None, scope=None):
     v = v.assign(feature=feature, scope=scope) if feature is not None else v
-    return build_integrated_panel(G, LAUNCH, issues, tc, te, v)
+    p = build_integrated_panel(G, LAUNCH, issues, tc, te, v)
+    return shuffle_voc(p, CFG, np.random.default_rng([SEED, 11])) if R["meta"]["voc_shuffled"] else p      # pure-noise control
 
 
 panels = {s: build(ISS_OBS, voc, tex, f, sc) for s, (f, sc) in SOURCES.items()}
@@ -103,7 +110,11 @@ def run_exp(P, exp, model):
     if model == "rule":
         s = RULES[exp](P).values.astype(float)
     else:
-        c = models()[model].fit(P.loc[tr, FEATURE_SETS[exp]], P.loc[tr, "target_defect"].astype(int))
+        if model == "xgb_tuned":
+            fits = [xgb_model(*g).fit(P.loc[tr, FEATURE_SETS[exp]], P.loc[tr, "target_defect"].astype(int)) for g in XGB_GRID]
+            c = max(fits, key=lambda c: average_precision_score(P.loc[va, "target_defect"], c.predict_proba(P.loc[va, FEATURE_SETS[exp]])[:, 1]))
+        else:
+            c = models()[model].fit(P.loc[tr, FEATURE_SETS[exp]], P.loc[tr, "target_defect"].astype(int))
         s = c.predict_proba(P[FEATURE_SETS[exp]])[:, 1]
     thr = best_f1_threshold(P.loc[va, "target_defect"], s[va.values])
     out = score_all(P.loc[te, "target_defect"], s[te.values], thr, model != "rule")
@@ -120,7 +131,7 @@ for src, P in panels.items():
     E1[src] = {}
     for exp in FEATURE_SETS:
         E1[src][exp] = {}
-        for m in ["rule", "logreg", "hgb"]:
+        for m in ["rule", "logreg", "hgb", "xgb", "xgb_tuned"]:
             E1[src][exp][m], scores[(src, exp, m)] = run_exp(P, exp, m)
 P0 = panels["predicted"]; tr, va, te = chrono_split(P0, CFG)
 R["defect_prediction"] = {"n_train": int(tr.sum()), "n_val": int(va.sum()), "n_test": int(te.sum()),
@@ -137,12 +148,19 @@ def delta_ci(src, m):
             "ci_row_low": row["ci_low"], "ci_row_high": row["ci_high"]}
 
 
-R["delta_C_vs_A"] = {src: {m: delta_ci(src, m) for m in ["logreg", "hgb"]} for src in panels}
+R["delta_C_vs_A"] = {src: {m: delta_ci(src, m) for m in ["logreg", "hgb", "xgb", "xgb_tuned"]} for src in panels}
 # sensitivity: QA regions taken from ground truth instead of tags
 Ptr = build(ISS_TRUE_REGION, voc, tex, *SOURCES["predicted"])
 R["sensitivity_true_qa_region"] = {exp: {m: run_exp(Ptr, exp, m)[0] for m in ["logreg", "hgb"]}
                                    for exp in ["A_qa_only", "C_qa_voc"]}
+def calibrated(exp):
+    """P(defect) for every row: the logreg score with Platt scaling fit on validation."""
+    s = scores[("predicted", exp, "logreg")].reshape(-1, 1)
+    return LogisticRegression().fit(s[va.values], P0.loc[va, "target_defect"].astype(int)).predict_proba(s)[:, 1]
+
+
 out_panel = P0.assign(risk_A=scores[("predicted", "A_qa_only", "logreg")], risk_C=scores[("predicted", "C_qa_voc", "logreg")],
+                      p_A=calibrated("A_qa_only"), p_C=calibrated("C_qa_voc"),
                       split=np.select([tr, va, te], ["train", "validation", "test"], "unlabeled"))
 out_panel.insert(0, "feature_id", out_panel.feature.map(fmap.set_index("qa_feature").feature_id))
 out_panel.to_csv(os.path.join(OUTD, "integrated_panel.csv"), index=False)
@@ -222,14 +240,25 @@ gap = pd.Series(np.divide(gap_sum, gap_n, out=np.zeros_like(gap_sum), where=gap_
                 index=pd.MultiIndex.from_product([G.F, G.R, G.P], names=["feature", "region", "period"]), name="coverage_gap")
 ps = out_panel.join(gap, on=["feature", "region", "period"])
 months = [p for p in PERIODS if TE[0] <= p <= TE[1]]
+true_rate = None
+if R["meta"]["escape_rate"] == 0:        # with missed bugs the filing month also depends on the delay, so this rate would be wrong
+    w = simulate(SEED, R["meta"]["voc_signal"], float(os.environ.get("VOC_NOISE", 0.15)))
+    assert (w["issues"].summary.values == iss.summary.values).all(), "SEED / VOC_SIGNAL do not match the data on disk"
+    true_rate = best_forecast_rate(w["hidden"], w["issues"])
 pr = prioritize_and_score(tc, tex, ps, iss[iss.type == "bug"].assign(true_region=iss.region), CFG["business_impact"],
-                          CFG["priority"]["weights_b"], CFG["priority"]["top_n"], months, REG, SEED, CFG["priority"]["detect_p"])
+                          CFG["priority"]["weights_b"], CFG["priority"]["top_n"], months, REG, SEED, CFG["priority"]["detect_p"],
+                          CFG["priority"]["plan_p"], CFG["priority"]["plan_p_alt"], true_rate)
 rnd = pr[(pr.method == "random") & (pr.detect_p == 1)]
 R["priority"] = {"n_region_months": len(rnd), "n_bugs_scored": int(rnd.n_bugs.sum()),
                  "n_bugs_uncatchable": int(rnd.n_uncatchable.sum()),
                  "by_method": {f"{m}|{s}|p={q:g}": v for (m, s, q), v in
-                               pr.groupby(["method", "strategy", "detect_p"])[["apfd", "top_n_catchable", "top_n_overall"]].mean().round(4).iterrows()
+                               pr.groupby(["method", "strategy", "detect_p"])[["apfd", "top_n_catchable", "top_n_overall", "top_n_impact", *[f"found_at_{n}" for n in BUDGETS]]].mean().round(4).iterrows()
                                for v in [v.to_dict()]}}
+
+# ------------------------------------------------------------------ E7 TF-IDF vs embeddings
+if os.environ.get("TEXT_COMPARE", "1") == "1":
+    b = (iss.type == "bug").values; btxt = strip(iss.summary[b]).tolist()
+    R["text_comparison"] = compare(tc, tc_txt, E_tc, iss[b].reset_index(drop=True), btxt, E_iss[b], voc, E_voc, trp, tep, held, encode, SEED)
 
 json.dump(R, open(os.path.join(OUTD, "integration.json"), "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
 d = R["defect_prediction"]["results"]

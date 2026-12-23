@@ -9,8 +9,10 @@ Generative story (per feature × region × month, from the region's launch):
 
 Escape mode (escape_rate > 0): regression testing misses a bug with probability escape_rate, or always if its subtopic
 has no TC in that region. A missed bug causes no test failure. Customers hit it first (extra defect inquiries), and the
-tracker issue is filed only later. escape_link="placebo" keeps the same extra inquiries in the same feature × region
-but moves each one to a random month, so volume is unchanged and only the timing link is broken.
+tracker issue is filed only later. escape_link="placebo" replaces the extra inquiries by those of an independent world
+(same settings, another seed). They follow the same risk, launch phase and seasons on average, but no bug of this world.
+An earlier placebo moved this world's own inquiries to random months. That leaked the future: a bug of 2026 could show up
+as an inquiry of 2024, and the inquiry total of a cell gave away its bug total.
 
 Random streams: every purpose has its own generator, seeded by (seed, stream, cell). Changing a VOC setting therefore
 cannot change test cases, bugs or test executions, and arms that differ only in VOC can be compared pairwise.
@@ -55,6 +57,7 @@ H_CORR = SIGMA ** 2 / (1 - RHO ** 2) / 2          # keeps E[e^h] ≈ 1 so overal
 ALL_PHRASES = [p for _, _, subs in FEATURES.values() for ph in subs.values() for p in ph]
 
 TC_DETECT = 0.35                                  # chance that one run of a TC fails because of a live bug in its subtopic
+PLACEBO_SEED = 1_000_003                          # added to the seed to get the independent world behind the placebo
 VOC_DELAY = 10                                    # days: an inquiry about an escaped bug arrives ~ Exp(10) after the bug
 
 
@@ -111,15 +114,16 @@ def make_tcs(seed):
 
 def simulate(seed, voc_signal=1.0, voc_noise=0.15, escape_rate=0.0, escape_link="linked",
              escape_voc=2.0, file_delay=35.0):
-    """Returns {tc, issues, voc, test_exec, test_runs, feature_map} plus two in-memory truths that are never written:
-    `hidden` (h per cell-month) and `bugs_introduced` (every bug by the month it was introduced, filed or not)."""
+    """Returns {tc, issues, voc, test_exec, test_runs, feature_map} plus three in-memory truths that are never written:
+    `hidden` (h per cell-month), `bugs_introduced` (every bug by the month it was introduced, filed or not) and
+    `escape_inquiries` (the extra inquiries of escape mode, with the day their bug appeared)."""
     # escape_voc: expected inquiries per escaped bug at USAGE = 1. file_delay: mean days until an escaped bug is filed,
     # 40% of it fixed and 60% exponential.
     assert escape_link in ("linked", "placebo")
     tc = make_tcs(seed)
     tc_flaky = np.where(stream(seed, "tc_flaky").random(len(tc)) < 0.08, 0.15, 0.005)   # a few TCs are inherently flaky
     tc_sub, tc_no = tc.subtopic.values, tc.tc_no.values
-    issues, execs, voc, hidden, intro = [], [], [], [], []
+    issues, execs, voc, hidden, intro, esc_voc = [], [], [], [], [], []
     for fi, (f, (risk, chg, subs)) in enumerate(FEATURES.items()):
         for ri, (reg, start) in enumerate(REGIONS.items()):
             r_h, r_bug, r_exec, r_esc, r_escv = (stream(seed, n, fi, ri) for n in ("hidden", "issues", "exec", "escape", "escape_voc"))
@@ -158,11 +162,13 @@ def simulate(seed, voc_signal=1.0, voc_noise=0.15, escape_rate=0.0, escape_link=
                                 created = day0 + pd.Timedelta(days=int(delay))
                                 for _ in range(r_escv.poisson(escape_voc * USAGE[reg])):
                                     day = day0 + pd.Timedelta(days=int(r_escv.exponential(VOC_DELAY)))
-                                    pm, pdd = int(r_escv.integers(t0, len(PERIODS))), int(r_escv.integers(1, 28))
+                                    r_escv.integers(t0, len(PERIODS)); r_escv.integers(1, 28)     # unused draws: keep the linked arm's stream unchanged
                                     if day > END:
                                         continue
-                                    day = day.strftime("%Y-%m-%d") if escape_link == "linked" else f"{PERIODS[pm]}-{pdd:02d}"
-                                    voc.append(_inquiry_text(r_escv, r_escv, f, reg, day, "defect", voc_noise, phrase, sym))
+                                    q = _inquiry_text(r_escv, r_escv, f, reg, day.strftime("%Y-%m-%d"), "defect", voc_noise, phrase, sym)
+                                    esc_voc.append({**q, "bug_day": day0.strftime("%Y-%m-%d")})
+                                    if escape_link == "linked":
+                                        voc.append(q)
                             else:
                                 bug_subs.add(s)
                         if created > END:                                         # not filed yet when the data ends
@@ -191,6 +197,10 @@ def simulate(seed, voc_signal=1.0, voc_noise=0.15, escape_rate=0.0, escape_link=
                     scope = "policy" if r_oth.random() < 0.65 else "howto"
                     voc.append(_inquiry(r_oth, l_oth, f, reg, f"{p}-{int(r_oth.integers(1, 28)):02d}", scope, voc_noise))
 
+    esc_voc = pd.DataFrame(esc_voc)
+    if escape_link == "placebo" and escape_rate > 0:
+        esc_voc = simulate(seed + PLACEBO_SEED, voc_signal, voc_noise, escape_rate, "linked", escape_voc, file_delay)["escape_inquiries"]
+        voc += esc_voc.drop(columns="bug_day").to_dict("records")
     issues = pd.DataFrame(issues).sort_values("created", kind="stable").reset_index(drop=True)
     issues.insert(0, "key", [f"LH-{i+1}" for i in range(len(issues))])
     voc = pd.DataFrame(voc).sort_values("created_at", kind="stable").reset_index(drop=True)
@@ -205,5 +215,21 @@ def simulate(seed, voc_signal=1.0, voc_noise=0.15, escape_rate=0.0, escape_link=
             runs.append({"tc_no": no, "project": proj, "status": "flaky" if fl else "passed", "retries": int(fl)})
     fmap = pd.DataFrame([{"feature_id": v[0], "qa_feature": k, "cs_category": v[1]} for k, v in FEATURE_MAP.items()])
     return {"tc": tc, "issues": issues, "voc": voc, "test_exec": execs, "test_runs": pd.DataFrame(runs), "feature_map": fmap,
+            "escape_inquiries": esc_voc,
             "hidden": pd.DataFrame(hidden, columns=["feature", "region", "period", "h"]),
             "bugs_introduced": pd.DataFrame(intro, columns=["feature", "region", "period"])}
+
+
+def best_forecast_rate(hidden, issues):
+    """Expected number of bugs in month t + 1 for each (feature, region, t), given everything the generator knows at the end
+    of t: base risk, release, launch phase, this month's tasks and the hidden state h_t. Reference only, never a model input."""
+    tasks = issues[issues.type == "task"].groupby(["true_feature", "region", issues.created.str[:7]]).size().to_dict(); out = {}
+    for f, r, p, h in hidden.itertuples(index=False):
+        i = PERIODS.index(p)
+        if i + 1 == len(PERIODS):
+            continue
+        risk, chg, _ = FEATURES[f]; nxt = PERIODS[i + 1]; age = i + 1 - PERIODS.index(REGIONS[r])
+        launch = 3.0 if age < 3 else (1.5 if age < 6 else 1.0)
+        mean_eh = np.exp(RHO * h + SIGMA ** 2 / 2 - H_CORR)                       # E[e^h_{t+1} | h_t]
+        out[(f, r, p)] = 0.12 * risk * RELEASE[nxt] * launch * (1 + 0.8 * tasks.get((f, r, p), 0) + 0.5 * 0.35 * chg * RELEASE[nxt] * launch) * mean_eh
+    return out

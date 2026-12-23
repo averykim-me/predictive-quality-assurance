@@ -61,7 +61,7 @@ Each purpose (test cases, bugs, test executions, VOC counts, VOC text, labels, e
 | `observed` | `cs_category` → `feature_map` | `observed_scope` (human tags, noisy) |
 | `predicted` | text classifier trained on TCs | scope classifier trained on training-period `observed_scope` (out-of-fold inside the training period) |
 
-The CSV holds the `predicted` source, plus the out-of-sample logreg risk scores `risk_A` (QA-only) and `risk_C` (QA+VOC) and the split name.
+The CSV holds the `predicted` source, plus the out-of-sample logreg risk scores `risk_A` (QA-only) and `risk_C` (QA+VOC), the same scores calibrated on validation (`p_A`, `p_C`, used to order tests by expected bugs caught) and the split name.
 
 | Variable | Source | As-of / window | Definition |
 |---|---|---|---|

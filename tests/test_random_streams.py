@@ -43,15 +43,6 @@ def test_voc_signal_moves_correlation_not_volume():
     assert abs(n[2] / n[0] - 1) < 0.15 and abs(r[0]) < 0.1 and r[2] > 0.4
 
 
-def test_placebo_breaks_only_the_timing(escape_arms):
-    a, b = escape_arms["linked"], escape_arms["placebo"]
-    for n in QA:
-        pd.testing.assert_frame_equal(a[n], b[n])
-    size = lambda w: w["voc"].groupby(["true_feature", "region", "true_scope"]).size()
-    pd.testing.assert_series_equal(size(a), size(b))
-    assert sorted(a["voc"].text) == sorted(b["voc"].text) and not a["voc"].created_at.equals(b["voc"].created_at)
-
-
 def test_escape_keeps_the_same_bugs_and_files_them_later(escape_arms):
     base, esc = simulate(3, voc_signal=0), escape_arms["linked"]
     pd.testing.assert_frame_equal(base["bugs_introduced"], esc["bugs_introduced"])

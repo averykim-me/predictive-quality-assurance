@@ -2,7 +2,9 @@
 
   runs/seed_*/out/results.json            -> out/multi_seed_long.csv, out/multi_seed_summary.csv   (first-version steps)
   runs*/seed_*/out/integration.json       -> out/integration_long.csv, out/integration_summary.csv,
-                                             out/integration_comparisons.csv, out/integration_arm_effects.csv  (QA + VOC experiments)
+                                             out/integration_comparisons.csv, out/integration_arm_effects.csv,
+                                             out/integration_priority_effects.csv, out/model_comparisons.csv,
+                                             out/text_comparisons.csv, out/priority_comparisons.csv  (E1–E4 and E7)
 """
 import glob, json, os, re, numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "out")
@@ -24,7 +26,7 @@ for f in sorted(glob.glob(os.path.join(HERE, "runs", "seed_*", "out", "results.j
     for key, lab in [("risk", "tag-assumed"), ("risk_true_region", "true region")]:
         for part, pl in [("time_split", "③ Time split"), ("new_region_backtest", "③ New region")]:
             d = R[key][part]; add(f"{pl} ({lab})", "random", "pr_auc", d["pos_rate"])
-            for m in ["rule", "logreg", "hgb"]:
+            for m in ["rule", "logreg", "hgb", "xgb"]:
                 add(f"{pl} ({lab})", m, "pr_auc", d[m]["pr_auc"]); add(f"{pl} ({lab})", m, "roc_auc", d[m]["roc_auc"])
                 if "precision_at_3" in d[m]: add(f"{pl} ({lab})", m, "precision_at_3", d[m]["precision_at_3"])
 if rows:
@@ -51,7 +53,7 @@ rows = []
 for f in sorted(glob.glob(os.path.join(HERE, "runs*", "seed_*", "out", "integration.json"))):
     R = json.load(open(f)); M = R["meta"]; seed = seed_of(f)
     esc = f"escape{M['escape_rate'] * 100:.0f}" + ("_placebo" if M["escape_link"] == "placebo" else "")
-    arm = esc if M["escape_rate"] else f"signal{M['voc_signal']:.0f}"
+    arm = "noise" if M.get("voc_shuffled") else esc if M["escape_rate"] else "no_instability" if M["voc_signal"] == 0 else f"signal{M['voc_signal']:.0f}"
     def add(sec, cond, model, metric, v): rows.append({"arm": arm, "seed": seed, "section": sec, "condition": cond,
                                                        "model": model, "metric": metric, "value": v})
     dp = R["defect_prediction"]
@@ -80,6 +82,8 @@ for f in sorted(glob.glob(os.path.join(HERE, "runs*", "seed_*", "out", "integrat
     for k, d in R["priority"]["by_method"].items():
         for mt, v in d.items():
             add("E4 test prioritization", k, "-", mt, v)
+    for d in R.get("text_comparison", []):
+        add("E7 text representation", f"{d['task']}: {d['condition']}", d["representation"], d["metric"], d["value"])
     lc = R["leakage_checks"]
     ok = (all(not v for v in lc["future_invariance_changed_columns"].values()) and lc["split_is_chronological"]
           and lc["targets_stay_inside_their_split"] and lc["issue_keys_unique"] and lc["voc_ids_unique"])
@@ -101,7 +105,7 @@ if rows:
     for sig in sorted(df.arm.unique()):
         ws = w.loc[sig]
         for src in ["oracle", "observed", "predicted"]:
-            for m in ["rule", "logreg", "hgb"]:
+            for m in ["rule", "logreg", "hgb", "xgb", "xgb_tuned"]:
                 for other in ["B_voc_only", "C_qa_voc"]:
                     d = (ws[(f"{src}/{other}", m)] - ws[(f"{src}/A_qa_only", m)]).dropna(); n = len(d)
                     half = 2.262 * d.std() / np.sqrt(n) if n == 10 else 1.96 * d.std() / np.sqrt(n)   # t(9) for 10 seeds
@@ -112,10 +116,10 @@ if rows:
     print("\n" + comp.to_string(index=False))
     # What VOC information alone adds: C in one arm minus C in its control arm. Valid only because the arms share all QA data.
     eff = []
-    for arm, ctl in [("signal1", "signal0"), ("signal2", "signal0"), ("escape50", "escape50_placebo")]:
+    for arm, ctl in [("no_instability", "noise"), ("signal1", "no_instability"), ("signal2", "no_instability"), ("escape50", "escape50_placebo")]:
         if not {arm, ctl} <= set(df.arm):
             continue
-        for m in ["rule", "logreg", "hgb"]:
+        for m in ["rule", "logreg", "hgb", "xgb", "xgb_tuned"]:
             a, c = ("predicted/A_qa_only", m), ("predicted/C_qa_voc", m)
             assert np.allclose(w.loc[arm][a], w.loc[ctl][a]), "arms do not share QA data"
             d = w.loc[arm][c] - w.loc[ctl][c]; n = len(d); half = (2.262 if n == 10 else 1.96) * d.std() / np.sqrt(n)
@@ -128,7 +132,7 @@ if rows:
     pri = []
     for arm in sorted(df.arm.unique()):
         for st in ["total", "additional"]:
-            for q in sorted({c.split("p=")[1] for c in e4.columns.get_level_values(0)}):
+            for q in sorted({c.rsplit("|p=", 1)[1] for c in e4.columns.get_level_values(0)}):
                 for mt in ["apfd", "top_n_overall"]:
                     d = e4.loc[arm][(f"C_ml_qa_voc|{st}|p={q}", mt)] - e4.loc[arm][(f"A_weighted|{st}|p={q}", mt)]
                     n = len(d); half = (2.262 if n == 10 else 1.96) * d.std() / np.sqrt(n)
@@ -136,3 +140,32 @@ if rows:
                                 "ci95_low": round(d.mean() - half, 4), "ci95_high": round(d.mean() + half, 4), "wins": f"{int((d > 0).sum())}/{n}"})
     pri = pd.DataFrame(pri); pri.to_csv(os.path.join(OUT, "integration_priority_effects.csv"), index=False)
     print("\n" + pri.to_string(index=False))
+
+    # Paired by seed, main arm only: are the models, text representations and test orders really different?
+    def paired(d):
+        d = d.dropna(); n = len(d); half = (2.262 if n == 10 else 1.96) * d.std() / np.sqrt(n)
+        return {"mean_delta": round(d.mean(), 4), "ci95_low": round(d.mean() - half, 4), "ci95_high": round(d.mean() + half, 4),
+                "wins": f"{int((d > 0).sum())}/{n}"}
+    ws = w.loc["signal1"]
+    pd.DataFrame([{"inputs": e, "comparison": f"{m} − logreg", **paired(ws[(f"predicted/{e}", m)] - ws[(f"predicted/{e}", "logreg")])}
+                  for e in ["A_qa_only", "B_voc_only", "C_qa_voc"] for m in ["rule", "hgb", "xgb", "xgb_tuned"]]
+                 ).to_csv(os.path.join(OUT, "model_comparisons.csv"), index=False)
+    tx = df[(df.section == "E7 text representation") & df.metric.isin(["macro_f1", "pr_auc"])].pivot_table(
+        index=["condition", "metric", "seed"], columns="model", values="value")
+    pd.DataFrame([{"condition": c, "metric": mt, "comparison": f"{r} − tfidf_char", **paired(g[r] - g["tfidf_char"])}
+                  for (c, mt), g in tx.groupby(level=[0, 1]) for r in ["tfidf_word", "embed", "ensemble"] if g[r].notna().any()]
+                 ).to_csv(os.path.join(OUT, "text_comparisons.csv"), index=False)
+    pc = []
+    for arm in sorted(df.arm.unique()):
+        x = e4.loc[arm]
+        for q in ["1", "0.35"]:
+            name = lambda m: f"{m}|p={q}"
+            pairs = [(m, "coverage_only|-") for m in ["A_weighted|additional", "B_extended|additional", "C_ml_qa_voc|additional", "D_expected_qa|expected",
+                                                      "E_expected_qa_voc|expected", "U_expected_no_risk|expected", "best_forecast|expected"]]
+            pairs += [("coverage_only|-", "random|-"), ("D_expected_qa|expected", "U_expected_no_risk|expected"),
+                      ("E_expected_qa_voc|expected", "D_expected_qa|expected"), ("best_forecast|expected", "D_expected_qa|expected")]
+            for a, b in pairs:
+                for mt in ["apfd", "top_n_overall", "top_n_impact"]:
+                    if (name(a), mt) in x and x[(name(a), mt)].notna().any():
+                        pc.append({"arm": arm, "detect_p": q, "metric": mt, "order": a, "reference": b, **paired(x[(name(a), mt)] - x[(name(b), mt)])})
+    pd.DataFrame(pc).to_csv(os.path.join(OUT, "priority_comparisons.csv"), index=False)

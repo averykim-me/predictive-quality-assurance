@@ -150,3 +150,17 @@ def build_integrated_panel(g, launch, issues, tc, test_exec, voc, release_months
     df["bugs_next"] = nxt.ravel()
     df["target_defect"] = np.where(np.isnan(nxt.ravel()), np.nan, (nxt.ravel() > 0).astype(float))
     return df[df.region_age >= 0].reset_index(drop=True)
+
+
+def shuffle_voc(panel, cfg, rng):
+    """Pure-noise control: reassign whole VOC rows at random within each split. The VOC columns keep their values and their
+    links to each other, but lose every link to the feature, region, month, launch phase and target.
+    Rows never move between train, validation and test."""
+    s = cfg["split"]; g = np.zeros(len(panel), int)
+    for i, k in enumerate(("train", "validation", "test"), 1):
+        g[panel.period.between(*s[k]).values & panel.target_defect.notna().values] = i
+    v, out = panel[VOC_FEATS].values, panel.copy(); new = v.copy()
+    for i in range(4):
+        r = np.where(g == i)[0]; new[r] = v[rng.permutation(r)]
+    out[VOC_FEATS] = new
+    return out

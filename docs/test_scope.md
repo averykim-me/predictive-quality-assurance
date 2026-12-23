@@ -1,0 +1,42 @@
+# What the tests cover, and what they do not
+
+`python -m pytest -q tests` runs 48 tests in about 45 seconds. They check the **data generator, inputs, metrics and control groups**. They do not check that the conclusions hold for real services.
+
+Tests run on small generated datasets. The error rate of the detection rule needs many more datasets, so it is measured by an experiment instead (`sample/run_null_checks.py`, E5b).
+
+## Covered
+
+| Area | File | What is checked | Kind of check |
+|---|---|---|---|
+| Data format | `test_data_schema.py` | columns, unique ids, date order, valid labels, label-noise rate, R4 gaps really have no test case | exact, except the noise rate (10–20% allowed for a setting of 15%) |
+| Feature mapping | `test_feature_mapping.py` | QA features and support categories map one to one | exact |
+| Future leakage in the inputs | `test_no_future_leakage.py` | removing later events leaves every input unchanged at 5 cutoff months; the target is exactly next month's true bugs; no target month falls in the next split | exact, one dataset. A deliberately leaky input must be caught |
+| Separate random streams | `test_random_streams.py` | changing a VOC setting leaves QA data identical; `VOC_SIGNAL` changes the correlation with instability, not the volume; missed bugs are the same bugs, filed later | mostly exact |
+| **Placebo: construction** | `test_controls.py` | QA data equals the linked arm; the inquiries come from an independent world; no inquiry is older than its bug; changing this world's bugs does not change the placebo | exact, a few seeds |
+| **Placebo: independence** | `test_controls.py` | past inquiries do not correlate with later bugs; this month's inquiries do not correlate with next month's bugs; average monthly volume matches the linked arm | statistical, 60 worlds |
+| **Pure noise** | `test_controls.py` | VOC rows are only reordered inside their own split; QA inputs and target are untouched; over 200 shuffles, no VOC column correlates with the target, region age or bug count | exact and statistical |
+| Metrics | `test_evaluation.py` | the fast PR-AUC, threshold search and row bootstrap equal scikit-learn; XGBoost weights positives as intended | exact |
+| Test order | `test_priority.py` | APFD and top-N by hand-worked examples and simulation; the expected-value order is optimal for every budget in a small case; the best-forecast rate predicts the right number of bugs (within 10%) | exact and statistical |
+| Text comparison | `test_text_compare.py` | every phrase and symptom has a synonym and Korean version without reused content words; TF-IDF never sees test text | exact |
+
+## How small a leak can the statistical tests find?
+
+Correlations are taken across 60 worlds after subtracting the average of each feature × region (and month). This removes shared risk, launch phase and season. A test fails above 3 standard errors.
+
+| Check | Fails above | Placebo now | Old, leaky placebo | Linked arm |
+|---|---|---|---|---|
+| Past inquiries vs later bugs | about 0.07 | −0.010 | **0.164, caught** | −0.005 |
+| This month's inquiries vs next month's bugs | about 0.011 | −0.001 | **0.025, caught** | 0.236, as intended |
+
+A weaker link than "fails above" would pass unnoticed. Passing means that no link of that size was found, not that none exists. The construction tests give the stronger guarantee, because the placebo is built without reading this world's bugs. Seeds are fixed, so a passing test does not fail by chance later.
+
+## Not covered
+
+- **Real data.** Nothing here shows that real inquiries, bugs or tags behave like the generated ones.
+- **Whether the generator's assumptions are realistic:** risk levels, launch effect, 35% detection, filing delay, inquiries per missed bug.
+- **Shared risk and launch phase in the placebo and the `no_instability` control.** Both keep them on purpose. VOC can still carry launch-phase information there, so a detected gain is not by itself an error. Only the pure-noise control removes everything.
+- **The error rate of the detection rule.** E5b measures it: 2.9% (13 of 450 datasets) against a nominal 2.5%. It covers logistic regression only.
+- **Dependence that is not linear.** The placebo and noise tests use correlation. The construction tests do not have this limit.
+- **Model quality and conclusions.** No test fails if a model gets worse or a conclusion changes.
+- **The full pipeline.** `run_integration.py`, `run_power.py`, `run_null_checks.py`, the aggregation and the figures have no automated tests. The embedding model is not run by the tests either.
+- **Leakage inside text.** Exact duplicates between training and test inquiries are reported by `run_integration.py`, not tested.
