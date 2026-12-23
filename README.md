@@ -25,6 +25,24 @@ These conclusions concern prediction on synthetic data, where the link between m
 | **RQ4.** TF-IDF or sentence embeddings? | **It depends on wording.** TF-IDF wins on words shared with the test cases. Embeddings win with synonyms, another language, or 200 or fewer labels. | [RQ4](docs/results.md#rq4--tf-idf-or-sentence-embeddings-e7-e2-e3) |
 | **RQ5.** Does risk prediction improve test order? | **Not clearly.** Covering every subtopic first already beats random order. The risk model adds no clear gain when tests are imperfect. | [RQ5](docs/results.md#rq5--does-risk-prediction-improve-test-order-e4) |
 
+## Experiments at a glance
+
+| ID | What it tests | Finding | Script |
+|---|---|---|---|
+| [E1](docs/results.md#rq1--does-voc-improve-defect-prediction-e1) | Defect prediction with QA-only, VOC-only and QA + VOC inputs | No machine-learning model gains measurably from VOC in the main setting. | `run_integration.py` |
+| [E2](docs/results.md#e2--voc-label-noise) | Wrong labels in the VOC training data | The classifier is robust up to about 15% random noise. | `run_integration.py` |
+| [E3](docs/results.md#e3--voc-realism) | Template text against diverse text, unseen region and features | Template text gives a perfect score largely through memorization. Diverse text gives a macro F1 of about 0.9. | `run_integration.py` |
+| [E4](docs/results.md#rq5--does-risk-prediction-improve-test-order-e4) | Test prioritization | Covering every subtopic first beats random order. The risk model adds no clear gain when tests are imperfect. | `run_integration.py` |
+| [E5](docs/results.md#e5--how-much-data-is-needed) | Data volume, 1× to 32× | The missed-bug effect is detected in 98% of datasets at 8×. | `run_power.py` |
+| [E6](docs/results.md#e6--missed-bugs-that-become-voc) | Missed bugs that become VOC | VOC helps find bugs that already exist, not new ones. | `run_power.py` |
+| [E7](docs/results.md#e7--text-representation) | TF-IDF against sentence embeddings | TF-IDF wins on familiar wording, embeddings on Korean text and few labels. | `run_integration.py` |
+| [E8](docs/results.md#e8--is-the-qa-baseline-fair) | Fairness of the QA baseline | The standard baseline was not fair, but the main result survives a fuller one. | `run_baseline.py` |
+| [E9](docs/results.md#e9--does-it-depend-on-how-the-launch-phase-is-defined) | Definition of the launch phase | The missed-bug effect holds with every realistic definition. | `run_launch.py` |
+| [E10](docs/results.md#e10--which-date-of-an-inquiry-should-count) | Occurrence, receipt or registration date of an inquiry | Keep the receipt date and add inquiries that are still open. The gain is small (+0.003). | `run_timing.py` |
+| [E11](docs/results.md#e11--are-the-synthetic-worlds-independent) | Independence of the synthetic worlds | No dependence was found, but all worlds share the same settings. The main result holds when these differ. | `run_independence.py` |
+
+Scripts are in `sample/`. Pure-noise and placebo controls, and the follow-up runs E5b, E6b, E8b and E9b, are described in [methods](docs/methods.md#experiments).
+
 ## How it works
 
 1. **Classify** bug titles and inquiries into product features, and inquiries into defect / policy / how-to.
@@ -47,7 +65,7 @@ All limitations and next steps: [limitations](docs/limitations.md).
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pytest -q tests             # 68 tests, about 1 min
-.venv/bin/python sample/run_integration.py      # main experiments on the included sample data
+.venv/bin/python sample/run_integration.py      # E1–E4 and E7 on the included sample data
 ```
 
 The last command needs the embedding model, which must be downloaded once first. See [reproducibility](docs/reproducibility.md) for that and for the full rerun.
