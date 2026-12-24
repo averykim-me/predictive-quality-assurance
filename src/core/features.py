@@ -1,8 +1,8 @@
 """QA + VOC integration: one row per (feature, region, period), inputs known at the end of the period,
 target = defect in the next period. Every variable is listed in DATA_DICTIONARY with its window.
 
-Inputs are built only from *observed* columns (predicted feature, tagged region, observed or predicted
-VOC scope). The target uses ground truth (true feature, true region), which only the synthetic generator knows.
+Inputs are built from whatever `feature`, `region` and `scope` columns the caller passes: observed or predicted ones in the main
+experiments, the true feature on the QA side of E5, E6 and E8-E11. The target uses ground truth (true feature, true region), which only the synthetic generator knows.
 """
 import numpy as np
 import pandas as pd

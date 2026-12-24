@@ -1,7 +1,7 @@
 # Data Dictionary
 
 Everything here is **synthetic**. It is produced by `src/core/simulate.py` (written to disk by `sample/generate_sample_data.py`) and contains no real customer, company or service data.
-Columns marked *ground truth* exist only because the data is generated. Models never use them as inputs; they are used only for targets and scoring.
+Columns marked *ground truth* exist only because the data is generated. They are used for targets and scoring. As model inputs they appear only where a document says so: the `oracle` label source, the QA side of E5, E6 and E8–E11 (`true_feature`), and one E8 variant (`escaped`).
 
 ## Raw files (`sample/data/`)
 
@@ -44,7 +44,7 @@ Columns marked *ground truth* exist only because the data is generated. Models n
 - `feature_map.csv`: `feature_id` ↔ `qa_feature` ↔ `cs_category`. It is one-to-one, and `tests/test_feature_mapping.py` checks this.
 
 ### Kept in memory only
-`simulate()` also returns two truths that are never written to disk and are used only by `sample/run_power.py`: `hidden` (h per cell-month, for the ceiling) and `bugs_introduced` (every bug by the month it was introduced, filed or not). `voc_registered_at` holds the day the bug behind each inquiry is filed (empty if there is none) and is used only by E10.
+`simulate()` also returns two truths that are never written to disk and are never inputs of a compared model: `hidden` (h per cell-month, for the ceiling in E5 and the best-forecast reference in E4 and E8) and `bugs_introduced` (every bug by the month it was introduced, filed or not). `voc_registered_at` holds the day the bug behind each inquiry is filed (empty if there is none) and is used only by E10.
 
 ### Random streams
 Each purpose (test cases, bugs, test executions, VOC counts, VOC text, labels, escapes) has its own generator seeded by (seed, purpose, cell). Runs that differ only in a VOC setting therefore share identical QA files. `tests/test_random_streams.py` checks this.
@@ -53,7 +53,7 @@ Each purpose (test cases, bugs, test executions, VOC counts, VOC text, labels, e
 
 **Unit:** one row per feature × region × calendar month `t`, from the region's launch month.
 **As-of:** every input is known at the end of month `t`. **Horizon:** the next calendar month (`t+1`).
-**Inputs:** observed columns only. Bugs and tasks use the predicted feature and the tagged region (untagged → R1). VOC uses the region plus the feature and scope from the chosen label source:
+**Inputs of this file:** observed columns only. Bugs and tasks use the predicted feature and the tagged region (untagged → R1). VOC uses the region plus the feature and scope from the chosen label source:
 
 | Label source | VOC feature | VOC scope |
 |---|---|---|
@@ -61,7 +61,7 @@ Each purpose (test cases, bugs, test executions, VOC counts, VOC text, labels, e
 | `observed` | `cs_category` → `feature_map` | `observed_scope` (human tags, noisy) |
 | `predicted` | text classifier trained on TCs | scope classifier trained on training-period `observed_scope` (out-of-fold inside the training period) |
 
-The CSV holds the `predicted` source, plus the out-of-sample logreg risk scores `risk_A` (QA-only) and `risk_C` (QA+VOC), the same scores calibrated on validation (`p_A`, `p_C`, used to order tests by expected bugs caught) and the split name.
+The CSV holds the `predicted` source, plus the logreg risk scores `risk_A` (QA-only) and `risk_C` (QA+VOC; in-sample on rows with `split` = train, out-of-sample on the others), the same scores calibrated on validation (`p_A`, `p_C`, used to order tests by expected bugs caught) and the split name.
 
 | Variable | Source | As-of / window | Definition |
 |---|---|---|---|
@@ -89,6 +89,7 @@ The CSV holds the `predicted` source, plus the out-of-sample logreg risk scores 
 | `voc_category_count` | VOC | month t | distinct scopes among inquiries in t |
 | `voc_severity_score` | VOC | month t | sum of keyword severity (1–3) over defect inquiries in t |
 | `target_defect` | target | month t+1 | 1 if >= 1 bug with true feature and true region is created in t+1 |
+| `bugs_next` | target | month t+1 | number of those bugs. Kept for reference, never an input |
 
 The source of truth is `DATA_DICTIONARY` in `src/core/features.py`.
 **Feature sets:** A = QA + context, B = VOC + context, C = QA + VOC + context.
@@ -129,8 +130,8 @@ Built by `src/core/timing.py`. `occurred_at` is `created_at`, `received_at` adds
 - Weekly periods: with about 0.2 bugs per cell-month, weekly cells would be almost all zero.
 
 ## Leakage rules (checked on every seed, `tests/test_no_future_leakage.py` and `integration.json → leakage_checks`)
-1. **Future invariance:** rebuild the panel after deleting every event after month `c` and blanking resolutions after `c`. Every input for months ≤ `c` must be unchanged. The test also confirms that the check catches a deliberately leaky feature.
+1. **Future invariance:** rebuild the panel after deleting every event after month `c` and blanking resolutions after `c`. Every input for months ≤ `c` must be unchanged. The test also confirms that the check catches a deliberately leaky feature. It runs on the `observed` labels, not on `predicted` ones ([why this matters only for training rows](methods.md#time-based-validation-and-leakage-checks)).
 2. **Target:** the target uses only month `t+1`. No target month falls inside the next split: 2025-06 and 2025-12 are left out for this reason.
 3. **Split:** chronological, train < validation < test, with no overlap. Thresholds and Platt calibration are fit on validation, and models on train only.
-4. **Preprocessing:** scalers live inside the sklearn pipeline fit on training rows. The TF-IDF for the feature classifier is fit on TC text only, and the one for the scope classifier on training-period VOC only.
+4. **Preprocessing (by construction, not checked):** scalers live inside the sklearn pipeline fit on training rows. In `run_integration.py`, the TF-IDF for the feature classifier is fit on TC text only, and the one for the scope classifier on training-period VOC only. The first-version `run_sample.py` also fits the feature TF-IDF on bug titles.
 5. **Duplicates:** issue keys and VOC ids are unique. The exact-text overlap of VOC between train and test is reported: about 60% for template text vs about 13% for diverse text, which shows why template-only results overstate generalization.

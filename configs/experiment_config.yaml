@@ -1,9 +1,9 @@
-# Single source of truth for the QA + VOC integration experiments (sample/run_integration.py).
-# Changing a value here changes every seed; the values used are copied into out/integration.json.
+# Single source of truth for the settings of all experiments, E1-E11 (sample/run_*.py, except the first-version run_sample.py).
+# Changing a value here changes every seed; run_integration.py copies the values it used into integration.json.
 
 prediction:
   unit: [feature, region, period]   # one row per feature × region × calendar month
-  period: month                     # weekly cells are too sparse at this data size (~0.1 bugs per cell-week)
+  period: month                     # weekly cells are too sparse at this data size (~0.05 bugs per cell-week)
   horizon: next_month               # target_defect(t) = 1 if >=1 true bug is filed for (feature, region) in month t+1
   as_of: end_of_period              # every input is known at 23:59 on the last day of month t
 
@@ -46,7 +46,7 @@ business_impact:
   INTRO: 0.5
 
 power:                              # E5 data volume and E6 escaped bugs (sample/run_power.py)
-  worlds: 320                       # independent synthetic worlds (1 world = 40 feature × region cells, ~670 training rows)
+  worlds: 320                       # independent synthetic worlds (1 world = 40 feature × region cells, 640 training rows)
   first_seed: 1000                  # disjoint from the seeds of E1-E4
   scales: [1, 2, 4, 8, 16, 32]      # worlds pooled into one dataset; train, validation and test all grow
   max_replicates: 40                # datasets per scale (fewer when worlds run out: worlds / scale)

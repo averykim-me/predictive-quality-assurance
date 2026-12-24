@@ -58,7 +58,7 @@ The pipeline learns from issue-tracker history, regression-test executions and c
 3. Predicts which feature × region cells will have a defect **next month**.
 4. Turns risk into a **test execution order** for the next regression run.
 
-The first version of this project (steps ①–④ in `sample/run_sample.py`) is kept as-is. `sample/run_integration.py` adds the integrated QA + VOC experiments, leakage tests and controls. `sample/run_power.py` adds the data-volume and missed-bug experiments.
+The first version of this project (steps ①–④ in `sample/run_sample.py`) is kept as-is. `sample/run_integration.py` adds the integrated QA + VOC experiments, leakage tests and controls. `sample/run_power.py` adds the data-volume and missed-bug experiments (E5, E6), and `run_null_checks.py`, `run_baseline.py`, `run_launch.py`, `run_timing.py` and `run_independence.py` add E5b and E8–E11.
 
 ## Synthetic data
 
@@ -86,7 +86,7 @@ The full column and variable list with as-of times and windows is in **[`docs/da
   - `observed_scope`: the human tag after noise, used for training
   - `label_is_noisy`: whether the two differ
 - **Feature taxonomies differ:** QA uses `HOME_NAV`, `PAYMENT`, …, while support uses `cs_category` (`Site navigation`, `Payment & refunds`, …). `sample/data/feature_map.csv` links them through a `feature_id`.
-- **Ground-truth columns** (`true_feature`, `true_scope`, issue `region`, `uncovered_theme`) are used only for targets and scoring.
+- **Ground-truth columns** (`true_feature`, `true_scope`, issue `region`, `uncovered_theme`) are used for targets and scoring. Three experiments also use them as inputs, on purpose: the `oracle` label source in E1 (an upper bound), the QA side of E5, E6 and E8–E11 (`true_feature` of bugs and tasks, because the text classifiers are skipped), and one E8 variant with an error-free "found by customers" flag.
 
 ## Joining QA and VOC
 
@@ -100,7 +100,7 @@ Join keys: **`feature` (via `feature_id`) × `region` × `period` (calendar mont
 | `observed` | `cs_category` → mapping | `observed_scope` (noisy tags) | yes, if support tags every inquiry |
 | `predicted` | classifier trained on TC text | classifier trained on training-period `observed_scope` | yes |
 
-The panel for the `predicted` source, with out-of-sample risk scores, is written to `sample/out/integrated_panel.csv`.
+The panel for the `predicted` source, with its risk scores, is written to `sample/out/integrated_panel.csv`. The scores are out-of-sample for validation and test rows only. On the training rows they are in-sample.
 
 ## Features
 
@@ -145,7 +145,7 @@ The first four were fixed before looking at test results. Only XGBoost was tuned
 
 E1–E4 and E7 run on **10 seeds** (data regenerated per seed). Values below are mean ± standard deviation. Paired differences use the same seed and the same test rows, and their 95% CI is computed across seeds with t(9). Settings are in `configs/experiment_config.yaml` and copied into every `integration.json`.
 
-**E5 and E6** use 320 separate synthetic worlds. Scale *k* pools *k* worlds into one dataset, so training and test data both grow. This is like *k* products of the same kind, since all worlds share the same risk levels and launch strength (E11 lets them differ). Each scale has up to 40 datasets (20 at 16×, 10 at 32×). An effect counts as **detected** when the 95% interval from that single dataset lies above 0, using the cluster bootstrap [below](#intervals). Only one side of the interval counts, so the nominal rate is **2.5%** when the true difference is 0, not 5%. These runs skip the text classifiers and use the `observed` labels.
+**E5 and E6** use 320 separate synthetic worlds. Scale *k* pools *k* worlds into one dataset, so training and test data both grow. This is like *k* products of the same kind, since all worlds share the same risk levels and launch strength (E11 lets them differ). Each scale has up to 40 datasets (20 at 16×, 10 at 32×). An effect counts as **detected** when the 95% interval from that single dataset lies above 0, using the cluster bootstrap [below](#intervals). Only one side of the interval counts, so the nominal rate is **2.5%** when the true difference is 0, not 5%. These runs, like E8–E11, skip the text classifiers: VOC uses the `observed` labels, and QA uses the true feature with the tagged region.
 
 ## Time-based validation and leakage checks
 
@@ -158,10 +158,12 @@ E1–E4 and E7 run on **10 seeds** (data regenerated per seed). Values below are
   - Rows: 640 train / 150 validation / 400 test per seed.
 - **Leakage checks** (`tests/test_no_future_leakage.py`, recorded in every `integration.json`):
   - **Future invariance:** delete all events after a cutoff and blank later resolutions; every input up to the cutoff must be unchanged. The test also checks that a deliberately leaky feature *is* caught.
+    - **Not covered: `predicted` labels.** The check uses the `observed` labels. Predicted scopes of training months come from random 5-fold cross-validation inside the training period, so an early training month can depend on labels of later training months. Validation and test months are not affected, because their classifier is trained on the training period only.
   - The target uses exactly month t+1.
-  - The split is chronological and non-overlapping, and no target month falls inside the next split. Scalers sit inside the pipeline fit on train. TF-IDF is fit only on TC text or on training-period VOC.
+  - The split is chronological and non-overlapping, and no target month falls inside the next split.
   - Issue and VOC ids are unique.
   - **Result:** all checks passed on 60/60 runs.
+- **By construction, not checked by a test:** scalers sit inside the pipeline fit on train. In `run_integration.py`, TF-IDF is fit only on TC text or on training-period VOC. The first-version script `run_sample.py` is an exception: its feature classifier also fits the TF-IDF vocabulary and weights on the bug titles it is scored on (without their labels), and its VOC scores come from random cross-validation over all months.
 - **Duplicate text:** 60% of test inquiries appear word for word in training with template text, against 13% with diverse text (see E3).
 
 ## Metrics

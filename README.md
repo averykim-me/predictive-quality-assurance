@@ -2,7 +2,11 @@
 
 **Does adding customer inquiries (VOC) to QA data improve defect prediction and test prioritization, and under what conditions?**
 
-Tested on synthetic data for a fictional service, "LearnHub", where the true answer is known. No real customer, company or service data is used.
+Tested on synthetic data for a fictional service, "LearnHub", where the true answer is known. No company or customer data is used. One separate check uses public app reviews and GitHub issues.
+
+## Motivation
+
+This project started from my own QA work: bugs that I had missed came back as customer inquiries. That led to the question: **can VOC make up for what current QA practice misses?** The question comes from practice, not from a gap in the literature. Company inquiries cannot be published, so the experiments use synthetic data. The key assumption was then [checked on public app reviews and GitHub issues](docs/real_data_study.md), which **did not support it**.
 
 ## Key conclusions
 
@@ -12,6 +16,8 @@ Tested on synthetic data for a fictional service, "LearnHub", where the true ans
 4. **Evaluating VOC requires controlling for potentially confounding information such as the launch phase.** VOC carried launch-phase information that the QA model did not fully capture. Without that control, VOC looked useful in the largest datasets (32×) even when it was unrelated to individual bugs. With launch phase, feature name and other missing QA variables on both sides, that apparent gain disappears ([E8](docs/results.md#e8--is-the-qa-baseline-fair)). This holds only if all products have similar risk levels. If they differ, a small false gain remains (+0.004 ± 0.002), so a placebo comparison is still needed ([E11](docs/results.md#e11--are-the-synthetic-worlds-independent)).
 
 These conclusions concern prediction on synthetic data, where the link between missed bugs and inquiries was built in. They are not causal claims.
+
+**Check on real data.** The gain in conclusion 1 needs customers to report a missed bug before it is filed. In 160 hand-labeled reviews of four open-source apps, 51 matched a GitHub issue, and the review came first in 28% of them (weighted), against 56% expected by chance. Part of this gap comes from a flaw in the planned comparison. After correcting it, the order looks like chance (−0.09 [−0.24, +0.07]). App reviews are not company inquiries, so this does not settle the question for a real service, but the assumption remains unconfirmed ([details](docs/real_data_study.md#result)).
 
 ![When VOC helps](docs/figures/data_volume_and_delay.png)
 
@@ -54,7 +60,7 @@ The same models are compared with QA-only, VOC-only and QA + VOC inputs on a chr
 
 ## Main limits
 
-- **Synthetic data.** The link between missed bugs and inquiries was built in. The results show that the pipeline can find it, not that real services have one.
+- **Synthetic data.** The link between missed bugs and inquiries was built in. The results show that the pipeline can find it, not that real services have one. A check on public reviews and issues did not support its timing.
 - **Assumed numbers.** The size of the effect depends on the assumed filing delay and inquiry volume.
 - **Easy text.** Bug titles reuse the test cases' own phrases, so text results on them are optimistic. Real inquiries are messier, and real tagging errors are not random.
 
@@ -64,11 +70,12 @@ All limitations and next steps: [limitations](docs/limitations.md).
 
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q tests             # 68 tests, about 1 min
+.venv/bin/python -m pytest -q tests             # 74 tests, a few minutes
+.venv/bin/python sample/download_model.py       # once: embedding model, needs network
 .venv/bin/python sample/run_integration.py      # E1–E4 and E7 on the included sample data
 ```
 
-The last command needs the embedding model, which must be downloaded once first. See [reproducibility](docs/reproducibility.md) for that and for the full rerun.
+On Windows, use `.venv\Scripts\python` instead of `.venv/bin/python`. Only `download_model.py` needs a network connection after installation. The real-data check has its own [commands](docs/real_data_study.md#commands). See [reproducibility](docs/reproducibility.md) for the full rerun.
 
 ## Documentation
 
@@ -77,6 +84,7 @@ The last command needs the embedding model, which must be downloaded once first.
 | [Results](docs/results.md) | every table and figure, by research question |
 | [Methods](docs/methods.md) | data generation, features, models, experiments, validation, metrics |
 | [Decisions and corrections](docs/decisions.md) | what went wrong along the way, and what it changed |
+| [Real-data check](docs/real_data_study.md) | the key assumption tested on public reviews and issues: plan, result, and a flaw in the plan |
 | [Limitations and next steps](docs/limitations.md) | what the results do not show |
 | [Reproducibility](docs/reproducibility.md) | commands, settings, folder structure |
 | [Test scope](docs/test_scope.md) | what the tests cover, and what they do not |

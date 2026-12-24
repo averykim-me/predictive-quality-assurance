@@ -5,3 +5,6 @@ __pycache__/
 sample/runs/
 sample/runs_*/
 .DS_Store
+
+# review and issue texts: public, but not ours to redistribute
+real_data/raw/

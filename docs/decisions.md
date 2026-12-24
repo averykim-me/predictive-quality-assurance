@@ -19,6 +19,7 @@ Problems found along the way that **changed a result or the design**. Checks tha
 | 9 | [Noisy labels as the answer key](#9-the-voc-classifier-was-scored-against-noisy-labels) | scoring uses the true labels |
 | 10 | [A recommendation that did not hold](#10-the-region-tag-recommendation-did-not-hold) | recommendation withdrawn |
 | 11 | [Split boundary](#11-training-targets-reached-into-validation) | boundary months removed |
+| 16 | [Real-data comparison](#16-the-planned-real-data-comparison-was-unfair) | fair comparisons added; the assumption is still not supported |
 
 ## Experiment controls
 
@@ -75,7 +76,7 @@ Problems found along the way that **changed a result or the design**. Checks tha
 
 - **Problem:** E1 resampled both rows and cells, scripts used 300 or 500 resamples, and E5 and E6 used 1.96 where other experiments used Student t.
 - **Judgment:** detection counts of different experiments were not strictly comparable, and the "±" of E5 and E6 was too narrow (by about 13% with 10 datasets).
-- **Change:** one cluster bootstrap over cells with 1,000 resamples and one t-interval, both in `src/core/evaluation.py`. Everything was rerun.
+- **Change:** one cluster bootstrap over cells with 1,000 resamples and one t-interval, both in `src/core/evaluation.py`. Every experiment was rerun. Only the single-seed example `sample/out/integration.json` was not regenerated ([note](reproducibility.md#settings-and-versions)).
 - **Result:** no effect size changed. 441 of 42,790 detection decisions (1.0%) in E5, E6 and E8–E10 changed, and no conclusion did.
 
 ## Test order
@@ -132,3 +133,10 @@ Problems found along the way that **changed a result or the design**. Checks tha
 - **Judgment:** the test set was not affected, but thresholds and calibration were chosen on data that overlapped with training targets.
 - **Change:** 2025-06 and 2025-12 are left out, and the check is strict and covers both boundaries.
 - **Result:** training now has 640 rows. The main conclusions did not change, but one earlier reading, that adding VOC inputs lowers accuracy, was no longer clear and was removed.
+
+### 16. The planned real-data comparison was unfair
+
+- **Problem:** the [check on public reviews](real_data_study.md) used the first of several matching issues, but compared it with the chance for a single issue. The first of several is early by construction.
+- **Judgment:** the planned result (−0.279 [−0.447, −0.099]) overstates how often the issue comes first. Replacing it silently would hide that the plan was changed after seeing the result.
+- **Change:** the planned result stays as the main one. Two fair comparisons were added and marked as exploratory, with a test that random order gives a difference near 0.
+- **Result:** the difference shrinks to −0.111 and −0.086, and both intervals include 0. The assumption is not supported in either case.

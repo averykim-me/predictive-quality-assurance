@@ -44,7 +44,8 @@ def timing_cubes(g, v):
     o["voc_defect_prev1"] = _shift(o["voc_defect_count"], 1) + late
     o["voc_defect_cum"] = base["received"]["voc_defect_cum"]
     o["voc_growth_rate"] = (o["voc_defect_count"] - o["voc_defect_prev1"]) / np.maximum(o["voc_defect_prev1"], 1); base["occurred"] = o
-    has = v.registered_at.notna().values; seen = np.where(has, np.maximum(v.received_at.astype(str).values.astype("U10"), v.registered_at.fillna("").astype(str).values.astype("U10")), "")
+    has = v.registered_at.notna().values; rec_day, reg_day = (np.asarray(x.fillna(""), dtype="U10") for x in (v.received_at, v.registered_at))
+    seen = np.where(has, np.where(reg_day > rec_day, reg_day, rec_day), "")  # the later date; np.maximum on text fails when pyarrow is installed
     k = has & (seen <= END.strftime("%Y-%m-%d")); base["registered"] = by(v[k], pd.Series(seen[k], index=v.index[k]))
     out = {(b, c): a for b, cs in base.items() for c, a in cs.items()}
     left = (pd.to_datetime(v.received_at) + pd.offsets.MonthEnd(0) - pd.to_datetime(v.received_at)).dt.days.values

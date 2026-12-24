@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Review labeling</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#1c1c1c;background:#fff;overflow-wrap:anywhere}
+#review{border-left:4px solid #2f6fab;padding:8px 14px;background:#f2f6fa}
+#review{white-space:pre-wrap}.body{display:block;font-size:14px;color:#555;white-space:pre-wrap;margin-top:4px}
+.issue{display:block;border:1px solid #ccc;border-radius:6px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.issue:has(input:checked){border-color:#2f6fab;background:#f2f6fa}
+button{font:inherit;padding:6px 14px;margin:4px 6px 4px 0;cursor:pointer}button.on{background:#2f6fab;color:#fff}
+</style></head><body>
+<p><b id="pos"></b> <span id="app"></span> <button id="prev">Previous</button><button id="next">Next</button><button id="save">Download labels.csv</button></p>
+<div id="review"></div>
+<p>1. Does this review <b>report a bug</b>? (Something that should work does not. A feature request or a plain complaint is "no".)<br><span id="bug"></span></p>
+<div id="part2"><p>2. Tick every issue that describes the <b>same problem</b>. A similar topic is not enough. If there is none, leave all empty and press "Next".</p><div id="issues"></div></div>
+<p class="body">Answers are saved in this browser automatically.</p>
+<script>
+const D=/*DATA*/[], KEY="review-labels-1", L=JSON.parse(localStorage.getItem(KEY)||"{}"), $=i=>document.getElementById(i);
+let p=Math.max(0,D.findIndex(d=>!L[d.id]));
+const keep=()=>localStorage.setItem(KEY,JSON.stringify(L));
+const el=(tag,cls,text)=>{const e=document.createElement(tag); e.className=cls; e.textContent=text; return e};
+function show(){
+  const d=D[p], l=L[d.id]||{bug:"",match:[]};
+  $("pos").textContent=`${p+1} / ${D.length} (${Object.keys(L).length} done)`; $("app").textContent=d.app;
+  $("review").textContent=d.review;
+  $("bug").replaceChildren(...[["yes","Yes"],["no","No"],["unclear","Unclear"]].map(([v,name])=>{const b=el("button",l.bug===v?"on":"",name);
+    b.onclick=()=>{L[d.id]={bug:v,match:v==="yes"?l.match:[]}; keep(); show()}; return b}));
+  $("part2").hidden=l.bug!=="yes";
+  $("issues").replaceChildren(...d.issues.map(i=>{const a=el("label","issue",""), c=document.createElement("input");
+    c.type="checkbox"; c.checked=l.match.includes(i.n); a.append(c,el("b",""," "+i.title),el("span","body",i.body));
+    c.onchange=()=>{l.match=c.checked?[...l.match,i.n]:l.match.filter(n=>n!==i.n); L[d.id]=l; keep()}; return a}));
+}
+$("prev").onclick=()=>{p=Math.max(0,p-1);show();scrollTo(0,0)}; $("next").onclick=()=>{p=Math.min(D.length-1,p+1);show();scrollTo(0,0)};
+$("save").onclick=()=>{const s="review_id,bug,match\n"+D.filter(d=>L[d.id]).map(d=>[d.id,L[d.id].bug,L[d.id].match.join(" ")].join(",")).join("\n")+"\n";
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([s],{type:"text/csv"})); a.download="labels.csv"; a.click()};
+show();
+</script></body></html>

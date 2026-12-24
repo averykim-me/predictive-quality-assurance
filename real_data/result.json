@@ -1,0 +1,91 @@
+{
+ "labeled": 160,
+ "sampled": 160,
+ "bug_reports": 98,
+ "matches": 51,
+ "estimates": {
+  "bug_reports_among_reviews": {
+   "value": 0.605,
+   "ci95": [
+    0.504,
+    0.705
+   ]
+  },
+  "issue_found_among_bug_reports": {
+   "value": 0.484,
+   "ci95": [
+    0.36,
+    0.62
+   ]
+  },
+  "review_first_among_matches": {
+   "value": 0.282,
+   "ci95": [
+    0.115,
+    0.467
+   ]
+  },
+  "review_first_by_chance": {
+   "value": 0.561,
+   "ci95": [
+    0.54,
+    0.58
+   ]
+  },
+  "review_first_minus_chance": {
+   "value": -0.279,
+   "ci95": [
+    -0.447,
+    -0.099
+   ]
+  },
+  "more_than_14_days_among_matches": {
+   "value": 0.279,
+   "ci95": [
+    0.113,
+    0.462
+   ]
+  },
+  "more_than_35_days_among_matches": {
+   "value": 0.276,
+   "ci95": [
+    0.11,
+    0.461
+   ]
+  }
+ },
+ "checks_added_after_the_plan": {
+  "first_issue_minus_chance_for_k_issues": {
+   "value": -0.111,
+   "ci95": [
+    -0.27,
+    0.057
+   ]
+  },
+  "all_issues_minus_chance": {
+   "value": -0.086,
+   "ci95": [
+    -0.24,
+    0.068
+   ]
+  }
+ },
+ "days_ahead_when_review_first": {
+  "n": 14,
+  "p25": 75.75,
+  "p50": 164.5,
+  "p75": 182.75
+ },
+ "matches_by_number_of_issues": {
+  "1": 22,
+  "2": 18,
+  "3": 9,
+  "4": 2
+ },
+ "matches_per_app": {
+  "com.fsck.k9": 21,
+  "com.amaze.filemanager": 12,
+  "org.wordpress.android": 9,
+  "com.menny.android.anysoftkeyboard": 9
+ }
+}

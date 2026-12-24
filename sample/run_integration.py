@@ -175,7 +175,6 @@ R["leakage_checks"] = {
                                           for c in [CFG["split"]["train"][1], CFG["split"]["validation"][1]]},
     "split_is_chronological": split_order_ok(P0, tr, va, te),
     "targets_stay_inside_their_split": target_horizon_ok(P0, CFG),
-    "scaler_fit_on_train_only": True,   # StandardScaler lives inside the sklearn Pipeline that is fit on train rows
     "issue_keys_unique": bool(iss.key.is_unique), "voc_ids_unique": bool(voc.voc_id.is_unique),
     "voc_exact_text_train_test_overlap": {"diverse": text_overlap(tr_txt, te_txt),
                                           "template": text_overlap(voc.text_template[tr_txt.index], voc.text_template[te_txt.index])},

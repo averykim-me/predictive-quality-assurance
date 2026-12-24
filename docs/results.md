@@ -86,7 +86,7 @@ Pure noise is not detected. Without an instability signal, and in the placebo, Q
 | **+ feature name and launch phase** | 0/10 | 0/10 | 3/10 | 6/10 | 10/10 | 0/10 | 0.336 |
 
 - **VOC carried launch-phase information that the QA model did not fully capture.** Bugs and inquiries both rise after a launch, so VOC volume also signals the launch phase. Once both models get the feature name and launch phase directly, neither control is detected any more (0/10 each). With the feature name alone they still are.
-- **A better QA baseline is worth more than weak-signal VOC.** Launch phase and feature name raise QA-only PR-AUC from 0.303 to 0.336. Against VOC without an instability signal, signal 1 adds +0.006 ± 0.002 and signal 2 adds +0.009 ± 0.002.
+- **A better QA baseline is worth more than weak-signal VOC.** Launch phase and feature name raise QA-only PR-AUC from 0.303 to 0.336. Against VOC without an instability signal, signal 1 adds +0.006 ± 0.002 and signal 2 adds +0.009 ± 0.002 with the standard inputs at 32×. With feature name and launch phase it is less: +0.0035 ± 0.0015 and +0.008 ± 0.002.
 - **With that baseline, the weak signal is not reliably detected even at 32×.** The missed-bug effect still is, in 37 of 40 datasets at 8×.
 - **The ceiling is low.** Giving the model the hidden instability itself adds only +0.02, so no VOC feature about that instability could add much more.
 - Percentages at 16× and 32× rest on 20 and 10 datasets. Intervals are in `sample/out/power_summary.csv`.
@@ -136,6 +136,8 @@ Pure noise is not detected. Without an instability signal, and in the placebo, Q
 | 56 days | +0.049 ± 0.005 | | 4 | +0.101 ± 0.008 |
 
 If bugs found by customers are filed within about a week, they are mostly in the tracker when the monthly prediction is made, and VOC adds nothing measurable. At two weeks the gain is small.
+
+**Is the order realistic?** A [check on public app reviews and GitHub issues](real_data_study.md#result) did not support it: reviews did not come before the issue more often than chance.
 
 ### E8 — Is the QA baseline fair?
 

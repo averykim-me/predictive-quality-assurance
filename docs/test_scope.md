@@ -1,6 +1,6 @@
 # What the tests cover, and what they do not
 
-`python -m pytest -q tests` runs 68 tests in about a minute. They check the **data generator, inputs, metrics and control groups**. They do not check that the conclusions hold for real services.
+`python -m pytest -q tests` runs 74 tests in a few minutes. They check the **data generator, inputs, metrics and control groups**. They do not check that the conclusions hold for real services.
 
 Tests run on small generated datasets. The error rate of the detection rule needs many more datasets, so it is measured by an experiment instead (`sample/run_null_checks.py`, E5b).
 
@@ -21,6 +21,7 @@ Tests run on small generated datasets. The error rate of the detection rule need
 | Inquiry dates (E10) | `test_timing.py` | dates are ordered and match real issues; no lag gives the old inputs; removing the future changes only the deliberately wrong definition; counts by hand; the placebo equals the generator's | exact, one dataset |
 | Independence checks (E11) | `test_independence.py` | the permutation test finds planted dependence and passes independent data; the seeds of all experiments are separate | statistical and exact |
 | Text comparison | `test_text_compare.py` | every phrase and symptom has a synonym and Korean version without reused content words; TF-IDF never sees test text | exact |
+| Real-data check | `test_real_data.py` | candidates stay inside the time window, the labeling page holds no dates, the analysis recovers a planted share and reports counts only for few matches; the corrected comparison is near 0 when several issues match in random order | exact, except two checks on random data |
 
 ## How small a leak can the statistical tests find?
 
@@ -35,11 +36,12 @@ A weaker link than "fails above" would pass unnoticed. Passing means that no lin
 
 ## Not covered
 
-- **Real data.** Nothing here shows that real inquiries, bugs or tags behave like the generated ones.
+- **Real data.** No test shows that real inquiries, bugs or tags behave like the generated ones. The [real-data check](real_data_study.md) covers only the order of reviews and issues, and did not support the assumption.
 - **Whether the generator's assumptions are realistic:** risk levels, launch effect, 35% detection, filing delay, inquiries per missed bug.
 - **Shared risk and launch phase in the placebo and the `no_instability` control.** Both keep them on purpose. VOC can still carry launch-phase information there, so a detected gain is not by itself an error. Only the pure-noise control removes everything.
 - **The error rate of the detection rule.** E5b measures it: 3.1% (14 of 450 datasets) against a nominal 2.5%. It covers logistic regression only.
 - **Dependence that is not linear.** The placebo and noise tests use correlation. The construction tests do not have this limit.
 - **Model quality and conclusions.** No test fails if a model gets worse or a conclusion changes.
 - **The full pipeline.** `run_integration.py`, `run_power.py`, `run_null_checks.py`, `run_baseline.py`, `run_launch.py`, `run_timing.py`, `run_independence.py`, the aggregation and the figures have no automated tests. The embedding model is not run by the tests either.
+- **Future leakage in `predicted` labels.** The invariance test uses the `observed` scope. Predicted scopes of training months come from random cross-validation inside the training period ([methods](methods.md#time-based-validation-and-leakage-checks)).
 - **Leakage inside text.** Exact duplicates between training and test inquiries are reported by `run_integration.py`, not tested.
