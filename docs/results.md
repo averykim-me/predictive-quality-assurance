@@ -35,9 +35,9 @@ Random PR-AUC (positive rate) = 0.16 ± 0.01
 
 | Inputs | Rule PR-AUC | Logreg PR-AUC | HGB PR-AUC | XGBoost PR-AUC | XGBoost (tuned) PR-AUC | Logreg ROC-AUC | Logreg F1 |
 |---|---|---|---|---|---|---|---|
-| A QA-only | 0.217 ± 0.021 | 0.287 ± 0.032 | 0.262 ± 0.021 | 0.262 ± 0.034 | 0.288 ± 0.044 | 0.636 ± 0.033 | 0.309 ± 0.025 |
-| B VOC-only | 0.192 ± 0.030 | 0.252 ± 0.028 | 0.253 ± 0.033 | 0.228 ± 0.039 | 0.267 ± 0.036 | 0.594 ± 0.044 | 0.282 ± 0.038 |
-| C QA + VOC | 0.229 ± 0.023 | 0.276 ± 0.035 | 0.254 ± 0.021 | 0.247 ± 0.029 | 0.289 ± 0.041 | 0.626 ± 0.032 | 0.279 ± 0.036 |
+| A QA-only | 0.217 ± 0.021 | 0.287 ± 0.032 | 0.262 ± 0.021 | 0.259 ± 0.034 | 0.304 ± 0.046 | 0.636 ± 0.033 | 0.309 ± 0.025 |
+| B VOC-only | 0.192 ± 0.030 | 0.254 ± 0.031 | 0.256 ± 0.045 | 0.243 ± 0.048 | 0.276 ± 0.041 | 0.592 ± 0.041 | 0.284 ± 0.043 |
+| C QA + VOC | 0.229 ± 0.023 | 0.279 ± 0.035 | 0.251 ± 0.026 | 0.252 ± 0.029 | 0.289 ± 0.036 | 0.629 ± 0.032 | 0.279 ± 0.047 |
 
 ### Gain from adding VOC
 
@@ -45,26 +45,26 @@ Paired ΔPR-AUC, QA + VOC minus QA-only (C − A), with `predicted` labels, 95% 
 
 | Arm | Rule | Logreg | HGB | XGBoost | XGBoost (tuned) |
 |---|---|---|---|---|---|
-| Pure noise | −0.005 [−0.011, +0.001] 3/10 | −0.004 [−0.014, +0.006] 6/10 | −0.008 [−0.024, +0.009] 5/10 | +0.001 [−0.021, +0.022] 6/10 | −0.004 [−0.020, +0.013] 7/10 |
-| No instability signal | +0.004 [−0.007, +0.016] 5/10 | −0.011 [−0.028, +0.005] 4/10 | −0.010 [−0.031, +0.011] 5/10 | −0.013 [−0.035, +0.009] 4/10 | +0.003 [−0.013, +0.018] 5/10 |
-| **Signal 1 (main)** | +0.012 [+0.000, +0.024] 8/10 | −0.011 [−0.027, +0.006] 3/10 | −0.007 [−0.025, +0.010] 3/10 | −0.015 [−0.044, +0.014] 4/10 | +0.001 [−0.025, +0.028] 4/10 |
-| Signal 2 (positive control) | +0.016 [+0.006, +0.025] 9/10 | −0.007 [−0.018, +0.004] 4/10 | −0.003 [−0.017, +0.011] 5/10 | −0.010 [−0.038, +0.017] 4/10 | +0.004 [−0.014, +0.022] 6/10 |
-| Missed bugs 50%, placebo | +0.004 [−0.011, +0.020] 7/10 | −0.010 [−0.026, +0.005] 4/10 | +0.005 [−0.015, +0.026] 5/10 | −0.006 [−0.024, +0.011] 5/10 | −0.001 [−0.024, +0.022] 6/10 |
-| **Missed bugs 50%** | **+0.046 [+0.026, +0.065] 9/10** | +0.008 [−0.028, +0.044] 5/10 | +0.020 [−0.005, +0.044] 7/10 | +0.026 [−0.004, +0.057] 7/10 | +0.014 [−0.019, +0.048] 6/10 |
+| Pure noise | −0.005 [−0.011, +0.001] 3/10 | −0.003 [−0.009, +0.004] 4/10 | −0.004 [−0.020, +0.011] 5/10 | +0.003 [−0.017, +0.022] 4/10 | −0.002 [−0.017, +0.014] 3/10 |
+| No instability signal | +0.004 [−0.007, +0.015] 5/10 | −0.014 [−0.029, +0.001] 4/10 | −0.011 [−0.040, +0.017] 5/10 | −0.009 [−0.031, +0.014] 4/10 | −0.005 [−0.025, +0.015] 5/10 |
+| **Signal 1 (main)** | +0.012 [+0.000, +0.024] 8/10 | −0.007 [−0.024, +0.009] 4/10 | −0.011 [−0.029, +0.007] 4/10 | −0.007 [−0.035, +0.020] 5/10 | −0.014 [−0.040, +0.011] 4/10 |
+| Signal 2 (positive control) | +0.016 [+0.006, +0.025] 9/10 | −0.002 [−0.013, +0.009] 4/10 | −0.011 [−0.027, +0.006] 3/10 | 0.000 [−0.028, +0.028] 4/10 | −0.003 [−0.018, +0.011] 5/10 |
+| Missed bugs 50%, placebo | +0.004 [−0.011, +0.020] 7/10 | −0.008 [−0.021, +0.004] 4/10 | −0.002 [−0.022, +0.018] 5/10 | −0.011 [−0.033, +0.011] 4/10 | −0.009 [−0.035, +0.016] 5/10 |
+| **Missed bugs 50%** | **+0.046 [+0.027, +0.065] 9/10** | +0.007 [−0.028, +0.042] 5/10 | **+0.029 [+0.004, +0.055] 7/10** | +0.020 [−0.006, +0.046] 6/10 | +0.005 [−0.028, +0.039] 6/10 |
 
 Every label source and B − A: `sample/out/integration_comparisons.csv`. Each arm against its control: `sample/out/integration_arm_effects.csv`.
 
 **Reading the results**
 1. **In the main setting the ML models gain nothing measurable from VOC**, and neither do they in the positive control. E5 shows why: this data size is far too small for an effect this weak.
-2. **Missed bugs change the picture, but only partly at this size.** The rule gains clearly. The machine-learning models gain with the `observed` labels (for example, logreg +0.031 [+0.005, +0.058] and XGBoost +0.046 [+0.008, +0.084]) but not with the `predicted` ones, so classifier errors cost part of the signal.
-3. **VOC-only is below QA-only** for logreg in the main setting (−0.035 [−0.066, −0.004]).
+2. **Missed bugs change the picture, but only partly at this size.** The rule gains clearly. With the `observed` labels, logreg (+0.031 [+0.005, +0.058]), HGB (+0.033 [+0.008, +0.057]) and XGBoost (+0.042 [+0.007, +0.077]) gain. With the `predicted` ones only HGB does, and the means are lower for every model, so classifier errors cost part of the signal.
+3. **VOC-only is below QA-only** for logreg in the main setting (−0.033 [−0.066, −0.000], just below 0).
 4. **Calibration:** raw ECE is 0.16 because `class_weight="balanced"` inflates probabilities. Platt scaling on validation brings it to **0.03** (Brier 0.17 → 0.13). This average hides a new region whose risk is clearly understated, so the test orders now use another calibration ([E12](#e12--is-the-risk-of-a-new-region-understated)).
-5. **Sensitivity (true QA regions):** logreg A 0.287 vs C 0.280. Accurate region tags do not change the conclusion.
+5. **Sensitivity (true QA regions):** logreg A 0.287 vs C 0.282. Accurate region tags do not change the conclusion.
 6. **Single-dataset intervals** resample whole feature × region cells, since months of one cell are related ([one rule for all experiments](methods.md#intervals)). Here the unit barely matters: with `predicted` labels, the average width for logreg is 0.075, against 0.077 when single rows were resampled.
 
 ## RQ2 — When would VOC help, and how much data does it take? (E5, E6)
 
-> **When bugs missed by testing turn into inquiries and are filed weeks later.** The link is then worth about **+0.05 PR-AUC** (base ≈ 0.30), and takes about **8×** the base data to detect reliably. If those bugs are filed within about two weeks, the gain shrinks to +0.01 or less. It finds bugs that already exist, not new ones.
+> **When inquiries about bugs missed by testing wait weeks for a ticket.** The link is then worth about **+0.05 PR-AUC** (base ≈ 0.30), and takes about **8×** the base data to detect reliably. If the ticket follows the inquiry within a few days on average (bugs filed within about two weeks), the gain shrinks to about +0.01 or less. It finds bugs that already exist, not new ones.
 
 ### E5 — How much data is needed?
 
@@ -130,7 +130,7 @@ Pure noise is not detected. Without an instability signal, and in the placebo, Q
 
 **E6b — how much depends on the assumptions?** Value of the link (missed bugs minus placebo, logreg, 8× data), changing one assumption at a time. The defaults use 40 datasets, the others 20.
 
-| Mean delay until filing | Effect | | Inquiries per missed bug | Effect |
+| Mean delay from bug to ticket | Effect | | Inquiries per missed bug | Effect |
 |---|---|---|---|---|
 | 7 days | +0.001 ± 0.002 | | 0.5 | +0.007 ± 0.003 |
 | 14 days | +0.011 ± 0.003 | | 1 | +0.019 ± 0.004 |
@@ -138,6 +138,17 @@ Pure noise is not detected. Without an instability signal, and in the placebo, Q
 | 56 days | +0.049 ± 0.005 | | 4 | +0.101 ± 0.008 |
 
 If bugs found by customers are filed within about a week, they are mostly in the tracker when the monthly prediction is made, and VOC adds nothing measurable. At two weeks the gain is small.
+
+**Which delay matters?** The setting above runs from the bug to its ticket. Every missed bug is filed late in that sense, so it does not say when VOC helps. What matters is whether an inquiry is in while its ticket is not. In these worlds inquiries arrive 10 days after the bug on average, which gives (`run_ticket_gap.py`, the 160 worlds of E6b, 31,953 inquiries about missed bugs):
+
+| Bug to ticket (setting) | Inquiry to ticket, mean | Inquiry before ticket | No ticket at the end of the inquiry's month | Effect |
+|---|---|---|---|---|
+| 7 days | −3 days | 44% | 6% | +0.001 ± 0.002 |
+| 14 days | 4 days | 68% | 23% | +0.011 ± 0.003 |
+| **35 days (default)** | 25 days | 92% | 65% | **+0.047 ± 0.003** |
+| 56 days | 46 days | 98% | 86% | +0.049 ± 0.005 |
+
+All four rows are about bugs that QA missed. The gain differs because the ticket follows the inquiry sooner or later. A ticket filed on the day the inquiry arrives leaves no gap, even if the bug is much older. Part of the effect follows from the setup, since the target is a ticket filed next month. The result shows how much the gap is worth here, not that real services have one.
 
 **Is the order realistic?** A [check on public app reviews and GitHub issues](real_data_study.md#result) did not support it: reviews did not come before the issue more often than chance, in 51 labeled matches and in a second check on 494 reviews.
 
@@ -173,7 +184,7 @@ If bugs found by customers are filed within about a week, they are mostly in the
 
 **At the base size, more QA variables are not automatically better.** At 1×, the full set lowers QA-only PR-AUC of the fixed logreg by 0.017 ± 0.012 (no instability signal) and 0.027 ± 0.014 (missed bugs). With tuned regularization the loss is gone (+0.013 ± 0.009 and −0.002 ± 0.009).
 
-**E8b — the 10 seeds of E1 with predicted labels.** Value of the link with the standard → full baseline: XGBoost +0.033 ± 0.025 → +0.025 ± 0.021, logreg +0.019 ± 0.028 → +0.008 ± 0.027, HGB +0.015 ± 0.020 → +0.012 ± 0.023, tuned XGBoost +0.015 ± 0.028 → +0.007 ± 0.023. Only XGBoost excludes 0, as before. The rule has no full version.
+**E8b — the 10 seeds of E1 with predicted labels.** Value of the link with the standard → full baseline: HGB +0.032 ± 0.022 → +0.030 ± 0.027, XGBoost +0.030 ± 0.031 → +0.034 ± 0.027, tuned XGBoost +0.015 ± 0.028 → +0.030 ± 0.022, logreg +0.015 ± 0.028 → +0.008 ± 0.028. Only HGB excludes 0 with both baselines. XGBoost and tuned XGBoost do so only with the full one. The rule has no full version.
 
 Files: `sample/out/baseline_{summary,effects,seeds}.csv`.
 
@@ -203,7 +214,7 @@ Files: `sample/out/baseline_{summary,effects,seeds}.csv`.
 - **A flag that is too long controls too little.** With 8 or 12 months, as with no definition, the controls keep a gain of about 0.001 at 32× and are detected in 3–4 of 20 datasets. That is small next to the link, but as large as what weak-signal VOC adds in E8.
 - **A larger VOC gain is not better here.** Log and decay show the largest gains together with the weakest QA baselines. Report the QA-only score next to every VOC gain.
 - **Choosing the definition from the data is not safe by itself.** In the missed-bug data, cross-validation picked the decay in 36 of 80 datasets at 8×, although it does worse in the test period.
-- **At the base size the effect stays unconfirmed with every definition** (E9b, predicted labels, 10 seeds): +0.003 to +0.012 for logreg, and every interval includes 0.
+- **At the base size the effect stays unconfirmed with every definition** (E9b, predicted labels, 10 seeds): +0.004 to +0.015 for logreg, and every interval includes 0.
 - **Practical choice:** a short flag (first 3–6 months) or quarters since launch. In this data that controls the confounding without knowing the true steps.
 - **Limit:** the true launch effect always has the same shape, two steps ending at 6 months. A slower or smoother effect in reality could favour other definitions.
 
@@ -327,11 +338,11 @@ PR-AUC difference from logistic regression (main setting, 95% CI across 10 seeds
 
 | Inputs | Rule | HGB | XGBoost | XGBoost (tuned) |
 |---|---|---|---|---|
-| A QA-only | −0.070 [−0.091, −0.048] 0/10 | −0.025 [−0.047, −0.004] 2/10 | −0.025 [−0.053, +0.003] 2/10 | +0.001 [−0.033, +0.036] 5/10 |
-| B VOC-only | −0.060 [−0.079, −0.041] 0/10 | +0.001 [−0.025, +0.027] 3/10 | −0.024 [−0.051, +0.003] 2/10 | +0.015 [−0.001, +0.031] 8/10 |
-| C QA + VOC | −0.047 [−0.072, −0.022] 1/10 | −0.022 [−0.045, +0.001] 3/10 | −0.029 [−0.045, −0.014] 2/10 | +0.013 [−0.017, +0.043] 6/10 |
+| A QA-only | −0.070 [−0.091, −0.048] 0/10 | −0.025 [−0.047, −0.004] 2/10 | −0.027 [−0.054, −0.001] 2/10 | +0.017 [−0.009, +0.042] 7/10 |
+| B VOC-only | −0.062 [−0.084, −0.040] 0/10 | +0.002 [−0.024, +0.029] 4/10 | −0.011 [−0.040, +0.019] 4/10 | +0.022 [−0.001, +0.045] 6/10 |
+| C QA + VOC | −0.050 [−0.076, −0.025] 1/10 | −0.029 [−0.061, +0.003] 2/10 | −0.027 [−0.046, −0.009] 1/10 | +0.010 [−0.020, +0.040] 4/10 |
 
-- **No boosted model beats logistic regression.** With the same fixed settings as HGB, XGBoost is as good as HGB and leans below logistic regression.
+- **No boosted model beats logistic regression.** With the same fixed settings as HGB, XGBoost is as good as HGB and falls below logistic regression with QA-only and QA + VOC inputs.
 - **Tuning closes the gap but does not open a lead.** Tuned XGBoost was the only model given a parameter search, and its interval still includes 0 for every input set.
 - **Every learned model beats the rule** with QA-only inputs.
 - **With much more data, boosted trees overtake plain logistic regression.** QA-only PR-AUC, and how often QA + VOC is detected as better without an instability signal (E5):
@@ -388,10 +399,10 @@ Scope classifier, trained on observed labels and scored against `true_scope`:
 
 | Training-label noise | Macro F1 | Defect precision | Defect recall | Downstream C logreg PR-AUC |
 |---|---|---|---|---|
-| 0% | 0.918 ± 0.011 | 0.920 | 0.917 | 0.277 |
-| 5% | 0.921 ± 0.015 | 0.910 | 0.922 | 0.278 |
-| 15% | 0.913 ± 0.015 | 0.901 | 0.924 | 0.276 |
-| 25% | 0.896 ± 0.016 | 0.868 | 0.910 | 0.281 |
+| 0% | 0.918 ± 0.011 | 0.921 | 0.917 | 0.278 |
+| 5% | 0.921 ± 0.015 | 0.911 | 0.923 | 0.275 |
+| 15% | 0.913 ± 0.015 | 0.901 | 0.923 | 0.274 |
+| 25% | 0.896 ± 0.016 | 0.868 | 0.909 | 0.277 |
 
 - The classifier is robust up to about 15% uniform noise. Confusion matrices are in each `integration.json`.
 - **Scoring against noisy labels understates the model.** In the first version, VOC scope was scored against the noisy labels. The same ensemble scores 0.916 against true labels but only 0.776 against observed labels (`multi_seed_summary.csv`, ①-b).
@@ -446,13 +457,13 @@ Bugs whose subtopic has no TC cannot be caught by any order. They count as misse
 | **Coverage only, no risk model** | 0.864 ± 0.005 | 0.467 ± 0.014 | 0.791 ± 0.022 | 0.277 ± 0.008 |
 | A, total | 0.559 ± 0.050 | 0.412 ± 0.037 | 0.286 ± 0.091 | 0.205 ± 0.069 |
 | B, total | 0.598 ± 0.053 | 0.423 ± 0.038 | 0.339 ± 0.080 | 0.219 ± 0.053 |
-| C, total (VOC) | 0.551 ± 0.045 | 0.406 ± 0.034 | 0.268 ± 0.081 | 0.194 ± 0.059 |
+| C, total (VOC) | 0.553 ± 0.045 | 0.408 ± 0.034 | 0.270 ± 0.072 | 0.197 ± 0.051 |
 | A, additional | 0.875 ± 0.013 | 0.466 ± 0.020 | 0.816 ± 0.035 | 0.285 ± 0.012 |
 | B, additional | 0.875 ± 0.015 | 0.469 ± 0.022 | 0.808 ± 0.051 | 0.283 ± 0.018 |
-| C, additional (VOC) | 0.872 ± 0.013 | 0.463 ± 0.020 | 0.803 ± 0.041 | 0.281 ± 0.014 |
+| C, additional (VOC) | 0.872 ± 0.012 | 0.464 ± 0.019 | 0.814 ± 0.035 | 0.285 ± 0.012 |
 | U, expected bugs, equal risk | 0.871 ± 0.013 | 0.487 ± 0.009 | 0.834 ± 0.071 | 0.292 ± 0.025 |
 | **D, expected bugs, QA risk** | 0.876 ± 0.013 | 0.491 ± 0.012 | 0.815 ± 0.065 | 0.290 ± 0.022 |
-| E, expected bugs, QA + VOC risk | 0.874 ± 0.016 | 0.489 ± 0.013 | 0.812 ± 0.063 | 0.287 ± 0.022 |
+| E, expected bugs, QA + VOC risk | 0.874 ± 0.016 | 0.489 ± 0.013 | 0.818 ± 0.047 | 0.289 ± 0.017 |
 | Best forecast | 0.893 ± 0.012 | 0.513 ± 0.025 | 0.867 ± 0.055 | 0.331 ± 0.035 |
 | Oracle | 0.988 ± 0.001 | 0.726 ± 0.022 | 0.959 ± 0.020 | 0.721 ± 0.033 |
 
@@ -466,7 +477,7 @@ Paired differences at 35% detection (95% CI across 10 seeds):
 | A, additional − coverage only | risk and impact on top of coverage | −0.001 [−0.015, +0.014] | +0.009 [−0.001, +0.018] |
 | D − coverage only | the new method as a whole | **+0.024 [+0.016, +0.032]** | +0.013 [−0.004, +0.029] |
 | D − U | the risk model inside the new method | +0.004 [−0.003, +0.011] | −0.002 [−0.016, +0.012] |
-| E − D | VOC | −0.002 [−0.006, +0.002] | −0.003 [−0.015, +0.009] |
+| E − D | VOC | −0.002 [−0.006, +0.002] | −0.001 [−0.013, +0.011] |
 | Best forecast − D | room left for a better risk model | +0.022 [+0.009, +0.035] | +0.041 [+0.012, +0.070] |
 
 - **Coverage alone gives a clear gain, without any risk model.** Sorting by feature-level score (total) runs all of one feature's TCs together and does *worse than random*.
@@ -474,7 +485,7 @@ Paired differences at 35% detection (95% CI across 10 seeds):
 - **The new order D is the best realistic one for finding bugs early when tests are imperfect.** Most of its gain comes from spreading repeat tests sensibly, since U gets +0.020 [+0.013, +0.027] without any risk model. In the top 20 its lead is not clear in 10 seeds.
 - **D depends on the assumed detection chance, and 70% is the default since [E4b](#e4b--should-the-order-assume-a-higher-detection-chance).** The older default of 35% gives the same result if tests catch 35% of their bugs (0.293 in the top 20), but clearly less if they always catch them (0.702 instead of 0.815). Planning for 15% is worse in both cases (0.268 and 0.533).
 - **The new calibration (E12c) did not improve the order either.** With the older 35% plan it changed nothing clearly at 35% detection (D: APFD +0.002 ± 0.007) and made D and E worse at 100% (APFD −0.010 ± 0.007 and −0.018 ± 0.009). The old calibration pressed the risks of a region together (highest to lowest feature: 1.3×, now 2.2×). With a wider spread, D repeated tests on risky features and covered fewer subtopics in the first 20 tests (16.2 instead of 17.2). Planning for 70% removes this problem: D now covers 19.8.
-- **VOC does not improve the order.** E − D is close to 0 in the main setting, and with 50% missed bugs it is not clear either (APFD +0.003 [−0.002, +0.008]).
+- **VOC does not improve the order.** E − D is close to 0 in the main setting, and with 50% missed bugs it is not clear either (APFD +0.003 [−0.003, +0.009]).
 - **Even a perfect risk model would not do much better.** The best forecast catches 33% of bugs in the top 20, against 72% for the oracle. Most of that gap is chance: which subtopic breaks next month cannot be known in advance in this data.
 - **Weighting bugs by business impact does not change the picture** (`top_n_impact` in `sample/out/priority_comparisons.csv`).
 - **Leaving out uncatchable bugs flatters the result:** for A, additional, top-20 detection is 0.854 of catchable bugs and 0.816 of all bugs. The coverage step (②) lists candidate subtopics for those missing TCs.

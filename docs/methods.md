@@ -31,7 +31,7 @@ An integrated model has to separate defect inquiries from the rest, map them ont
 | | Question | Compared | Experiment | Counts as "yes" when |
 |---|---|---|---|---|
 | RQ1 | Does VOC improve next-month defect prediction? | the same model with QA-only, VOC-only and QA + VOC inputs | E1, controls | the paired PR-AUC difference (QA + VOC − QA-only) is above 0 |
-| RQ2 | When would VOC help, and how much data does it take? | data volume, missed bugs that become VOC, filing delay | E5, E6 | most datasets of that size detect the gain, and the control groups do not |
+| RQ2 | When would VOC help, and how much data does it take? | data volume, missed bugs that become VOC, time until their ticket is filed | E5, E6 | most datasets of that size detect the gain, and the control groups do not |
 | RQ3 | Do boosted trees beat simpler models? | rule, logistic regression, HistGradientBoosting, XGBoost | E1, E5 | the paired difference from logistic regression is above 0 |
 | RQ4 | TF-IDF or sentence embeddings? | the same classifier on each text representation | E7, E2, E3 | the paired macro F1 difference excludes 0 |
 | RQ5 | Does risk prediction improve test order? | risk-based orders against orders that use no risk model | E4 | the paired difference from the coverage-only order is above 0 |
@@ -58,7 +58,7 @@ The pipeline learns from issue-tracker history, regression-test executions and c
 3. Predicts which feature × region cells will have a defect **next month**.
 4. Turns risk into a **test execution order** for the next regression run.
 
-The first version of this project (steps ①–④ in `sample/run_sample.py`) is kept as-is. `sample/run_integration.py` adds the integrated QA + VOC experiments, leakage tests and controls. `sample/run_power.py` adds the data-volume and missed-bug experiments (E5, E6), and `run_null_checks.py`, `run_baseline.py`, `run_launch.py`, `run_timing.py`, `run_independence.py` and `run_calibration.py` add E5b and E8–E12. `run_plan.py` adds E4b, the check of the detection chance that the test order plans for.
+The first version of this project (steps ①–④ in `sample/run_sample.py`) is kept as-is. `sample/run_integration.py` adds the integrated QA + VOC experiments, leakage tests and controls. `sample/run_power.py` adds the data-volume and missed-bug experiments (E5, E6), `run_ticket_gap.py` shows the delays of E6b from the inquiry to its ticket, and `run_null_checks.py`, `run_baseline.py`, `run_launch.py`, `run_timing.py`, `run_independence.py` and `run_calibration.py` add E5b and E8–E12. `run_plan.py` adds E4b, the check of the detection chance that the test order plans for.
 
 ## Synthetic data
 
@@ -98,7 +98,7 @@ Join keys: **`feature` (via `feature_id`) × `region` × `period` (calendar mont
 |---|---|---|---|
 | `oracle` | true feature | `true_scope` | no (upper bound) |
 | `observed` | `cs_category` → mapping | `observed_scope` (noisy tags) | yes, if support tags every inquiry |
-| `predicted` | classifier trained on TC text | classifier trained on training-period `observed_scope` | yes |
+| `predicted` | classifier trained on TC text | classifier trained on `observed_scope` of earlier months, within the training period | yes |
 
 The panel for the `predicted` source, with its risk scores, is written to `sample/out/integrated_panel.csv`. The scores are out-of-sample for validation and test rows only. On the training rows they are in-sample.
 
@@ -135,7 +135,7 @@ The first four were fixed before looking at test results. Only XGBoost was tuned
 | E4 | Test prioritization | priority formula A / B / C and expected-value orders D / E, against random, coverage-only, no-risk, best-forecast and oracle orders × chance that a test catches the bug (100% / 35%). D, E and U plan for a 70% chance. E4b compares this with 35% on 320 new worlds, at five true chances, and on 10 new seeds of the full pipeline |
 | E5 | Data volume | 1× to 32× the base data, for `VOC_SIGNAL` = 0 / 1 / 2 and pure noise |
 | E5b | Error rate of the detection rule | pure noise, no instability signal and placebo, on 1,600 separate worlds |
-| E6 | Missed bugs become VOC | `ESCAPE_RATE` = 25 / 50 / 75%, plus a placebo at 50%. E6b changes the inquiry volume and the filing delay one at a time |
+| E6 | Missed bugs become VOC | `ESCAPE_RATE` = 25 / 50 / 75%, plus a placebo at 50%. E6b changes the inquiry volume and the delay from bug to ticket one at a time. `run_ticket_gap.py` counts how many inquiries are still without a ticket in each setting |
 | E7 | Text representation | TF-IDF / sentence embeddings / both, on familiar wording, synonyms, Korean, few labels and unseen features |
 | E8 | Fairness of the QA baseline | QA variables on both sides: standard, one group added, all groups, one group removed, other codings of the launch phase. 320 new worlds at 1× / 8× / 32×. E8b repeats it on the 10 seeds |
 | E9 | Definition of the launch phase | 10 definitions, a data-driven choice and none, on 640 new worlds at 8× / 32×. E9b repeats it on the 10 seeds |
@@ -159,7 +159,8 @@ E1–E4 and E7 run on **10 seeds** (data regenerated per seed). Values below are
   - Rows: 640 train / 150 validation / 400 test per seed.
 - **Leakage checks** (`tests/test_no_future_leakage.py`, recorded in every `integration.json`):
   - **Future invariance:** delete all events after a cutoff and blank later resolutions; every input up to the cutoff must be unchanged. The test also checks that a deliberately leaky feature *is* caught.
-    - **Not covered: `predicted` labels.** The check uses the `observed` labels. Predicted scopes of training months come from random 5-fold cross-validation inside the training period, so an early training month can depend on labels of later training months. Validation and test months are not affected, because their classifier is trained on the training period only.
+    - **`predicted` labels are covered too.** Scopes are predicted in time order (`src/core/scope_model.py`): each training month gets a classifier trained on the observed labels of earlier months only, and all later months get the one trained on the whole training period. A month with fewer than 50 earlier labels uses the keyword rule, which needs no labels. `run_integration.py` also refits these classifiers without the future and compares the panel, and `tests/test_scope_model.py` checks the labels directly. Until this was changed, training months got random 5-fold predictions, which used later labels ([decisions](decisions.md#20-predicted-scopes-used-later-labels)).
+    - **Not covered: test cases of regions that launch later.** The feature classifier learns from the text of all test cases, including those of regions that are not launched yet. Test cases have no creation date in this data. Leaving them out until the launch month would change about 1 to 2% of the feature labels (seeds 1 to 3, TF-IDF part only).
   - The target uses exactly month t+1.
   - The split is chronological and non-overlapping, and no target month falls inside the next split.
   - Issue and VOC ids are unique.

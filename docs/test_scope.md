@@ -1,6 +1,6 @@
 # What the tests cover, and what they do not
 
-`python -m pytest -q tests` runs 91 tests in a few minutes. They check the **data generator, inputs, metrics and control groups**. They do not check that the conclusions hold for real services.
+`python -m pytest -q tests` runs 98 tests in a few minutes. They check the **data generator, inputs, metrics and control groups**. They do not check that the conclusions hold for real services.
 
 Tests run on small generated datasets. The error rate of the detection rule needs many more datasets, so it is measured by an experiment instead (`sample/run_null_checks.py`, E5b).
 
@@ -11,6 +11,7 @@ Tests run on small generated datasets. The error rate of the detection rule need
 | Data format | `test_data_schema.py` | columns, unique ids, date order, valid labels, label-noise rate, R4 gaps really have no test case | exact, except the noise rate (10–20% allowed for a setting of 15%) |
 | Feature mapping | `test_feature_mapping.py` | QA features and support categories map one to one | exact |
 | Future leakage in the inputs | `test_no_future_leakage.py` | removing later events leaves every input unchanged at 5 cutoff months; the target is exactly next month's true bugs; no target month falls in the next split | exact, one dataset. A deliberately leaky input must be caught |
+| Time order of predicted scopes | `test_scope_model.py` | spoiling or removing all later inquiries leaves the scopes of earlier months unchanged at 3 cutoff months; a month's own labels and labels after the training period are not used; the first months use the keyword rule; a classifier that sees the future is caught | exact, one dataset, random vectors instead of embeddings |
 | Separate random streams | `test_random_streams.py` | changing a VOC setting leaves QA data identical; `VOC_SIGNAL` changes the correlation with instability, not the volume; missed bugs are the same bugs, filed later | mostly exact |
 | **Placebo: construction** | `test_controls.py` | QA data equals the linked arm; the inquiries come from an independent world; no inquiry is older than its bug; changing this world's bugs does not change the placebo | exact, a few seeds |
 | **Placebo: independence** | `test_controls.py` | past inquiries do not correlate with later bugs; this month's inquiries do not correlate with next month's bugs; average monthly volume matches the linked arm | statistical, 60 worlds |
@@ -48,6 +49,6 @@ A weaker link than "fails above" would pass unnoticed. Passing means that no lin
 - **The error rate of the detection rule.** E5b measures it: 3.1% (14 of 450 datasets) against a nominal 2.5%. It covers logistic regression only.
 - **Dependence that is not linear.** The placebo and noise tests use correlation. The construction tests do not have this limit.
 - **Model quality and conclusions.** No test fails if a model gets worse or a conclusion changes.
-- **The full pipeline.** `run_integration.py`, `run_power.py`, `run_null_checks.py`, `run_baseline.py`, `run_launch.py`, `run_timing.py`, `run_independence.py`, `run_calibration.py`, `run_plan.py` and the aggregation have no automated tests of their results. For the figures, only the folders they read and write are tested, not what they show. The embedding model is not run by the tests either.
-- **Future leakage in `predicted` labels.** The invariance test uses the `observed` scope. Predicted scopes of training months come from random cross-validation inside the training period ([methods](methods.md#time-based-validation-and-leakage-checks)).
+- **The full pipeline.** `run_integration.py`, `run_power.py`, `run_ticket_gap.py`, `run_null_checks.py`, `run_baseline.py`, `run_launch.py`, `run_timing.py`, `run_independence.py`, `run_calibration.py`, `run_plan.py` and the aggregation have no automated tests of their results. For the figures, only the folders they read and write are tested, not what they show. The embedding model is not run by the tests either.
+- **Test cases written after an inquiry.** The feature classifier uses the text of all test cases, which have no creation date ([methods](methods.md#time-based-validation-and-leakage-checks)).
 - **Leakage inside text.** Exact duplicates between training and test inquiries are reported by `run_integration.py`, not tested.

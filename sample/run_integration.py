@@ -19,10 +19,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..
 sys.path.insert(0, os.path.join(ROOT, "src"))
 from sklearn.linear_model import LogisticRegression
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import average_precision_score, f1_score, recall_score, precision_score, confusion_matrix, accuracy_score
 from core.embed import encode
 from core.risk_model import models, xgb_model, XGB_GRID
+from core.scope_model import lr, predict_in_time_order, scope_model
 from core.voc import SCOPES, apply_label_noise, rule_scope
 from core.features import Grid, build_integrated_panel, shuffle_voc, FEATURE_SETS, QA_FEATS, VOC_FEATS, CONTEXT_FEATS
 from core.evaluation import (chrono_split, best_f1_threshold, score_all, cluster_bootstrap_delta, future_invariance,
@@ -50,7 +50,6 @@ R = {"meta": {"seed": SEED, "voc_signal": float(os.environ.get("VOC_SIGNAL", 1.0
               "escape_rate": float(os.environ.get("ESCAPE_RATE", 0)), "escape_link": os.environ.get("ESCAPE_LINK", "linked"),
               "voc_shuffled": os.environ.get("VOC_SHUFFLE", "0") == "1", "config": CFG,
               "n_issues": len(iss), "n_voc": len(voc), "voc_noise_observed": round(float(voc.label_is_noisy.mean()), 4)}}
-lr = lambda: LogisticRegression(max_iter=3000, C=4, class_weight="balanced")
 
 # ------------------------------------------------------------------ text classifiers
 strip = lambda s: s.str.replace(r"\[[^\]]*\]\s*", "", regex=True)
@@ -66,22 +65,12 @@ R["feature_classifier_accuracy"] = {"issues": round(accuracy_score(iss.true_feat
                                     "voc": round(accuracy_score(voc.true_feature, voc_feat), 4)}
 
 
-def scope_model(E, txt, y):
-    v = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), min_df=2).fit(txt)
-    a, b = lr().fit(E, y), lr().fit(v.transform(txt), y)
-    return lambda E2, t2: a.classes_[((a.predict_proba(E2) + b.predict_proba(v.transform(t2))) / 2).argmax(1)]
+MONTH = voc.created_at.str[:7].values
 
 
-def predict_scope(y_obs, E=E_voc, texts=voc.text):
-    """Train on observed labels of training-period VOC only. Training rows get out-of-fold predictions;
-    later rows get the model fit on the whole training period."""
-    texts = np.asarray(texts.tolist()); y_obs = np.asarray(y_obs)
-    tr = (voc.created_at.str[:7] <= TR_END).values; out = np.empty(len(voc), dtype=object)
-    out[~tr] = scope_model(E[tr], texts[tr], y_obs[tr])(E[~tr], texts[~tr])
-    ti = np.where(tr)[0]
-    for a, b in StratifiedKFold(5, shuffle=True, random_state=0).split(ti, y_obs[ti]):
-        out[ti[b]] = scope_model(E[ti[a]], texts[ti[a]], y_obs[ti[a]])(E[ti[b]], texts[ti[b]])
-    return out
+def predict_scope(y_obs, rows=slice(None)):
+    """Predicted scope of the inquiries `rows`, each month from labels of earlier months only (core/scope_model.py)."""
+    return predict_in_time_order(MONTH[rows], E_voc[rows], voc.text.values[rows], np.asarray(y_obs)[rows], TR_END, CFG["voc"]["min_past_labels"])
 
 
 # ------------------------------------------------------------------ panels
@@ -89,9 +78,12 @@ tagged = iss.summary.str.extract(r"^\[(R\d)\]")[0].fillna("R1")      # untagged 
 ISS_OBS = iss.assign(feature=iss_feat, region=tagged.values, true_region=iss.region)
 ISS_TRUE_REGION = iss.assign(feature=iss_feat, true_region=iss.region)
 cs2feat = fmap.set_index("cs_category").qa_feature
+voc_scope, by_rule = predict_scope(voc.observed_scope.values)
+R["scope_in_time_order"] = {"n_by_keyword_rule": int(by_rule.sum()), "months_by_keyword_rule": sorted(set(MONTH[by_rule])),
+                            "accuracy_training_months": round(accuracy_score(voc.true_scope[MONTH <= TR_END], voc_scope[MONTH <= TR_END]), 4)}
 SOURCES = {"oracle": (voc.true_feature.values, voc.true_scope.values),
            "observed": (voc.cs_category.map(cs2feat).values, voc.observed_scope.values),
-           "predicted": (voc_feat, predict_scope(voc.observed_scope.values))}
+           "predicted": (voc_feat, voc_scope)}
 
 
 def build(issues, v, te, feature=None, scope=None):
@@ -169,10 +161,20 @@ f_obs, s_obs = SOURCES["observed"]
 voc_obs = voc.assign(feature=f_obs, scope=s_obs)
 bld = lambda i, v, t: build_integrated_panel(G, LAUNCH, i, tc, t, v)
 inputs = QA_FEATS + VOC_FEATS + CONTEXT_FEATS
+
+
+def bld_predicted(i, v, t):
+    """The panel of the `predicted` labels, with the scope classifiers refit on the inquiries that are left."""
+    scope = voc_scope if len(v) == len(voc) else predict_scope(voc.observed_scope.values, v.index.values)[0]
+    return bld(i, v.assign(feature=voc_feat[v.index], scope=scope), t)
+
+
 tr_txt = voc.text[voc.created_at.str[:7] <= TR_END]; te_txt = voc.text[voc.created_at.str[:7].between(*TE)]
 R["leakage_checks"] = {
-    "future_invariance_changed_columns": {c: future_invariance(bld, ISS_OBS, voc_obs, tex, c, inputs)
-                                          for c in [CFG["split"]["train"][1], CFG["split"]["validation"][1]]},
+    "future_invariance_changed_columns": {**{c: future_invariance(bld, ISS_OBS, voc_obs, tex, c, inputs)
+                                             for c in [CFG["split"]["train"][1], CFG["split"]["validation"][1]]},
+                                          **{f"{c}, predicted labels": future_invariance(bld_predicted, ISS_OBS, voc, tex, c, inputs)
+                                             for c in ["2024-06", CFG["split"]["train"][1]]}},
     "split_is_chronological": split_order_ok(P0, tr, va, te),
     "targets_stay_inside_their_split": target_horizon_ok(P0, CFG),
     "issue_keys_unique": bool(iss.key.is_unique), "voc_ids_unique": bool(voc.voc_id.is_unique),
@@ -186,7 +188,7 @@ yt = voc.true_scope.values
 E2 = {}
 for lvl in CFG["voc"]["noise_levels"]:
     obs, noisy = apply_label_noise(yt, lvl, np.random.default_rng(SEED + int(lvl * 1000)))
-    pred = predict_scope(obs)
+    pred = predict_scope(obs)[0]
     Pn = build(ISS_OBS, voc, tex, voc_feat, pred)
     E2[str(lvl)] = {"label_noise_rate": round(float(noisy.mean()), 4),
                     "macro_f1": round(f1_score(yt[te_v], pred[te_v], average="macro"), 4),

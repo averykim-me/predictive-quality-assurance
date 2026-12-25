@@ -35,7 +35,7 @@ def test_no_script_defines_its_own_output_folder():
 
 def test_figures_read_and_write_only_the_chosen_folder(tmp_path):
     before = state(FIGURES); r = figures(tmp_path); assert r.returncode != 0 and "integration_summary.csv" in r.stderr and not (tmp_path / "figures").exists()
-    for n in ("integration_summary.csv", "integration_comparisons.csv", "power_summary.csv", "power_link_effects.csv"):
+    for n in ("integration_summary.csv", "integration_comparisons.csv", "power_summary.csv", "power_link_effects.csv", "ticket_gap.csv"):
         shutil.copy(os.path.join(INCLUDED, n), tmp_path)
     r = figures(tmp_path); assert r.returncode == 0, r.stderr
     assert sorted(os.listdir(tmp_path / "figures")) == sorted(before) and state(FIGURES) == before

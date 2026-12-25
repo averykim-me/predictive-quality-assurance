@@ -59,7 +59,7 @@ Each purpose (test cases, bugs, test executions, VOC counts, VOC text, labels, e
 |---|---|---|
 | `oracle` | `true_feature` | `true_scope` (upper bound, not available in practice) |
 | `observed` | `cs_category` → `feature_map` | `observed_scope` (human tags, noisy) |
-| `predicted` | text classifier trained on TCs | scope classifier trained on training-period `observed_scope` (out-of-fold inside the training period) |
+| `predicted` | text classifier trained on TCs | scope classifier trained on `observed_scope` of earlier months only (keyword rule while there are fewer than 50 labels); validation and test months use the classifier of the whole training period |
 
 The CSV holds the `predicted` source, plus the logreg risk scores `risk_A` (QA-only) and `risk_C` (QA+VOC; in-sample on rows with `split` = train, out-of-sample on the others), the defect probabilities used to order tests by expected bugs caught (`p_A`, `p_C`: the same inputs plus the launch phase, calibrated on out-of-fold training rows) and the split name.
 
@@ -130,7 +130,7 @@ Built by `src/core/timing.py`. `occurred_at` is `created_at`, `received_at` adds
 - Weekly periods: with about 0.2 bugs per cell-month, weekly cells would be almost all zero.
 
 ## Leakage rules (checked on every seed, `tests/test_no_future_leakage.py` and `integration.json → leakage_checks`)
-1. **Future invariance:** rebuild the panel after deleting every event after month `c` and blanking resolutions after `c`. Every input for months ≤ `c` must be unchanged. The test also confirms that the check catches a deliberately leaky feature. It runs on the `observed` labels, not on `predicted` ones ([why this matters only for training rows](methods.md#time-based-validation-and-leakage-checks)).
+1. **Future invariance:** rebuild the panel after deleting every event after month `c` and blanking resolutions after `c`. Every input for months ≤ `c` must be unchanged. The test also confirms that the check catches a deliberately leaky feature. `integration.json` holds the check for `observed` and for `predicted` labels, with the scope classifiers refit without the future. The feature classifier is the same in both cases, because test cases have no date ([details](methods.md#time-based-validation-and-leakage-checks)).
 2. **Target:** the target uses only month `t+1`. No target month falls inside the next split: 2025-06 and 2025-12 are left out for this reason.
 3. **Split:** chronological, train < validation < test, with no overlap. Thresholds and the calibration reported in E1 are fit on validation. Models and the calibration behind `p_A` and `p_C` use train only.
 4. **Preprocessing (by construction, not checked):** scalers live inside the sklearn pipeline fit on training rows. In `run_integration.py`, the TF-IDF for the feature classifier is fit on TC text only, and the one for the scope classifier on training-period VOC only. The first-version `run_sample.py` also fits the feature TF-IDF on bug titles.

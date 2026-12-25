@@ -19,6 +19,7 @@ Problems found along the way that **changed a result or the design**. Checks tha
 | 9 | [Noisy labels as the answer key](#9-the-voc-classifier-was-scored-against-noisy-labels) | scoring uses the true labels |
 | 10 | [A recommendation that did not hold](#10-the-region-tag-recommendation-did-not-hold) | recommendation withdrawn |
 | 11 | [Split boundary](#11-training-targets-reached-into-validation) | boundary months removed |
+| 20 | [Later labels in predicted scopes](#20-predicted-scopes-used-later-labels) | the main conclusions hold; which learned model gains at the base size changed |
 | 19 | [Planned detection chance](#19-the-test-order-assumed-that-tests-miss-most-bugs) | test order D no longer falls behind if tests catch most bugs |
 | 18 | [New calibration default](#18-the-new-default-was-checked-before-it-was-adopted) | the risk of a new region is half as far off, test order is not better |
 | 17 | [Calibration of a new region](#17-good-average-calibration-hid-a-new-region) | probabilities of a new region are no longer presented as reliable |
@@ -53,6 +54,7 @@ Problems found along the way that **changed a result or the design**. Checks tha
 - **Judgment:** both numbers were made up, so the size of the effect could not be reported without showing how much it depends on them.
 - **Change:** a sensitivity experiment (E6b) varies one assumption at a time.
 - **Result:** the effect is gone if bugs are filed within about a week (+0.001 ± 0.002), small at two weeks (+0.011 ± 0.003), and grows with the number of inquiries. The conclusion changed from "VOC helps with missed bugs" to "VOC helps if missed bugs are filed weeks later".
+- **Later correction:** that wording measured the delay from the bug. Every missed bug is filed late in that sense, so it said little. What matters is whether the inquiry is in while its ticket is not. The results are unchanged, but they are now also shown by the time from inquiry to ticket (`run_ticket_gap.py`).
 
 ### 12. The QA baseline lacked known variables
 
@@ -164,3 +166,10 @@ Problems found along the way that **changed a result or the design**. Checks tha
 - **Judgment:** the detection chance of real tests is unknown, so the assumption should do little harm when it is wrong. 70% looked better in E4, but on test data.
 - **Change:** a criterion was fixed first (not worse by more than 0.01 at 35%, better at 100%) and checked on 320 new worlds and 10 new seeds of the full pipeline (E4b). All conditions held, so D, E and U now plan for 70%. The best-forecast reference now knows the true chance, as an upper bound should.
 - **Result:** at 35% true detection nothing is lost (top 20: 0.293 → 0.290 in the 10 seeds, 0.288 → 0.289 in the 320 worlds). At 100% D catches 0.815 instead of 0.702. If tests catch only 15%, 35% would be slightly better (by 0.005).
+
+### 20. Predicted scopes used later labels
+
+- **Problem:** inside the training period, the scopes of inquiries (defect / policy / how-to) came from random 5-fold cross-validation. An inquiry of early 2023 could be classified by a model trained on labels of 2025. The target was never used and the test months had their own classifier, but the VOC inputs of training rows held information that did not exist yet. Test rows were touched as well, because `voc_defect_cum` adds up all months since launch.
+- **Judgment:** a real team can only use labels it already has. The future-invariance check had skipped the `predicted` labels, so this was documented but not caught.
+- **Change:** each training month now gets a classifier trained on earlier months only (`src/core/scope_model.py`). With fewer than 50 earlier labels, the keyword rule is used, which was needed for the first one or two months. The limit was set before the rerun. The check now covers the `predicted` labels in every run. All 6 arms and 10 seeds were rerun.
+- **Result:** the main conclusions hold. In the main setting no machine-learning model gains from VOC, and the rule still gains clearly from missed bugs. What changed is which learned model gains clearly at the base size (value of the missed-bug link): HistGradientBoosting went from +0.015 to +0.032 and now excludes 0. XGBoost stayed at about +0.03, but its interval now just reaches 0. Ten seeds are too few to rank the models. E5, E6 and the main parts of E8 to E12 do not use predicted labels and are unchanged.

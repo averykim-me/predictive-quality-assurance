@@ -76,7 +76,7 @@ Both intervals include 0. The planned result therefore overstates how often the 
 - **No support for the assumption.** Reviews do not come first more often than chance in any version. Whether they come first *less* often is not settled.
 - **For most matched bugs the tracker already had an issue** when the review was written. A review could then not serve as an early warning, though it could still show how many users are affected.
 - **In about 28% of matches the review came first,** by a median of 164 days (14 reviews). This is not a typical warning time: some reviews precede an issue by chance, and gaps of up to a year are allowed by the search window.
-- **What it means for the project:** the gain in E6 depends on missed bugs reaching customers before they are filed. This check gives no evidence that this is common in these four apps. E1–E12 are unchanged, because the labels are not an input to them.
+- **What it means for the project:** the gain in E6 depends on missed bugs reaching customers before they are filed. This check gives no evidence that this is common in these four apps. (Note added later: the "two weeks" quoted under [Why](#why) run from the bug to its ticket. This check measures from the review to the issue. On that scale, VOC added little in E6b at 4 days on average and clearly more at 25 days, see [E6](results.md#e6--missed-bugs-that-become-voc). The plan above is left as it was written.) E1–E12 are unchanged, because the labels are not an input to them.
 
 ## Second check, without labels
 

@@ -1,0 +1,5 @@
+file_delay,inquiries,mean_days_inquiry_to_ticket,median_days_inquiry_to_ticket,inquiry_before_ticket,no_ticket_at_month_end
+7,31953,-2.9,-1.0,0.441,0.062
+14,31953,4.1,5.0,0.675,0.227
+35,31953,25.0,20.0,0.918,0.646
+56,31953,45.9,37.0,0.977,0.859

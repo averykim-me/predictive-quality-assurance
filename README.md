@@ -2,7 +2,7 @@
 
 **Does adding customer inquiries (VOC) to QA data improve defect prediction and test prioritization, and under what conditions?**
 
-**Short answer:** only if bugs that QA missed are filed weeks later. If they are filed quickly, VOC adds almost nothing, and without proper controls it can look useful when it is not. It did not clearly improve test order.
+**Short answer:** only while an inquiry about a missed bug has no ticket yet. If QA files the ticket as soon as the inquiry arrives, VOC adds almost nothing, however long the bug had gone unnoticed, and without proper controls it can look useful when it is not. It did not clearly improve test order.
 
 Tested on synthetic data for a fictional service, "LearnHub", where the true answer is known. No company or customer data is used. One separate check uses public app reviews and GitHub issues.
 
@@ -13,17 +13,19 @@ This project started from my own QA work: bugs that I had missed came back as cu
 ## Key conclusions
 
 1. **Evaluating VOC requires controlling for potentially confounding information such as the launch phase.** VOC carried launch-phase information that the QA model did not fully capture. Without that control, VOC looked useful in the largest datasets (32×) even when it was unrelated to individual bugs. With launch phase, feature name and other missing QA variables on both sides, that apparent gain disappears ([E8](docs/results.md#e8--is-the-qa-baseline-fair)). This holds only if all products have similar risk levels. If they differ, a small false gain remains (+0.004 ± 0.002), so a placebo comparison is still needed ([E11](docs/results.md#e11--are-the-synthetic-worlds-independent)).
-2. **VOC helps with bugs that QA missed only if they are filed late. If they are filed quickly, it adds almost nothing.** Gain in PR-AUC over a placebo, with 8× the base data and logistic regression ([E6b](docs/results.md#e6--missed-bugs-that-become-voc)):
+2. **VOC helps with bugs that QA missed only if the inquiry is in and the ticket is not.** What counts is the time from inquiry to ticket, not from bug to ticket: every missed bug is filed late, but once its ticket exists, the tracker already holds the information. Gain in PR-AUC over a placebo, with 8× the base data and logistic regression ([E6b](docs/results.md#e6--missed-bugs-that-become-voc)):
 
-   | Mean delay from bug to filed issue | Gain from VOC |
-   |---|---|
-   | 1 week | +0.001 ± 0.002 |
-   | 2 weeks | +0.011 ± 0.003 |
-   | 5 weeks (default) | **+0.047 ± 0.003** |
-   | 8 weeks | +0.049 ± 0.005 |
+   | Inquiries still without a ticket at the end of their month | Mean time from inquiry to ticket | Setting: mean time from bug to ticket | Gain from VOC |
+   |---|---|---|---|
+   | 6% | −3 days (ticket first) | 1 week | +0.001 ± 0.002 |
+   | 23% | 4 days | 2 weeks | +0.011 ± 0.003 |
+   | 65% | 25 days | 5 weeks (default) | **+0.047 ± 0.003** |
+   | 86% | 46 days | 8 weeks | +0.049 ± 0.005 |
 
-   At 5 weeks, the gain holds against a fairer QA baseline (+0.041 ± 0.004, [E8](docs/results.md#e8--is-the-qa-baseline-fair)). It shrinks if customers report late (+0.013 with a mean lag of 20 days, [E10](docs/results.md#e10--which-date-of-an-inquiry-should-count)).
-3. **The added predictive power differs by model and is not confirmed for every model at the base size.** With 640 training rows and 10 seeds, it is clear for the rule (+0.041) and XGBoost (+0.033), but not for logistic regression, HistGradientBoosting or tuned XGBoost. With 8× the data, all four models tested there gain a similar amount (+0.044 to +0.049).
+   The prediction is made at the end of each month. Example: an update ships a bug, the inquiry arrives 3 days later, and QA files the ticket the same day. The time from inquiry to ticket is 0 days, so VOC adds nothing.
+
+   In the default setting, the gain holds against a fairer QA baseline (+0.041 ± 0.004, [E8](docs/results.md#e8--is-the-qa-baseline-fair)). It shrinks if customers report late (+0.013 with a mean lag of 20 days, [E10](docs/results.md#e10--which-date-of-an-inquiry-should-count)).
+3. **The added predictive power differs by model and is not confirmed for every model at the base size.** With 640 training rows and 10 seeds, it is clear for the rule (+0.041) and HistGradientBoosting (+0.032), but not for XGBoost (+0.030, interval just reaches 0), logistic regression or tuned XGBoost. Which learned model passes is not stable at this size: before the VOC labels were [predicted in time order](docs/decisions.md#20-predicted-scopes-used-later-labels), it was XGBoost and not HistGradientBoosting. With 8× the data, all four models tested there gain a similar amount (+0.044 to +0.049).
 4. **For newly introduced bugs, no meaningful gain or loss from VOC was found under the current experimental conditions.** Differences from the placebo stay within ±0.004 PR-AUC for every model and data size.
 
 These conclusions concern prediction on synthetic data, where the link between missed bugs and inquiries was built in. They are not causal claims.
@@ -39,7 +41,7 @@ These conclusions concern prediction on synthetic data, where the link between m
 | Question | Short answer | Details |
 |---|---|---|
 | **RQ1.** Does VOC improve next-month defect prediction? | **Not measurably in the main setting**, where VOC and bugs share only a weak signal. | [RQ1](docs/results.md#rq1--does-voc-improve-defect-prediction-e1) |
-| **RQ2.** When would VOC help, and how much data does it take? | **When missed bugs become inquiries and are filed weeks later.** It takes about 8× the base data to detect reliably. If those bugs are filed within two weeks, the gain shrinks to about +0.01 or less. | [RQ2](docs/results.md#rq2--when-would-voc-help-and-how-much-data-does-it-take-e5-e6) |
+| **RQ2.** When would VOC help, and how much data does it take? | **When inquiries about missed bugs wait weeks for a ticket.** It takes about 8× the base data to detect reliably. If the ticket follows within a few days on average, the gain shrinks to about +0.01 or less. | [RQ2](docs/results.md#rq2--when-would-voc-help-and-how-much-data-does-it-take-e5-e6) |
 | **RQ3.** Do boosted trees beat simpler models? | **Not at the base size.** With 16–32× the data they overtake logistic regression, unless it is also told the launch phase. | [RQ3](docs/results.md#rq3--do-boosted-trees-beat-simpler-models-e1-e5) |
 | **RQ4.** TF-IDF or sentence embeddings? | **It depends on wording.** TF-IDF wins on words shared with the test cases. Embeddings win with synonyms, another language, or 200 or fewer labels. | [RQ4](docs/results.md#rq4--tf-idf-or-sentence-embeddings-e7-e2-e3) |
 | **RQ5.** Does risk prediction improve test order? | **Only a little.** Covering every subtopic first already beats random order. The gain from the risk model is small and only visible in 320 datasets. | [RQ5](docs/results.md#rq5--does-risk-prediction-improve-test-order-e4) |
@@ -75,7 +77,7 @@ The same models are compared with QA-only, VOC-only and QA + VOC inputs on a chr
 ## Main limits
 
 - **Synthetic data.** The link between missed bugs and inquiries was built in. The results show that the pipeline can find it, not that real services have one. Two checks on public reviews and issues did not support its timing.
-- **Assumed numbers.** The size of the effect depends on the assumed filing delay and inquiry volume.
+- **Assumed numbers.** The size of the effect depends on the assumed time until a ticket is filed and on the inquiry volume. Part of it follows from the setup: the model predicts next month's tickets, so an inquiry whose ticket comes later is informative by design.
 - **New regions.** The predicted risk of a newly launched region is still too low, most of all in its first two months. Do not use these probabilities to compare it with established regions ([E12](docs/results.md#e12--is-the-risk-of-a-new-region-understated)).
 - **Easy text.** Bug titles reuse the test cases' own phrases, so text results on them are optimistic. Real inquiries are messier, and real tagging errors are not random.
 
@@ -85,7 +87,7 @@ All limitations and next steps: [limitations](docs/limitations.md).
 
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.lock
-.venv/bin/python -m pytest -q tests             # 91 tests, a few minutes
+.venv/bin/python -m pytest -q tests             # 98 tests, a few minutes
 .venv/bin/python sample/download_model.py       # once: embedding model, needs network
 .venv/bin/python sample/run_integration.py      # E1–E4 and E7 on the included sample data
 ```

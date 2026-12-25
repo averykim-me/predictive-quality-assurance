@@ -15,6 +15,7 @@ split:                              # chronological, by the month of the feature
 voc:
   noise_levels: [0.0, 0.05, 0.15, 0.25]   # probability that the observed scope differs from true_scope
   default_noise: 0.15
+  min_past_labels: 50               # predicted scopes: a month with fewer earlier labels gets the keyword rule (50 = smallest size in E7; set before the rerun)
 
 intervals:                          # used by every experiment (src/core/evaluation.py)
   bootstrap_resamples: 1000         # cluster bootstrap over feature × region cells, within one dataset

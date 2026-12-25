@@ -4,15 +4,16 @@
 
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.lock
-.venv/bin/python -m pytest -q tests                 # 91 tests, a few minutes; scope: docs/test_scope.md
+.venv/bin/python -m pytest -q tests                 # 98 tests, a few minutes; scope: docs/test_scope.md
 .venv/bin/python sample/download_model.py           # once: embedding model → models/hf (needs network)
 .venv/bin/python sample/generate_sample_data.py     # sample/data/ (seed 42)
 .venv/bin/python sample/run_sample.py               # first-version steps → out/results.json, r4_coverage.csv, r4_smoke_priority.csv
 .venv/bin/python sample/run_integration.py          # E1–E4, E7 → out/integration.json, integrated_panel.csv
 # The next step and run_power.py took 50 to 85 min when run at the same time (JOBS=3, WORKERS=4)
-sample/multi_seed.sh                                # seeds 1–10 × 6 arms, 3 jobs in parallel (JOBS)
+sample/multi_seed.sh                                # seeds 1–10 × 6 arms, 3 jobs in parallel (JOBS); about 50 min on Windows with JOBS=8
 .venv/bin/python sample/aggregate_seeds.py          # out/multi_seed_*.csv, out/integration_{long,summary,comparisons,arm_effects,priority_effects}.csv, {model,text,priority}_comparisons.csv
 .venv/bin/python sample/run_power.py                # E5–E6 → out/power_{long,summary,link_effects}.csv
+.venv/bin/python sample/run_ticket_gap.py           # E6b, time from inquiry to ticket → out/ticket_gap.csv (about 1.5 min, WORKERS=8)
 .venv/bin/python sample/run_null_checks.py         # E5b → out/null_{checks,correlations}.csv (about 18 min, WORKERS=6)
 .venv/bin/python sample/run_baseline.py             # E8 → out/baseline_{long,summary,effects,seeds}.csv (about 12 min, WORKERS=6; E8b needs multi_seed.sh)
 .venv/bin/python sample/run_launch.py               # E9 → out/launch_{long,summary,effects,seeds}.csv (about 12 min, WORKERS=6; E9b needs multi_seed.sh)
@@ -22,7 +23,7 @@ sample/multi_seed.sh                                # seeds 1–10 × 6 arms, 3 
 .venv/bin/python sample/run_calibration.py confirm   # E12c → out/calibration_confirm_{summary,effects}.csv (about 2 minutes)
 .venv/bin/python sample/run_plan.py                 # E4b → out/plan_{summary,effects}.csv (about 3 minutes)
 .venv/bin/python sample/run_plan.py pipeline        # E4b, full pipeline on seeds 21–30 → out/plan_pipeline_{summary,effects}.csv (about 5 minutes with WORKERS=10)
-.venv/bin/python sample/make_figures.py             # docs/figures/*.png, drawn from the files in out/
+.venv/bin/python sample/make_figures.py             # docs/figures/*.png, drawn from the files in out/ (integration_*, power_*, ticket_gap)
 ```
 
 ## Settings and versions
@@ -34,6 +35,7 @@ sample/multi_seed.sh                                # seeds 1–10 × 6 arms, 3 
   |---|---|---|
   | `run_power.py` | 1 (E6b needs 8) | 32 |
   | `run_null_checks.py`, `run_baseline.py` | 1 | 32 |
+  | `run_ticket_gap.py` | 1 | 1 |
   | `run_launch.py` | 8 | 32 |
   | `run_timing.py`, `run_calibration.py` | 1 | 8 |
   | `run_independence.py` | 2 (and the results of E8–E10 in the same folder; its interval check needs 20 datasets per arm and scale) | 8 |
@@ -41,13 +43,14 @@ sample/multi_seed.sh                                # seeds 1–10 × 6 arms, 3 
 - **`SAMPLE_OUT` applies to every script** (`src/core/paths.py`). Figures go to `SAMPLE_OUT/figures` instead of `docs/figures`. If a script needs a result that is not in that folder, it stops and names the script that creates it. It never falls back to the included results. The saved pipeline runs are always read from `sample/runs*`. `multi_seed.sh` sets `SAMPLE_OUT` itself for each run.
 - **Versions are pinned.** `requirements.lock` holds the exact version of every package for Python 3.13. `requirements.txt` lists what the project needs directly, and `requirements-test.txt` the part that works without torch and sentence-transformers: the tests, and the experiments that do not read text. Install that part with `pip install -r requirements-test.txt -c requirements.lock`. The lock file was resolved for Windows, macOS and Linux, but installed and tested only on Windows. On Linux, PyPI's torch brings the CUDA packages. Add `--extra-index-url https://download.pytorch.org/whl/cpu` for the smaller CPU build.
 - The embedding model (`intfloat/multilingual-e5-small`) is pinned to commit `614241f6` in `src/core/embed.py`. The commit of the original runs was not recorded. The reruns on Windows used this one. It is cached in `models/hf` and loaded offline. `sample/download_model.py` downloads it once. Set `HF_HOME` to keep it in another folder.
-- The results above were produced with Python 3.13, numpy 2.5, pandas 3.1, scikit-learn 1.10, XGBoost 3.5, sentence-transformers 6.3 and torch 2.15 on CPU. The lock file has torch 2.16, which the Windows runs with text models used (E4, E4b, E12b, `integration.json` and `real_data/order_check.json`). E12, E12c and the 320 worlds of E4b were also run on Windows, but use no text model.
+- The results above were produced with Python 3.13, numpy 2.5, pandas 3.1, scikit-learn 1.10, XGBoost 3.5, sentence-transformers 6.3 and torch 2.15 on CPU. The lock file has torch 2.16, which the Windows runs with text models used (E1, E2, E4, E4b, the saved runs behind E8b, E9b and E12b, `integration.json` and `real_data/order_check.json`). E12, E12c and the 320 worlds of E4b were also run on Windows, but use no text model.
 - **XGBoost results depend on the machine.** Part of E10 (32 of 320 worlds) was rerun on Windows with the same XGBoost version. For logistic regression, no detection decision changed (0 of 1,872) and ΔPR-AUC moved by 0.002 at most. For XGBoost, 30 of 216 decisions changed and ΔPR-AUC of a single dataset moved by up to 0.06, while the average moved by less than 0.001. Compare XGBoost averages, not single datasets or seeds.
   - **Likely reason: random row and column subsampling** (`subsample=0.8`, `colsample_bytree=0.8`). XGBoost draws these samples with C++ standard-library functions (`std::bernoulli_distribution`, `std::shuffle`). The C++ standard does not fix their output, so the same `random_state` can pick other rows and columns on macOS, Linux and Windows. In effect, another operating system acts like another random seed.
   - **Evidence** (seed 42, predicted labels, Windows): two runs on one machine are identical. Without subsampling, `random_state` has no effect. With it, 30 values of `random_state` spread PR-AUC by 0.035 to 0.043, and the values from the original machine lie inside that range. Logistic regression and HistGradientBoosting, which do not subsample here, match the original values to four decimals.
   - **Not tested:** the same comparison without subsampling on two operating systems, which would settle it.
-- **`sample/out/integration.json` (seed 42) was regenerated on Windows** with the current code and `OMP_NUM_THREADS=1`, as in `multi_seed.sh`. The 10-seed results come from the original machine, except for E4 (next point), so do not compare XGBoost values between the two. No table or figure uses this file. Besides XGBoost and the new intervals, only a few scores based on embeddings moved, by about 0.01 at most. The number of threads alone moves such scores by a similar amount.
-- **E4 was rerun on Windows after the change of the calibration** (6 arms, 10 seeds), and `SECTION=E4 python sample/aggregate_seeds.py` replaced only the E4 rows. All other rows are unchanged. Order C, and in a few seeds B, also moved slightly (at most 0.034 in one seed, 0.001 in the table), because of the machine and not the calibration.
+- **`sample/out/integration.json` (seed 42) was regenerated on Windows** with the current code and `OMP_NUM_THREADS=1`, as in `multi_seed.sh`. The 10-seed results of E3 and E7 come from the original machine, those of E1, E2 and E4 from Windows (next points). No table or figure uses this file. Besides XGBoost and the new intervals, only a few scores based on embeddings moved, by about 0.01 at most. The number of threads alone moves such scores by a similar amount.
+- **E4 was rerun on Windows after the change of the calibration** (6 arms, 10 seeds), and `SECTION=E4 python sample/aggregate_seeds.py` replaced only the E4 rows. Order C, and in a few seeds B, also moved slightly (at most 0.034 in one seed, 0.001 in the table), because of the machine and not the calibration.
+- **E1, E2, E4, E8b, E9b and E12b were rerun on Windows after predicted scopes were put in time order** ([decision 20](decisions.md#20-predicted-scopes-used-later-labels)). All 60 runs were repeated. The generated data, all QA-only results, the results with `oracle` and `observed` labels, E3 and E7 were identical to the earlier runs on the same machine, so every other difference comes from the change. The comparison of the old and new calibration in RQ5 was made before it, with the earlier labels, and was not repeated. This matters only for order E, because D does not use VOC. Because E1 now comes from another machine than before, its XGBoost values also moved for that reason: with the old code, the XGBoost missed-bug link was +0.033 on the original machine and +0.029 on Windows. Tuned XGBoost moved by 0.004, and the other models by 0.001 at most.
 - **The change of `plan_p` from 0.35 to 0.7 only touches the last step of E4,** so the 60 saved runs were rescored from their saved risk scores instead of rerunning the text models. With the old value this reproduced all 1,520 compared order results exactly, and a full rerun of seed 1 gives the same values as the rescored run.
 - **Changed from the previous version:** the generator used one random stream for everything, so changing `VOC_SIGNAL` also changed the bugs, and the positive control had more inquiries as well as a stronger signal. Both are fixed and every number was regenerated, so results differ from earlier commits. The split now leaves out boundary months, test order is also scored with imperfect tests, and top-N detection counts every bug.
 
@@ -69,6 +72,7 @@ src/core/
   worlds.py                      number of worlds for a quick check (WORLDS)
   embed.py                       local multilingual embeddings (offline)
   voc.py                         label noise, VOC text styles, scope rule, severity
+  scope_model.py                 scope classifier, with predictions in time order
   simulate.py                    synthetic data generator with separate random streams
   features.py                    QA / VOC aggregation → integrated feature × region × month panel
   timing.py                      inquiry dates and VOC inputs by date (E10)
@@ -84,6 +88,7 @@ sample/
   run_sample.py                  first-version steps ①–④
   run_integration.py             E1–E4, E7 and leakage checks
   run_power.py                   E5–E6: data volume and missed bugs
+  run_ticket_gap.py              E6b: time from inquiry to ticket
   run_null_checks.py             E5b: error rate of the detection rule and placebo independence
   run_baseline.py                E8: fairness of the QA baseline
   run_launch.py                  E9: definitions of the launch phase

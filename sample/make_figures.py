@@ -1,7 +1,7 @@
 """Draw the figures of the README and docs/results.md from the result files in sample/out. Nothing is recomputed. Writes docs/figures/*.png.
 With SAMPLE_OUT it reads that folder and writes to SAMPLE_OUT/figures. A missing result file is an error.
-Every number shown is in out/integration_summary.csv, out/integration_comparisons.csv, out/power_summary.csv or
-out/power_link_effects.csv."""
+Every number shown is in out/integration_summary.csv, out/integration_comparisons.csv, out/power_summary.csv,
+out/power_link_effects.csv or out/ticket_gap.csv."""
 import os, sys
 import matplotlib
 matplotlib.use("Agg")
@@ -19,6 +19,7 @@ plt.rcParams.update({"font.family": ["Helvetica Neue", "Arial", "DejaVu Sans"], 
                      "figure.dpi": 160, "savefig.facecolor": "white"})
 rd = lambda n: pd.read_csv(saved(n, "sample/run_power.py" if n.startswith("power") else "sample/aggregate_seeds.py"))
 S, CMP, PW, LINK = rd("integration_summary.csv"), rd("integration_comparisons.csv"), rd("power_summary.csv"), rd("power_link_effects.csv")
+GAP = pd.read_csv(saved("ticket_gap.csv", "sample/run_ticket_gap.py")).set_index("file_delay")
 os.makedirs(FIG, exist_ok=True)
 T9 = student.ppf(0.975, 9) / np.sqrt(10)        # half width of a 95% interval across 10 seeds, in standard deviations
 MARK = dict(marker="o", markersize=8, markeredgecolor="white", markeredgewidth=2, linewidth=2, solid_capstyle="round")
@@ -54,7 +55,7 @@ ax.set_xticks(range(5), [l for _, l in MODELS]); ax.set_xlim(-0.5, 4.5); ax.set_
 head(fig, "In the main setting, no machine-learning model gains clearly from VOC", "Predicting next-month defects. Mean and 95% interval over 10 seeds; the vertical axis does not start at zero", 0.9)
 save(fig, "models_by_input.png")
 
-# ---- 2. data volume and filing delay
+# ---- 2. data volume and inquiries without a ticket
 fig, (a, b) = plt.subplots(1, 2, figsize=(10.5, 4.6), gridspec_kw={"width_ratios": [1.5, 1]})
 for sc, lab, col in [("escape50", "Missed bugs become VOC", BLUE), ("signal1", "Weak shared signal", ORANGE), ("no_instability", "No instability signal", AQUA)]:
     d = PW[(PW.scenario == sc) & (PW.target == "filed") & (PW.model == "logreg_feat_launch")].sort_values("scale")
@@ -62,10 +63,11 @@ for sc, lab, col in [("escape50", "Missed bugs become VOC", BLUE), ("signal1", "
 a.set_xticks(range(6), ["1×\n640", "2×", "4×", "8×\n5,120", "16×", "32×\n20,480"]); a.set_xlabel("Data size and training rows"); a.set_ylabel("Datasets where the gain is detected (%)")
 a.set_ylim(-3, 104); a.grid(axis="y"); a.set_title("Data needed to detect a VOC gain"); a.legend(loc="upper left", bbox_to_anchor=(0, 0.93), fontsize=10)
 d = LINK[(LINK.target == "filed") & (LINK.model == "logreg") & (LINK.scale == 8)].set_index("scenario").loc[["delay7", "delay14", "escape50", "delay56"]]
-b.errorbar([7, 14, 35, 56], d.timing_effect, yerr=d.ci95_half, color=BLUE, elinewidth=2, **MARK); b.axhline(0, color=MUTED, lw=1)
-b.set_xticks([7, 14, 35, 56]); b.set_xlabel("Mean days until a missed bug is filed"); b.set_ylabel("PR-AUC gain over the placebo"); b.set_ylim(-0.012, 0.056); b.grid(axis="y")
-b.set_title("The gain depends on the filing delay")
-head(fig, "VOC helps when missed bugs reach customers before the tracker", "Logistic regression. Left: with feature name and launch phase as inputs; bands are 95% intervals. Right: 8× data", 0.86)
+x = GAP.no_ticket_at_month_end.loc[[7, 14, 35, 56]].values * 100            # the same four settings, seen from the inquiry
+b.errorbar(x, d.timing_effect, yerr=d.ci95_half, color=BLUE, elinewidth=2, **MARK); b.axhline(0, color=MUTED, lw=1)
+b.set_xticks(x, [f"{v:.0f}%" for v in x]); b.set_xlim(0, 92); b.set_xlabel("Inquiries without a ticket at the end of their month"); b.set_ylabel("PR-AUC gain over the placebo"); b.set_ylim(-0.012, 0.056); b.grid(axis="y")
+b.set_title("The gain needs inquiries without a ticket")
+head(fig, "VOC helps while inquiries about missed bugs have no ticket yet", "Logistic regression. Left: with feature name and launch phase as inputs; bands are 95% intervals. Right: 8× data", 0.86)
 save(fig, "data_volume_and_delay.png")
 
 # ---- 3. TF-IDF vs embeddings
