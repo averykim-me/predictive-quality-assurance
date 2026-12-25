@@ -76,7 +76,7 @@ Problems found along the way that **changed a result or the design**. Checks tha
 
 - **Problem:** E1 resampled both rows and cells, scripts used 300 or 500 resamples, and E5 and E6 used 1.96 where other experiments used Student t.
 - **Judgment:** detection counts of different experiments were not strictly comparable, and the "±" of E5 and E6 was too narrow (by about 13% with 10 datasets).
-- **Change:** one cluster bootstrap over cells with 1,000 resamples and one t-interval, both in `src/core/evaluation.py`. Every experiment was rerun. Only the single-seed example `sample/out/integration.json` was not regenerated ([note](reproducibility.md#settings-and-versions)).
+- **Change:** one cluster bootstrap over cells with 1,000 resamples and one t-interval, both in `src/core/evaluation.py`. Every experiment was rerun. The single-seed example `sample/out/integration.json` was missed at first and regenerated later on another machine ([note](reproducibility.md#settings-and-versions)).
 - **Result:** no effect size changed. 441 of 42,790 detection decisions (1.0%) in E5, E6 and E8–E10 changed, and no conclusion did.
 
 ## Test order

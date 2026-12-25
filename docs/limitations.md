@@ -23,7 +23,8 @@
 
 ## Next steps
 
-- **Check company data for the missed-bug link first.** Public data did not confirm it, but reviews are not inquiries. The question stays the same: how often does an inquiry come before the issue is filed, and by how long? This needs the receipt date, the issue key and the filing date of each inquiry, and the occurrence date if it is asked for. E6b suggests that VOC adds little if the typical delay is under two weeks.
+- **Look at inquiries that QA could not reproduce.** If reproduced problems are filed right away, their information is already in the tracker. Inquiries closed as "not reproduced" may still contain real bugs, for example ones that appear only on some devices or accounts. The open question is how many of them are filed as issues later. Nothing here tests this. Such a count would be a lower bound, because bugs that are never filed stay invisible.
+- **Check company data for the missed-bug link.** Public data did not confirm it, but reviews are not inquiries. The question stays the same: how often does an inquiry come before the issue is filed, and by how long? This needs the receipt date, the issue key and the filing date of each inquiry, and the occurrence date if it is asked for. E6b suggests that VOC adds little if the typical delay is under two weeks.
 - **Use the full QA baseline (E8) by default, with tuned regularization.** Feature set A stays as it is, so that E1 remains comparable.
 - **Fewer, pre-registered VOC features** (for example, defect count and growth only) to reduce variance in small data. The feature set must be fixed before looking at test results.
 - **Systematic label noise** and real-world-like VOC: longer, multilingual inquiries, with any generator documented and never presented as real data.
