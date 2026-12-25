@@ -18,6 +18,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd
 from core.evaluation import chrono_split, cluster_bootstrap_delta, detected, wilson
 from core.risk_model import models
+from core.worlds import n_worlds
 N = rp.P["null_checks"]; ARMS = ["noise", "no_instability", "escape50_placebo", "escape50"]
 A, C, AWARE = rp.A, rp.C, rp.FEAT + rp.LAUNCH
 
@@ -44,7 +45,7 @@ def dataset(job):
 
 
 if __name__ == "__main__":
-    t0 = time.time(); n = int(os.environ.get("WORLDS", N["worlds"])); seeds = range(N["first_seed"], N["first_seed"] + n); rows, cor = [], []
+    t0 = time.time(); n = n_worlds(N["worlds"], N["scales"]); seeds = range(N["first_seed"], N["first_seed"] + n); rows, cor = [], []
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", max(1, (os.cpu_count() or 2) - 2)))) as ex:
         for arm in ARMS:
             res = list(ex.map(world, [(arm, s) for s in seeds], chunksize=8)); c = pd.concat([r[1] for r in res])

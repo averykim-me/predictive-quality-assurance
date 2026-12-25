@@ -1,6 +1,6 @@
 # Real-data check: do users report bugs before the issue is filed?
 
-**Answer: this check does not support the assumption.** In the planned analysis, reviews came before the issue *less* often than chance (−0.28 [−0.45, −0.10]). Part of that comes from an unfair comparison in the plan. With a fair one, the order looks like chance (−0.09 [−0.24, +0.07]). Neither version shows that users report bugs before they are filed.
+**Answer: this check does not support the assumption.** In the planned analysis, reviews came before the issue *less* often than chance (−0.28 [−0.45, −0.10]). Part of that comes from an unfair comparison in the plan. With a fair one, the order looks like chance (−0.09 [−0.24, +0.07]). A [second check](#second-check-without-labels) on 494 reviews, without labels, agrees (−0.02 [−0.07, +0.03]). No version shows that users report bugs before they are filed.
 
 The question, data and analysis below were fixed before labeling. The [result](#result) was added afterwards.
 
@@ -76,11 +76,42 @@ Both intervals include 0. The planned result therefore overstates how often the 
 - **No support for the assumption.** Reviews do not come first more often than chance in any version. Whether they come first *less* often is not settled.
 - **For most matched bugs the tracker already had an issue** when the review was written. A review could then not serve as an early warning, though it could still show how many users are affected.
 - **In about 28% of matches the review came first,** by a median of 164 days (14 reviews). This is not a typical warning time: some reviews precede an issue by chance, and gaps of up to a year are allowed by the search window.
-- **What it means for the project:** the gain in E6 depends on missed bugs reaching customers before they are filed. This check gives no evidence that this is common in these four apps. E1–E11 are unchanged, because the labels are not an input to them.
+- **What it means for the project:** the gain in E6 depends on missed bugs reaching customers before they are filed. This check gives no evidence that this is common in these four apps. E1–E12 are unchanged, because the labels are not an input to them.
+
+## Second check, without labels
+
+51 matches leave a wide interval (±0.15). The four apps have 1,967 reviews in the population above, so a second check asks the same question on many more of them, without labels.
+
+**Plan, fixed before the first run** (`real_data/order_check.py`):
+
+- **Pairs:** for every review of the population above, the most similar issue within 365 days before or after it. Only the quarter of each app's reviews with the highest similarity is kept, where a real match is most likely.
+- **Baseline:** what up to 200 other reviews of the same app would give on the same date. This removes the number of issues on each side of the date, and issues that resemble every review.
+- **Main quantity:** share of pairs with the review first, minus the baseline. Same-day pairs count in neither direction.
+- **Interval:** 95% bootstrap over app × month blocks (2,000 resamples), because reviews of the same weeks often describe the same problem.
+- **Secondary:** the same difference by distance (1–14, 15–35, 36–90 and 91–365 days) on both sides. A useful early warning would show as an excess of reviews 15 days or more *before* the issue.
+- **Reading:** interval above 0 supports the assumption, below 0 speaks against it, including 0 gives no support. The most similar issue is often a different problem, which pulls the result towards 0. The labels show how often it is the same one.
+
+**Result** ([`order_check.json`](../real_data/order_check.json)): 494 reviews in 73 app × month blocks.
+
+| Quantity | Value | 95% interval |
+|---|---|---|
+| Review first | 56.0% | 50.5 to 61.6% |
+| Baseline | 58.0% | 53.8 to 62.3% |
+| **Main: difference** | **−0.020** | **−0.069 to +0.027** |
+| Review 1–14 days before the issue, against baseline | +0.015 | −0.007 to +0.037 |
+| Review 15–35 days before | +0.003 | −0.013 to +0.022 |
+| Review 36–90 days before | −0.005 | −0.034 to +0.026 |
+| Review 91–365 days before | −0.039 | −0.083 to +0.002 |
+
+- **No support, by the rule fixed in advance.** The order looks like chance.
+- **No sign of a useful lead time.** There is no excess of reviews 15 to 90 days before the issue, which is the range that E6b needs.
+- **How much was diluted?** In the labeled sample, the most similar issue was the same problem in 30 of 80 reviews from the high-similarity quarter. If wrong pairs behave like the baseline, the difference among real matches is about 2.7 times as large: roughly −0.05 [−0.18, +0.07]. A strong tendency of reviews to come first is therefore unlikely in these apps. A weak one cannot be excluded.
+- **Not independent of the first check.** It uses the same apps and issues, and some of the same reviews. The apps differ (−0.10 for K-9 Mail to +0.07 for Amaze File Manager), but no interval was planned per app.
 
 ## What it cannot show
 
 - App reviews are not customer-support inquiries, and open-source trackers are not company trackers. Users can file GitHub issues themselves.
+- More work on the same four apps can narrow the interval, but it cannot answer the question for a company. That needs the receipt date and the filing date of linked inquiries ([next steps](limitations.md#next-steps)).
 - The filing date is not the date QA found the bug, and a first match may not be the first report.
 - A review before an issue does not mean that the review led to the issue.
 - One person labels, so labeling error is not measured unless a second person repeats part of it.
@@ -90,9 +121,10 @@ Both intervals include 0. The planned result therefore overstates how often the 
 ## Commands
 
 ```
-.venv/bin/pip install -r real_data/requirements.txt
+.venv/bin/pip install -r real_data/requirements.txt -c requirements.lock
 .venv/bin/python real_data/fetch.py        # about 10 minutes (GitHub rate limit)
 .venv/bin/python real_data/prepare.py      # writes sample.csv and raw/label.html
 # label in the browser, then save labels.csv in real_data/
 .venv/bin/python real_data/analyze.py      # writes result.json
+.venv/bin/python real_data/order_check.py  # second check, writes order_check.json (a few minutes, no labeling)
 ```

@@ -21,7 +21,8 @@ Targets: `filed` = a bug is filed in t+1 (as in E1). `introduced` = a bug is int
 only in escape mode, where a bug can be filed after the month it was introduced.
 
 Writes out/power_long.csv (one row per dataset) , out/power_summary.csv and out/power_link_effects.csv
-(linked minus placebo, paired by dataset). WORKERS sets the number of processes.
+(linked minus placebo, paired by dataset). WORKERS sets the number of processes. WORLDS sets the number of worlds for a quick
+check: scales that need more worlds are skipped, and E6b needs 8.
 """
 import os, sys, time
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
@@ -32,11 +33,13 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd, yaml
 from core.evaluation import chrono_split, cluster_bootstrap_delta, detected, mean_ci, weighted_ap, wilson
 from core.features import Grid, build_integrated_panel, shuffle_voc, FEATURE_SETS, VOC_FEATS
+from core.paths import out_dir
 from core.risk_model import models
 from core.simulate import simulate, FEATURES, FEATURE_MAP, REGIONS, PERIODS
+from core.worlds import n_worlds
 
 CFG = yaml.safe_load(open(os.path.join(ROOT, "configs", "experiment_config.yaml"))); P = CFG["power"]; RESAMPLES = CFG["intervals"]["bootstrap_resamples"]
-OUTD = os.environ.get("SAMPLE_OUT", os.path.join(HERE, "out"))
+OUTD = out_dir()
 G = Grid(sorted(FEATURES), list(REGIONS), PERIODS); CS = {v[1]: k for k, v in FEATURE_MAP.items()}
 A, C = FEATURE_SETS["A_qa_only"], FEATURE_SETS["C_qa_voc"]
 rule_a = lambda d: (2 * d.qa_issue_count + d.tasks_now + 0.5 * d.other_region_bugs_now).values
@@ -106,15 +109,19 @@ def dataset(job):
 
 
 if __name__ == "__main__":
-    t0 = time.time(); n_main = int(os.environ.get("WORLDS", P["worlds"])); n_sens = min(n_main, SENS["worlds"])
+    t0 = time.time(); n_main = n_worlds(P["worlds"], P["scales"]); n_sens = min(n_main, SENS["worlds"])
     seeds = range(P["first_seed"], P["first_seed"] + n_main); todo = []
-    groups = {}
+    groups = {}; run_sens = n_sens >= SENS["scale"]
+    if not run_sens:
+        print(f"E6b skipped: it needs at least {SENS['scale']} worlds", flush=True)
     for n, v in SCEN.items():
         sens = n not in P["scenarios"]
+        if sens and not run_sens:
+            continue
         qa = {**{"escape_rate": 0}, **{k: x for k, x in v.items() if k not in VOC_KEYS}}
         groups.setdefault((sens, tuple(sorted(qa.items()))), []).append(n)
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", max(1, (os.cpu_count() or 2) - 2)))) as ex:
-        jobs = [(n, s) for n in SCEN for s in seeds[:n_main if n in P["scenarios"] else n_sens]]
+        jobs = [(n, s) for g in groups.values() for n in g for s in seeds[:n_main if n in P["scenarios"] else n_sens]]
         panels = dict(zip(jobs, ex.map(world_panel, jobs, chunksize=8)))
         print(f"{len(jobs)} worlds in {time.time() - t0:.0f}s", flush=True)
         for k in sorted(P["scales"], reverse=True):                                  # datasets of one scale never share a world
@@ -137,7 +144,7 @@ if __name__ == "__main__":
     s.round(4).to_csv(os.path.join(OUTD, "power_summary.csv"), index=False)
     # linked minus placebo on the same datasets: what the correct timing of the inquiries is worth
     ix = df.set_index(["scenario", "target", "model", "scale", "replicate"]); eff = []
-    for a, b in [("escape50", "escape50_placebo")] + [(f"{k}_linked", f"{k}_placebo") for k in SENS["settings"]]:
+    for a, b in [("escape50", "escape50_placebo")] + [(f"{k}_linked", f"{k}_placebo") for k in SENS["settings"] if run_sens]:
         x, y = ix.loc[a], ix.loc[b]; assert np.allclose(x.pr_auc_A, y.pr_auc_A), "arms do not share QA data"
         for k, d in (x.delta - y.delta).groupby(level=[0, 1, 2]):
             m, half, n = mean_ci(d); eff.append({"scenario": a.replace("_linked", ""), **dict(zip(["target", "model", "scale"], k)), "datasets": n, "timing_effect": m, "ci95_half": half})

@@ -1,0 +1,86 @@
+# Exact versions of requirements.txt and real_data/requirements.txt, with all their dependencies, for Python 3.13 on Windows, macOS and Linux.
+# These are the versions the tests and the latest reruns used (docs/reproducibility.md). To update, change it with:
+#   uv pip compile requirements.txt real_data/requirements.txt --universal --python-version 3.13 --upgrade -o requirements.lock
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0 ; sys_platform != 'emscripten'
+click==8.5.1
+cloudpickle==3.1.3
+colorama==0.4.6 ; sys_platform == 'win32'
+contourpy==1.4.0
+cuda-bindings==13.5.1 ; python_full_version < '3.15' and sys_platform == 'linux'
+cuda-pathfinder==1.10.2 ; python_full_version < '3.15' and sys_platform == 'linux'
+cuda-toolkit==13.2.2 ; sys_platform == 'linux'
+cycler==0.12.1
+filelock==4.6.1
+fonttools==4.69.1
+fsspec==2026.9.0
+h11==0.16.0 ; sys_platform != 'emscripten'
+hf-xet==1.8.2 ; platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
+httpcore2==2.18.2 ; sys_platform != 'emscripten'
+httpx2==2.18.2
+httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
+huggingface-hub==2.8.0
+idna==3.22
+iniconfig==2.3.1
+jinja2==3.1.6
+joblib==1.6.0
+kernels==0.19.3
+kiwisolver==1.5.1
+markdown-it-py==4.4.0
+markupsafe==3.0.3
+matplotlib==3.11.2
+mdurl==0.1.2
+mpmath==1.3.0
+narwhals==2.31.0
+networkx==3.7
+numpy==2.5.5
+nvidia-cublas==13.4.3.11 ; sys_platform == 'linux'
+nvidia-cuda-cccl==13.3.5.0.6 ; sys_platform == 'linux'
+nvidia-cuda-cupti==13.2.86 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+nvidia-cuda-nvrtc==13.2.86 ; sys_platform == 'linux'
+nvidia-cuda-runtime==13.2.86 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+nvidia-cudnn-cu13==9.28.1.4 ; sys_platform == 'linux'
+nvidia-cufft==12.2.0.57 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+nvidia-cufile==1.17.1.22 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+nvidia-cusolver==12.2.0.11 ; sys_platform == 'linux'
+nvidia-cusparse==12.7.10.12 ; sys_platform == 'linux'
+nvidia-cusparselt-cu13==0.8.1.post1 ; sys_platform == 'linux'
+nvidia-nccl-cu13==2.32.3 ; sys_platform == 'linux'
+nvidia-nvjitlink==13.5.79 ; sys_platform == 'linux'
+nvidia-nvshmem-cu13==3.8.0 ; sys_platform == 'linux'
+nvidia-nvtx==13.2.86 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+packaging==26.4
+pandas==3.1.2
+pillow==13.0.0
+pluggy==1.7.0
+pyarrow==27.0.0
+pydantic==2.14.4
+pydantic-core==2.50.5
+pygments==2.21.1
+pyparsing==3.3.4
+pytest==9.2.0
+python-dateutil==4.0.0
+pyyaml==6.0.5
+regex==2026.12.23
+rich==15.0.0
+safetensors==0.8.0
+scikit-learn==1.10.0
+scipy==1.18.1
+sentence-transformers==6.3.0
+setuptools==78.1.0
+shellingham==1.5.4
+sympy==1.14.0
+threadpoolctl==3.8.0
+tokenizers==0.23.3
+tomlkit==0.15.3
+torch==2.16.0
+tqdm==4.70.2
+transformers==5.27.1
+triton==3.9.0 ; python_full_version < '3.16' and sys_platform == 'linux'
+truststore==0.10.5 ; sys_platform != 'emscripten'
+typer==0.29.5
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+tzdata==2026.6
+xgboost==3.5.0

@@ -13,7 +13,9 @@ FIXED_SEEDS = {"sample data": [42], "E1-E4, E7": range(1, 11)}
 def seed_sets(cfg):
     """Every world seed the experiments use, by experiment. A placebo world uses its own seed + PLACEBO_SEED."""
     rng = lambda c: range(c["first_seed"], c["first_seed"] + c["worlds"]); own = dict(FIXED_SEEDS)
-    own |= {n: rng(cfg[k]) for n, k in [("E5, E6", "power"), ("E8", "baseline"), ("E9", "launch_definition"), ("E10", "voc_timing"), ("E11", "independence")]}
+    own |= {n: rng(cfg[k]) for n, k in [("E5, E6", "power"), ("E8", "baseline"), ("E9", "launch_definition"), ("E10", "voc_timing"), ("E11", "independence"), ("E12", "calibration")]}
+    own["E12c"] = rng(cfg["calibration"]["confirm"])
+    own["E4b"], own["E4b, pipeline"] = rng(cfg["priority"]["plan_check"]), rng(cfg["priority"]["plan_check"]["pipeline"])
     own["E5b"] = rng(cfg["power"]["null_checks"])
     return {**own, **{f"{n}, placebo": [s + PLACEBO_SEED for s in v] for n, v in own.items()}}
 

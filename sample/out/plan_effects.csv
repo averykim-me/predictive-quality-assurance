@@ -1,0 +1,401 @@
+order,reference,detect_p,metric,mean,ci95_low,ci95_high,wins,n
+D planned 0.7,D planned 0.35,0.15,apfd,-0.0021,-0.0026,-0.0016,110,320
+D planned 0.7,D planned 0.35,0.15,top_n_catchable,-0.0052,-0.0063,-0.004,107,320
+D planned 0.7,D planned 0.35,0.15,top_n_overall,-0.0049,-0.006,-0.0038,105,320
+D planned 0.7,D planned 0.35,0.15,top_n_impact,-0.0054,-0.0065,-0.0043,97,320
+D planned 0.7,D planned 0.35,0.15,found_at_5,-0.0002,-0.0006,0.0002,149,320
+D planned 0.7,D planned 0.35,0.15,found_at_10,-0.0017,-0.0023,-0.0011,120,320
+D planned 0.7,D planned 0.35,0.15,found_at_20,-0.0049,-0.006,-0.0038,105,320
+D planned 0.7,D planned 0.35,0.15,found_at_40,-0.0026,-0.0035,-0.0017,117,320
+D planned 0.7,D planned 0.35,0.15,found_at_60,-0.0016,-0.0022,-0.0009,112,320
+D planned 0.7,D planned 0.35,0.15,found_at_80,-0.0008,-0.0012,-0.0004,126,320
+D planned 0.7,D planned 0.35,0.35,apfd,0.002,0.0012,0.0028,203,320
+D planned 0.7,D planned 0.35,0.35,top_n_catchable,0.0013,-0.001,0.0036,166,320
+D planned 0.7,D planned 0.35,0.35,top_n_overall,0.0012,-0.001,0.0034,168,320
+D planned 0.7,D planned 0.35,0.35,top_n_impact,0.0004,-0.0019,0.0026,163,320
+D planned 0.7,D planned 0.35,0.35,found_at_5,0.001,0.0001,0.0018,163,320
+D planned 0.7,D planned 0.35,0.35,found_at_10,-0.0003,-0.0015,0.0009,157,320
+D planned 0.7,D planned 0.35,0.35,found_at_20,0.0012,-0.001,0.0034,168,320
+D planned 0.7,D planned 0.35,0.35,found_at_40,0.0027,0.0012,0.0042,171,320
+D planned 0.7,D planned 0.35,0.35,found_at_60,0.0014,0.0005,0.0023,176,320
+D planned 0.7,D planned 0.35,0.35,found_at_80,0.0003,-0.0001,0.0007,159,320
+D planned 0.7,D planned 0.35,0.5,apfd,0.0079,0.007,0.0088,271,320
+D planned 0.7,D planned 0.35,0.5,top_n_catchable,0.0156,0.0126,0.0185,222,320
+D planned 0.7,D planned 0.35,0.5,top_n_overall,0.0149,0.012,0.0177,221,320
+D planned 0.7,D planned 0.35,0.5,top_n_impact,0.0139,0.011,0.0168,219,320
+D planned 0.7,D planned 0.35,0.5,found_at_5,0.0029,0.0018,0.004,176,320
+D planned 0.7,D planned 0.35,0.5,found_at_10,0.0034,0.0019,0.005,186,320
+D planned 0.7,D planned 0.35,0.5,found_at_20,0.0149,0.012,0.0177,221,320
+D planned 0.7,D planned 0.35,0.5,found_at_40,0.0098,0.008,0.0116,220,320
+D planned 0.7,D planned 0.35,0.5,found_at_60,0.004,0.0031,0.0049,219,320
+D planned 0.7,D planned 0.35,0.5,found_at_80,0.0008,0.0005,0.0011,186,320
+D planned 0.7,D planned 0.35,0.7,apfd,0.0173,0.0163,0.0183,317,320
+D planned 0.7,D planned 0.35,0.7,top_n_catchable,0.0464,0.0426,0.0502,297,320
+D planned 0.7,D planned 0.35,0.7,top_n_overall,0.0444,0.0407,0.0481,297,320
+D planned 0.7,D planned 0.35,0.7,top_n_impact,0.0434,0.0397,0.0472,295,320
+D planned 0.7,D planned 0.35,0.7,found_at_5,0.0069,0.0055,0.0083,206,320
+D planned 0.7,D planned 0.35,0.7,found_at_10,0.0118,0.0098,0.0139,238,320
+D planned 0.7,D planned 0.35,0.7,found_at_20,0.0444,0.0407,0.0481,297,320
+D planned 0.7,D planned 0.35,0.7,found_at_40,0.0187,0.0165,0.0208,285,320
+D planned 0.7,D planned 0.35,0.7,found_at_60,0.005,0.0043,0.0058,260,320
+D planned 0.7,D planned 0.35,0.7,found_at_80,0.0006,0.0005,0.0007,225,320
+D planned 0.7,D planned 0.35,1.0,apfd,0.0315,0.0303,0.0327,320,320
+D planned 0.7,D planned 0.35,1.0,top_n_catchable,0.1162,0.1108,0.1215,320,320
+D planned 0.7,D planned 0.35,1.0,top_n_overall,0.1113,0.106,0.1165,320,320
+D planned 0.7,D planned 0.35,1.0,top_n_impact,0.1107,0.1054,0.1159,320,320
+D planned 0.7,D planned 0.35,1.0,found_at_5,0.0158,0.0139,0.0177,254,320
+D planned 0.7,D planned 0.35,1.0,found_at_10,0.0313,0.0284,0.0343,292,320
+D planned 0.7,D planned 0.35,1.0,found_at_20,0.1113,0.106,0.1165,320,320
+D planned 0.7,D planned 0.35,1.0,found_at_40,0.0196,0.0167,0.0225,181,320
+D planned 0.7,D planned 0.35,1.0,found_at_60,0.0005,-0.0,0.0009,5,320
+D planned 0.7,D planned 0.35,1.0,found_at_80,0.0,0.0,0.0,0,320
+D planned 0.7,coverage only,0.15,apfd,0.0075,0.0068,0.0083,277,320
+D planned 0.7,coverage only,0.15,top_n_catchable,0.0037,0.0027,0.0047,208,320
+D planned 0.7,coverage only,0.15,top_n_overall,0.0036,0.0026,0.0045,206,320
+D planned 0.7,coverage only,0.15,top_n_impact,0.0037,0.0027,0.0047,205,320
+D planned 0.7,coverage only,0.15,found_at_5,0.0078,0.0067,0.009,251,320
+D planned 0.7,coverage only,0.15,found_at_10,0.0067,0.0053,0.008,231,320
+D planned 0.7,coverage only,0.15,found_at_20,0.0036,0.0026,0.0045,206,320
+D planned 0.7,coverage only,0.15,found_at_40,0.0085,0.0075,0.0096,252,320
+D planned 0.7,coverage only,0.15,found_at_60,0.0107,0.0095,0.0118,269,320
+D planned 0.7,coverage only,0.15,found_at_80,0.006,0.0052,0.0068,265,320
+D planned 0.7,coverage only,0.35,apfd,0.0207,0.0195,0.022,309,320
+D planned 0.7,coverage only,0.35,top_n_catchable,0.0078,0.0055,0.0101,204,320
+D planned 0.7,coverage only,0.35,top_n_overall,0.0076,0.0053,0.0098,203,320
+D planned 0.7,coverage only,0.35,top_n_impact,0.0079,0.0056,0.0102,202,320
+D planned 0.7,coverage only,0.35,found_at_5,0.0182,0.0155,0.0209,251,320
+D planned 0.7,coverage only,0.35,found_at_10,0.0154,0.0123,0.0186,230,320
+D planned 0.7,coverage only,0.35,found_at_20,0.0076,0.0053,0.0098,203,320
+D planned 0.7,coverage only,0.35,found_at_40,0.0249,0.0231,0.0268,302,320
+D planned 0.7,coverage only,0.35,found_at_60,0.0318,0.0303,0.0334,315,320
+D planned 0.7,coverage only,0.35,found_at_80,0.0161,0.0152,0.0169,314,320
+D planned 0.7,coverage only,0.5,apfd,0.0273,0.0259,0.0286,317,320
+D planned 0.7,coverage only,0.5,top_n_catchable,0.0103,0.007,0.0135,200,320
+D planned 0.7,coverage only,0.5,top_n_overall,0.01,0.0068,0.0132,200,320
+D planned 0.7,coverage only,0.5,top_n_impact,0.0105,0.0072,0.0137,198,320
+D planned 0.7,coverage only,0.5,found_at_5,0.026,0.0222,0.0298,251,320
+D planned 0.7,coverage only,0.5,found_at_10,0.022,0.0175,0.0264,230,320
+D planned 0.7,coverage only,0.5,found_at_20,0.01,0.0068,0.0132,200,320
+D planned 0.7,coverage only,0.5,found_at_40,0.0348,0.0328,0.0367,315,320
+D planned 0.7,coverage only,0.5,found_at_60,0.0417,0.0403,0.0431,319,320
+D planned 0.7,coverage only,0.5,found_at_80,0.0182,0.0175,0.0189,319,320
+D planned 0.7,coverage only,0.7,apfd,0.0276,0.0261,0.029,316,320
+D planned 0.7,coverage only,0.7,top_n_catchable,0.0128,0.0083,0.0173,195,320
+D planned 0.7,coverage only,0.7,top_n_overall,0.0126,0.0081,0.017,192,320
+D planned 0.7,coverage only,0.7,top_n_impact,0.0131,0.0087,0.0176,196,320
+D planned 0.7,coverage only,0.7,found_at_5,0.0363,0.031,0.0416,251,320
+D planned 0.7,coverage only,0.7,found_at_10,0.0305,0.0244,0.0367,230,320
+D planned 0.7,coverage only,0.7,found_at_20,0.0126,0.0081,0.017,192,320
+D planned 0.7,coverage only,0.7,found_at_40,0.0369,0.0353,0.0385,319,320
+D planned 0.7,coverage only,0.7,found_at_60,0.0387,0.0378,0.0396,320,320
+D planned 0.7,coverage only,0.7,found_at_80,0.0132,0.0128,0.0137,320,320
+D planned 0.7,coverage only,1.0,apfd,0.0087,0.0072,0.0101,231,320
+D planned 0.7,coverage only,1.0,top_n_catchable,0.0149,0.0085,0.0213,189,320
+D planned 0.7,coverage only,1.0,top_n_overall,0.0148,0.0085,0.0212,188,320
+D planned 0.7,coverage only,1.0,top_n_impact,0.0156,0.0092,0.0219,192,320
+D planned 0.7,coverage only,1.0,found_at_5,0.0517,0.0441,0.0593,251,320
+D planned 0.7,coverage only,1.0,found_at_10,0.0432,0.0344,0.052,230,320
+D planned 0.7,coverage only,1.0,found_at_20,0.0148,0.0085,0.0212,188,320
+D planned 0.7,coverage only,1.0,found_at_40,-0.0001,-0.0003,0.0001,7,320
+D planned 0.7,coverage only,1.0,found_at_60,0.0,-0.0,0.0,7,320
+D planned 0.7,coverage only,1.0,found_at_80,0.0,-0.0,0.0,7,320
+D planned 0.35,coverage only,0.15,apfd,0.0096,0.0085,0.0107,257,320
+D planned 0.35,coverage only,0.15,top_n_catchable,0.0088,0.0072,0.0104,222,320
+D planned 0.35,coverage only,0.15,top_n_overall,0.0085,0.0069,0.01,218,320
+D planned 0.35,coverage only,0.15,top_n_impact,0.0091,0.0075,0.0107,226,320
+D planned 0.35,coverage only,0.15,found_at_5,0.008,0.0068,0.0092,241,320
+D planned 0.35,coverage only,0.15,found_at_10,0.0084,0.0068,0.0099,229,320
+D planned 0.35,coverage only,0.15,found_at_20,0.0085,0.0069,0.01,218,320
+D planned 0.35,coverage only,0.15,found_at_40,0.0111,0.0097,0.0126,245,320
+D planned 0.35,coverage only,0.15,found_at_60,0.0122,0.0109,0.0136,271,320
+D planned 0.35,coverage only,0.15,found_at_80,0.0068,0.006,0.0076,270,320
+D planned 0.35,coverage only,0.35,apfd,0.0187,0.0169,0.0205,270,320
+D planned 0.35,coverage only,0.35,top_n_catchable,0.0065,0.0032,0.0098,188,320
+D planned 0.35,coverage only,0.35,top_n_overall,0.0063,0.0031,0.0096,185,320
+D planned 0.35,coverage only,0.35,top_n_impact,0.0075,0.0042,0.0108,184,320
+D planned 0.35,coverage only,0.35,found_at_5,0.0173,0.0145,0.02,239,320
+D planned 0.35,coverage only,0.35,found_at_10,0.0157,0.0123,0.0192,222,320
+D planned 0.35,coverage only,0.35,found_at_20,0.0063,0.0031,0.0096,185,320
+D planned 0.35,coverage only,0.35,found_at_40,0.0222,0.0197,0.0248,261,320
+D planned 0.35,coverage only,0.35,found_at_60,0.0304,0.0286,0.0323,308,320
+D planned 0.35,coverage only,0.35,found_at_80,0.0158,0.0149,0.0167,311,320
+D planned 0.35,coverage only,0.5,apfd,0.0193,0.0173,0.0214,265,320
+D planned 0.35,coverage only,0.5,top_n_catchable,-0.0053,-0.0097,-0.0009,144,320
+D planned 0.35,coverage only,0.5,top_n_overall,-0.0048,-0.0092,-0.0005,144,320
+D planned 0.35,coverage only,0.5,top_n_impact,-0.0034,-0.0079,0.001,151,320
+D planned 0.35,coverage only,0.5,found_at_5,0.0231,0.0192,0.0269,238,320
+D planned 0.35,coverage only,0.5,found_at_10,0.0185,0.0138,0.0232,213,320
+D planned 0.35,coverage only,0.5,found_at_20,-0.0048,-0.0092,-0.0005,144,320
+D planned 0.35,coverage only,0.5,found_at_40,0.025,0.0222,0.0278,262,320
+D planned 0.35,coverage only,0.5,found_at_60,0.0377,0.036,0.0394,314,320
+D planned 0.35,coverage only,0.5,found_at_80,0.0174,0.0167,0.0181,319,320
+D planned 0.35,coverage only,0.7,apfd,0.0103,0.0081,0.0125,221,320
+D planned 0.35,coverage only,0.7,top_n_catchable,-0.0336,-0.0394,-0.0278,91,320
+D planned 0.35,coverage only,0.7,top_n_overall,-0.0318,-0.0376,-0.0261,92,320
+D planned 0.35,coverage only,0.7,top_n_impact,-0.0303,-0.0361,-0.0245,98,320
+D planned 0.35,coverage only,0.7,found_at_5,0.0294,0.0241,0.0346,235,320
+D planned 0.35,coverage only,0.7,found_at_10,0.0187,0.0124,0.025,198,320
+D planned 0.35,coverage only,0.7,found_at_20,-0.0318,-0.0376,-0.0261,92,320
+D planned 0.35,coverage only,0.7,found_at_40,0.0182,0.0153,0.0211,250,320
+D planned 0.35,coverage only,0.7,found_at_60,0.0336,0.0325,0.0348,317,320
+D planned 0.35,coverage only,0.7,found_at_80,0.0127,0.0122,0.0131,320,320
+D planned 0.35,coverage only,1.0,apfd,-0.0228,-0.0251,-0.0206,44,320
+D planned 0.35,coverage only,1.0,top_n_catchable,-0.1013,-0.1093,-0.0933,23,320
+D planned 0.35,coverage only,1.0,top_n_overall,-0.0964,-0.1043,-0.0885,28,320
+D planned 0.35,coverage only,1.0,top_n_impact,-0.0951,-0.1031,-0.0871,32,320
+D planned 0.35,coverage only,1.0,found_at_5,0.0359,0.0286,0.0431,221,320
+D planned 0.35,coverage only,1.0,found_at_10,0.0118,0.0033,0.0204,179,320
+D planned 0.35,coverage only,1.0,found_at_20,-0.0964,-0.1043,-0.0885,28,320
+D planned 0.35,coverage only,1.0,found_at_40,-0.0197,-0.0226,-0.0168,2,320
+D planned 0.35,coverage only,1.0,found_at_60,-0.0005,-0.0009,0.0,7,320
+D planned 0.35,coverage only,1.0,found_at_80,0.0,-0.0,0.0,7,320
+D planned 0.7,"A, additional",0.15,apfd,-0.0006,-0.0018,0.0007,160,320
+D planned 0.7,"A, additional",0.15,top_n_catchable,-0.0022,-0.0034,-0.001,127,320
+D planned 0.7,"A, additional",0.15,top_n_overall,-0.0022,-0.0034,-0.001,129,320
+D planned 0.7,"A, additional",0.15,top_n_impact,-0.0033,-0.0045,-0.0021,113,320
+D planned 0.7,"A, additional",0.15,found_at_5,-0.0011,-0.0023,0.0001,148,320
+D planned 0.7,"A, additional",0.15,found_at_10,-0.0042,-0.0058,-0.0026,125,320
+D planned 0.7,"A, additional",0.15,found_at_20,-0.0022,-0.0034,-0.001,129,320
+D planned 0.7,"A, additional",0.15,found_at_40,-0.0015,-0.0037,0.0007,156,320
+D planned 0.7,"A, additional",0.15,found_at_60,0.0011,-0.0014,0.0035,161,320
+D planned 0.7,"A, additional",0.15,found_at_80,0.0019,0.0003,0.0035,165,320
+D planned 0.7,"A, additional",0.35,apfd,0.018,0.0161,0.0199,273,320
+D planned 0.7,"A, additional",0.35,top_n_catchable,-0.006,-0.0088,-0.0032,121,320
+D planned 0.7,"A, additional",0.35,top_n_overall,-0.006,-0.0087,-0.0032,123,320
+D planned 0.7,"A, additional",0.35,top_n_impact,-0.0085,-0.0113,-0.0058,106,320
+D planned 0.7,"A, additional",0.35,found_at_5,-0.0025,-0.0053,0.0003,148,320
+D planned 0.7,"A, additional",0.35,found_at_10,-0.0099,-0.0135,-0.0062,124,320
+D planned 0.7,"A, additional",0.35,found_at_20,-0.006,-0.0087,-0.0032,123,320
+D planned 0.7,"A, additional",0.35,found_at_40,0.0268,0.0236,0.0299,266,320
+D planned 0.7,"A, additional",0.35,found_at_60,0.0397,0.0362,0.0431,285,320
+D planned 0.7,"A, additional",0.35,found_at_80,0.0206,0.0184,0.0228,269,320
+D planned 0.7,"A, additional",0.5,apfd,0.0299,0.0279,0.0318,304,320
+D planned 0.7,"A, additional",0.5,top_n_catchable,-0.0094,-0.0133,-0.0054,118,320
+D planned 0.7,"A, additional",0.5,top_n_overall,-0.0093,-0.0132,-0.0053,121,320
+D planned 0.7,"A, additional",0.5,top_n_impact,-0.013,-0.0169,-0.0091,101,320
+D planned 0.7,"A, additional",0.5,found_at_5,-0.0036,-0.0076,0.0004,148,320
+D planned 0.7,"A, additional",0.5,found_at_10,-0.0142,-0.0194,-0.009,124,320
+D planned 0.7,"A, additional",0.5,found_at_20,-0.0093,-0.0132,-0.0053,121,320
+D planned 0.7,"A, additional",0.5,found_at_40,0.0487,0.0457,0.0517,305,320
+D planned 0.7,"A, additional",0.5,found_at_60,0.064,0.0607,0.0672,314,320
+D planned 0.7,"A, additional",0.5,found_at_80,0.0291,0.0271,0.0312,306,320
+D planned 0.7,"A, additional",0.7,apfd,0.0309,0.0291,0.0328,309,320
+D planned 0.7,"A, additional",0.7,top_n_catchable,-0.0147,-0.0202,-0.0092,115,320
+D planned 0.7,"A, additional",0.7,top_n_overall,-0.0144,-0.0199,-0.009,116,320
+D planned 0.7,"A, additional",0.7,top_n_impact,-0.0197,-0.0251,-0.0142,99,320
+D planned 0.7,"A, additional",0.7,found_at_5,-0.0051,-0.0107,0.0005,148,320
+D planned 0.7,"A, additional",0.7,found_at_10,-0.0201,-0.0274,-0.0128,124,320
+D planned 0.7,"A, additional",0.7,found_at_20,-0.0144,-0.0199,-0.009,116,320
+D planned 0.7,"A, additional",0.7,found_at_40,0.058,0.0559,0.0601,320,320
+D planned 0.7,"A, additional",0.7,found_at_60,0.067,0.0647,0.0692,320,320
+D planned 0.7,"A, additional",0.7,found_at_80,0.026,0.0245,0.0275,319,320
+D planned 0.7,"A, additional",1.0,apfd,-0.0059,-0.0074,-0.0044,101,320
+D planned 0.7,"A, additional",1.0,top_n_catchable,-0.0244,-0.0323,-0.0165,108,320
+D planned 0.7,"A, additional",1.0,top_n_overall,-0.0238,-0.0316,-0.0159,112,320
+D planned 0.7,"A, additional",1.0,top_n_impact,-0.0313,-0.0391,-0.0235,94,320
+D planned 0.7,"A, additional",1.0,found_at_5,-0.0075,-0.0155,0.0005,147,320
+D planned 0.7,"A, additional",1.0,found_at_10,-0.0292,-0.0396,-0.0187,124,320
+D planned 0.7,"A, additional",1.0,found_at_20,-0.0238,-0.0316,-0.0159,112,320
+D planned 0.7,"A, additional",1.0,found_at_40,-0.0001,-0.0003,0.0001,0,320
+D planned 0.7,"A, additional",1.0,found_at_60,0.0,0.0,0.0,0,320
+D planned 0.7,"A, additional",1.0,found_at_80,0.0,0.0,0.0,0,320
+D planned 0.7,U planned 0.7,0.15,apfd,0.0031,0.0026,0.0036,245,320
+D planned 0.7,U planned 0.7,0.15,top_n_catchable,0.0029,0.0019,0.0039,192,320
+D planned 0.7,U planned 0.7,0.15,top_n_overall,0.0028,0.0018,0.0038,192,320
+D planned 0.7,U planned 0.7,0.15,top_n_impact,0.0022,0.0011,0.0032,186,320
+D planned 0.7,U planned 0.7,0.15,found_at_5,0.0058,0.0045,0.0072,217,320
+D planned 0.7,U planned 0.7,0.15,found_at_10,0.0055,0.0042,0.0068,224,320
+D planned 0.7,U planned 0.7,0.15,found_at_20,0.0028,0.0018,0.0038,192,320
+D planned 0.7,U planned 0.7,0.15,found_at_40,0.004,0.0031,0.005,215,320
+D planned 0.7,U planned 0.7,0.15,found_at_60,0.0031,0.0024,0.0039,212,320
+D planned 0.7,U planned 0.7,0.15,found_at_80,0.0008,0.0003,0.0012,168,320
+D planned 0.7,U planned 0.7,0.35,apfd,0.0055,0.0046,0.0064,240,320
+D planned 0.7,U planned 0.7,0.35,top_n_catchable,0.006,0.0036,0.0084,190,320
+D planned 0.7,U planned 0.7,0.35,top_n_overall,0.0059,0.0035,0.0082,190,320
+D planned 0.7,U planned 0.7,0.35,top_n_impact,0.0043,0.0019,0.0066,181,320
+D planned 0.7,U planned 0.7,0.35,found_at_5,0.0136,0.0105,0.0167,217,320
+D planned 0.7,U planned 0.7,0.35,found_at_10,0.0127,0.0097,0.0157,224,320
+D planned 0.7,U planned 0.7,0.35,found_at_20,0.0059,0.0035,0.0082,190,320
+D planned 0.7,U planned 0.7,0.35,found_at_40,0.0068,0.0052,0.0085,211,320
+D planned 0.7,U planned 0.7,0.35,found_at_60,0.0042,0.0032,0.0052,209,320
+D planned 0.7,U planned 0.7,0.35,found_at_80,0.0008,0.0003,0.0012,168,320
+D planned 0.7,U planned 0.7,0.5,apfd,0.0064,0.0053,0.0075,236,320
+D planned 0.7,U planned 0.7,0.5,top_n_catchable,0.0077,0.0043,0.0111,186,320
+D planned 0.7,U planned 0.7,0.5,top_n_overall,0.0076,0.0043,0.0109,186,320
+D planned 0.7,U planned 0.7,0.5,top_n_impact,0.0053,0.002,0.0086,176,320
+D planned 0.7,U planned 0.7,0.5,found_at_5,0.0194,0.0149,0.0239,217,320
+D planned 0.7,U planned 0.7,0.5,found_at_10,0.018,0.0138,0.0223,224,320
+D planned 0.7,U planned 0.7,0.5,found_at_20,0.0076,0.0043,0.0109,186,320
+D planned 0.7,U planned 0.7,0.5,found_at_40,0.0072,0.0055,0.009,210,320
+D planned 0.7,U planned 0.7,0.5,found_at_60,0.0034,0.0026,0.0043,209,320
+D planned 0.7,U planned 0.7,0.5,found_at_80,0.0005,0.0002,0.0008,166,320
+D planned 0.7,U planned 0.7,0.7,apfd,0.0069,0.0057,0.0081,234,320
+D planned 0.7,U planned 0.7,0.7,top_n_catchable,0.0092,0.0045,0.0139,180,320
+D planned 0.7,U planned 0.7,0.7,top_n_overall,0.0092,0.0046,0.0138,182,320
+D planned 0.7,U planned 0.7,0.7,top_n_impact,0.0059,0.0013,0.0106,173,320
+D planned 0.7,U planned 0.7,0.7,found_at_5,0.0271,0.0208,0.0334,217,320
+D planned 0.7,U planned 0.7,0.7,found_at_10,0.025,0.0191,0.0309,224,320
+D planned 0.7,U planned 0.7,0.7,found_at_20,0.0092,0.0046,0.0138,182,320
+D planned 0.7,U planned 0.7,0.7,found_at_40,0.0058,0.0043,0.0073,208,320
+D planned 0.7,U planned 0.7,0.7,found_at_60,0.0017,0.0013,0.0021,205,320
+D planned 0.7,U planned 0.7,0.7,found_at_80,0.0001,0.0001,0.0002,164,320
+D planned 0.7,U planned 0.7,1.0,apfd,0.0067,0.0054,0.008,228,320
+D planned 0.7,U planned 0.7,1.0,top_n_catchable,0.0097,0.0031,0.0164,172,320
+D planned 0.7,U planned 0.7,1.0,top_n_overall,0.01,0.0035,0.0165,172,320
+D planned 0.7,U planned 0.7,1.0,top_n_impact,0.0053,-0.0013,0.0118,167,320
+D planned 0.7,U planned 0.7,1.0,found_at_5,0.0385,0.0295,0.0475,217,320
+D planned 0.7,U planned 0.7,1.0,found_at_10,0.0353,0.0268,0.0438,224,320
+D planned 0.7,U planned 0.7,1.0,found_at_20,0.01,0.0035,0.0165,172,320
+D planned 0.7,U planned 0.7,1.0,found_at_40,-0.0001,-0.0003,0.0001,0,320
+D planned 0.7,U planned 0.7,1.0,found_at_60,0.0,0.0,0.0,0,320
+D planned 0.7,U planned 0.7,1.0,found_at_80,0.0,0.0,0.0,0,320
+D planned 0.35,U planned 0.35,0.15,apfd,0.0057,0.0048,0.0066,249,320
+D planned 0.35,U planned 0.35,0.15,top_n_catchable,0.0087,0.0071,0.0103,232,320
+D planned 0.35,U planned 0.35,0.15,top_n_overall,0.0083,0.0067,0.0098,227,320
+D planned 0.35,U planned 0.35,0.15,top_n_impact,0.0079,0.0063,0.0095,220,320
+D planned 0.35,U planned 0.35,0.15,found_at_5,0.0066,0.0052,0.008,217,320
+D planned 0.35,U planned 0.35,0.15,found_at_10,0.0076,0.0061,0.0091,230,320
+D planned 0.35,U planned 0.35,0.15,found_at_20,0.0083,0.0067,0.0098,227,320
+D planned 0.35,U planned 0.35,0.15,found_at_40,0.0069,0.0055,0.0082,227,320
+D planned 0.35,U planned 0.35,0.15,found_at_60,0.0048,0.0038,0.0059,221,320
+D planned 0.35,U planned 0.35,0.15,found_at_80,0.0017,0.0011,0.0023,192,320
+D planned 0.35,U planned 0.35,0.35,apfd,0.007,0.0054,0.0085,228,320
+D planned 0.35,U planned 0.35,0.35,top_n_catchable,0.0084,0.0051,0.0117,197,320
+D planned 0.35,U planned 0.35,0.35,top_n_overall,0.0078,0.0046,0.011,194,320
+D planned 0.35,U planned 0.35,0.35,top_n_impact,0.0067,0.0034,0.0099,186,320
+D planned 0.35,U planned 0.35,0.35,found_at_5,0.0147,0.0116,0.0179,217,320
+D planned 0.35,U planned 0.35,0.35,found_at_10,0.0149,0.0115,0.0182,224,320
+D planned 0.35,U planned 0.35,0.35,found_at_20,0.0078,0.0046,0.011,194,320
+D planned 0.35,U planned 0.35,0.35,found_at_40,0.0054,0.003,0.0077,193,320
+D planned 0.35,U planned 0.35,0.35,found_at_60,0.003,0.0017,0.0044,191,320
+D planned 0.35,U planned 0.35,0.35,found_at_80,0.0009,0.0003,0.0015,178,320
+D planned 0.35,U planned 0.35,0.5,apfd,0.0052,0.0034,0.007,200,320
+D planned 0.35,U planned 0.35,0.5,top_n_catchable,-0.0004,-0.0048,0.004,160,320
+D planned 0.35,U planned 0.35,0.5,top_n_overall,-0.0009,-0.0052,0.0033,155,320
+D planned 0.35,U planned 0.35,0.5,top_n_impact,-0.0028,-0.0071,0.0015,159,320
+D planned 0.35,U planned 0.35,0.5,found_at_5,0.0205,0.016,0.0249,216,320
+D planned 0.35,U planned 0.35,0.5,found_at_10,0.0182,0.0136,0.0228,217,320
+D planned 0.35,U planned 0.35,0.5,found_at_20,-0.0009,-0.0052,0.0033,155,320
+D planned 0.35,U planned 0.35,0.5,found_at_40,-0.0007,-0.0033,0.002,169,320
+D planned 0.35,U planned 0.35,0.5,found_at_60,-0.0002,-0.0015,0.001,155,320
+D planned 0.35,U planned 0.35,0.5,found_at_80,0.0001,-0.0003,0.0005,159,320
+D planned 0.35,U planned 0.35,0.7,apfd,0.0011,-0.0009,0.0031,166,320
+D planned 0.35,U planned 0.35,0.7,top_n_catchable,-0.0234,-0.0293,-0.0176,106,320
+D planned 0.35,U planned 0.35,0.7,top_n_overall,-0.0234,-0.0291,-0.0177,105,320
+D planned 0.35,U planned 0.35,0.7,top_n_impact,-0.0265,-0.0322,-0.0207,99,320
+D planned 0.35,U planned 0.35,0.7,found_at_5,0.0276,0.0214,0.0337,215,320
+D planned 0.35,U planned 0.35,0.7,found_at_10,0.0201,0.0139,0.0264,203,320
+D planned 0.35,U planned 0.35,0.7,found_at_20,-0.0234,-0.0291,-0.0177,105,320
+D planned 0.35,U planned 0.35,0.7,found_at_40,-0.0108,-0.0135,-0.0081,116,320
+D planned 0.35,U planned 0.35,0.7,found_at_60,-0.0031,-0.004,-0.0023,114,320
+D planned 0.35,U planned 0.35,0.7,found_at_80,-0.0003,-0.0004,-0.0001,138,320
+D planned 0.35,U planned 0.35,1.0,apfd,-0.0059,-0.0081,-0.0038,115,320
+D planned 0.35,U planned 0.35,1.0,top_n_catchable,-0.0812,-0.0893,-0.0731,39,320
+D planned 0.35,U planned 0.35,1.0,top_n_overall,-0.0796,-0.0876,-0.0716,39,320
+D planned 0.35,U planned 0.35,1.0,top_n_impact,-0.0848,-0.0928,-0.0768,39,320
+D planned 0.35,U planned 0.35,1.0,found_at_5,0.0372,0.0285,0.0459,216,320
+D planned 0.35,U planned 0.35,1.0,found_at_10,0.0178,0.0092,0.0264,189,320
+D planned 0.35,U planned 0.35,1.0,found_at_20,-0.0796,-0.0876,-0.0716,39,320
+D planned 0.35,U planned 0.35,1.0,found_at_40,-0.0197,-0.0226,-0.0168,0,320
+D planned 0.35,U planned 0.35,1.0,found_at_60,-0.0005,-0.0009,0.0,0,320
+D planned 0.35,U planned 0.35,1.0,found_at_80,0.0,0.0,0.0,0,320
+U planned 0.7,U planned 0.35,0.15,apfd,0.0005,0.0003,0.0008,191,320
+U planned 0.7,U planned 0.35,0.15,top_n_catchable,0.0006,0.0001,0.0011,190,320
+U planned 0.7,U planned 0.35,0.15,top_n_overall,0.0005,0.0001,0.001,189,320
+U planned 0.7,U planned 0.35,0.15,top_n_impact,0.0004,-0.0001,0.0008,185,320
+U planned 0.7,U planned 0.35,0.15,found_at_5,0.0005,0.0002,0.0008,170,320
+U planned 0.7,U planned 0.35,0.15,found_at_10,0.0004,0.0001,0.0007,172,320
+U planned 0.7,U planned 0.35,0.15,found_at_20,0.0005,0.0001,0.001,189,320
+U planned 0.7,U planned 0.35,0.15,found_at_40,0.0003,0.0,0.0005,153,320
+U planned 0.7,U planned 0.35,0.15,found_at_60,0.0001,0.0,0.0003,78,320
+U planned 0.7,U planned 0.35,0.15,found_at_80,0.0001,-0.0001,0.0003,102,320
+U planned 0.7,U planned 0.35,0.35,apfd,0.0035,0.0031,0.004,260,320
+U planned 0.7,U planned 0.35,0.35,top_n_catchable,0.0037,0.0027,0.0047,216,320
+U planned 0.7,U planned 0.35,0.35,top_n_overall,0.0031,0.0023,0.004,216,320
+U planned 0.7,U planned 0.35,0.35,top_n_impact,0.0028,0.0019,0.0036,208,320
+U planned 0.7,U planned 0.35,0.35,found_at_5,0.0021,0.0015,0.0028,189,320
+U planned 0.7,U planned 0.35,0.35,found_at_10,0.0019,0.0012,0.0025,185,320
+U planned 0.7,U planned 0.35,0.35,found_at_20,0.0031,0.0023,0.004,216,320
+U planned 0.7,U planned 0.35,0.35,found_at_40,0.0012,0.0008,0.0016,170,320
+U planned 0.7,U planned 0.35,0.35,found_at_60,0.0003,0.0001,0.0005,85,320
+U planned 0.7,U planned 0.35,0.35,found_at_80,0.0004,0.0002,0.0006,111,320
+U planned 0.7,U planned 0.35,0.5,apfd,0.0067,0.0062,0.0072,298,320
+U planned 0.7,U planned 0.35,0.5,top_n_catchable,0.0074,0.0062,0.0087,231,320
+U planned 0.7,U planned 0.35,0.5,top_n_overall,0.0063,0.0052,0.0074,233,320
+U planned 0.7,U planned 0.35,0.5,top_n_impact,0.0058,0.0047,0.0069,225,320
+U planned 0.7,U planned 0.35,0.5,found_at_5,0.004,0.0031,0.0049,205,320
+U planned 0.7,U planned 0.35,0.5,found_at_10,0.0036,0.0028,0.0045,202,320
+U planned 0.7,U planned 0.35,0.5,found_at_20,0.0063,0.0052,0.0074,233,320
+U planned 0.7,U planned 0.35,0.5,found_at_40,0.0019,0.0014,0.0023,184,320
+U planned 0.7,U planned 0.35,0.5,found_at_60,0.0003,0.0002,0.0005,88,320
+U planned 0.7,U planned 0.35,0.5,found_at_80,0.0004,0.0003,0.0005,117,320
+U planned 0.7,U planned 0.35,0.7,apfd,0.0115,0.011,0.0121,317,320
+U planned 0.7,U planned 0.35,0.7,top_n_catchable,0.0138,0.0122,0.0154,266,320
+U planned 0.7,U planned 0.35,0.7,top_n_overall,0.0118,0.0104,0.0132,266,320
+U planned 0.7,U planned 0.35,0.7,top_n_impact,0.011,0.0096,0.0125,262,320
+U planned 0.7,U planned 0.35,0.7,found_at_5,0.0074,0.0062,0.0086,229,320
+U planned 0.7,U planned 0.35,0.7,found_at_10,0.0069,0.0058,0.0081,226,320
+U planned 0.7,U planned 0.35,0.7,found_at_20,0.0118,0.0104,0.0132,266,320
+U planned 0.7,U planned 0.35,0.7,found_at_40,0.0021,0.0018,0.0024,216,320
+U planned 0.7,U planned 0.35,0.7,found_at_60,0.0002,0.0001,0.0004,93,320
+U planned 0.7,U planned 0.35,0.7,found_at_80,0.0002,0.0001,0.0002,132,320
+U planned 0.7,U planned 0.35,1.0,apfd,0.0188,0.0182,0.0195,320,320
+U planned 0.7,U planned 0.35,1.0,top_n_catchable,0.0252,0.023,0.0274,295,320
+U planned 0.7,U planned 0.35,1.0,top_n_overall,0.0217,0.0197,0.0236,295,320
+U planned 0.7,U planned 0.35,1.0,top_n_impact,0.0205,0.0186,0.0225,295,320
+U planned 0.7,U planned 0.35,1.0,found_at_5,0.0145,0.0129,0.0161,262,320
+U planned 0.7,U planned 0.35,1.0,found_at_10,0.0138,0.0123,0.0154,266,320
+U planned 0.7,U planned 0.35,1.0,found_at_20,0.0217,0.0197,0.0236,295,320
+U planned 0.7,U planned 0.35,1.0,found_at_40,0.0,0.0,0.0,0,320
+U planned 0.7,U planned 0.35,1.0,found_at_60,0.0,0.0,0.0,0,320
+U planned 0.7,U planned 0.35,1.0,found_at_80,0.0,0.0,0.0,0,320
+U planned 0.7,coverage only,0.15,apfd,0.0045,0.0038,0.0051,243,320
+U planned 0.7,coverage only,0.15,top_n_catchable,0.0008,-0.0002,0.0017,169,320
+U planned 0.7,coverage only,0.15,top_n_overall,0.0007,-0.0002,0.0017,168,320
+U planned 0.7,coverage only,0.15,top_n_impact,0.0015,0.0006,0.0025,183,320
+U planned 0.7,coverage only,0.15,found_at_5,0.002,0.001,0.003,176,320
+U planned 0.7,coverage only,0.15,found_at_10,0.0012,-0.0001,0.0024,172,320
+U planned 0.7,coverage only,0.15,found_at_20,0.0007,-0.0002,0.0017,168,320
+U planned 0.7,coverage only,0.15,found_at_40,0.0045,0.0034,0.0056,212,320
+U planned 0.7,coverage only,0.15,found_at_60,0.0075,0.0064,0.0087,243,320
+U planned 0.7,coverage only,0.15,found_at_80,0.0052,0.0044,0.006,251,320
+U planned 0.7,coverage only,0.35,apfd,0.0152,0.0141,0.0164,301,320
+U planned 0.7,coverage only,0.35,top_n_catchable,0.0018,-0.0004,0.004,169,320
+U planned 0.7,coverage only,0.35,top_n_overall,0.0017,-0.0005,0.0039,168,320
+U planned 0.7,coverage only,0.35,top_n_impact,0.0036,0.0014,0.0058,183,320
+U planned 0.7,coverage only,0.35,found_at_5,0.0046,0.0023,0.007,176,320
+U planned 0.7,coverage only,0.35,found_at_10,0.0028,-0.0001,0.0056,172,320
+U planned 0.7,coverage only,0.35,found_at_20,0.0017,-0.0005,0.0039,168,320
+U planned 0.7,coverage only,0.35,found_at_40,0.0181,0.0162,0.0199,266,320
+U planned 0.7,coverage only,0.35,found_at_60,0.0277,0.0261,0.0292,313,320
+U planned 0.7,coverage only,0.35,found_at_80,0.0153,0.0144,0.0161,309,320
+U planned 0.7,coverage only,0.5,apfd,0.0209,0.0196,0.0221,309,320
+U planned 0.7,coverage only,0.5,top_n_catchable,0.0026,-0.0006,0.0057,169,320
+U planned 0.7,coverage only,0.5,top_n_overall,0.0024,-0.0007,0.0056,168,320
+U planned 0.7,coverage only,0.5,top_n_impact,0.0051,0.002,0.0083,183,320
+U planned 0.7,coverage only,0.5,found_at_5,0.0066,0.0032,0.0099,176,320
+U planned 0.7,coverage only,0.5,found_at_10,0.0039,-0.0002,0.0081,172,320
+U planned 0.7,coverage only,0.5,found_at_20,0.0024,-0.0007,0.0056,168,320
+U planned 0.7,coverage only,0.5,found_at_40,0.0275,0.0256,0.0295,300,320
+U planned 0.7,coverage only,0.5,found_at_60,0.0382,0.0369,0.0396,320,320
+U planned 0.7,coverage only,0.5,found_at_80,0.0177,0.017,0.0184,320,320
+U planned 0.7,coverage only,0.7,apfd,0.0207,0.0193,0.022,306,320
+U planned 0.7,coverage only,0.7,top_n_catchable,0.0036,-0.0008,0.008,169,320
+U planned 0.7,coverage only,0.7,top_n_overall,0.0034,-0.001,0.0078,168,320
+U planned 0.7,coverage only,0.7,top_n_impact,0.0072,0.0028,0.0116,183,320
+U planned 0.7,coverage only,0.7,found_at_5,0.0092,0.0045,0.0139,176,320
+U planned 0.7,coverage only,0.7,found_at_10,0.0055,-0.0003,0.0113,172,320
+U planned 0.7,coverage only,0.7,found_at_20,0.0034,-0.001,0.0078,168,320
+U planned 0.7,coverage only,0.7,found_at_40,0.0311,0.0295,0.0327,317,320
+U planned 0.7,coverage only,0.7,found_at_60,0.037,0.0361,0.0379,320,320
+U planned 0.7,coverage only,0.7,found_at_80,0.0131,0.0126,0.0136,320,320
+U planned 0.7,coverage only,1.0,apfd,0.0019,0.0005,0.0033,172,320
+U planned 0.7,coverage only,1.0,top_n_catchable,0.0051,-0.0012,0.0115,169,320
+U planned 0.7,coverage only,1.0,top_n_overall,0.0048,-0.0014,0.0111,168,320
+U planned 0.7,coverage only,1.0,top_n_impact,0.0103,0.0041,0.0165,183,320
+U planned 0.7,coverage only,1.0,found_at_5,0.0132,0.0064,0.0199,176,320
+U planned 0.7,coverage only,1.0,found_at_10,0.0079,-0.0004,0.0161,172,320
+U planned 0.7,coverage only,1.0,found_at_20,0.0048,-0.0014,0.0111,168,320
+U planned 0.7,coverage only,1.0,found_at_40,0.0,-0.0,0.0,7,320
+U planned 0.7,coverage only,1.0,found_at_60,0.0,-0.0,0.0,7,320
+U planned 0.7,coverage only,1.0,found_at_80,0.0,-0.0,0.0,7,320

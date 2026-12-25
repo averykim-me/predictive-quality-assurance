@@ -19,6 +19,9 @@ Problems found along the way that **changed a result or the design**. Checks tha
 | 9 | [Noisy labels as the answer key](#9-the-voc-classifier-was-scored-against-noisy-labels) | scoring uses the true labels |
 | 10 | [A recommendation that did not hold](#10-the-region-tag-recommendation-did-not-hold) | recommendation withdrawn |
 | 11 | [Split boundary](#11-training-targets-reached-into-validation) | boundary months removed |
+| 19 | [Planned detection chance](#19-the-test-order-assumed-that-tests-miss-most-bugs) | test order D no longer falls behind if tests catch most bugs |
+| 18 | [New calibration default](#18-the-new-default-was-checked-before-it-was-adopted) | the risk of a new region is half as far off, test order is not better |
+| 17 | [Calibration of a new region](#17-good-average-calibration-hid-a-new-region) | probabilities of a new region are no longer presented as reliable |
 | 16 | [Real-data comparison](#16-the-planned-real-data-comparison-was-unfair) | fair comparisons added; the assumption is still not supported |
 
 ## Experiment controls
@@ -93,7 +96,7 @@ Problems found along the way that **changed a result or the design**. Checks tha
 - **Problem:** risk-based orders were compared only with random order. They also cover every subtopic first, so it was unclear which part helped.
 - **Judgment:** without an order that covers every subtopic but uses no risk model, no gain can be credited to risk prediction.
 - **Change:** that baseline was added, together with a best-possible forecast and a new order that maximizes expected bugs caught.
-- **Result:** at 35% detection, the risk-based order is not clearly better than coverage alone (+0.009 [−0.001, +0.018] in the top 20). Even the best possible forecast catches only 33% in the top 20.
+- **Result:** at 35% detection, the risk-based order is not clearly better than coverage alone (+0.009 [−0.001, +0.018] in the top 20). Even the best possible forecast catches only 33% in the top 20. A later check on 320 new worlds did find a gain from the risk model inside the new order, but a small one: +0.006 [+0.004, +0.008] in the top 20 at 35% detection ([E4b](results.md#e4b--should-the-order-assume-a-higher-detection-chance)).
 
 ### 7. Bugs without a test case were left out
 
@@ -140,3 +143,24 @@ Problems found along the way that **changed a result or the design**. Checks tha
 - **Judgment:** the planned result (−0.279 [−0.447, −0.099]) overstates how often the issue comes first. Replacing it silently would hide that the plan was changed after seeing the result.
 - **Change:** the planned result stays as the main one. Two fair comparisons were added and marked as exploratory, with a test that random order gives a difference near 0.
 - **Result:** the difference shrinks to −0.111 and −0.086, and both intervals include 0. The assumption is not supported in either case.
+
+### 17. Good average calibration hid a new region
+
+- **Problem:** calibration was reported as one number for all test rows (ECE 0.03). Split by region, the newly launched R4 has defects in 27% of its cells against 15% predicted.
+- **Judgment:** the validation months contain no launch, so nothing in the calibration data shows what a launch looks like. A new market is also where a wrong risk costs most.
+- **Change:** E12 crosses the QA inputs with the calibration data on 320 new worlds, with the fix and its criterion fixed before the run.
+- **Result:** the problem is confirmed (+0.120 ± 0.011). The planned fix reduces it to +0.069 but misses the criterion of half at the base size. The check also showed that calibration on 150 validation rows reverses the risk ranking in 15 of 160 datasets. The [results](results.md#e12--is-the-risk-of-a-new-region-understated) say what not to use the probabilities for. Decision 18 changes the default.
+
+### 18. The new default was checked before it was adopted
+
+- **Problem:** the best combination in E12 (launch phase as an input, calibration on training rows) was not the planned one. Adopting it from the same data would repeat the mistake of picking a winner after seeing the result.
+- **Judgment:** three conditions were fixed first: a smaller R4 gap, a Brier score that is not worse, and fewer reversed rankings, on 320 new worlds (E12c).
+- **Change:** all three held, so test orders D and E now use this calibration. E4 was rerun on all 6 arms and 10 seeds. Only the E4 rows of the saved results were replaced, because the other results come from another machine and did not depend on the change.
+- **Result:** the R4 gap falls from +0.110 to +0.055, which is half and not less, so the problem is reduced and not solved. The test order did not improve. If a test always catches its bug, D got worse (top 20: 0.746 → 0.702), which decision 19 repairs. An earlier note here said that the calibration hardly affects the order. That was reasoned, not measured, and it was wrong.
+
+### 19. The test order assumed that tests miss most bugs
+
+- **Problem:** order D was planned for a 35% detection chance, the value the generator uses. If tests catch more than that, D wastes runs on repeats. At 100% it was worse than covering every subtopic first.
+- **Judgment:** the detection chance of real tests is unknown, so the assumption should do little harm when it is wrong. 70% looked better in E4, but on test data.
+- **Change:** a criterion was fixed first (not worse by more than 0.01 at 35%, better at 100%) and checked on 320 new worlds and 10 new seeds of the full pipeline (E4b). All conditions held, so D, E and U now plan for 70%. The best-forecast reference now knows the true chance, as an upper bound should.
+- **Result:** at 35% true detection nothing is lost (top 20: 0.293 → 0.290 in the 10 seeds, 0.288 → 0.289 in the 320 worlds). At 100% D catches 0.815 instead of 0.702. If tests catch only 15%, 35% would be slightly better (by 0.005).

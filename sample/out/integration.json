@@ -47,12 +47,30 @@
      1.0,
      0.35
     ],
-    "plan_p": 0.35,
+    "plan_p": 0.7,
     "plan_p_alt": [
      0.15,
-     0.7
+     0.35
     ],
     "top_n": 20,
+    "plan_check": {
+     "worlds": 320,
+     "first_seed": 160000,
+     "pipeline": {
+      "first_seed": 21,
+      "worlds": 10
+     },
+     "plan_p": 0.7,
+     "old_plan_p": 0.35,
+     "detect_p": [
+      0.15,
+      0.35,
+      0.5,
+      0.7,
+      1.0
+     ],
+     "margin": 0.01
+    },
     "weights_b": {
      "feature_risk": 0.35,
      "business_impact": 0.2,
@@ -228,6 +246,25 @@
      8
     ],
     "max_replicates": 40
+   },
+   "calibration": {
+    "worlds": 320,
+    "first_seed": 120000,
+    "scales": [
+     1,
+     8
+    ],
+    "max_replicates": 160,
+    "top_k": 10,
+    "confirm": {
+     "worlds": 320,
+     "first_seed": 140000,
+     "scales": [
+      1,
+      8
+     ],
+     "max_replicates": 320
+    }
    }
   },
   "n_issues": 802,
@@ -847,6 +884,56 @@
    }
   }
  },
+ "risk_probability": {
+  "A_qa_only": {
+   "calibration_slope": 2.4736,
+   "all": {
+    "rows": 400.0,
+    "actual": 0.1825,
+    "predicted": 0.1564,
+    "gap": 0.0261,
+    "brier": 0.1405
+   },
+   "R1-R3": {
+    "rows": 330.0,
+    "actual": 0.1606,
+    "predicted": 0.1484,
+    "gap": 0.0122,
+    "brier": 0.1294
+   },
+   "R4": {
+    "rows": 70.0,
+    "actual": 0.2857,
+    "predicted": 0.1943,
+    "gap": 0.0914,
+    "brier": 0.1931
+   }
+  },
+  "C_qa_voc": {
+   "calibration_slope": 2.0556,
+   "all": {
+    "rows": 400.0,
+    "actual": 0.1825,
+    "predicted": 0.1564,
+    "gap": 0.0261,
+    "brier": 0.1417
+   },
+   "R1-R3": {
+    "rows": 330.0,
+    "actual": 0.1606,
+    "predicted": 0.1487,
+    "gap": 0.0119,
+    "brier": 0.1307
+   },
+   "R4": {
+    "rows": 70.0,
+    "actual": 0.2857,
+    "predicted": 0.1928,
+    "gap": 0.0929,
+    "brier": 0.1937
+   }
+  }
+ },
  "leakage_checks": {
   "future_invariance_changed_columns": {
    "2025-05": [],
@@ -1183,121 +1270,121 @@
     "found_at_80": 0.9488
    },
    "D_expected_qa|expected|p=0.35": {
-    "apfd": 0.4906,
-    "top_n_catchable": 0.2893,
-    "top_n_overall": 0.2871,
-    "top_n_impact": 0.2927,
-    "found_at_5": 0.0935,
-    "found_at_10": 0.1567,
-    "found_at_20": 0.2871,
-    "found_at_40": 0.5218,
-    "found_at_60": 0.6642,
-    "found_at_80": 0.7554
+    "apfd": 0.5014,
+    "top_n_catchable": 0.3119,
+    "top_n_overall": 0.3096,
+    "top_n_impact": 0.312,
+    "found_at_5": 0.093,
+    "found_at_10": 0.1731,
+    "found_at_20": 0.3096,
+    "found_at_40": 0.5123,
+    "found_at_60": 0.661,
+    "found_at_80": 0.7629
    },
    "D_expected_qa|expected|p=1": {
-    "apfd": 0.8202,
-    "top_n_catchable": 0.6302,
-    "top_n_overall": 0.6255,
-    "top_n_impact": 0.6337,
-    "found_at_5": 0.2539,
-    "found_at_10": 0.4345,
-    "found_at_20": 0.6255,
+    "apfd": 0.871,
+    "top_n_catchable": 0.8704,
+    "top_n_overall": 0.8644,
+    "top_n_impact": 0.8719,
+    "found_at_5": 0.2656,
+    "found_at_10": 0.4946,
+    "found_at_20": 0.8644,
     "found_at_40": 0.994,
     "found_at_60": 0.994,
     "found_at_80": 0.994
    },
    "D_expected_qa|expected, planned p=0.15|p=0.35": {
-    "apfd": 0.4632,
-    "top_n_catchable": 0.2666,
-    "top_n_overall": 0.2646,
-    "top_n_impact": 0.27,
-    "found_at_5": 0.092,
-    "found_at_10": 0.1434,
-    "found_at_20": 0.2646,
-    "found_at_40": 0.4561,
-    "found_at_60": 0.6266,
-    "found_at_80": 0.7485
+    "apfd": 0.4896,
+    "top_n_catchable": 0.2967,
+    "top_n_overall": 0.2947,
+    "top_n_impact": 0.3008,
+    "found_at_5": 0.0951,
+    "found_at_10": 0.1758,
+    "found_at_20": 0.2947,
+    "found_at_40": 0.5051,
+    "found_at_60": 0.6553,
+    "found_at_80": 0.7526
    },
    "D_expected_qa|expected, planned p=0.15|p=1": {
-    "apfd": 0.7209,
-    "top_n_catchable": 0.522,
-    "top_n_overall": 0.5183,
-    "top_n_impact": 0.53,
-    "found_at_5": 0.2411,
-    "found_at_10": 0.372,
-    "found_at_20": 0.5183,
-    "found_at_40": 0.7547,
-    "found_at_60": 0.9526,
+    "apfd": 0.7338,
+    "top_n_catchable": 0.5145,
+    "top_n_overall": 0.5108,
+    "top_n_impact": 0.5235,
+    "found_at_5": 0.232,
+    "found_at_10": 0.3871,
+    "found_at_20": 0.5108,
+    "found_at_40": 0.7809,
+    "found_at_60": 0.93,
     "found_at_80": 0.994
    },
-   "D_expected_qa|expected, planned p=0.7|p=0.35": {
-    "apfd": 0.4938,
-    "top_n_catchable": 0.279,
-    "top_n_overall": 0.2766,
-    "top_n_impact": 0.2812,
-    "found_at_5": 0.0924,
-    "found_at_10": 0.1584,
-    "found_at_20": 0.2766,
-    "found_at_40": 0.5057,
-    "found_at_60": 0.6553,
-    "found_at_80": 0.7559
+   "D_expected_qa|expected, planned p=0.35|p=0.35": {
+    "apfd": 0.5027,
+    "top_n_catchable": 0.3242,
+    "top_n_overall": 0.3221,
+    "top_n_impact": 0.3268,
+    "found_at_5": 0.0928,
+    "found_at_10": 0.1755,
+    "found_at_20": 0.3221,
+    "found_at_40": 0.5106,
+    "found_at_60": 0.6773,
+    "found_at_80": 0.7595
    },
-   "D_expected_qa|expected, planned p=0.7|p=1": {
-    "apfd": 0.8643,
-    "top_n_catchable": 0.7833,
-    "top_n_overall": 0.7773,
-    "top_n_impact": 0.7895,
-    "found_at_5": 0.264,
-    "found_at_10": 0.4527,
-    "found_at_20": 0.7773,
-    "found_at_40": 0.994,
+   "D_expected_qa|expected, planned p=0.35|p=1": {
+    "apfd": 0.8183,
+    "top_n_catchable": 0.6608,
+    "top_n_overall": 0.6562,
+    "top_n_impact": 0.6648,
+    "found_at_5": 0.2555,
+    "found_at_10": 0.4603,
+    "found_at_20": 0.6562,
+    "found_at_40": 0.8977,
     "found_at_60": 0.994,
     "found_at_80": 0.994
    },
    "E_expected_qa_voc|expected|p=0.35": {
-    "apfd": 0.4929,
-    "top_n_catchable": 0.2919,
-    "top_n_overall": 0.2897,
-    "top_n_impact": 0.2969,
-    "found_at_5": 0.0827,
-    "found_at_10": 0.1397,
-    "found_at_20": 0.2897,
-    "found_at_40": 0.5168,
-    "found_at_60": 0.6732,
-    "found_at_80": 0.7576
+    "apfd": 0.4986,
+    "top_n_catchable": 0.3038,
+    "top_n_overall": 0.3015,
+    "top_n_impact": 0.3042,
+    "found_at_5": 0.0807,
+    "found_at_10": 0.1759,
+    "found_at_20": 0.3015,
+    "found_at_40": 0.5078,
+    "found_at_60": 0.6601,
+    "found_at_80": 0.761
    },
    "E_expected_qa_voc|expected|p=1": {
-    "apfd": 0.8212,
-    "top_n_catchable": 0.6646,
-    "top_n_overall": 0.6599,
-    "top_n_impact": 0.6767,
-    "found_at_5": 0.2233,
-    "found_at_10": 0.3862,
-    "found_at_20": 0.6599,
-    "found_at_40": 0.9832,
+    "apfd": 0.8678,
+    "top_n_catchable": 0.8543,
+    "top_n_overall": 0.8483,
+    "top_n_impact": 0.8552,
+    "found_at_5": 0.2306,
+    "found_at_10": 0.5027,
+    "found_at_20": 0.8483,
+    "found_at_40": 0.994,
     "found_at_60": 0.994,
     "found_at_80": 0.994
    },
    "U_expected_no_risk|expected|p=0.35": {
-    "apfd": 0.4867,
-    "top_n_catchable": 0.2793,
-    "top_n_overall": 0.277,
-    "top_n_impact": 0.2853,
-    "found_at_5": 0.0854,
-    "found_at_10": 0.1524,
-    "found_at_20": 0.277,
-    "found_at_40": 0.5134,
-    "found_at_60": 0.6638,
-    "found_at_80": 0.7547
+    "apfd": 0.4955,
+    "top_n_catchable": 0.2779,
+    "top_n_overall": 0.2758,
+    "top_n_impact": 0.2817,
+    "found_at_5": 0.0956,
+    "found_at_10": 0.1718,
+    "found_at_20": 0.2758,
+    "found_at_40": 0.5085,
+    "found_at_60": 0.6636,
+    "found_at_80": 0.7559
    },
    "U_expected_no_risk|expected|p=1": {
-    "apfd": 0.8369,
-    "top_n_catchable": 0.7755,
-    "top_n_overall": 0.7699,
-    "top_n_impact": 0.7924,
-    "found_at_5": 0.2309,
-    "found_at_10": 0.4224,
-    "found_at_20": 0.7699,
+    "apfd": 0.8685,
+    "top_n_catchable": 0.7941,
+    "top_n_overall": 0.788,
+    "top_n_impact": 0.8049,
+    "found_at_5": 0.2733,
+    "found_at_10": 0.491,
+    "found_at_20": 0.788,
     "found_at_40": 0.994,
     "found_at_60": 0.994,
     "found_at_80": 0.994
@@ -1315,14 +1402,14 @@
     "found_at_80": 0.7679
    },
    "best_forecast|expected|p=1": {
-    "apfd": 0.8496,
-    "top_n_catchable": 0.7481,
-    "top_n_overall": 0.744,
-    "top_n_impact": 0.7527,
-    "found_at_5": 0.3204,
-    "found_at_10": 0.5109,
-    "found_at_20": 0.744,
-    "found_at_40": 0.9552,
+    "apfd": 0.901,
+    "top_n_catchable": 0.9,
+    "top_n_overall": 0.894,
+    "top_n_impact": 0.8975,
+    "found_at_5": 0.3224,
+    "found_at_10": 0.6332,
+    "found_at_20": 0.894,
+    "found_at_40": 0.994,
     "found_at_60": 0.994,
     "found_at_80": 0.994
    },

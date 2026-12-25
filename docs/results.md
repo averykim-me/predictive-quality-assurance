@@ -1,6 +1,6 @@
 # Results
 
-Full tables and readings for each research question. Terms, experiment IDs (E1–E11) and metrics are explained in [methods.md](methods.md). All results come from synthetic data and describe prediction, not causes.
+Full tables and readings for each research question. Terms, experiment IDs (E1–E12) and metrics are explained in [methods.md](methods.md). All results come from synthetic data and describe prediction, not causes.
 
 - [RQ1 — Does VOC improve defect prediction? (E1)](#rq1--does-voc-improve-defect-prediction-e1)
   - [Gain from adding VOC](#gain-from-adding-voc)
@@ -12,12 +12,14 @@ Full tables and readings for each research question. Terms, experiment IDs (E1�
   - [E9 — Does it depend on how the launch phase is defined?](#e9--does-it-depend-on-how-the-launch-phase-is-defined)
   - [E10 — Which date of an inquiry should count?](#e10--which-date-of-an-inquiry-should-count)
   - [E11 — Are the synthetic worlds independent?](#e11--are-the-synthetic-worlds-independent)
+  - [E12 — Is the risk of a new region understated?](#e12--is-the-risk-of-a-new-region-understated)
 - [RQ3 — Do boosted trees beat simpler models? (E1, E5)](#rq3--do-boosted-trees-beat-simpler-models-e1-e5)
 - [RQ4 — TF-IDF or sentence embeddings? (E7, E2, E3)](#rq4--tf-idf-or-sentence-embeddings-e7-e2-e3)
   - [E7 — Text representation](#e7--text-representation)
   - [E2 — VOC label noise](#e2--voc-label-noise)
   - [E3 — VOC realism](#e3--voc-realism)
 - [RQ5 — Does risk prediction improve test order? (E4)](#rq5--does-risk-prediction-improve-test-order-e4)
+  - [E4b — Should the order assume a higher detection chance?](#e4b--should-the-order-assume-a-higher-detection-chance)
 - [What changed when the placebo was fixed](#what-changed-when-the-placebo-was-fixed)
 - [First-version steps](#first-version-steps)
 
@@ -56,7 +58,7 @@ Every label source and B − A: `sample/out/integration_comparisons.csv`. Each a
 1. **In the main setting the ML models gain nothing measurable from VOC**, and neither do they in the positive control. E5 shows why: this data size is far too small for an effect this weak.
 2. **Missed bugs change the picture, but only partly at this size.** The rule gains clearly. The machine-learning models gain with the `observed` labels (for example, logreg +0.031 [+0.005, +0.058] and XGBoost +0.046 [+0.008, +0.084]) but not with the `predicted` ones, so classifier errors cost part of the signal.
 3. **VOC-only is below QA-only** for logreg in the main setting (−0.035 [−0.066, −0.004]).
-4. **Calibration:** raw ECE is 0.16 because `class_weight="balanced"` inflates probabilities. Platt scaling on validation brings it to **0.03** (Brier 0.17 → 0.13).
+4. **Calibration:** raw ECE is 0.16 because `class_weight="balanced"` inflates probabilities. Platt scaling on validation brings it to **0.03** (Brier 0.17 → 0.13). This average hides a new region whose risk is clearly understated, so the test orders now use another calibration ([E12](#e12--is-the-risk-of-a-new-region-understated)).
 5. **Sensitivity (true QA regions):** logreg A 0.287 vs C 0.280. Accurate region tags do not change the conclusion.
 6. **Single-dataset intervals** resample whole feature × region cells, since months of one cell are related ([one rule for all experiments](methods.md#intervals)). Here the unit barely matters: with `predicted` labels, the average width for logreg is 0.075, against 0.077 when single rows were resampled.
 
@@ -137,7 +139,7 @@ Pure noise is not detected. Without an instability signal, and in the placebo, Q
 
 If bugs found by customers are filed within about a week, they are mostly in the tracker when the monthly prediction is made, and VOC adds nothing measurable. At two weeks the gain is small.
 
-**Is the order realistic?** A [check on public app reviews and GitHub issues](real_data_study.md#result) did not support it: reviews did not come before the issue more often than chance.
+**Is the order realistic?** A [check on public app reviews and GitHub issues](real_data_study.md#result) did not support it: reviews did not come before the issue more often than chance, in 51 labeled matches and in a second check on 494 reviews.
 
 ### E8 — Is the QA baseline fair?
 
@@ -211,7 +213,7 @@ Files: `sample/out/launch_{summary,effects,seeds}.csv`.
 
 > **Keep the receipt date, and add what is still open.** Counting inquiries that have no filed issue yet improves the prediction by **+0.003 ± 0.001** PR-AUC at 8× if half of the links are recorded, and +0.005 ± 0.001 if all are. The gain is real but small. The reporting lag matters more: the longer customers take to report, the less VOC is worth.
 
-E1–E9 have one inquiry date, so a problem is reported on the day it occurs. E10 separates three dates:
+All other experiments have one inquiry date, so a problem is reported on the day it occurs. E10 separates three dates:
 - **Occurrence:** the customer meets the problem.
 - **Receipt:** support receives the inquiry, on average 5 days later (20 in the slow setting). Nothing is known before this day.
 - **Registration:** the tracker issue of its bug is filed.
@@ -248,8 +250,8 @@ Files: `sample/out/timing_{summary,effects}.csv`.
 
 | Check | Compared | Found |
 |---|---|---|
-| World seeds used by two experiments | 120 pairs of experiments | 0 |
-| Identical random streams | 29,448 (all streams of 3 worlds); 120,054 (first cell of all 7,062 worlds) | 0 |
+| World seeds used by two experiments | 276 pairs of experiments (with E4b, E12 and E12c) | 0 |
+| Identical random streams | 29,448 (all streams of 3 worlds); 153,034 (first cell of all 9,002 worlds) | 0 |
 | Worlds with identical content | 640 | 0 |
 | Dependence between worlds or cells (permutation tests, 6 variables × 6 checks) | 36 tests | 0 below the pre-set limit of 0.0014 |
 
@@ -272,6 +274,50 @@ Files: `sample/out/timing_{summary,effects}.csv`.
 - **Results at different scales are not independent,** because 8× datasets reuse the worlds of the 1× datasets. Within one scale, no two datasets share a world.
 
 Files: `sample/out/independence_{seeds,tests,power,intervals,varied}.csv`.
+
+### E12 — Is the risk of a new region understated?
+
+> **Yes, and a new default only halves the problem.** R4 launches inside the test period. In its test months 27% of the cells have a defect, but the first pipeline predicted 15%. In the first two months it was 47% against 16%. The planned fix **missed its pre-set target** at the base size. Another combination passed a check on new worlds and is now the default (E12c). It halves the R4 gap (0.110 → 0.055), and the first two months are still understated.
+
+The overall ECE of 0.03 hides this, because R4 is only 70 of 400 test rows. 320 new worlds, main setting (`VOC_SIGNAL=1`), logistic regression, QA-only inputs. Gap = actual minus predicted share of defective cells. Two suspects are crossed: the QA inputs lack the launch phase, and Platt scaling is fit on validation months, in which no region launches. "Training rows" fits it on out-of-fold scores of the training period instead, which does contain launches.
+
+| QA inputs | Calibrated on | Gap in R4 (1×) | R4, first 2 months (1×) | Gap in R1–R3 (1×) | Brier, all rows (1×) | Ranking reversed (1×) | Gap in R4 (8×) |
+|---|---|---|---|---|---|---|---|
+| **Standard** | **validation (default until E12c)** | **+0.120 ± 0.011** | +0.309 ± 0.020 | +0.006 ± 0.005 | 0.1338 | 15/160 | +0.066 ± 0.009 |
+| Standard | training rows | +0.071 ± 0.009 | +0.241 ± 0.018 | +0.011 ± 0.005 | 0.1300 | 0/160 | +0.044 ± 0.006 |
+| + launch phase | validation | +0.123 ± 0.011 | +0.300 ± 0.020 | +0.001 ± 0.005 | 0.1336 | 13/160 | +0.069 ± 0.009 |
+| + launch phase | training rows | +0.060 ± 0.009 | +0.175 ± 0.019 | −0.017 ± 0.006 | 0.1292 | 0/160 | +0.028 ± 0.006 |
+| Full (E8) | validation | +0.125 ± 0.011 | +0.305 ± 0.020 | +0.000 ± 0.005 | 0.1339 | 17/160 | +0.067 ± 0.009 |
+| **Full (E8)** | **training rows (planned fix)** | **+0.069 ± 0.010** | +0.209 ± 0.020 | −0.032 ± 0.006 | 0.1315 | 1/160 | **+0.014 ± 0.007** |
+
+The criterion was fixed in the config before the run: the fix works if the R4 gap falls below half of the current one and the Brier score over all rows is not worse. At 1× the gap falls to 57%, so it **fails**, although the Brier score improves (−0.0023 ± 0.0007).
+
+- **The calibration data is the main cause at the base size.** Adding the launch phase alone changes nothing (+0.123), because calibration on months without a launch presses all probabilities together. Both changes are needed to close the gap with 8× data.
+- **The first two months stay understated with every method.** Do not read these probabilities as absolute risk. Treat a newly launched region as high risk by rule until it has its own history.
+- **With little data, calibration can reverse the ranking.** In 15 of 160 base-size datasets the slope fitted on 150 validation rows is negative, so the riskiest cells get the lowest probability. This was noticed after the first run, because the ten riskiest cells changed with the calibration method. Calibrating on training rows avoids it (0/160). At 8× it never happens.
+- **Only test orders D and E (E4) depend on the calibration.** PR-AUC and ROC-AUC use uncalibrated scores.
+- **It matters when regions are compared,** for example to divide testing effort between them, or when a probability is reported as such.
+- **VOC does not help here:** with QA + VOC inputs the gap is also +0.120 ± 0.011.
+- **The best combination at 1× was not the planned one:** launch phase plus calibration on training rows had the smallest R4 gap and the best Brier score. It was therefore checked again in E12c.
+
+**E12b — the full pipeline, 10 seeds, predicted labels.** Same picture: the R4 gap is +0.090 ± 0.033 with the old default and +0.069 ± 0.031 with the planned fix. In the first two months, 49% of the cells have a defect and 20% are predicted.
+
+**E12c — check on 320 new worlds, and the new default.** The three conditions were fixed in the config before the run, but after E12 was seen. All three hold at 1× (320 datasets), so the combination became the default:
+
+| QA-only, 1× | Old default (standard, validation) | New default (+ launch phase, training rows) | Paired difference |
+|---|---|---|---|
+| Gap in R4 | +0.110 ± 0.007 | +0.055 ± 0.006 | −0.055 ± 0.005 |
+| Brier, all rows | 0.1315 | 0.1273 | −0.0042 ± 0.0005 |
+| Datasets with a reversed ranking | 27/320 | 0/320 | |
+| Gap in R4, first 2 months | +0.299 ± 0.013 | +0.167 ± 0.013 | −0.132 ± 0.007 |
+| Gap in R1–R3 | +0.000 ± 0.004 | −0.015 ± 0.004 | −0.016 ± 0.004 |
+
+- **Better, not solved.** The R4 gap falls to half, and the config asks for less than half before the problem counts as solved. In the first two months 46% of the cells have a defect and 30% are predicted.
+- **The price is a slight overstatement of R1–R3:** 14.9% predicted, 13.3% observed.
+- **The full pipeline agrees:** in the 10 seeds of the main arm the R4 gap is now +0.054, and none of the 120 calibrations (6 arms, 10 seeds, two input sets) is reversed.
+- **It did not improve the test order.** See [RQ5](#rq5--does-risk-prediction-improve-test-order-e4).
+
+Files: `sample/out/calibration_{summary,effects,seeds}.csv` and `calibration_confirm_{summary,effects}.csv`.
 
 ## RQ3 — Do boosted trees beat simpler models? (E1, E5)
 
@@ -366,7 +412,7 @@ Template-only VOC gives a perfect score largely through memorization (60% of tes
 
 ## RQ5 — Does risk prediction improve test order? (E4)
 
-> **Not clearly.** Covering every subtopic first beats random order without any risk model. A new order that maximizes expected bugs caught finds them somewhat earlier, but mostly by spreading repeat tests. The risk model itself adds no clear gain when tests are imperfect, and neither does VOC in the main setting.
+> **Only a little.** Covering every subtopic first beats random order without any risk model. A new order that maximizes expected bugs caught finds them somewhat earlier, but mostly by spreading repeat tests. What the risk model itself adds is too small to see in 10 seeds. In 320 new worlds it is clear but small: +0.6 points of bugs caught in the top 20 ([E4b](#e4b--should-the-order-assume-a-higher-detection-chance)). VOC adds nothing clear.
 
 ![Test order](figures/test_order.png)
 
@@ -376,7 +422,7 @@ Risk is how likely a feature is to have a defect. Priority is the execution orde
   - risk 0.35, impact 0.20, VOC growth 0.10
   - TC 3-month fail rate 0.20, coverage gap 0.10, flakiness −0.05
 - **C:** `0.6·risk_QA+VOC + 0.4·impact`.
-- **D / E:** order by expected bugs caught, with QA-only (D) or QA + VOC (E) risk. The calibrated risk is turned into expected bugs per subtopic. The *j*-th test on a subtopic then counts `rate · p · (1 − p)^(j−1)`, because it only helps if the earlier ones missed the bug. No weights are needed, only an assumed detection chance `p` (0.35).
+- **D / E:** order by expected bugs caught, with QA-only (D) or QA + VOC (E) risk. The calibrated risk is turned into expected bugs per subtopic. The *j*-th test on a subtopic then counts `rate · p · (1 − p)^(j−1)`, because it only helps if the earlier ones missed the bug. No weights are needed, only an assumed detection chance `p` (0.7, see [E4b](#e4b--should-the-order-assume-a-higher-detection-chance)).
 
 A, B and C are each turned into an order in two ways:
 - **total:** sort by score.
@@ -400,17 +446,17 @@ Bugs whose subtopic has no TC cannot be caught by any order. They count as misse
 | **Coverage only, no risk model** | 0.864 ± 0.005 | 0.467 ± 0.014 | 0.791 ± 0.022 | 0.277 ± 0.008 |
 | A, total | 0.559 ± 0.050 | 0.412 ± 0.037 | 0.286 ± 0.091 | 0.205 ± 0.069 |
 | B, total | 0.598 ± 0.053 | 0.423 ± 0.038 | 0.339 ± 0.080 | 0.219 ± 0.053 |
-| C, total (VOC) | 0.551 ± 0.045 | 0.406 ± 0.034 | 0.267 ± 0.081 | 0.194 ± 0.059 |
+| C, total (VOC) | 0.551 ± 0.045 | 0.406 ± 0.034 | 0.268 ± 0.081 | 0.194 ± 0.059 |
 | A, additional | 0.875 ± 0.013 | 0.466 ± 0.020 | 0.816 ± 0.035 | 0.285 ± 0.012 |
 | B, additional | 0.875 ± 0.015 | 0.469 ± 0.022 | 0.808 ± 0.051 | 0.283 ± 0.018 |
-| C, additional (VOC) | 0.872 ± 0.013 | 0.463 ± 0.020 | 0.804 ± 0.041 | 0.281 ± 0.014 |
-| U, expected bugs, equal risk | 0.855 ± 0.019 | 0.485 ± 0.012 | 0.817 ± 0.066 | 0.290 ± 0.023 |
-| **D, expected bugs, QA risk** | 0.853 ± 0.021 | 0.490 ± 0.011 | 0.746 ± 0.105 | 0.297 ± 0.034 |
-| E, expected bugs, QA + VOC risk | 0.852 ± 0.022 | 0.489 ± 0.011 | 0.740 ± 0.090 | 0.287 ± 0.031 |
-| Best forecast | n/a | 0.513 ± 0.025 | n/a | 0.331 ± 0.035 |
+| C, additional (VOC) | 0.872 ± 0.013 | 0.463 ± 0.020 | 0.803 ± 0.041 | 0.281 ± 0.014 |
+| U, expected bugs, equal risk | 0.871 ± 0.013 | 0.487 ± 0.009 | 0.834 ± 0.071 | 0.292 ± 0.025 |
+| **D, expected bugs, QA risk** | 0.876 ± 0.013 | 0.491 ± 0.012 | 0.815 ± 0.065 | 0.290 ± 0.022 |
+| E, expected bugs, QA + VOC risk | 0.874 ± 0.016 | 0.489 ± 0.013 | 0.812 ± 0.063 | 0.287 ± 0.022 |
+| Best forecast | 0.893 ± 0.012 | 0.513 ± 0.025 | 0.867 ± 0.055 | 0.331 ± 0.035 |
 | Oracle | 0.988 ± 0.001 | 0.726 ± 0.022 | 0.959 ± 0.020 | 0.721 ± 0.033 |
 
-Best forecast is planned for 35% detection, so it is no upper bound at 100%. U, D and E are planned for 35% as well.
+U, D and E assume that a test catches its bug 70% of the time, in both columns. Best forecast and oracle are upper bounds, so they know the true chance.
 
 Paired differences at 35% detection (95% CI across 10 seeds):
 
@@ -418,20 +464,48 @@ Paired differences at 35% detection (95% CI across 10 seeds):
 |---|---|---|---|
 | Coverage only − random | covering every subtopic | +0.019 [+0.013, +0.025] | +0.036 [+0.028, +0.044] |
 | A, additional − coverage only | risk and impact on top of coverage | −0.001 [−0.015, +0.014] | +0.009 [−0.001, +0.018] |
-| D − coverage only | the new method as a whole | **+0.024 [+0.012, +0.036]** | +0.021 [−0.007, +0.048] |
-| D − U | the risk model inside the new method | +0.006 [−0.000, +0.012] | +0.007 [−0.010, +0.024] |
-| E − D | VOC | −0.001 [−0.005, +0.002] | −0.010 [−0.020, −0.000] |
-| Best forecast − D | room left for a better risk model | +0.022 [+0.006, +0.038] | +0.034 [−0.005, +0.072] |
+| D − coverage only | the new method as a whole | **+0.024 [+0.016, +0.032]** | +0.013 [−0.004, +0.029] |
+| D − U | the risk model inside the new method | +0.004 [−0.003, +0.011] | −0.002 [−0.016, +0.012] |
+| E − D | VOC | −0.002 [−0.006, +0.002] | −0.003 [−0.015, +0.009] |
+| Best forecast − D | room left for a better risk model | +0.022 [+0.009, +0.035] | +0.041 [+0.012, +0.070] |
 
 - **Coverage alone gives a clear gain, without any risk model.** Sorting by feature-level score (total) runs all of one feature's TCs together and does *worse than random*.
 - **The earlier claim about risk was too generous.** A beats random, but at 35% detection it is not clearly better than coverage only. At 100% its lead is small: +0.011 [+0.001, +0.021] APFD.
-- **The new order D is the best realistic one for finding bugs early when tests are imperfect.** Most of its gain comes from spreading repeat tests sensibly, since U gets +0.018 [+0.007, +0.028] without any risk model. In the top 20 its lead is not clear.
-- **D depends on the assumed detection chance.** If tests in fact always catch their bug, D planned for 35% catches fewer bugs in the top 20 than A (0.746 against 0.816). Planning for 70% gives 0.843 there and still 0.296 at 35%, so assuming too high looks safer here than too low. That was seen on test data, so it needs a fresh check.
-- **VOC does not improve the order in the main setting.** In the top 20 it even leans slightly negative. With 50% missed bugs it adds a very small APFD gain to D (+0.005 [+0.002, +0.008]), and nothing clear in the top 20.
+- **The new order D is the best realistic one for finding bugs early when tests are imperfect.** Most of its gain comes from spreading repeat tests sensibly, since U gets +0.020 [+0.013, +0.027] without any risk model. In the top 20 its lead is not clear in 10 seeds.
+- **D depends on the assumed detection chance, and 70% is the default since [E4b](#e4b--should-the-order-assume-a-higher-detection-chance).** The older default of 35% gives the same result if tests catch 35% of their bugs (0.293 in the top 20), but clearly less if they always catch them (0.702 instead of 0.815). Planning for 15% is worse in both cases (0.268 and 0.533).
+- **The new calibration (E12c) did not improve the order either.** With the older 35% plan it changed nothing clearly at 35% detection (D: APFD +0.002 ± 0.007) and made D and E worse at 100% (APFD −0.010 ± 0.007 and −0.018 ± 0.009). The old calibration pressed the risks of a region together (highest to lowest feature: 1.3×, now 2.2×). With a wider spread, D repeated tests on risky features and covered fewer subtopics in the first 20 tests (16.2 instead of 17.2). Planning for 70% removes this problem: D now covers 19.8.
+- **VOC does not improve the order.** E − D is close to 0 in the main setting, and with 50% missed bugs it is not clear either (APFD +0.003 [−0.002, +0.008]).
 - **Even a perfect risk model would not do much better.** The best forecast catches 33% of bugs in the top 20, against 72% for the oracle. Most of that gap is chance: which subtopic breaks next month cannot be known in advance in this data.
 - **Weighting bugs by business impact does not change the picture** (`top_n_impact` in `sample/out/priority_comparisons.csv`).
 - **Leaving out uncatchable bugs flatters the result:** for A, additional, top-20 detection is 0.854 of catchable bugs and 0.816 of all bugs. The coverage step (②) lists candidate subtopics for those missing TCs.
 - `sample/out/r4_smoke_priority.csv` keeps the first version's R4 smoke list, with the flaky browser runs from the release candidate.
+
+### E4b — Should the order assume a higher detection chance?
+
+> **Yes, 70% is the safer assumption.** If tests catch 35% of their bugs, planning for 70% costs nothing. If they catch more, it finds clearly more bugs. It loses slightly only when tests miss most bugs. 70% is now the default.
+
+The planned detection chance is a setting that a person chooses. It is not the chance used for scoring, which stays at 35% and 100%. It is neither measured nor predicted from QA or VOC data. It decides how soon D repeats a test on a risky subtopic instead of moving on to the next one.
+
+E4 suggested 70% on its test data, so the criterion was fixed in the config and checked on 320 new worlds: not worse by more than 0.01 at 35% true detection, and better at 100%, for APFD and for bugs caught in the top 20. **All four conditions hold.** They also hold in 10 new seeds of the full pipeline.
+
+D planned for 70% minus D planned for 35% (320 worlds):
+
+| True detection chance | APFD | Caught in top 20 | Top 20, planned 35% → 70% |
+|---|---|---|---|
+| 15% | −0.002 [−0.003, −0.002] | −0.005 [−0.006, −0.004] | 0.129 → 0.124 |
+| **35%** | +0.002 [+0.001, +0.003] | +0.001 [−0.001, +0.003] | 0.288 → 0.289 |
+| 50% | +0.008 [+0.007, +0.009] | +0.015 [+0.012, +0.018] | 0.397 → 0.412 |
+| 70% | +0.017 [+0.016, +0.018] | +0.044 [+0.041, +0.048] | 0.531 → 0.575 |
+| **100%** | +0.032 [+0.030, +0.033] | +0.111 [+0.106, +0.117] | 0.707 → 0.818 |
+| Full pipeline, 10 seeds: 35% | +0.003 [−0.003, +0.008] | +0.007 [−0.010, +0.025] | 0.283 → 0.290 |
+| Full pipeline, 10 seeds: 100% | +0.028 [+0.019, +0.037] | +0.124 [+0.074, +0.173] | 0.701 → 0.824 |
+
+- **The risk model adds a small gain.** Planned for 70%, D beats the same order with equal risk (U) at every detection chance. At 35% the gain is +0.005 APFD and +0.006 [+0.004, +0.008] in the top 20. It took 320 worlds to see it.
+- **D beats coverage only at every detection chance** when planned for 70%: +0.021 APFD and +0.008 [+0.005, +0.010] in the top 20 at 35%.
+- **The simple score A, additional, still catches slightly more in the top 20,** by 0.002 to 0.024. D finds bugs earlier (APFD) at 35% to 70% detection, A does at 100%. This comparison was not part of the criterion.
+- **Limits:** the worlds use true features for the QA side, as in E12. In the generator every test has the same detection chance. The chance of real tests is unknown and should be estimated, for example by running the tests on a build with known bugs.
+
+Files: `sample/out/plan_{summary,effects}.csv` and `plan_pipeline_{summary,effects}.csv`.
 
 ## What changed when the placebo was fixed
 

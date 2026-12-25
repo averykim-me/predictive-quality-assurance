@@ -1,7 +1,7 @@
 # Data Dictionary
 
 Everything here is **synthetic**. It is produced by `src/core/simulate.py` (written to disk by `sample/generate_sample_data.py`) and contains no real customer, company or service data.
-Columns marked *ground truth* exist only because the data is generated. They are used for targets and scoring. As model inputs they appear only where a document says so: the `oracle` label source, the QA side of E5, E6 and E8–E11 (`true_feature`), and one E8 variant (`escaped`).
+Columns marked *ground truth* exist only because the data is generated. They are used for targets and scoring. As model inputs they appear only where a document says so: the `oracle` label source, the QA side of E5, E6 and E8–E12 (`true_feature`), and one E8 variant (`escaped`).
 
 ## Raw files (`sample/data/`)
 
@@ -61,7 +61,7 @@ Each purpose (test cases, bugs, test executions, VOC counts, VOC text, labels, e
 | `observed` | `cs_category` → `feature_map` | `observed_scope` (human tags, noisy) |
 | `predicted` | text classifier trained on TCs | scope classifier trained on training-period `observed_scope` (out-of-fold inside the training period) |
 
-The CSV holds the `predicted` source, plus the logreg risk scores `risk_A` (QA-only) and `risk_C` (QA+VOC; in-sample on rows with `split` = train, out-of-sample on the others), the same scores calibrated on validation (`p_A`, `p_C`, used to order tests by expected bugs caught) and the split name.
+The CSV holds the `predicted` source, plus the logreg risk scores `risk_A` (QA-only) and `risk_C` (QA+VOC; in-sample on rows with `split` = train, out-of-sample on the others), the defect probabilities used to order tests by expected bugs caught (`p_A`, `p_C`: the same inputs plus the launch phase, calibrated on out-of-fold training rows) and the split name.
 
 | Variable | Source | As-of / window | Definition |
 |---|---|---|---|
@@ -132,6 +132,6 @@ Built by `src/core/timing.py`. `occurred_at` is `created_at`, `received_at` adds
 ## Leakage rules (checked on every seed, `tests/test_no_future_leakage.py` and `integration.json → leakage_checks`)
 1. **Future invariance:** rebuild the panel after deleting every event after month `c` and blanking resolutions after `c`. Every input for months ≤ `c` must be unchanged. The test also confirms that the check catches a deliberately leaky feature. It runs on the `observed` labels, not on `predicted` ones ([why this matters only for training rows](methods.md#time-based-validation-and-leakage-checks)).
 2. **Target:** the target uses only month `t+1`. No target month falls inside the next split: 2025-06 and 2025-12 are left out for this reason.
-3. **Split:** chronological, train < validation < test, with no overlap. Thresholds and Platt calibration are fit on validation, and models on train only.
+3. **Split:** chronological, train < validation < test, with no overlap. Thresholds and the calibration reported in E1 are fit on validation. Models and the calibration behind `p_A` and `p_C` use train only.
 4. **Preprocessing (by construction, not checked):** scalers live inside the sklearn pipeline fit on training rows. In `run_integration.py`, the TF-IDF for the feature classifier is fit on TC text only, and the one for the scope classifier on training-period VOC only. The first-version `run_sample.py` also fits the feature TF-IDF on bug titles.
 5. **Duplicates:** issue keys and VOC ids are unique. The exact-text overlap of VOC between train and test is reported: about 60% for template text vs about 13% for diverse text, which shows why template-only results overstate generalization.

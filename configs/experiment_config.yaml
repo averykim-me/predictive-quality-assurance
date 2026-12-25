@@ -1,4 +1,4 @@
-# Single source of truth for the settings of all experiments, E1-E11 (sample/run_*.py, except the first-version run_sample.py).
+# Single source of truth for the settings of all experiments, E1-E12 (sample/run_*.py, except the first-version run_sample.py).
 # Changing a value here changes every seed; run_integration.py copies the values it used into integration.json.
 
 prediction:
@@ -21,9 +21,23 @@ intervals:                          # used by every experiment (src/core/evaluat
 
 priority:
   detect_p: [1.0, 0.35]             # chance that one TC run catches a bug in its subtopic; 0.35 is what the generator uses
-  plan_p: 0.35                      # detection chance assumed by the expected-value orders D, E and U
-  plan_p_alt: [0.15, 0.7]           # wrong assumptions, to see how much D depends on it
+  plan_p: 0.7                       # detection chance assumed by the expected-value orders D, E and U (0.35 until E4b)
+  plan_p_alt: [0.15, 0.35]          # other assumptions, to see how much D depends on it
   top_n: 20                         # test budget: TCs executed per region per month
+  plan_check:                       # E4b: should order D assume 70% detection instead of 35%? (sample/run_plan.py)
+    worlds: 320
+    first_seed: 160000              # new worlds: the idea came from the test data of E4
+    pipeline: {first_seed: 21, worlds: 10}      # new seeds for the full pipeline with predicted labels
+    plan_p: 0.7
+    old_plan_p: 0.35                # the default when the check was run
+    detect_p: [0.15, 0.35, 0.5, 0.7, 1.0]       # true detection chance
+    margin: 0.01
+    # Fixed before the first run, after E4 was seen. QA-only risk, main setting, paired difference D(70%) minus D(35%) over the worlds,
+    # APFD and share of all bugs caught in the top 20. Raising plan_p is recommended if, for both metrics,
+    #   (1) at 35% true detection it is not worse by more than `margin` (lower end of the 95% interval above -margin), and
+    #   (2) at 100% true detection it is better (95% interval above 0),
+    # and the 10 pipeline seeds do not contradict it (no interval of theirs entirely on the wrong side: below -margin at 35%, below 0 at 100%).
+    # The other detection chances are reported and do not decide.
   # Baseline B weights are fixed a priori (not tuned on test data). All inputs are min-max scaled per region-month.
   weights_b:
     feature_risk: 0.35
@@ -117,3 +131,23 @@ independence:                       # E11: are the worlds independent units? (sa
   vary: 0.5
   scales: [1, 8]
   max_replicates: 40
+
+calibration:                        # E12: is the risk of a newly launched region understated? (sample/run_calibration.py)
+  worlds: 320
+  first_seed: 120000                # new worlds: the problem was found on seeds 1-20 and 42
+  scales: [1, 8]
+  max_replicates: 160
+  top_k: 10                         # cells checked per world and month
+  # Fixed before the first run. QA-only, logreg, 1x, test rows of R4; gap = actual minus predicted share of defective cells.
+  # Confirmed if the 95% interval of the gap of the current pipeline (standard inputs, Platt on validation) is above 0.
+  # The fix (full inputs, Platt on out-of-fold training scores) works if its mean gap is less than half as large in absolute terms
+  # and the Brier score over all test rows is not worse (95% interval of the paired difference not entirely above 0).
+  confirm:                          # E12c: the combination that looked best in E12 (standard + launch, train_oof), on new worlds
+    worlds: 320
+    first_seed: 140000
+    scales: [1, 8]
+    max_replicates: 320
+    # Fixed before the first run, after E12 was seen. QA-only, logreg, 1x, against the pipeline of E12 (standard, validation).
+    # It becomes the default if (1) the R4 gap is smaller (paired 95% interval below 0), (2) the Brier score over all test rows is
+    # not worse (as above), and (3) the ranking is reversed in fewer datasets. This is about being better, not about being solved:
+    # the problem counts as solved only if the mean R4 gap is also less than half of the current one, the criterion of E12.

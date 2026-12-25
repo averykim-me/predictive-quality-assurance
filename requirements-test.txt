@@ -1,0 +1,10 @@
+# Enough for the tests and for every experiment that does not read text (E4b without `pipeline`, E5, E6, E8-E12).
+# Exact versions: pip install -r requirements-test.txt -c requirements.lock
+numpy
+pandas
+scipy
+scikit-learn>=1.4
+xgboost
+pyyaml
+matplotlib
+pytest

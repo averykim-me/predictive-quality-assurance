@@ -58,7 +58,7 @@ The pipeline learns from issue-tracker history, regression-test executions and c
 3. Predicts which feature × region cells will have a defect **next month**.
 4. Turns risk into a **test execution order** for the next regression run.
 
-The first version of this project (steps ①–④ in `sample/run_sample.py`) is kept as-is. `sample/run_integration.py` adds the integrated QA + VOC experiments, leakage tests and controls. `sample/run_power.py` adds the data-volume and missed-bug experiments (E5, E6), and `run_null_checks.py`, `run_baseline.py`, `run_launch.py`, `run_timing.py` and `run_independence.py` add E5b and E8–E11.
+The first version of this project (steps ①–④ in `sample/run_sample.py`) is kept as-is. `sample/run_integration.py` adds the integrated QA + VOC experiments, leakage tests and controls. `sample/run_power.py` adds the data-volume and missed-bug experiments (E5, E6), and `run_null_checks.py`, `run_baseline.py`, `run_launch.py`, `run_timing.py`, `run_independence.py` and `run_calibration.py` add E5b and E8–E12. `run_plan.py` adds E4b, the check of the detection chance that the test order plans for.
 
 ## Synthetic data
 
@@ -86,7 +86,7 @@ The full column and variable list with as-of times and windows is in **[`docs/da
   - `observed_scope`: the human tag after noise, used for training
   - `label_is_noisy`: whether the two differ
 - **Feature taxonomies differ:** QA uses `HOME_NAV`, `PAYMENT`, …, while support uses `cs_category` (`Site navigation`, `Payment & refunds`, …). `sample/data/feature_map.csv` links them through a `feature_id`.
-- **Ground-truth columns** (`true_feature`, `true_scope`, issue `region`, `uncovered_theme`) are used for targets and scoring. Three experiments also use them as inputs, on purpose: the `oracle` label source in E1 (an upper bound), the QA side of E5, E6 and E8–E11 (`true_feature` of bugs and tasks, because the text classifiers are skipped), and one E8 variant with an error-free "found by customers" flag.
+- **Ground-truth columns** (`true_feature`, `true_scope`, issue `region`, `uncovered_theme`) are used for targets and scoring. Three experiments also use them as inputs, on purpose: the `oracle` label source in E1 (an upper bound), the QA side of E5, E6 and E8–E12 (`true_feature` of bugs and tasks, because the text classifiers are skipped), and one E8 variant with an error-free "found by customers" flag.
 
 ## Joining QA and VOC
 
@@ -132,7 +132,7 @@ The first four were fixed before looking at test results. Only XGBoost was tuned
 | E1 | Defect prediction | input set A/B/C × scorer × VOC label source. Plus a sensitivity run with true QA regions |
 | E2 | VOC label noise | 0 / 5 / 15 / 25% noise in the training labels. Scored against `true_scope`, plus the effect on C |
 | E3 | VOC realism | template text vs diverse text, label noise, unseen region (R4), unseen features (REPORT, MESSAGING) |
-| E4 | Test prioritization | priority formula A / B / C and expected-value orders D / E, against random, coverage-only, no-risk, best-forecast and oracle orders × chance that a test catches the bug (100% / 35%) |
+| E4 | Test prioritization | priority formula A / B / C and expected-value orders D / E, against random, coverage-only, no-risk, best-forecast and oracle orders × chance that a test catches the bug (100% / 35%). D, E and U plan for a 70% chance. E4b compares this with 35% on 320 new worlds, at five true chances, and on 10 new seeds of the full pipeline |
 | E5 | Data volume | 1× to 32× the base data, for `VOC_SIGNAL` = 0 / 1 / 2 and pure noise |
 | E5b | Error rate of the detection rule | pure noise, no instability signal and placebo, on 1,600 separate worlds |
 | E6 | Missed bugs become VOC | `ESCAPE_RATE` = 25 / 50 / 75%, plus a placebo at 50%. E6b changes the inquiry volume and the filing delay one at a time |
@@ -141,18 +141,19 @@ The first four were fixed before looking at test results. Only XGBoost was tuned
 | E9 | Definition of the launch phase | 10 definitions, a data-driven choice and none, on 640 new worlds at 8× / 32×. E9b repeats it on the 10 seeds |
 | E10 | Dates of an inquiry | VOC counted by occurrence, receipt or registration date, with recent and still open inquiries, × reporting lag (5 / 20 days) and filing delay (35 / 14 days). 320 new worlds at 1× / 8× |
 | E11 | Independence of the worlds | seeds, random streams and permutation tests on 320 new worlds and their placebo partners; then the main comparison with risk levels, change rates and launch strength that differ per world (1× / 8×) |
+| E12 | Predicted risk of a new region | QA inputs (standard / + launch phase / full) × calibration data (validation months / out-of-fold training rows), by region and months since launch. 320 new worlds at 1× / 8×. E12b repeats it on the 10 seeds. E12c checks the best combination on 320 more worlds; it is now the default for D and E |
 | Controls | pure noise, `VOC_SIGNAL` = 0 / 1 / 2, placebo | E1 is repeated with the same QA data and different VOC |
 
 E1–E4 and E7 run on **10 seeds** (data regenerated per seed). Values below are mean ± standard deviation. Paired differences use the same seed and the same test rows, and their 95% CI is computed across seeds with t(9). Settings are in `configs/experiment_config.yaml` and copied into every `integration.json`.
 
-**E5 and E6** use 320 separate synthetic worlds. Scale *k* pools *k* worlds into one dataset, so training and test data both grow. This is like *k* products of the same kind, since all worlds share the same risk levels and launch strength (E11 lets them differ). Each scale has up to 40 datasets (20 at 16×, 10 at 32×). An effect counts as **detected** when the 95% interval from that single dataset lies above 0, using the cluster bootstrap [below](#intervals). Only one side of the interval counts, so the nominal rate is **2.5%** when the true difference is 0, not 5%. These runs, like E8–E11, skip the text classifiers: VOC uses the `observed` labels, and QA uses the true feature with the tagged region.
+**E5 and E6** use 320 separate synthetic worlds. Scale *k* pools *k* worlds into one dataset, so training and test data both grow. This is like *k* products of the same kind, since all worlds share the same risk levels and launch strength (E11 lets them differ). Each scale has up to 40 datasets (20 at 16×, 10 at 32×). An effect counts as **detected** when the 95% interval from that single dataset lies above 0, using the cluster bootstrap [below](#intervals). Only one side of the interval counts, so the nominal rate is **2.5%** when the true difference is 0, not 5%. These runs, like E8–E12, skip the text classifiers: VOC uses the `observed` labels, and QA uses the true feature with the tagged region.
 
 ## Time-based validation and leakage checks
 
 - **Prediction time:** end of month t. **Target:** ≥ 1 bug with true feature and true region in month t+1.
 - **Chronological split:**
   - train: 2023-01 → 2025-05
-  - validation: 2025-07 → 2025-11 (used only to pick thresholds and fit Platt calibration)
+  - validation: 2025-07 → 2025-11 (used only to pick thresholds and fit the Platt calibration reported in E1)
   - test: 2026-01 → 2026-11
   - 2025-06 and 2025-12 are left out, because their target month belongs to the next split.
   - Rows: 640 train / 150 validation / 400 test per seed.
@@ -173,7 +174,7 @@ E1–E4 and E7 run on **10 seeds** (data regenerated per seed). Values below are
 | PR-AUC (primary) | positives are 13–18% of test rows |
 | Precision / Recall / F1 | at the F1-optimal threshold chosen on validation |
 | ROC-AUC | secondary ranking check |
-| Brier / ECE | calibration, before and after Platt scaling fit on validation |
+| Brier / ECE | calibration, before and after Platt scaling fit on validation (E1). E12 also reports it by region. Test orders D and E use probabilities calibrated on out-of-fold training rows, with the launch phase as an extra input |
 | Macro F1 | text classification with several classes |
 | APFD, top-N detection | prioritization: how early next month's bugs are caught by the test order. Top-N is reported for all bugs and for catchable bugs only (those with a TC on their subtopic) |
 

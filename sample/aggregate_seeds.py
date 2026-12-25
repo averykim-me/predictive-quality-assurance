@@ -5,16 +5,22 @@
                                              out/integration_comparisons.csv, out/integration_arm_effects.csv,
                                              out/integration_priority_effects.csv, out/model_comparisons.csv,
                                              out/text_comparisons.csv, out/priority_comparisons.csv  (E1–E4 and E7)
+
+SECTION=E4 replaces only the sections whose name starts with E4 in the saved integration_long.csv and rebuilds the tables from it. Use it
+after a change that affects one experiment, because XGBoost results of another machine should not be mixed in (docs/reproducibility.md).
+out/ is SAMPLE_OUT if that is set. The runs are always read from sample/runs*.
 """
 import glob, json, os, re, sys, numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "src"))
 from core.evaluation import detected, mean_ci
-OUT = os.path.join(HERE, "out")
+from core.paths import out_dir, saved
+OUT = out_dir(); os.makedirs(OUT, exist_ok=True)
+SECTION = os.environ.get("SECTION", "")
 seed_of = lambda f: int(re.search(r"seed_(\d+)", f).group(1))
 
 # ------------------------------------------------------------------ first-version steps (results.json)
 rows = []
-for f in sorted(glob.glob(os.path.join(HERE, "runs", "seed_*", "out", "results.json"))):
+for f in sorted(glob.glob(os.path.join(HERE, "runs", "seed_*", "out", "results.json"))) if not SECTION else []:
     R = json.load(open(f)); seed = seed_of(f)
     def add(step, model, metric, v): rows.append({"seed": seed, "step": step, "model": model, "metric": metric, "value": v})
     for m in ["rule", "tfidf_lr", "embed_lr", "ensemble"]:
@@ -52,7 +58,7 @@ if rows:
 
 # ------------------------------------------------------------------ QA + VOC integration (integration.json)
 rows = []
-for f in sorted(glob.glob(os.path.join(HERE, "runs*", "seed_*", "out", "integration.json"))):
+for f in sorted(glob.glob(os.path.join(HERE, "runs*", "seed_*", "out", "integration.json")), key=lambda f: f.replace(os.sep, "/")):   # same order on every OS
     R = json.load(open(f)); M = R["meta"]; seed = seed_of(f)
     esc = f"escape{M['escape_rate'] * 100:.0f}" + ("_placebo" if M["escape_link"] == "placebo" else "")
     arm = "noise" if M.get("voc_shuffled") else esc if M["escape_rate"] else "no_instability" if M["voc_signal"] == 0 else f"signal{M['voc_signal']:.0f}"
@@ -83,6 +89,11 @@ for f in sorted(glob.glob(os.path.join(HERE, "runs*", "seed_*", "out", "integrat
     for k, d in R["priority"]["by_method"].items():
         for mt, v in d.items():
             add("E4 test prioritization", k, "-", mt, v)
+    for exp, d in R.get("risk_probability", {}).items():
+        add("E4 risk probability", exp, "logreg", "calibration_slope", d["calibration_slope"])
+        for g in ("all", "R1-R3", "R4"):
+            for k in ("gap", "brier"):
+                add("E4 risk probability", exp, "logreg", f"{k} {g}", d[g][k])
     for d in R.get("text_comparison", []):
         add("E7 text representation", f"{d['task']}: {d['condition']}", d["representation"], d["metric"], d["value"])
     lc = R["leakage_checks"]
@@ -94,8 +105,17 @@ for f in sorted(glob.glob(os.path.join(HERE, "runs*", "seed_*", "out", "integrat
     add("E1 feature classifier", "accuracy", "-", "issues", R["feature_classifier_accuracy"]["issues"])
     add("E1 feature classifier", "accuracy", "-", "voc", R["feature_classifier_accuracy"]["voc"])
 
-if rows:
-    df = pd.DataFrame(rows); df.to_csv(os.path.join(OUT, "integration_long.csv"), index=False)
+if not rows:
+    raise SystemExit("No integration.json in sample/runs*. Run sample/multi_seed.sh first.")
+else:
+    df = pd.DataFrame(rows)
+    if SECTION:
+        old = pd.read_csv(saved("integration_long.csv", "sample/aggregate_seeds.py without SECTION")); new = df[df.section.str.startswith(SECTION)]
+        assert set(new.arm) == set(old.arm) and new.groupby("arm").seed.nunique().eq(old.seed.nunique()).all(), "run every arm and seed first"
+        run, sec = {k: i for i, k in enumerate(dict.fromkeys(zip(df.arm, df.seed)))}, {k: i for i, k in enumerate(dict.fromkeys(df.section))}
+        both = pd.concat([old[~old.section.str.startswith(SECTION)], new], ignore_index=True)
+        df = both.iloc[sorted(range(len(both)), key=lambda i: (run[both.arm[i], both.seed[i]], sec[both.section[i]]))]        # the usual row order
+    df.to_csv(os.path.join(OUT, "integration_long.csv"), index=False)
     key = ["arm", "section", "condition", "model", "metric"]
     agg = df.groupby(key).value.agg(["mean", "std", "min", "max", "count"]).round(4).reset_index()
     agg.to_csv(os.path.join(OUT, "integration_summary.csv"), index=False)

@@ -27,12 +27,14 @@ from core.voc import SCOPES, apply_label_noise, rule_scope
 from core.features import Grid, build_integrated_panel, shuffle_voc, FEATURE_SETS, QA_FEATS, VOC_FEATS, CONTEXT_FEATS
 from core.evaluation import (chrono_split, best_f1_threshold, score_all, cluster_bootstrap_delta, future_invariance,
                              split_order_ok, target_horizon_ok, text_overlap)
+from core.calibration import group_metrics, risk_probability
+from core.paths import out_dir
 from core.priority import prioritize_and_score, BUDGETS
 from core.simulate import simulate, best_forecast_rate
 from core.text_compare import compare
 
 CFG = yaml.safe_load(open(os.path.join(ROOT, "configs", "experiment_config.yaml")))
-DATA = os.environ.get("SAMPLE_DATA", os.path.join(HERE, "data")); OUTD = os.environ.get("SAMPLE_OUT", os.path.join(HERE, "out"))
+DATA = os.environ.get("SAMPLE_DATA", os.path.join(HERE, "data")); OUTD = out_dir()
 os.makedirs(OUTD, exist_ok=True)
 SEED = int(os.environ.get("SEED", 42))
 rd = lambda n: pd.read_csv(os.path.join(DATA, n), keep_default_na=False)
@@ -152,14 +154,12 @@ R["delta_C_vs_A"] = {src: {m: delta_ci(src, m) for m in ["logreg", "hgb", "xgb",
 Ptr = build(ISS_TRUE_REGION, voc, tex, *SOURCES["predicted"])
 R["sensitivity_true_qa_region"] = {exp: {m: run_exp(Ptr, exp, m)[0] for m in ["logreg", "hgb"]}
                                    for exp in ["A_qa_only", "C_qa_voc"]}
-def calibrated(exp):
-    """P(defect) for every row: the logreg score with Platt scaling fit on validation."""
-    s = scores[("predicted", exp, "logreg")].reshape(-1, 1)
-    return LogisticRegression().fit(s[va.values], P0.loc[va, "target_defect"].astype(int)).predict_proba(s)[:, 1]
-
-
+prob = {exp: risk_probability(P0, exp, G.F, tr.values, va.values) for exp in ("A_qa_only", "C_qa_voc")}       # P(defect) and calibration slope
+new = (P0.region == "R4").values
+R["risk_probability"] = {exp: {"calibration_slope": round(b, 4), **{g: {k: round(float(v), 4) for k, v in group_metrics(P0.target_defect, s, te.values & m).items()}
+                                                                    for g, m in (("all", True), ("R1-R3", ~new), ("R4", new))}} for exp, (s, b) in prob.items()}
 out_panel = P0.assign(risk_A=scores[("predicted", "A_qa_only", "logreg")], risk_C=scores[("predicted", "C_qa_voc", "logreg")],
-                      p_A=calibrated("A_qa_only"), p_C=calibrated("C_qa_voc"),
+                      p_A=prob["A_qa_only"][0], p_C=prob["C_qa_voc"][0],
                       split=np.select([tr, va, te], ["train", "validation", "test"], "unlabeled"))
 out_panel.insert(0, "feature_id", out_panel.feature.map(fmap.set_index("qa_feature").feature_id))
 out_panel.to_csv(os.path.join(OUTD, "integrated_panel.csv"), index=False)

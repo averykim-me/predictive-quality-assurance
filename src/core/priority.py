@@ -99,10 +99,11 @@ def evaluate_order(order_subtopics, bugs, top_n, detect_p=1.0, impact=None):
 
 
 def prioritize_and_score(tc, test_exec, panel_scores, bugs_true, impact, weights_b, top_n, months, regions, seed=0, detect_ps=(1.0,),
-                         plan_p=0.35, plan_p_alt=(), true_rate=None):
+                         plan_p=0.7, plan_p_alt=(), true_rate=None):
     """panel_scores: rows (feature, region, period) with risk_A, risk_C, voc_growth_rate, coverage_gap,
-    and p_A, p_C (the same risks calibrated on validation, needed for expected bug counts). plan_p: detection chance the
-    expected-value orders assume; plan_p_alt: wrong assumptions to test D with.
+    and p_A, p_C (defect probabilities from calibration.risk_probability, needed for expected bug counts). plan_p: detection chance the
+    expected-value orders assume; plan_p_alt: other assumptions to test D with.
+    best_forecast and oracle are upper bounds, so they plan with the true chance.
     true_rate: {(feature, region, period t): expected bugs in t + 1 given the hidden state at t}, for best_forecast.
     bugs_true: true bugs with true_feature, true_region, subtopic, created."""
     rng, rng2 = np.random.default_rng(seed), np.random.default_rng([seed, 1]); res = []
@@ -162,7 +163,7 @@ def prioritize_and_score(tc, test_exec, panel_scores, bugs_true, impact, weights
             truth = {k: bugs.count(k) for k in set(bugs)}
             for q in detect_ps:
                 for name, rate in rates.items():
-                    record(name, "expected", q, expected_order(rate, keys, plan_p, tie))
+                    record(name, "expected", q, expected_order(rate, keys, min(q, 0.99) if name == "best_forecast" else plan_p, tie))
                 for alt in plan_p_alt:
                     record("D_expected_qa", f"expected, planned p={alt:g}", q, expected_order(rates["D_expected_qa"], keys, alt, tie))
                 record("oracle", "expected", q, expected_order(truth, keys, min(q, 0.99), tie))

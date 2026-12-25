@@ -30,7 +30,7 @@ These conclusions concern prediction on synthetic data, where the link between m
 
 **What this means in practice.** In the QA workflow I know, QA tries to reproduce each inquiry and files a ticket right away if it succeeds. That is close to the condition in which VOC adds almost nothing, because the tracker already holds the information. This is work experience, not a measurement. Inquiries that could not be reproduced may still hold information, which was [not tested](docs/limitations.md#next-steps).
 
-**Check on real data.** The gain in conclusion 2 needs customers to report a missed bug before it is filed. In 160 hand-labeled reviews of four open-source apps, 51 matched a GitHub issue, and the review came first in 28% of them (weighted), against 56% expected by chance. Part of this gap comes from a flaw in the planned comparison. After correcting it, the order looks like chance (−0.09 [−0.24, +0.07]). App reviews are not company inquiries, so this does not settle the question for a real service, but the assumption remains unconfirmed ([details](docs/real_data_study.md#result)).
+**Check on real data.** The gain in conclusion 2 needs customers to report a missed bug before it is filed. In 160 hand-labeled reviews of four open-source apps, 51 matched a GitHub issue, and the review came first in 28% of them (weighted), against 56% expected by chance. Part of this gap comes from a flaw in the planned comparison. After correcting it, the order looks like chance (−0.09 [−0.24, +0.07]). A second check on 494 reviews, without labels, agrees (−0.02 [−0.07, +0.03]). App reviews are not company inquiries, so this does not settle the question for a real service, but the assumption remains unconfirmed ([details](docs/real_data_study.md#result)).
 
 ![When VOC helps](docs/figures/data_volume_and_delay.png)
 
@@ -42,7 +42,7 @@ These conclusions concern prediction on synthetic data, where the link between m
 | **RQ2.** When would VOC help, and how much data does it take? | **When missed bugs become inquiries and are filed weeks later.** It takes about 8× the base data to detect reliably. If those bugs are filed within two weeks, the gain shrinks to about +0.01 or less. | [RQ2](docs/results.md#rq2--when-would-voc-help-and-how-much-data-does-it-take-e5-e6) |
 | **RQ3.** Do boosted trees beat simpler models? | **Not at the base size.** With 16–32× the data they overtake logistic regression, unless it is also told the launch phase. | [RQ3](docs/results.md#rq3--do-boosted-trees-beat-simpler-models-e1-e5) |
 | **RQ4.** TF-IDF or sentence embeddings? | **It depends on wording.** TF-IDF wins on words shared with the test cases. Embeddings win with synonyms, another language, or 200 or fewer labels. | [RQ4](docs/results.md#rq4--tf-idf-or-sentence-embeddings-e7-e2-e3) |
-| **RQ5.** Does risk prediction improve test order? | **Not clearly.** Covering every subtopic first already beats random order. The risk model adds no clear gain when tests are imperfect. | [RQ5](docs/results.md#rq5--does-risk-prediction-improve-test-order-e4) |
+| **RQ5.** Does risk prediction improve test order? | **Only a little.** Covering every subtopic first already beats random order. The gain from the risk model is small and only visible in 320 datasets. | [RQ5](docs/results.md#rq5--does-risk-prediction-improve-test-order-e4) |
 
 ## Experiments at a glance
 
@@ -51,7 +51,7 @@ These conclusions concern prediction on synthetic data, where the link between m
 | [E1](docs/results.md#rq1--does-voc-improve-defect-prediction-e1) | Defect prediction with QA-only, VOC-only and QA + VOC inputs | No machine-learning model gains measurably from VOC in the main setting. | `run_integration.py` |
 | [E2](docs/results.md#e2--voc-label-noise) | Wrong labels in the VOC training data | The classifier is robust up to about 15% random noise. | `run_integration.py` |
 | [E3](docs/results.md#e3--voc-realism) | Template text against diverse text, unseen region and features | Template text gives a perfect score largely through memorization. Diverse text gives a macro F1 of about 0.9. | `run_integration.py` |
-| [E4](docs/results.md#rq5--does-risk-prediction-improve-test-order-e4) | Test prioritization | Covering every subtopic first beats random order. The risk model adds no clear gain when tests are imperfect. | `run_integration.py` |
+| [E4](docs/results.md#rq5--does-risk-prediction-improve-test-order-e4) | Test prioritization | Covering every subtopic first beats random order. The risk model adds only a small gain. | `run_integration.py` |
 | [E5](docs/results.md#e5--how-much-data-is-needed) | Data volume, 1× to 32× | The missed-bug effect is detected in 98% of datasets at 8×. | `run_power.py` |
 | [E6](docs/results.md#e6--missed-bugs-that-become-voc) | Missed bugs that become VOC | VOC helps find bugs that already exist, not new ones. | `run_power.py` |
 | [E7](docs/results.md#e7--text-representation) | TF-IDF against sentence embeddings | TF-IDF wins on familiar wording, embeddings on Korean text and few labels. | `run_integration.py` |
@@ -59,8 +59,9 @@ These conclusions concern prediction on synthetic data, where the link between m
 | [E9](docs/results.md#e9--does-it-depend-on-how-the-launch-phase-is-defined) | Definition of the launch phase | The missed-bug effect holds with every realistic definition. | `run_launch.py` |
 | [E10](docs/results.md#e10--which-date-of-an-inquiry-should-count) | Occurrence, receipt or registration date of an inquiry | Keep the receipt date and add inquiries that are still open. The gain is small (+0.003). | `run_timing.py` |
 | [E11](docs/results.md#e11--are-the-synthetic-worlds-independent) | Independence of the synthetic worlds | No dependence was found, but all worlds share the same settings. The main result holds when these differ. | `run_independence.py` |
+| [E12](docs/results.md#e12--is-the-risk-of-a-new-region-understated) | Predicted risk of a newly launched region | It was clearly understated (15% predicted, 27% observed). A new default, confirmed on new worlds, halves the gap but does not close it. | `run_calibration.py` |
 
-Scripts are in `sample/`. Pure-noise and placebo controls, and the follow-up runs E5b, E6b, E8b and E9b, are described in [methods](docs/methods.md#experiments).
+Scripts are in `sample/`. Pure-noise and placebo controls, and the follow-up runs E4b, E5b, E6b, E8b, E9b, E12b and E12c, are described in [methods](docs/methods.md#experiments).
 
 ## How it works
 
@@ -73,8 +74,9 @@ The same models are compared with QA-only, VOC-only and QA + VOC inputs on a chr
 
 ## Main limits
 
-- **Synthetic data.** The link between missed bugs and inquiries was built in. The results show that the pipeline can find it, not that real services have one. A check on public reviews and issues did not support its timing.
+- **Synthetic data.** The link between missed bugs and inquiries was built in. The results show that the pipeline can find it, not that real services have one. Two checks on public reviews and issues did not support its timing.
 - **Assumed numbers.** The size of the effect depends on the assumed filing delay and inquiry volume.
+- **New regions.** The predicted risk of a newly launched region is still too low, most of all in its first two months. Do not use these probabilities to compare it with established regions ([E12](docs/results.md#e12--is-the-risk-of-a-new-region-understated)).
 - **Easy text.** Bug titles reuse the test cases' own phrases, so text results on them are optimistic. Real inquiries are messier, and real tagging errors are not random.
 
 All limitations and next steps: [limitations](docs/limitations.md).
@@ -82,13 +84,13 @@ All limitations and next steps: [limitations](docs/limitations.md).
 ## Quick start
 
 ```
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q tests             # 74 tests, a few minutes
+python3 -m venv .venv && .venv/bin/pip install -r requirements.lock
+.venv/bin/python -m pytest -q tests             # 91 tests, a few minutes
 .venv/bin/python sample/download_model.py       # once: embedding model, needs network
 .venv/bin/python sample/run_integration.py      # E1–E4 and E7 on the included sample data
 ```
 
-On Windows, use `.venv\Scripts\python` instead of `.venv/bin/python`. Only `download_model.py` needs a network connection after installation. `run_integration.py` overwrites `integration.json` and `integrated_panel.csv` in `sample/out/`. Set `SAMPLE_OUT` to another folder to keep the included results. The real-data check has its own [commands](docs/real_data_study.md#commands). See [reproducibility](docs/reproducibility.md) for the full rerun.
+`requirements.lock` holds exact versions for Python 3.13. For the tests alone, `pip install -r requirements-test.txt -c requirements.lock` is enough (no torch). On Windows, use `.venv\Scripts\python` instead of `.venv/bin/python`. Only `download_model.py` needs a network connection after installation. `run_integration.py` overwrites `integration.json` and `integrated_panel.csv` in `sample/out/`. Set `SAMPLE_OUT` to another folder to keep the included results. Every script then reads and writes there, including the figures. The real-data check has its own [commands](docs/real_data_study.md#commands). See [reproducibility](docs/reproducibility.md) for the full rerun.
 
 ## Documentation
 

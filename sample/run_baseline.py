@@ -29,6 +29,7 @@ from core.evaluation import chrono_split, cluster_bootstrap_delta, detected, mea
 from core.features import build_integrated_panel, qa_baselines, qa_extras, shuffle_voc, FEATURE_SETS, QA_FEATS, VOC_FEATS
 from core.risk_model import models, xgb_model, XGB_GRID
 from core.simulate import best_forecast_rate, simulate, FEATURES, PERIODS, REGIONS
+from core.worlds import n_worlds
 
 B = rp.CFG["baseline"]; G = rp.G
 BASE = qa_baselines(sorted(FEATURES)); FOUND = ["customer_found_now", "customer_found_cum"]
@@ -135,7 +136,7 @@ def saved_seed(job):
 
 
 if __name__ == "__main__":
-    t0 = time.time(); n = int(os.environ.get("WORLDS", B["worlds"])); seeds = range(B["first_seed"], B["first_seed"] + n)
+    t0 = time.time(); n = n_worlds(B["worlds"], B["scales"]); seeds = range(B["first_seed"], B["first_seed"] + n)
     os.makedirs(rp.OUTD, exist_ok=True); save = lambda d, f: d.round(4).to_csv(os.path.join(rp.OUTD, f), index=False)
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", max(1, (os.cpu_count() or 2) - 2)))) as ex:
         jobs = [(g, s) for g in ARMS for s in seeds]; W = dict(zip(jobs, ex.map(world, jobs, chunksize=4)))

@@ -14,6 +14,7 @@ import numpy as np, pandas as pd
 from core.evaluation import chrono_split, cluster_bootstrap_delta, detected, mean_ci, weighted_ap
 from core.simulate import simulate, FEATURES, PERIODS, PLACEBO_SEED
 from core.timing import add_dates, timing_cubes, variant_columns, VARIANTS
+from core.worlds import n_worlds
 
 T = rp.CFG["voc_timing"]; G = rp.G; X = rb.BASE["full"]; ARMS = ("linked", "placebo")
 ap = lambda y, s: weighted_ap(y, s, np.ones((1, len(y))))[0]
@@ -74,7 +75,7 @@ def effects(df):
 
 
 if __name__ == "__main__":
-    t0 = time.time(); n = int(os.environ.get("WORLDS", T["worlds"])); seeds = range(T["first_seed"], T["first_seed"] + n)
+    t0 = time.time(); n = n_worlds(T["worlds"], T["scales"]); seeds = range(T["first_seed"], T["first_seed"] + n)
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", max(1, (os.cpu_count() or 2) - 2)))) as ex:
         W = list(ex.map(world, seeds, chunksize=2)); print(f"worlds {time.time() - t0:.0f}s", flush=True)
         todo = [(s, k, r, [w[s] for w in W[r * k:(r + 1) * k]]) for k in sorted(T["scales"], reverse=True) for s in T["settings"] for r in range(min(T["max_replicates"], n // k))]

@@ -1,6 +1,6 @@
 # What the tests cover, and what they do not
 
-`python -m pytest -q tests` runs 74 tests in a few minutes. They check the **data generator, inputs, metrics and control groups**. They do not check that the conclusions hold for real services.
+`python -m pytest -q tests` runs 91 tests in a few minutes. They check the **data generator, inputs, metrics and control groups**. They do not check that the conclusions hold for real services.
 
 Tests run on small generated datasets. The error rate of the detection rule needs many more datasets, so it is measured by an experiment instead (`sample/run_null_checks.py`, E5b).
 
@@ -20,7 +20,13 @@ Tests run on small generated datasets. The error rate of the detection rule need
 | Extra QA variables (E8) | `test_baseline.py` | they do not change when the future is removed, equal a direct count, ignore VOC and the target; baselines differ by exactly one group; launch definitions describe the target month | exact, one dataset |
 | Inquiry dates (E10) | `test_timing.py` | dates are ordered and match real issues; no lag gives the old inputs; removing the future changes only the deliberately wrong definition; counts by hand; the placebo equals the generator's | exact, one dataset |
 | Independence checks (E11) | `test_independence.py` | the permutation test finds planted dependence and passes independent data; the seeds of all experiments are separate | statistical and exact |
+| Calibration (E12) | `test_calibration.py` | probabilities do not change when test labels change; the training-row method does not use validation labels; group metrics and top-cell counts by hand; a negative slope is reported | exact, one dataset |
 | Text comparison | `test_text_compare.py` | every phrase and symptom has a synonym and Korean version without reused content words; TF-IDF never sees test text | exact |
+| Probabilities for test order | `test_risk_probability.py` | they use training labels only, and the QA-only set does not change when VOC is removed | exact, one dataset |
+| Output folder | `test_paths.py` | `SAMPLE_OUT` is defined in one place; a missing result stops the script instead of using the included one; the figures read and write only the chosen folder | exact |
+| Quick checks | `test_worlds.py` | too few worlds stop the script before it starts; skipped scales are named; every experiment uses the same check, with the smallest scale of its config | exact |
+| Pinned versions | `test_pins.py` | every requirement has one exact version in the lock file; the test requirements leave out torch; the embedding model is pinned to a commit | exact |
+| Second real-data check | `test_order_check.py` | a planted order is found on the right side and distance; without a link the difference stays near 0, although later issues are more frequent | statistical, on random data |
 | Real-data check | `test_real_data.py` | candidates stay inside the time window, the labeling page holds no dates, the analysis recovers a planted share and reports counts only for few matches; the corrected comparison is near 0 when several issues match in random order | exact, except two checks on random data |
 
 ## How small a leak can the statistical tests find?
@@ -42,6 +48,6 @@ A weaker link than "fails above" would pass unnoticed. Passing means that no lin
 - **The error rate of the detection rule.** E5b measures it: 3.1% (14 of 450 datasets) against a nominal 2.5%. It covers logistic regression only.
 - **Dependence that is not linear.** The placebo and noise tests use correlation. The construction tests do not have this limit.
 - **Model quality and conclusions.** No test fails if a model gets worse or a conclusion changes.
-- **The full pipeline.** `run_integration.py`, `run_power.py`, `run_null_checks.py`, `run_baseline.py`, `run_launch.py`, `run_timing.py`, `run_independence.py`, the aggregation and the figures have no automated tests. The embedding model is not run by the tests either.
+- **The full pipeline.** `run_integration.py`, `run_power.py`, `run_null_checks.py`, `run_baseline.py`, `run_launch.py`, `run_timing.py`, `run_independence.py`, `run_calibration.py`, `run_plan.py` and the aggregation have no automated tests of their results. For the figures, only the folders they read and write are tested, not what they show. The embedding model is not run by the tests either.
 - **Future leakage in `predicted` labels.** The invariance test uses the `observed` scope. Predicted scopes of training months come from random cross-validation inside the training period ([methods](methods.md#time-based-validation-and-leakage-checks)).
 - **Leakage inside text.** Exact duplicates between training and test inquiries are reported by `run_integration.py`, not tested.

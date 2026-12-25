@@ -1,22 +1,25 @@
 """Draw the figures of the README and docs/results.md from the result files in sample/out. Nothing is recomputed. Writes docs/figures/*.png.
+With SAMPLE_OUT it reads that folder and writes to SAMPLE_OUT/figures. A missing result file is an error.
 Every number shown is in out/integration_summary.csv, out/integration_comparisons.csv, out/power_summary.csv or
 out/power_link_effects.csv."""
-import os
+import os, sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np, pandas as pd
 from scipy.stats import t as student
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "out"); FIG = os.path.join(HERE, "..", "docs", "figures")
-os.makedirs(FIG, exist_ok=True)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+from core.paths import figure_dir, saved
+FIG = figure_dir()
 BLUE, ORANGE, AQUA, INK, MUTED, GRID = "#257de0", "#f47230", "#00b894", "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({"font.family": ["Helvetica Neue", "Arial", "DejaVu Sans"], "font.size": 11, "text.color": INK, "axes.labelcolor": MUTED,
                      "xtick.color": MUTED, "ytick.color": MUTED, "axes.edgecolor": GRID, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.titlesize": 12, "axes.titleweight": "bold", "axes.titlelocation": "left", "axes.axisbelow": True,
                      "grid.color": GRID, "grid.linewidth": 1, "xtick.major.size": 0, "ytick.major.size": 0, "legend.frameon": False,
                      "figure.dpi": 160, "savefig.facecolor": "white"})
-rd = lambda n: pd.read_csv(os.path.join(OUT, n))
+rd = lambda n: pd.read_csv(saved(n, "sample/run_power.py" if n.startswith("power") else "sample/aggregate_seeds.py"))
 S, CMP, PW, LINK = rd("integration_summary.csv"), rd("integration_comparisons.csv"), rd("power_summary.csv"), rd("power_link_effects.csv")
+os.makedirs(FIG, exist_ok=True)
 T9 = student.ppf(0.975, 9) / np.sqrt(10)        # half width of a 95% interval across 10 seeds, in standard deviations
 MARK = dict(marker="o", markersize=8, markeredgecolor="white", markeredgewidth=2, linewidth=2, solid_capstyle="round")
 
@@ -85,8 +88,6 @@ N = [5, 10, 20, 40, 60, 80]
 O = [("random|-", "Random", ORANGE), ("coverage_only|-", "Every subtopic first, no risk model", AQUA), ("D_expected_qa|expected", "Most expected bugs caught (D)", BLUE)]
 for ax, q, t in [(axes4[0], "1", "A test always catches its bug"), (axes4[1], "0.35", "A test catches its bug 35% of the time")]:
     for st, lab, col in [("oracle|expected", "Knows next month's bugs", MUTED), ("best_forecast|expected", "Best possible forecast", "#a8a8a8")]:
-        if st[0] == "b" and q == "1":        # planned for 35% detection, so it is no upper bound in this panel
-            continue
         ax.plot(N, [pick("signal1", "E4 test prioritization", f"{st}|p={q}", "-", f"found_at_{n}")[0] * 100 for n in N], color=col, lw=1.5, ls=(0, (6, 4)) if st[0] == "o" else (0, (2, 2)), label=lab)
     for m, lab, col in O:
         ax.plot(N, [pick("signal1", "E4 test prioritization", f"{m}|p={q}", "-", f"found_at_{n}")[0] * 100 for n in N], color=col, label=lab, **MARK)

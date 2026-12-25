@@ -6,7 +6,7 @@ QA-only inputs, because the validation months contain no launch. `hgb` gets no d
 
 E9b repeats this at the base size on the saved panels of multi_seed.sh, where features and scopes are predicted from text.
 
-Writes out/launch_{long,summary,effects,seeds}.csv. WORKERS and WORLDS as in run_power.py.
+Writes out/launch_{long,summary,effects,seeds}.csv. WORKERS and WORLDS as in run_power.py (at least 8 worlds, the smallest scale).
 """
 import os, time
 import run_baseline as rb
@@ -18,6 +18,7 @@ from core.evaluation import chrono_split, cluster_bootstrap_delta, detected, mea
 from core.features import launch_columns, qa_extras, LAUNCH_DEFS, NOT_REALISTIC, VOC_FEATS
 from core.risk_model import models
 from core.simulate import FEATURES
+from core.worlds import n_worlds
 
 L = rp.CFG["launch_definition"]; CORE = rb.BASE["full - launch"]
 rb.ARMS = {"clean": ["noise", "no_instability"], "escape": ["escape50", "escape50_placebo"]}      # rb.world builds only these
@@ -85,7 +86,7 @@ def effects(df):
 
 
 if __name__ == "__main__":
-    t0 = time.time(); n = int(os.environ.get("WORLDS", L["worlds"])); seeds = range(L["first_seed"], L["first_seed"] + n)
+    t0 = time.time(); n = n_worlds(L["worlds"], L["scales"]); seeds = range(L["first_seed"], L["first_seed"] + n)
     os.makedirs(rp.OUTD, exist_ok=True); save = lambda d, f: d.round(4).to_csv(os.path.join(rp.OUTD, f), index=False)
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", max(1, (os.cpu_count() or 2) - 2)))) as ex:
         jobs = [(a, s) for a in ("noise", "no_instability", "escape50", "escape50_placebo") for s in range(1, 11)]

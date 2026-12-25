@@ -11,15 +11,16 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 
 MODEL = "intfloat/multilingual-e5-small"
+REVISION = "614241f622f53c4eeff9890bdc4f31cfecc418b3"     # exact commit, so a later update of the model does not change the results
 _M = None
 def model():
     global _M
     if _M is None:
         try:
-            _M = SentenceTransformer(MODEL)
+            _M = SentenceTransformer(MODEL, revision=REVISION)
         except OSError as e:
-            raise RuntimeError(f"{MODEL} could not be loaded from {os.environ['HF_HOME']}. "
-                               "If it was never downloaded, run once: python sample/download_model.py") from e
+            raise RuntimeError(f"{MODEL} (revision {REVISION[:8]}) could not be loaded from {os.environ['HF_HOME']}. "
+                               "If this revision was never downloaded, run once: python sample/download_model.py") from e
     return _M
 
 def encode(texts, prefix="query: ", batch_size=64):

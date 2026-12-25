@@ -1,6 +1,6 @@
 """End-to-end pipeline on the synthetic sample (core models from src/core).
 Because ground truth is known, each step is scored against it.
-Writes sample/out/results.json, r4_coverage.csv, r4_smoke_priority.csv."""
+Writes results.json, r4_coverage.csv and r4_smoke_priority.csv to sample/out (or SAMPLE_OUT)."""
 import os, sys, re, json, numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "src"))
 from sklearn.linear_model import LogisticRegression
@@ -8,10 +8,11 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import RepeatedStratifiedKFold
 from sklearn.metrics import f1_score, accuracy_score, average_precision_score, roc_auc_score, precision_score, recall_score
 from core.embed import encode
+from core.paths import out_dir
 from core.risk_model import build_panel, models, rule_score, FEATS
 from core.voc import rule_scope
 
-DATA = os.environ.get("SAMPLE_DATA", os.path.join(HERE, "data")); OUTD = os.environ.get("SAMPLE_OUT", os.path.join(HERE, "out")); os.makedirs(OUTD, exist_ok=True)
+DATA = os.environ.get("SAMPLE_DATA", os.path.join(HERE, "data")); OUTD = out_dir(); os.makedirs(OUTD, exist_ok=True)
 D = lambda n: pd.read_csv(os.path.join(DATA, n))
 tc, iss, voc, runs = D("tc.csv"), D("issues.csv"), D("voc.csv"), D("test_runs.csv")
 R = {}

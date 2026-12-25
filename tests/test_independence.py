@@ -26,7 +26,7 @@ def bugs():
 
 
 def test_no_experiment_reuses_a_world():
-    s = seed_sets(CFG); assert len(s) == 16
+    s = seed_sets(CFG); assert len(s) == 24
     assert all(not set(a) & set(b) for a, b in combinations(s.values(), 2)) and max(map(max, s.values())) < 2 ** 32
 
 
