@@ -1,10 +1,22 @@
 # Predictive Quality Assurance
 
-**Does adding customer inquiries (VOC) to QA data improve defect prediction and test prioritization, and under what conditions?**
+**Does adding Voice of Customer (VOC) data, here customer inquiries, to QA data improve defect prediction and test prioritization, and under what conditions?**
 
-**Short answer:** only while an inquiry about a missed bug has no ticket yet. If QA files the ticket as soon as the inquiry arrives, VOC adds almost nothing, however long the bug had gone unnoticed, and without proper controls it can look useful when it is not. It did not clearly improve test order.
+**Short answer: yes for defect prediction, under one condition.** On synthetic data, VOC helps to find bugs that testing missed while the inquiry is already in and its ticket is not. Once the ticket exists, VOC adds almost nothing.
 
-Tested on synthetic data for a fictional service, "LearnHub", where the true answer is known. No company or customer data is used. Two separate checks use public data: app reviews with GitHub issues, and test histories of open-source projects.
+| | Condition | Result |
+|---|---|---|
+| **Where VOC helped** | Inquiries about missed bugs wait weeks for a ticket | **+0.047 ± 0.003 PR-AUC** over a placebo (QA-only ≈ 0.30), with 8× the base data |
+| **Where it did not** | The ticket follows within a few days on average | +0.001 to +0.011 PR-AUC |
+| | VOC and bugs share only a weak signal (main setting) | No machine-learning model gains measurably at the base size (640 training rows) |
+| | Bugs that are only introduced next month | Within ±0.004 PR-AUC of the placebo |
+| | Test order | No clear improvement |
+| **What can mislead** | The launch phase is not controlled for | At 32× the data, even placebo VOC looked useful in 3 of 10 datasets (after fixing the placebo leak), and in 0 of 10 once launch phase and feature name were added ([E5](docs/results.md#e5--how-much-data-is-needed)) |
+| **Real-data check** | Do users report bugs before the issue is filed? | Not confirmed on public app reviews |
+
+**Scale:** 13 experiments (E1–E12 and E4c) with up to 20,480 training rows, plus two checks on public data: 160 hand-labeled app reviews compared with GitHub issues, and the test histories of 19 open-source projects (1,940 builds).
+
+The experiments use synthetic data for a fictional service, "LearnHub", where the true answer is known. No company or customer data is used.
 
 ## Motivation
 
@@ -12,31 +24,46 @@ This project started from my own QA work: bugs that I had missed came back as cu
 
 ## Key conclusions
 
-1. **Evaluating VOC requires controlling for potentially confounding information such as the launch phase.** VOC carried launch-phase information that the QA model did not fully capture. Without that control, VOC looked useful in the largest datasets (32×) even when it was unrelated to individual bugs. With launch phase, feature name and other missing QA variables on both sides, that apparent gain disappears ([E8](docs/results.md#e8--is-the-qa-baseline-fair)). This holds only if all products have similar risk levels. If they differ, a small false gain remains (+0.004 ± 0.002), so a placebo comparison is still needed ([E11](docs/results.md#e11--are-the-synthetic-worlds-independent)).
-2. **VOC helps with bugs that QA missed only if the inquiry is in and the ticket is not.** What counts is the time from inquiry to ticket, not from bug to ticket: every missed bug is filed late, but once its ticket exists, the tracker already holds the information. Gain in PR-AUC over a placebo, with 8× the base data and logistic regression ([E6b](docs/results.md#e6--missed-bugs-that-become-voc)):
-
-   | Inquiries still without a ticket at the end of their month | Mean time from inquiry to ticket | Setting: mean time from bug to ticket | Gain from VOC |
-   |---|---|---|---|
-   | 6% | −3 days (ticket first) | 1 week | +0.001 ± 0.002 |
-   | 23% | 4 days | 2 weeks | +0.011 ± 0.003 |
-   | 65% | 25 days | 5 weeks (default) | **+0.047 ± 0.003** |
-   | 86% | 46 days | 8 weeks | +0.049 ± 0.005 |
-
-   The prediction is made at the end of each month. Example: an update ships a bug, the inquiry arrives 3 days later, and QA files the ticket the same day. The time from inquiry to ticket is 0 days, so VOC adds nothing.
-
-   In the default setting, the gain holds against a fairer QA baseline (+0.041 ± 0.004, [E8](docs/results.md#e8--is-the-qa-baseline-fair)). It shrinks if customers report late (+0.013 with a mean lag of 20 days, [E10](docs/results.md#e10--which-date-of-an-inquiry-should-count)).
-3. **The added predictive power differs by model and is not confirmed for every model at the base size.** With 640 training rows and 10 seeds, it is clear for the rule (+0.041) and HistGradientBoosting (+0.032), but not for XGBoost (+0.030, interval just reaches 0), logistic regression or tuned XGBoost. Which learned model passes is not stable at this size: before the VOC labels were [predicted in time order](docs/decisions.md#20-predicted-scopes-used-later-labels), it was XGBoost and not HistGradientBoosting. With 8× the data, all four models tested there gain a similar amount (+0.044 to +0.049).
-4. **For newly introduced bugs, no meaningful gain or loss from VOC was found under the current experimental conditions.** Differences from the placebo stay within ±0.004 PR-AUC for every model and data size.
+1. **VOC helps with bugs that QA missed only if the inquiry is in and the ticket is not.**<br>
+   *Evidence:* at 8× the base data, +0.047 ± 0.003 PR-AUC over a placebo ([E6b](docs/results.md#e6--missed-bugs-that-become-voc)), +0.041 ± 0.004 against a fairer QA baseline ([E8](docs/results.md#e8--is-the-qa-baseline-fair)), but only +0.013 if customers report 20 days late on average ([E10](docs/results.md#e10--which-date-of-an-inquiry-should-count)).
+2. **VOC can look useful when it is not, so its evaluation needs both launch-phase controls and a placebo.**<br>
+   *Evidence:* the false gain at 32× disappears with launch phase, feature name and other missing QA variables on both sides ([E8](docs/results.md#e8--is-the-qa-baseline-fair)). If products differ in risk level, +0.004 ± 0.002 remains ([E11](docs/results.md#e11--are-the-synthetic-worlds-independent)).
+3. **The gain differs by model and is not confirmed for every model at the base size.**<br>
+   *Evidence:* with 640 training rows and 10 seeds, it is clear for the rule (+0.041) and HistGradientBoosting (+0.032), but not for XGBoost (+0.030, interval just reaches 0), logistic regression or tuned XGBoost. [Which learned model passes is not stable](docs/decisions.md#20-predicted-scopes-used-later-labels) at this size. At 8×, all four models tested gain +0.044 to +0.049.
+4. **For newly introduced bugs, no meaningful gain or loss from VOC was found under the current experimental conditions.**<br>
+   *Evidence:* differences from the placebo stay within ±0.004 PR-AUC for every model and data size ([E6](docs/results.md#e6--missed-bugs-that-become-voc)).
 
 These conclusions concern prediction on synthetic data, where the link between missed bugs and inquiries was built in. They are not causal claims.
 
-**What this means in practice.** In the QA workflow I know, QA tries to reproduce each inquiry and files a ticket right away if it succeeds. That is close to the condition in which VOC adds almost nothing, because the tracker already holds the information. This is work experience, not a measurement. Inquiries that could not be reproduced may still hold information, which was [not tested](docs/limitations.md#next-steps).
+### When the gain appears
 
-**Check on real data.** The gain in conclusion 2 needs customers to report a missed bug before it is filed. In 160 hand-labeled reviews of four open-source apps, 51 matched a GitHub issue, and the review came first in 28% of them (weighted), against 56% expected by chance. Part of this gap comes from a flaw in the planned comparison. After correcting it, the order looks like chance (−0.09 [−0.24, +0.07]). A second check on 494 reviews, without labels, agrees (−0.02 [−0.07, +0.03]). App reviews are not company inquiries, so this does not settle the question for a real service, but the assumption remains unconfirmed ([details](docs/real_data_study.md#result)).
+What counts is the time from inquiry to ticket, not from bug to ticket. Every missed bug is filed late, but once its ticket exists, the tracker already holds the information. Gain in PR-AUC over a placebo, with 8× the base data and logistic regression ([E6b](docs/results.md#e6--missed-bugs-that-become-voc)):
 
-**Test order on real data.** In the test histories of 19 open-source projects, running tests that failed before first, for the time they take, caught 65% of new failures in a quarter of the time, against 55% for the shortest tests first (+0.093 [+0.024, +0.161]). A simple "most recently failed first" rule did as well, and for tests that failed for the first time the risk order was worse ([details](docs/test_history_study.md)).
+| Inquiries still without a ticket at the end of their month | Mean time from inquiry to ticket | Setting: mean time from bug to ticket | Gain from VOC |
+|---|---|---|---|
+| 6% | −3 days (ticket first) | 1 week | +0.001 ± 0.002 |
+| 23% | 4 days | 2 weeks | +0.011 ± 0.003 |
+| 65% | 25 days | 5 weeks (default) | **+0.047 ± 0.003** |
+| 86% | 46 days | 8 weeks | +0.049 ± 0.005 |
+
+The prediction is made at the end of each month. Example: an update ships a bug, the inquiry arrives 3 days later, and QA files the ticket the same day. The time from inquiry to ticket is 0 days, so VOC adds nothing.
 
 ![When VOC helps](docs/figures/data_volume_and_delay.png)
+
+**What this means in practice.** In the QA workflow I know, QA tries to reproduce each inquiry and files a ticket right away if it succeeds. That is close to the condition in which VOC adds almost nothing, because the tracker already holds the information. This is work experience, not a measurement. Inquiries that could not be reproduced may still hold information, which was [not tested](docs/limitations.md#next-steps).
+
+## Checks on real data
+
+Both analyses were planned before their results were seen. Corrections and additions made afterwards are marked as such.
+
+| | App reviews + GitHub issues | Open-source test histories |
+|---|---|---|
+| **Question** | Do users report a bug before its issue is filed? Conclusion 1 depends on this. | Does running tests that failed before first, for the time they take, catch new failures sooner? |
+| **Data** | 160 hand-labeled reviews of 4 apps, of which 51 matched an issue. Second check: 494 reviews without labels | 19 projects, 1,940 builds |
+| **Planned result** | The review came first in 28% of matches (weighted), against 56% expected by chance. Second check: −0.02 [−0.07, +0.03], like chance | **65%** of new failures caught in a quarter of the time, against 55% for the shortest tests first (+0.093 [+0.024, +0.161]) |
+| **Found afterwards** | Part of the gap came from a flaw in the planned comparison. Corrected, the order looks like chance (−0.09 [−0.24, +0.07]) | A simple "most recently failed first" rule did as well. For tests that failed for the first time, the risk order was worse |
+| **Conclusion** | **The assumption remains unconfirmed.** App reviews are not company inquiries, so this does not settle the question for a real service | **Test history helps, but only for tests that failed before.** VOC was not part of this check |
+| **Details** | [Reviews and issues](docs/real_data_study.md#result) | [Test histories](docs/test_history_study.md) |
 
 ## Answers by research question
 
@@ -75,7 +102,14 @@ Scripts are in `sample/`. Pure-noise and placebo controls, and the follow-up run
 3. **Predict** which feature × region cells will have a defect next month.
 4. **Order** the regression tests for the next run.
 
-The same models are compared with QA-only, VOC-only and QA + VOC inputs on a chronological split. Pure-noise and placebo controls check that a gain is not an artifact. See [methods](docs/methods.md).
+The same models (a simple rule, logistic regression, HistGradientBoosting and XGBoost) are compared with QA-only, VOC-only and QA + VOC inputs.
+
+- **Validation in time order:** training, validation and test periods follow each other, and the months whose target falls into the next period are left out. A [leakage test](docs/methods.md#time-based-validation-and-leakage-checks) deletes all later events and requires every earlier input to stay the same.
+- **Class imbalance:** only 13–18% of test rows are positive, so PR-AUC is the primary metric and the learned models weight the classes.
+- **Text:** character TF-IDF and multilingual sentence embeddings (`intfloat/multilingual-e5-small`), each with logistic regression. The large-scale runs (E5, E6, E8–E12) skip this step and use the generator's feature labels and noisy scope tags instead.
+- **Controls and uncertainty:** pure-noise and placebo controls check that a gain is not an artifact. Intervals within a dataset resample whole feature × region cells, because the months of one cell are related.
+
+See [methods](docs/methods.md).
 
 ## Main limits
 
@@ -93,14 +127,14 @@ I started and led this project on my own, based on my professional experience in
 
 | Area | What I did |
 |---|---|
-| **Problem** | turned a problem from my own QA work, missed bugs that came back as customer inquiries, into a research question: does integrating VOC improve defect prediction? |
-| **Research direction** | set the hypotheses, the key assumptions and the direction of validation, and made the final decision on the direction of each experiment |
-| **Questioning the assumptions** | in practice, test cases never all take the same time, so I suspected that treating them as equal affected the results. This led to [E4c](docs/results.md#e4c--unequal-tests-clustered-bugs-and-a-time-budget), where test duration turned out to matter far more than the risk model |
-| **Data strategy** | designed synthetic data that represents QA activity, defect history and customer feedback |
-| **Validation of the method** | found two flaws that affected the main results. The placebo has no link to bugs, yet it was detected as helpful in 10 of 10 datasets at 32× the data. I saw that this could not be right, and the cause was [future bugs leaking into past inquiries](docs/decisions.md#2-the-placebo-leaked-future-bugs-into-past-inquiries). The QA baseline was also unfair, because it [lacked variables a QA team would know](docs/decisions.md#12-the-qa-baseline-lacked-known-variables), such as the launch phase. Both were fixed and the results measured again. I revised conclusions whenever later evidence required it ([all corrections](docs/decisions.md)) |
-| **Link to practice** | compared the findings with the QA workflow I know, where a reproduced inquiry gets a ticket right away, and judged that VOC adds little there |
-| **Implementation** | directed the implementation, and reviewed, debugged and validated the code by running it |
-| **Conclusions** | reported the results that did not support my original idea as openly as those that did |
+| **Problem** | Turned a problem from my own QA work, missed bugs that came back as customer inquiries, into a research question: does integrating VOC improve defect prediction? |
+| **Research direction** | Set the hypotheses, the key assumptions and the direction of validation, and made the final decision on the direction of each experiment |
+| **Questioning the assumptions** | In practice, test cases never all take the same time, so I suspected that treating them as equal affected the results. This led to [E4c](docs/results.md#e4c--unequal-tests-clustered-bugs-and-a-time-budget), where test duration turned out to matter far more than the risk model |
+| **Data strategy** | Designed synthetic data that represents QA activity, defect history and customer feedback |
+| **Validation of the method** | Found two flaws that affected the main results. The placebo has no link to bugs, yet it was at first detected as helpful in 10 of 10 datasets at 32× the data. I saw that this could not be right, and the cause was [future bugs leaking into past inquiries](docs/decisions.md#2-the-placebo-leaked-future-bugs-into-past-inquiries). The QA baseline was also unfair, because it [lacked variables a QA team would know](docs/decisions.md#12-the-qa-baseline-lacked-known-variables), such as the launch phase. Both were fixed and the results measured again. I revised conclusions whenever later evidence required it ([all corrections](docs/decisions.md)) |
+| **Link to practice** | Compared the findings with the QA workflow I know, where a reproduced inquiry gets a ticket right away, and judged that VOC adds little there |
+| **Implementation** | Built and validated the end-to-end Python pipeline with AI-assisted coding, taking full ownership of code review, debugging, and test verification |
+| **Conclusions** | Reported the results that did not support my original idea as openly as those that did |
 
 **Tools: use of AI.** I used Claude Code, an AI coding tool, to speed up the work. I set the task each time, and decided what to keep. I used it for:
 - **Code:** writing, restructuring and debugging Python code and automated tests to my requirements.

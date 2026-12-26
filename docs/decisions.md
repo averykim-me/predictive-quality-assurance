@@ -2,29 +2,42 @@
 
 Problems found along the way that **changed a result or the design**. Checks that confirmed the existing design are not listed. Each entry reads: problem → judgment → change → result. A new entry gets the next number, and numbers never change, because other documents link to them.
 
+To guard against post-hoc selection (p-hacking), several later corrections were judged on new synthetic worlds, with the main comparison ([#12](#12-the-qa-baseline-lacked-known-variables)) or the pass criteria ([#17](#17-good-average-calibration-hid-a-new-region), [#18](#18-the-new-default-was-checked-before-it-was-adopted), [#19](#19-the-test-order-assumed-that-tests-miss-most-bugs), [#21](#21-all-tests-were-treated-alike)) fixed in `configs/experiment_config.yaml` before those worlds were run.
+
+## Highlights
+
+The most consequential corrections:
+
+- **[#2](#2-the-placebo-leaked-future-bugs-into-past-inquiries) A control that knew the future.** The placebo should carry no link to bugs, yet it won in 10 of 10 datasets at 32×. Rebuilt from an independent world, it no longer leaks, and the main effect turned out larger than reported.
+- **[#12](#12-the-qa-baseline-lacked-known-variables) A baseline that was too weak.** With the variables a QA team would know on both sides, the main effect fell from +0.049 to +0.041 PR-AUC, but it survived.
+- **[#20](#20-predicted-scopes-used-later-labels) Training inputs built with later labels.** Refitting the classifier month by month kept the main conclusions, but changed which learned model gains clearly at the base size.
+- **[#21](#21-all-tests-were-treated-alike) Tests assumed to be equal.** Once they could differ in length and strength, planning by test duration mattered far more than the risk model.
+
+## All corrections
+
 | # | Area | Topic | What it changed |
 |---|---|---|---|
-| 1 | Experiment controls | [Shared random numbers](#1-changing-voc-also-changed-the-bugs) | the controls became comparable |
-| 2 | Experiment controls | [Placebo leaked the future](#2-the-placebo-leaked-future-bugs-into-past-inquiries) | placebo rebuilt, missed-bug comparisons recomputed |
-| 3 | Experiment controls | [A gain without a bug signal](#3-voc-won-in-a-control-without-a-bug-signal) | launch-aware baseline and pure-noise control added |
-| 4 | Experiment controls | [One assumption behind the main result](#4-the-missed-bug-result-rested-on-one-assumption) | the main conclusion became conditional |
-| 5 | Test order | [Tests assumed to be perfect](#5-test-order-was-scored-as-if-tests-never-miss-a-bug) | claimed benefit of the test order became much smaller |
-| 6 | Test order | [Missing baseline](#6-the-risk-model-got-credit-for-plain-coverage) | the risk model is no longer credited with the gain |
-| 7 | Test order | [Uncatchable bugs left out](#7-bugs-without-a-test-case-were-left-out) | detection rates now count every bug |
-| 8 | Text and labels | [Same wording everywhere](#8-text-results-depended-on-shared-wording) | text results are now reported by wording |
-| 9 | Text and labels | [Noisy labels as the answer key](#9-the-voc-classifier-was-scored-against-noisy-labels) | scoring uses the true labels |
-| 10 | Conclusions and validation | [A recommendation that did not hold](#10-the-region-tag-recommendation-did-not-hold) | recommendation withdrawn |
-| 11 | Conclusions and validation | [Split boundary](#11-training-targets-reached-into-validation) | boundary months removed |
-| 12 | Experiment controls | [Unfair QA baseline](#12-the-qa-baseline-lacked-known-variables) | main effect re-measured and slightly smaller |
-| 13 | Experiment controls | [One date per inquiry](#13-inquiries-had-only-one-date) | main effect depends on the reporting lag |
-| 14 | Experiment controls | [Worlds shared their settings](#14-independent-worlds-were-all-the-same-kind-of-product) | the full QA baseline is no longer called a complete control |
-| 15 | Experiment controls | [Several interval rules](#15-intervals-were-computed-in-several-ways) | one rule for every experiment, all detection counts recomputed |
-| 16 | Conclusions and validation | [Real-data comparison](#16-the-planned-real-data-comparison-was-unfair) | fair comparisons added; the assumption is still not supported |
-| 17 | Conclusions and validation | [Calibration of a new region](#17-good-average-calibration-hid-a-new-region) | probabilities of a new region are no longer presented as reliable |
-| 18 | Conclusions and validation | [New calibration default](#18-the-new-default-was-checked-before-it-was-adopted) | the risk of a new region is half as far off, test order is not better |
-| 19 | Test order | [Planned detection chance](#19-the-test-order-assumed-that-tests-miss-most-bugs) | test order D no longer falls behind if tests catch most bugs |
-| 20 | Conclusions and validation | [Later labels in predicted scopes](#20-predicted-scopes-used-later-labels) | the main conclusions hold; which learned model gains at the base size changed |
-| 21 | Test order | [All tests treated alike](#21-all-tests-were-treated-alike) | durations and each test's record matter more than the risk model |
+| 1 | Experiment controls | [Shared random numbers](#1-changing-voc-also-changed-the-bugs) | The controls became comparable |
+| 2 | Experiment controls | [Placebo leaked the future](#2-the-placebo-leaked-future-bugs-into-past-inquiries) | Placebo rebuilt, missed-bug comparisons recomputed |
+| 3 | Experiment controls | [A gain without a bug signal](#3-voc-won-in-a-control-without-a-bug-signal) | Launch-aware baseline and pure-noise control added |
+| 4 | Experiment controls | [One assumption behind the main result](#4-the-missed-bug-result-rested-on-one-assumption) | The main conclusion became conditional |
+| 5 | Test order | [Tests assumed to be perfect](#5-test-order-was-scored-as-if-tests-never-miss-a-bug) | Claimed benefit of the test order became much smaller |
+| 6 | Test order | [Missing baseline](#6-the-risk-model-got-credit-for-plain-coverage) | The risk model is no longer credited with the gain |
+| 7 | Test order | [Uncatchable bugs left out](#7-bugs-without-a-test-case-were-left-out) | Detection rates now count every bug |
+| 8 | Text and labels | [Same wording everywhere](#8-text-results-depended-on-shared-wording) | Text results are now reported by wording |
+| 9 | Text and labels | [Noisy labels as the answer key](#9-the-voc-classifier-was-scored-against-noisy-labels) | Scoring uses the true labels |
+| 10 | Conclusions and validation | [A recommendation that did not hold](#10-the-region-tag-recommendation-did-not-hold) | Recommendation withdrawn |
+| 11 | Conclusions and validation | [Split boundary](#11-training-targets-reached-into-validation) | Boundary months removed |
+| 12 | Experiment controls | [Unfair QA baseline](#12-the-qa-baseline-lacked-known-variables) | Main effect re-measured and slightly smaller |
+| 13 | Experiment controls | [One date per inquiry](#13-inquiries-had-only-one-date) | Main effect depends on the reporting lag |
+| 14 | Experiment controls | [Worlds shared their settings](#14-independent-worlds-were-all-the-same-kind-of-product) | If products differ, a small false gain returns even with the full QA baseline, so a placebo is still needed. The main effect holds |
+| 15 | Experiment controls | [Several interval rules](#15-intervals-were-computed-in-several-ways) | One rule for every experiment, all detection counts recomputed |
+| 16 | Conclusions and validation | [Real-data comparison](#16-the-planned-real-data-comparison-was-unfair) | Fair comparisons added; the assumption is still not supported |
+| 17 | Conclusions and validation | [Calibration of a new region](#17-good-average-calibration-hid-a-new-region) | Probabilities of a new region are no longer presented as reliable |
+| 18 | Conclusions and validation | [New calibration default](#18-the-new-default-was-checked-before-it-was-adopted) | The new default was adopted only after it met preset conditions on new worlds. It halves the error in a new region's risk, but does not improve the test order |
+| 19 | Test order | [Planned detection chance](#19-the-test-order-assumed-that-tests-miss-most-bugs) | Test order D no longer falls behind if tests catch most bugs |
+| 20 | Conclusions and validation | [Later labels in predicted scopes](#20-predicted-scopes-used-later-labels) | The main conclusions hold; which learned model gains at the base size changed |
+| 21 | Test order | [All tests treated alike](#21-all-tests-were-treated-alike) | Durations and each test's record matter more than the risk model |
 
 ## 1. Changing VOC also changed the bugs
 
@@ -37,7 +50,7 @@ Problems found along the way that **changed a result or the design**. Checks tha
 
 - **Problem:** the placebo should break the link between inquiries and bugs. It moved each inquiry to a random month of the whole history, so a bug of 2026 could appear as an inquiry of 2024. At 32× data, QA + VOC was detected as better in 10 of 10 placebo datasets. A test even required the inquiry totals to match, which was the path of the leak.
 - **Judgment:** a control without any link cannot win every time. Within the same feature and region, past inquiries correlated with later bugs at +0.122 (standard error 0.005), so the data itself was wrong, not only the statistics.
-- **Change:** placebo inquiries now come from an independent world with the same settings. New tests check how it is built and that it is independent, and they fail on the old version.
+- **Change:** placebo inquiries now come from an independent world with the same settings. New tests (`tests/test_controls.py`) check how it is built (changing only this world's bugs must leave the placebo inquiries unchanged) and that it is independent (across 60 worlds, past inquiries must not correlate with later bugs). They fail on the old version.
 - **Result:** the correlation is now +0.004. Once both models know the feature name and launch phase, the placebo is detected in 0 of 10 datasets at 32× (8 of 10 before). The missed-bug effect turned out to be larger than reported (+0.047 ± 0.003 instead of +0.040 ± 0.003). One earlier finding disappeared: VOC no longer looks worse than the placebo for newly introduced bugs. All comparisons are in the [results](results.md#what-changed-when-the-placebo-was-fixed).
 
 ## 3. VOC won in a control without a bug signal
@@ -101,7 +114,7 @@ Problems found along the way that **changed a result or the design**. Checks tha
 
 - **Problem:** the target is next month's bugs, so the last training month (2025-06) had its target inside the validation period. The check existed, but it accepted a target month equal to the first validation month. The validation-to-test boundary was not checked at all.
 - **Judgment:** the test set was not affected, but thresholds and calibration were chosen on data that overlapped with training targets.
-- **Change:** 2025-06 and 2025-12 are left out, and the check is strict and covers both boundaries.
+- **Change:** 2025-06 and 2025-12 are left out, and the check (`target_horizon_ok` in `src/core/evaluation.py`) is strict and covers both boundaries: the target month of the last training or validation row must come before the next period starts. A test confirms that it rejects the old boundary months.
 - **Result:** training now has 640 rows. The main conclusions did not change, but one earlier reading, that adding VOC inputs lowers accuracy, was no longer clear and was removed.
 
 ## 12. The QA baseline lacked known variables
@@ -164,7 +177,7 @@ Problems found along the way that **changed a result or the design**. Checks tha
 
 - **Problem:** inside the training period, the scopes of inquiries (defect / policy / how-to) came from random 5-fold cross-validation. An inquiry of early 2023 could be classified by a model trained on labels of 2025. The target was never used and the test months had their own classifier, but the VOC inputs of training rows held information that did not exist yet. Test rows were touched as well, because `voc_defect_cum` adds up all months since launch.
 - **Judgment:** a real team can only use labels it already has. The future-invariance check had skipped the `predicted` labels, so this was documented but not caught.
-- **Change:** each training month now gets a classifier trained on earlier months only (`src/core/scope_model.py`). With fewer than 50 earlier labels, the keyword rule is used, which was needed for the first one or two months. The limit was set before the rerun. The check now covers the `predicted` labels in every run. All 6 arms and 10 seeds were rerun.
+- **Change:** each training month now gets a classifier trained on earlier months only (`src/core/scope_model.py`). With fewer than 50 earlier labels, the keyword rule is used, which was needed for the first one or two months. The limit was set before the rerun. The future-invariance check now covers the `predicted` labels in every run, by refitting the classifiers without the later inquiries. `tests/test_scope_model.py` also changes or removes all later inquiries at 3 cutoff months, requires the earlier scopes to stay the same, and confirms that a classifier that sees the future is caught. All 6 arms and 10 seeds were rerun.
 - **Result:** the main conclusions hold. In the main setting no machine-learning model gains from VOC, and the rule still gains clearly from missed bugs. What changed is which learned model gains clearly at the base size (value of the missed-bug link): HistGradientBoosting went from +0.015 to +0.032 and now excludes 0. XGBoost stayed at about +0.03, but its interval now just reaches 0. Ten seeds are too few to rank the models. E5, E6 and the main parts of E8 to E12 do not use predicted labels and are unchanged.
 
 ## 21. All tests were treated alike
