@@ -1,6 +1,6 @@
 # Results
 
-Full tables and readings for each research question. Terms, experiment IDs (E1–E12) and metrics are explained in [methods.md](methods.md). All results come from synthetic data and describe prediction, not causes.
+Full tables and readings for each research question. Terms, experiment IDs (E1–E12) and metrics are explained in [methods.md](methods.md). All results come from synthetic data and describe prediction, not causes. The two checks on public data have their own pages: [reviews and issues](real_data_study.md), [test histories](test_history_study.md).
 
 - [RQ1 — Does VOC improve defect prediction? (E1)](#rq1--does-voc-improve-defect-prediction-e1)
   - [Gain from adding VOC](#gain-from-adding-voc)
@@ -18,8 +18,9 @@ Full tables and readings for each research question. Terms, experiment IDs (E1�
   - [E7 — Text representation](#e7--text-representation)
   - [E2 — VOC label noise](#e2--voc-label-noise)
   - [E3 — VOC realism](#e3--voc-realism)
-- [RQ5 — Does risk prediction improve test order? (E4)](#rq5--does-risk-prediction-improve-test-order-e4)
+- [RQ5 — Does risk prediction improve test order? (E4, E4b, E4c)](#rq5--does-risk-prediction-improve-test-order-e4)
   - [E4b — Should the order assume a higher detection chance?](#e4b--should-the-order-assume-a-higher-detection-chance)
+  - [E4c — Unequal tests, clustered bugs and a time budget](#e4c--unequal-tests-clustered-bugs-and-a-time-budget)
 - [What changed when the placebo was fixed](#what-changed-when-the-placebo-was-fixed)
 - [First-version steps](#first-version-steps)
 
@@ -261,7 +262,7 @@ Files: `sample/out/timing_{summary,effects}.csv`.
 
 | Check | Compared | Found |
 |---|---|---|
-| World seeds used by two experiments | 276 pairs of experiments (with E4b, E12 and E12c) | 0 |
+| World seeds used by two experiments | 276 pairs of experiments (with E4b, E12 and E12c); 325 with E4c, which `test_independence.py` checks | 0 |
 | Identical random streams | 29,448 (all streams of 3 worlds); 153,034 (first cell of all 9,002 worlds) | 0 |
 | Worlds with identical content | 640 | 0 |
 | Dependence between worlds or cells (permutation tests, 6 variables × 6 checks) | 36 tests | 0 below the pre-set limit of 0.0014 |
@@ -423,7 +424,7 @@ Template-only VOC gives a perfect score largely through memorization (60% of tes
 
 ## RQ5 — Does risk prediction improve test order? (E4)
 
-> **Only a little.** Covering every subtopic first beats random order without any risk model. A new order that maximizes expected bugs caught finds them somewhat earlier, but mostly by spreading repeat tests. What the risk model itself adds is too small to see in 10 seeds. In 320 new worlds it is clear but small: +0.6 points of bugs caught in the top 20 ([E4b](#e4b--should-the-order-assume-a-higher-detection-chance)). VOC adds nothing clear.
+> **Only a little.** Covering every subtopic first beats random order without any risk model. A new order that maximizes expected bugs caught finds them somewhat earlier, but mostly by spreading repeat tests. What the risk model itself adds is too small to see in 10 seeds. In 320 new worlds it is clear but small: +0.6 points of bugs caught in the top 20 ([E4b](#e4b--should-the-order-assume-a-higher-detection-chance)). VOC adds nothing clear. If tests differ in length and strength, their durations and own records matter far more than the risk model ([E4c](#e4c--unequal-tests-clustered-bugs-and-a-time-budget)).
 
 ![Test order](figures/test_order.png)
 
@@ -517,6 +518,77 @@ D planned for 70% minus D planned for 35% (320 worlds):
 - **Limits:** the worlds use true features for the QA side, as in E12. In the generator every test has the same detection chance. The chance of real tests is unknown and should be estimated, for example by running the tests on a build with known bugs.
 
 Files: `sample/out/plan_{summary,effects}.csv` and `plan_pipeline_{summary,effects}.csv`.
+
+### E4c — Unequal tests, clustered bugs and a time budget
+
+> **The old assumptions did hide what planning can gain, but not what the risk model can.** When tests differ in length, planning by expected bugs *per minute* is worth far more than any risk model. When they differ in strength, or bugs cluster, learning this from past runs helps clearly. A better feature-level risk model matters *less* than before.
+
+E4 and E4b treat all TCs as equally long and equally likely to catch a bug, and spread the bugs of a feature evenly over its subtopics. Even a nearly perfect forecast gained little there, which might be due to these assumptions. E4c drops them one at a time and together, on 320 new worlds. The budget is 25% of the suite's total time (about 20 TCs of average length). A TC that no longer fits is skipped.
+
+| Setting | What differs |
+|---|---|
+| Durations | log-normal with standard deviation 1.0 on the log scale: two thirds of the TCs take between 0.2 and 1.6 times the average |
+| Detection chances | mean 35% as before, standard deviation 26 points |
+| Clusters | the share of a feature's bugs in each subtopic is log-normal (0.6), fixed per world |
+| All, longer TCs catch more | duration and strength correlate (0.5) |
+| All, stronger | durations 2.3, clusters 1.2 |
+
+The spread of clusters (0.6) and both "stronger" values come from [public test histories](test_history_study.md). The other values are assumptions: manual tests should differ less in length than unit tests, and CI data does not show which bugs a test missed.
+
+New orders:
+- **D per minute:** like D, but the expected gain of a TC is divided by its duration, which a team can log.
+- **+ history:** also learns the share of each subtopic from bugs filed so far, and the detection chance of each TC from its failures in months with a bug in its subtopic. Both are pulled towards the average and use only past months.
+- **True feature risk:** D per minute with the true risk of each feature, i.e. a perfect model of the kind this project builds.
+- **Best forecast** also knows the subtopic shares and all detection chances.
+
+Share of all next-month bugs caught within 25% of the time:
+
+| | Equal TCs (E4b) | Durations | Detection chances | Clusters | **All** | All, longer TCs catch more | All, stronger |
+|---|---|---|---|---|---|---|---|
+| random | 0.270 | 0.307 | 0.270 | 0.270 | 0.308 | 0.294 | 0.528 |
+| coverage only | 0.307 | 0.340 | 0.306 | 0.306 | 0.341 | 0.327 | 0.542 |
+| D (E4b) | 0.311 | 0.352 | 0.309 | 0.311 | 0.349 | 0.334 | 0.559 |
+| U per minute | 0.309 | 0.563 | 0.306 | 0.309 | 0.563 | 0.468 | 0.701 |
+| D per minute | 0.311 | 0.565 | 0.309 | 0.311 | 0.566 | 0.472 | 0.701 |
+| **D per minute + history** | 0.305 | 0.558 | 0.457 | 0.344 | 0.613 | 0.534 | 0.713 |
+| D per minute, true feature risk | 0.349 | 0.579 | 0.346 | 0.348 | 0.579 | 0.490 | 0.704 |
+| best forecast | 0.371 | 0.587 | 0.581 | 0.409 | 0.664 | 0.608 | 0.719 |
+| oracle | 0.733 | 0.734 | 0.735 | 0.733 | 0.736 | 0.735 | 0.732 |
+
+Differences, paired by world (± half the 95% interval):
+
+| | Equal TCs (E4b) | Durations | Detection chances | Clusters | **All** | All, longer TCs catch more | All, stronger |
+|---|---|---|---|---|---|---|---|
+| Planning with durations (D per minute − D) | +0.000 ± 0.000 | +0.214 ± 0.003 | +0.000 ± 0.000 | +0.000 ± 0.000 | +0.218 ± 0.005 | +0.138 ± 0.005 | +0.143 ± 0.005 |
+| Risk model (D per minute − U per minute) | +0.002 ± 0.002 | +0.002 ± 0.001 | +0.003 ± 0.002 | +0.002 ± 0.002 | +0.003 ± 0.001 | +0.004 ± 0.002 | +0.000 ± 0.001 |
+| History (D per minute + history − D per minute) | −0.006 ± 0.003 | −0.007 ± 0.002 | +0.148 ± 0.005 | +0.033 ± 0.004 | +0.046 ± 0.003 | +0.063 ± 0.004 | +0.011 ± 0.001 |
+| Room for a perfect forecast (best forecast − D per minute) | +0.059 ± 0.004 | +0.022 ± 0.002 | +0.272 ± 0.005 | +0.098 ± 0.005 | +0.098 ± 0.004 | +0.136 ± 0.004 | +0.018 ± 0.002 |
+| of which perfect *feature* risk | +0.038 ± 0.002 | +0.014 ± 0.001 | +0.037 ± 0.003 | +0.037 ± 0.003 | +0.013 ± 0.002 | +0.018 ± 0.002 | +0.002 ± 0.001 |
+| D per minute − coverage only | +0.005 ± 0.002 | +0.225 ± 0.002 | +0.003 ± 0.004 | +0.005 ± 0.002 | +0.225 ± 0.004 | +0.144 ± 0.004 | +0.159 ± 0.004 |
+
+The criterion was fixed in the config before the first run:
+
+| Condition | Difference | Result |
+|---|---|---|
+| 1. The room for a perfect forecast is larger with all assumptions dropped than with equal TCs | +0.038 [+0.033, +0.043] | holds |
+| 2. The risk model helps with all dropped | +0.003 [+0.001, +0.004] | holds, but tiny |
+| 3a. History helps with all dropped | +0.046 [+0.043, +0.049] | holds |
+| 3b. History costs less than 0.01 if the old assumptions were right | −0.006 [−0.009, −0.003] | holds |
+
+- **The suspicion was half right.** The room for a perfect forecast grows from 0.059 to 0.098. But the extra room comes from knowing *which tests are strong* and *which subtopics are fragile*. The part that perfect feature risk could add shrinks from 0.038 to 0.013, because durations then decide most of the order.
+- **Durations matter most.** Ignoring them, D catches 35% of the bugs. With them, 57%. Even without any risk model (U per minute) it is 56%.
+- **The risk model still adds almost nothing:** 0.3 points. This agrees with E4 and E4b.
+- **History is worth learning where tests or subtopics differ.** It gains 14.8 points if only detection chances differ and 3.3 if only bugs cluster. It loses 0.6 points if they do not differ, and 0.7 if only durations do.
+- **Clusters alone change little,** unless the order learns from past bugs.
+- **Other budgets (10%, 50%) and the cost-aware APFD** point the same way for conditions 1 and 3 (`test_time_effects.csv`).
+
+**Recommendation:** log how long each test takes, plan by expected bugs per minute, and use each test's own record. The order of E4 is left unchanged, so that its results stay comparable.
+
+**Real data.** On the [test histories of 19 open-source projects](test_history_study.md), running tests with a record of failures first, for the time they take, caught 9 points more new failures in 25% of the time than running the shortest first (+0.093 [+0.024, +0.161]). The gain came only from tests that had failed before: for first failures the same order was worse (−0.122, not planned in advance). Package-level clusters did not help there once the history of each test was known. So the value of a test's own record is supported by real data, and the value of learned clusters is not.
+
+**Limits:** the size of every gain depends on the assumed spreads. Durations are known exactly, and runs still catch a bug independently of each other. The history sees the true subtopic of every bug. Fail rates also contain flaky failures, which the generator keeps rare.
+
+Files: `sample/out/test_time_{summary,effects}.csv`.
 
 ## What changed when the placebo was fixed
 

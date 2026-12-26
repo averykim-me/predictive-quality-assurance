@@ -1,0 +1,13 @@
+# ruff format . && ruff check .     The version is fixed because other versions may format differently.
+required-version = "==0.17.8"
+line-length = 120
+target-version = "py313"
+
+[lint]
+# unused or undefined names, functions with too many branches, open() without an encoding (fails on Windows with cp949)
+select = ["F", "C901", "PLW1514"]
+preview = true                  # PLW1514 is a preview rule
+explicit-preview-rules = true   # no other preview rule
+
+[lint.mccabe]
+max-complexity = 14

@@ -1,4 +1,5 @@
-# Single source of truth for the settings of all experiments, E1-E12 (sample/run_*.py, except the first-version run_sample.py).
+# Single source of truth for the settings of all experiments, E1-E12 (sample/run_*.py). The first-version run_sample.py
+# uses only `business_impact`.
 # Changing a value here changes every seed; run_integration.py copies the values it used into integration.json.
 
 prediction:
@@ -39,6 +40,30 @@ priority:
     #   (2) at 100% true detection it is better (95% interval above 0),
     # and the 10 pipeline seeds do not contradict it (no interval of theirs entirely on the wrong side: below -margin at 35%, below 0 at 100%).
     # The other detection chances are reported and do not decide.
+  time_budget:                      # E4c: unequal TCs, clustered bugs, budget in time (sample/run_test_time.py)
+    worlds: 320
+    first_seed: 180000              # new worlds
+    budgets: [0.1, 0.25, 0.5]       # share of the suite's total time
+    main_budget: 0.25               # about 20 of 80 TCs, as in E4
+    settings:                       # one assumption dropped at a time, on the same worlds
+      current: {}                   # E4b: equal TCs, bugs spread evenly
+      durations: {seconds_spread: 1.0}
+      detection: {detect_spread: 0.3}
+      clusters: {cluster: 0.6}
+      all: {seconds_spread: 1.0, detect_spread: 0.3, cluster: 0.6}
+      "all, longer TCs catch more": {seconds_spread: 1.0, detect_spread: 0.3, cluster: 0.6, link: 0.5}
+      "all, stronger": {seconds_spread: 2.3, detect_spread: 0.3, cluster: 1.2}
+    # seconds_spread, cluster: standard deviations on the log scale. In 19 public CI histories (real_data/test_history.py describe) the
+    #   medians are 2.3 for test classes and 0.6 for new failures between packages, up to 1.2 in projects with many of them. Manual TCs
+    #   differ less in length than unit tests, so 1.0 is an assumption, and "all, stronger" uses 2.3 and 1.2.
+    # detect_spread 0.3: chances with mean 0.35 and standard deviation 0.26. An assumption: CI data does not show missed bugs.
+    margin: 0.01
+    # Fixed before the first run. QA-only risk, share of all bugs caught within main_budget, differences paired by world, 95% intervals.
+    #   (1) The old assumptions made a good forecast look less useful, if (best forecast - D per minute) is larger in `all` than in `current`.
+    #   (2) The risk model helps the order, if (D per minute - U per minute) is above 0 in `all`.
+    #   (3) Learning subtopic shares and detection chances from history is recommended, if (D per minute + history - D per minute) is above 0
+    #       in `all` and not worse than -margin in `current`.
+    # The other settings, budgets, comparisons and APFDc are reported and do not decide.
   # Baseline B weights are fixed a priori (not tuned on test data). All inputs are min-max scaled per region-month.
   weights_b:
     feature_risk: 0.35

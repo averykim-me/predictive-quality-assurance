@@ -4,7 +4,7 @@
 
 **Short answer:** only while an inquiry about a missed bug has no ticket yet. If QA files the ticket as soon as the inquiry arrives, VOC adds almost nothing, however long the bug had gone unnoticed, and without proper controls it can look useful when it is not. It did not clearly improve test order.
 
-Tested on synthetic data for a fictional service, "LearnHub", where the true answer is known. No company or customer data is used. One separate check uses public app reviews and GitHub issues.
+Tested on synthetic data for a fictional service, "LearnHub", where the true answer is known. No company or customer data is used. Two separate checks use public data: app reviews with GitHub issues, and test histories of open-source projects.
 
 ## Motivation
 
@@ -34,6 +34,8 @@ These conclusions concern prediction on synthetic data, where the link between m
 
 **Check on real data.** The gain in conclusion 2 needs customers to report a missed bug before it is filed. In 160 hand-labeled reviews of four open-source apps, 51 matched a GitHub issue, and the review came first in 28% of them (weighted), against 56% expected by chance. Part of this gap comes from a flaw in the planned comparison. After correcting it, the order looks like chance (−0.09 [−0.24, +0.07]). A second check on 494 reviews, without labels, agrees (−0.02 [−0.07, +0.03]). App reviews are not company inquiries, so this does not settle the question for a real service, but the assumption remains unconfirmed ([details](docs/real_data_study.md#result)).
 
+**Test order on real data.** In the test histories of 19 open-source projects, running tests that failed before first, for the time they take, caught 65% of new failures in a quarter of the time, against 55% for the shortest tests first (+0.093 [+0.024, +0.161]). A simple "most recently failed first" rule did as well, and for tests that failed for the first time the risk order was worse ([details](docs/test_history_study.md)).
+
 ![When VOC helps](docs/figures/data_volume_and_delay.png)
 
 ## Answers by research question
@@ -44,7 +46,7 @@ These conclusions concern prediction on synthetic data, where the link between m
 | **RQ2.** When would VOC help, and how much data does it take? | **When inquiries about missed bugs wait weeks for a ticket.** It takes about 8× the base data to detect reliably. If the ticket follows within a few days on average, the gain shrinks to about +0.01 or less. | [RQ2](docs/results.md#rq2--when-would-voc-help-and-how-much-data-does-it-take-e5-e6) |
 | **RQ3.** Do boosted trees beat simpler models? | **Not at the base size.** With 16–32× the data they overtake logistic regression, unless it is also told the launch phase. | [RQ3](docs/results.md#rq3--do-boosted-trees-beat-simpler-models-e1-e5) |
 | **RQ4.** TF-IDF or sentence embeddings? | **It depends on wording.** TF-IDF wins on words shared with the test cases. Embeddings win with synonyms, another language, or 200 or fewer labels. | [RQ4](docs/results.md#rq4--tf-idf-or-sentence-embeddings-e7-e2-e3) |
-| **RQ5.** Does risk prediction improve test order? | **Only a little.** Covering every subtopic first already beats random order. The gain from the risk model is small and only visible in 320 datasets. | [RQ5](docs/results.md#rq5--does-risk-prediction-improve-test-order-e4) |
+| **RQ5.** Does risk prediction improve test order? | **Only a little.** Covering every subtopic first already beats random order. The gain from the risk model is small and only visible in 320 datasets. How long each test takes and what it caught before matter far more. | [RQ5](docs/results.md#rq5--does-risk-prediction-improve-test-order-e4) |
 
 ## Experiments at a glance
 
@@ -54,6 +56,7 @@ These conclusions concern prediction on synthetic data, where the link between m
 | [E2](docs/results.md#e2--voc-label-noise) | Wrong labels in the VOC training data | The classifier is robust up to about 15% random noise. | `run_integration.py` |
 | [E3](docs/results.md#e3--voc-realism) | Template text against diverse text, unseen region and features | Template text gives a perfect score largely through memorization. Diverse text gives a macro F1 of about 0.9. | `run_integration.py` |
 | [E4](docs/results.md#rq5--does-risk-prediction-improve-test-order-e4) | Test prioritization | Covering every subtopic first beats random order. The risk model adds only a small gain. | `run_integration.py` |
+| [E4c](docs/results.md#e4c--unequal-tests-clustered-bugs-and-a-time-budget) | Unequal tests, clustered bugs, budget in time | Planning by expected bugs per minute catches 57% instead of 35% in a quarter of the time. The risk model still adds little. | `run_test_time.py` |
 | [E5](docs/results.md#e5--how-much-data-is-needed) | Data volume, 1× to 32× | The missed-bug effect is detected in 98% of datasets at 8×. | `run_power.py` |
 | [E6](docs/results.md#e6--missed-bugs-that-become-voc) | Missed bugs that become VOC | VOC helps find bugs that already exist, not new ones. | `run_power.py` |
 | [E7](docs/results.md#e7--text-representation) | TF-IDF against sentence embeddings | TF-IDF wins on familiar wording, embeddings on Korean text and few labels. | `run_integration.py` |
@@ -79,20 +82,45 @@ The same models are compared with QA-only, VOC-only and QA + VOC inputs on a chr
 - **Synthetic data.** The link between missed bugs and inquiries was built in. The results show that the pipeline can find it, not that real services have one. Two checks on public reviews and issues did not support its timing.
 - **Assumed numbers.** The size of the effect depends on the assumed time until a ticket is filed and on the inquiry volume. Part of it follows from the setup: the model predicts next month's tickets, so an inquiry whose ticket comes later is informative by design.
 - **New regions.** The predicted risk of a newly launched region is still too low, most of all in its first two months. Do not use these probabilities to compare it with established regions ([E12](docs/results.md#e12--is-the-risk-of-a-new-region-understated)).
+- **Test order.** The spread of test durations and detection chances in E4c is assumed. In real test histories, the gain held only for tests that had failed before.
 - **Easy text.** Bug titles reuse the test cases' own phrases, so text results on them are optimistic. Real inquiries are messier, and real tagging errors are not random.
 
 All limitations and next steps: [limitations](docs/limitations.md).
+
+## My role
+
+I started and led this project on my own, based on my professional experience in software quality assurance (QA). I defined the research problem, decided the direction of the experiments, and made the final judgment on the results.
+
+| Area | What I did |
+|---|---|
+| **Problem** | turned a problem from my own QA work, missed bugs that came back as customer inquiries, into a research question: does integrating VOC improve defect prediction? |
+| **Research direction** | set the hypotheses, the key assumptions and the direction of validation, and made the final decision on the direction of each experiment |
+| **Questioning the assumptions** | in practice, test cases never all take the same time, so I suspected that treating them as equal affected the results. This led to [E4c](docs/results.md#e4c--unequal-tests-clustered-bugs-and-a-time-budget), where test duration turned out to matter far more than the risk model |
+| **Data strategy** | designed synthetic data that represents QA activity, defect history and customer feedback |
+| **Validation of the method** | found two flaws that affected the main results. The placebo has no link to bugs, yet it was detected as helpful in 10 of 10 datasets at 32× the data. I saw that this could not be right, and the cause was [future bugs leaking into past inquiries](docs/decisions.md#2-the-placebo-leaked-future-bugs-into-past-inquiries). The QA baseline was also unfair, because it [lacked variables a QA team would know](docs/decisions.md#12-the-qa-baseline-lacked-known-variables), such as the launch phase. Both were fixed and the results measured again. I revised conclusions whenever later evidence required it ([all corrections](docs/decisions.md)) |
+| **Link to practice** | compared the findings with the QA workflow I know, where a reproduced inquiry gets a ticket right away, and judged that VOC adds little there |
+| **Implementation** | directed the implementation, and reviewed, debugged and validated the code by running it |
+| **Conclusions** | reported the results that did not support my original idea as openly as those that did |
+
+**Tools: use of AI.** I used Claude Code, an AI coding tool, to speed up the work. I set the task each time, and decided what to keep. I used it for:
+- **Code:** writing, restructuring and debugging Python code and automated tests to my requirements.
+- **Experiments:** drafting options for the detailed setup (control groups, settings, pass criteria, a public dataset), running scripts, and drafting a first reading of the results.
+- **Documentation:** drafting and editing text.
+
+The synthetic data was not generated by a language model. It comes from the code in `src/core/`, with fixed random seeds. All numbers come from running the scripts and can be [reproduced](docs/reproducibility.md).
+
+The research question, the decisions on what to test and the final conclusions are my own.
 
 ## Quick start
 
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.lock
-.venv/bin/python -m pytest -q tests             # 98 tests, a few minutes
+.venv/bin/python -m pytest -q tests             # a few minutes
 .venv/bin/python sample/download_model.py       # once: embedding model, needs network
 .venv/bin/python sample/run_integration.py      # E1–E4 and E7 on the included sample data
 ```
 
-`requirements.lock` holds exact versions for Python 3.13. For the tests alone, `pip install -r requirements-test.txt -c requirements.lock` is enough (no torch). On Windows, use `.venv\Scripts\python` instead of `.venv/bin/python`. Only `download_model.py` needs a network connection after installation. `run_integration.py` overwrites `integration.json` and `integrated_panel.csv` in `sample/out/`. Set `SAMPLE_OUT` to another folder to keep the included results. Every script then reads and writes there, including the figures. The real-data check has its own [commands](docs/real_data_study.md#commands). See [reproducibility](docs/reproducibility.md) for the full rerun.
+`requirements.lock` holds exact versions for Python 3.13. For the tests alone, `pip install -r requirements-test.txt -c requirements.lock` is enough (no torch). On Windows, use `.venv\Scripts\python` instead of `.venv/bin/python`. Only `download_model.py` needs a network connection after installation. `run_integration.py` overwrites `integration.json` and `integrated_panel.csv` in `sample/out/`. Set `SAMPLE_OUT` to another folder to keep the included results. Every script then reads and writes there, including the figures. The real-data checks have their own commands ([reviews and issues](docs/real_data_study.md#commands), [test histories](docs/test_history_study.md#reproduce)). See [reproducibility](docs/reproducibility.md) for the full rerun.
 
 ## Documentation
 
@@ -102,6 +130,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.lock
 | [Methods](docs/methods.md) | data generation, features, models, experiments, validation, metrics |
 | [Decisions and corrections](docs/decisions.md) | what went wrong along the way, and what it changed |
 | [Real-data check](docs/real_data_study.md) | the key assumption tested on public reviews and issues: plan, result, and a flaw in the plan |
+| [Real-data check: test order](docs/test_history_study.md) | test orders on public test histories: plan and result |
 | [Limitations and next steps](docs/limitations.md) | what the results do not show |
 | [Reproducibility](docs/reproducibility.md) | commands, settings, folder structure |
 | [Test scope](docs/test_scope.md) | what the tests cover, and what they do not |

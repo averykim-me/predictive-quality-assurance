@@ -1,4 +1,5 @@
 """Where results are written and read. Every script gets the folder from here, so SAMPLE_OUT works the same everywhere."""
+
 import os
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -21,3 +22,8 @@ def saved(name, made_by):
     if not os.path.exists(p):
         raise SystemExit(f"{p} is missing. Create it with {made_by}, using the same SAMPLE_OUT.")
     return p
+
+
+def saved_run_panel(folder, seed):
+    """Panel of one seed that sample/multi_seed.sh saved. These runs are always read from sample/runs*, whatever SAMPLE_OUT is."""
+    return os.path.join(ROOT, "sample", folder, f"seed_{seed}", "out", "integrated_panel.csv")

@@ -1,4 +1,5 @@
 """Control arms must differ only in what they claim to vary."""
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -24,8 +25,12 @@ def test_voc_signal_does_not_change_qa_data(signal_arms):
 
 
 def test_voc_signal_does_not_change_other_inquiries(signal_arms):
-    o = {k: w["voc"][w["voc"].true_scope != "defect"].drop(columns="voc_id").reset_index(drop=True) for k, w in signal_arms.items()}
-    pd.testing.assert_frame_equal(o[0], o[1]); pd.testing.assert_frame_equal(o[0], o[2])
+    o = {
+        k: w["voc"][w["voc"].true_scope != "defect"].drop(columns="voc_id").reset_index(drop=True)
+        for k, w in signal_arms.items()
+    }
+    pd.testing.assert_frame_equal(o[0], o[1])
+    pd.testing.assert_frame_equal(o[0], o[2])
 
 
 def test_voc_signal_moves_correlation_not_volume():
@@ -54,13 +59,15 @@ def test_escape_keeps_the_same_bugs_and_files_them_later(escape_arms):
 def test_poisson_ppf_matches_scipy():
     from scipy.stats import poisson
     from core.simulate import _poisson_ppf
+
     rng = np.random.default_rng(0)
     for u, lam in zip(rng.random(3000), rng.exponential(2, 3000)):
         assert _poisson_ppf(u, lam) == poisson.ppf(u, lam)
 
 
 def test_filing_delay_and_inquiries_do_not_change_which_bugs_escape():
-    a = simulate(3, voc_signal=0, escape_rate=0.5); b = simulate(3, voc_signal=0, escape_rate=0.5, escape_voc=4)
+    a = simulate(3, voc_signal=0, escape_rate=0.5)
+    b = simulate(3, voc_signal=0, escape_rate=0.5, escape_voc=4)
     for n in QA:
         pd.testing.assert_frame_equal(a[n], b[n])
     c = simulate(3, voc_signal=0, escape_rate=0.5, file_delay=7)

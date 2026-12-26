@@ -34,7 +34,7 @@ An integrated model has to separate defect inquiries from the rest, map them ont
 | RQ2 | When would VOC help, and how much data does it take? | data volume, missed bugs that become VOC, time until their ticket is filed | E5, E6 | most datasets of that size detect the gain, and the control groups do not |
 | RQ3 | Do boosted trees beat simpler models? | rule, logistic regression, HistGradientBoosting, XGBoost | E1, E5 | the paired difference from logistic regression is above 0 |
 | RQ4 | TF-IDF or sentence embeddings? | the same classifier on each text representation | E7, E2, E3 | the paired macro F1 difference excludes 0 |
-| RQ5 | Does risk prediction improve test order? | risk-based orders against orders that use no risk model | E4 | the paired difference from the coverage-only order is above 0 |
+| RQ5 | Does risk prediction improve test order? | risk-based orders against orders that use no risk model | E4, E4b, E4c | the paired difference from the coverage-only order is above 0 |
 
 "Above 0" means that the whole 95% interval across 10 seeds lies above 0. Many comparisons are made without correction, so an interval that only just excludes 0 is weak evidence.
 
@@ -58,7 +58,7 @@ The pipeline learns from issue-tracker history, regression-test executions and c
 3. Predicts which feature × region cells will have a defect **next month**.
 4. Turns risk into a **test execution order** for the next regression run.
 
-The first version of this project (steps ①–④ in `sample/run_sample.py`) is kept as-is. `sample/run_integration.py` adds the integrated QA + VOC experiments, leakage tests and controls. `sample/run_power.py` adds the data-volume and missed-bug experiments (E5, E6), `run_ticket_gap.py` shows the delays of E6b from the inquiry to its ticket, and `run_null_checks.py`, `run_baseline.py`, `run_launch.py`, `run_timing.py`, `run_independence.py` and `run_calibration.py` add E5b and E8–E12. `run_plan.py` adds E4b, the check of the detection chance that the test order plans for.
+The first version of this project (steps ①–④ in `sample/run_sample.py`) is kept as-is. `sample/run_integration.py` adds the integrated QA + VOC experiments, leakage tests and controls. `sample/run_power.py` adds the data-volume and missed-bug experiments (E5, E6), `run_ticket_gap.py` shows the delays of E6b from the inquiry to its ticket, and `run_null_checks.py`, `run_baseline.py`, `run_launch.py`, `run_timing.py`, `run_independence.py` and `run_calibration.py` add E5b and E8–E12. `run_plan.py` adds E4b, the check of the detection chance that the test order plans for. `run_test_time.py` adds E4c, test orders for unequal tests within a time budget. The scripts in `real_data/` hold the two checks on public data ([reviews and issues](real_data_study.md), [test histories](test_history_study.md)).
 
 ## Synthetic data
 
@@ -70,6 +70,7 @@ The first version of this project (steps ①–④ in `sample/run_sample.py`) is
   - **defect VOC** ~ Poisson(0.5 × risk × launch × e^(VOC_SIGNAL·h)), mean-corrected so that the volume does not depend on `VOC_SIGNAL`. Policy and how-to VOC follow customer usage only.
 - **`VOC_SIGNAL`** sets how much VOC knows about h: **0 = no instability signal** (VOC still carries risk and launch-phase information), **1 = main setting**, **2 = positive control**.
 - **Missed bugs (`ESCAPE_RATE`, off by default):** testing misses a bug with this probability, or always if no TC covers its subtopic. A missed bug fails no test. Customers report it first (about 2 inquiries per bug in R1, mean delay 10 days), and the issue is filed about 5 weeks after the bug appeared. `ESCAPE_LINK=placebo` replaces these inquiries by those of an independent world with the same settings, so they follow the same risk and launch phase but no bug of this world.
+- **Unequal tests and clustered bugs (E4c only, off by default):** `tc_truth()` gives every TC its own duration and detection chance, with the same averages as before. `subtopic_weights()` gives the subtopics of a feature unequal shares of its bugs. Everywhere else, all TCs are alike and bugs spread evenly.
 - **Pure noise (`VOC_SHUFFLE=1`):** whole VOC rows are shuffled within train, validation and test.
 - **Separate random streams:** each purpose has its own generator, so changing a VOC setting leaves test cases, bugs and test runs identical. Arms can be compared pairwise (`tests/test_random_streams.py`).
 - **Real-world noise:**
@@ -132,7 +133,7 @@ The first four were fixed before looking at test results. Only XGBoost was tuned
 | E1 | Defect prediction | input set A/B/C × scorer × VOC label source. Plus a sensitivity run with true QA regions |
 | E2 | VOC label noise | 0 / 5 / 15 / 25% noise in the training labels. Scored against `true_scope`, plus the effect on C |
 | E3 | VOC realism | template text vs diverse text, label noise, unseen region (R4), unseen features (REPORT, MESSAGING) |
-| E4 | Test prioritization | priority formula A / B / C and expected-value orders D / E, against random, coverage-only, no-risk, best-forecast and oracle orders × chance that a test catches the bug (100% / 35%). D, E and U plan for a 70% chance. E4b compares this with 35% on 320 new worlds, at five true chances, and on 10 new seeds of the full pipeline |
+| E4 | Test prioritization | priority formula A / B / C and expected-value orders D / E, against random, coverage-only, no-risk, best-forecast and oracle orders × chance that a test catches the bug (100% / 35%). D, E and U plan for a 70% chance. E4b compares this with 35% on 320 new worlds, at five true chances, and on 10 new seeds of the full pipeline. E4c lets TCs differ in duration and detection chance and bugs cluster in subtopics, and compares orders within a share of the total time, on 320 new worlds |
 | E5 | Data volume | 1× to 32× the base data, for `VOC_SIGNAL` = 0 / 1 / 2 and pure noise |
 | E5b | Error rate of the detection rule | pure noise, no instability signal and placebo, on 1,600 separate worlds |
 | E6 | Missed bugs become VOC | `ESCAPE_RATE` = 25 / 50 / 75%, plus a placebo at 50%. E6b changes the inquiry volume and the delay from bug to ticket one at a time. `run_ticket_gap.py` counts how many inquiries are still without a ticket in each setting |
@@ -178,6 +179,7 @@ E1–E4 and E7 run on **10 seeds** (data regenerated per seed). Values below are
 | Brier / ECE | calibration, before and after Platt scaling fit on validation (E1). E12 also reports it by region. Test orders D and E use probabilities calibrated on out-of-fold training rows, with the launch phase as an extra input |
 | Macro F1 | text classification with several classes |
 | APFD, top-N detection | prioritization: how early next month's bugs are caught by the test order. Top-N is reported for all bugs and for catchable bugs only (those with a TC on their subtopic) |
+| Share caught within 10 / 25 / 50% of the time, cost-aware APFD | E4c, where TCs differ in length: bugs caught within a share of the suite's total time, and the average share of the time that is left when a bug is found |
 
 ## Intervals
 

@@ -1,6 +1,6 @@
 # What the tests cover, and what they do not
 
-`python -m pytest -q tests` runs 98 tests in a few minutes. They check the **data generator, inputs, metrics and control groups**. They do not check that the conclusions hold for real services.
+`python -m pytest -q tests` runs 123 tests in a few minutes. They check the **data generator, inputs, metrics and control groups**. They do not check that the conclusions hold for real services.
 
 Tests run on small generated datasets. The error rate of the detection rule needs many more datasets, so it is measured by an experiment instead (`sample/run_null_checks.py`, E5b).
 
@@ -16,8 +16,10 @@ Tests run on small generated datasets. The error rate of the detection rule need
 | **Placebo: construction** | `test_controls.py` | QA data equals the linked arm; the inquiries come from an independent world; no inquiry is older than its bug; changing this world's bugs does not change the placebo | exact, a few seeds |
 | **Placebo: independence** | `test_controls.py` | past inquiries do not correlate with later bugs; this month's inquiries do not correlate with next month's bugs; average monthly volume matches the linked arm | statistical, 60 worlds |
 | **Pure noise** | `test_controls.py` | VOC rows are only reordered inside their own split; QA inputs and target are untouched; over 200 shuffles, no VOC column correlates with the target, region age or bug count | exact and statistical |
+| Frozen results | `test_frozen_outputs.py` | the generator (6 settings), the test orders and the E8 comparison give the same results as before the code was split into steps. If a result is meant to change, rerun the experiments, then record it with `python tests/test_frozen_outputs.py` | exact for the generator, the test orders and the rule; fitted models within 0.005; XGBoost only by rows, because it depends on the machine |
 | Metrics | `test_evaluation.py` | the fast PR-AUC, and threshold search equal scikit-learn; the cluster bootstrap equals resampling cells by hand; the t-interval equals SciPy; no script defines its own interval; XGBoost weights positives as intended | exact |
 | Test order | `test_priority.py` | APFD and top-N by hand-worked examples and simulation; the expected-value order is optimal for every budget in a small case; the best-forecast rate predicts the right number of bugs (within 10%) | exact and statistical |
+| Time budgets (E4c) | `test_time_budget.py` | with equal TCs the order and score equal those of E4b; the planned order is within 2% of the best of all 720 orders in small cases; scores match a simulation; the options keep average duration and detection chance, and clustering changes only the subtopic of a bug; learned values use only the past and point the same way as the hidden ones | exact, some statistical |
 | Extra QA variables (E8) | `test_baseline.py` | they do not change when the future is removed, equal a direct count, ignore VOC and the target; baselines differ by exactly one group; launch definitions describe the target month | exact, one dataset |
 | Inquiry dates (E10) | `test_timing.py` | dates are ordered and match real issues; no lag gives the old inputs; removing the future changes only the deliberately wrong definition; counts by hand; the placebo equals the generator's | exact, one dataset |
 | Independence checks (E11) | `test_independence.py` | the permutation test finds planted dependence and passes independent data; the seeds of all experiments are separate | statistical and exact |
@@ -29,6 +31,7 @@ Tests run on small generated datasets. The error rate of the detection rule need
 | Pinned versions | `test_pins.py` | every requirement has one exact version in the lock file; the test requirements leave out torch; the embedding model is pinned to a commit | exact |
 | Second real-data check | `test_order_check.py` | a planted order is found on the right side and distance; without a link the difference stays near 0, although later issues are more frequent | statistical, on random data |
 | Real-data check | `test_real_data.py` | candidates stay inside the time window, the labeling page holds no dates, the analysis recovers a planted share and reports counts only for few matches; the corrected comparison is near 0 when several issues match in random order | exact, except two checks on random data |
+| Test histories | `test_test_history.py` | later results and other jobs of the same build do not change a score; a planted risky package is found, and equal risk gives no gain; the oracle is never beaten; a failure counts as new only once; the spread between packages is recovered | exact, some statistical |
 
 ## How small a leak can the statistical tests find?
 
@@ -43,8 +46,8 @@ A weaker link than "fails above" would pass unnoticed. Passing means that no lin
 
 ## Not covered
 
-- **Real data.** No test shows that real inquiries, bugs or tags behave like the generated ones. The [real-data check](real_data_study.md) covers only the order of reviews and issues, and did not support the assumption.
-- **Whether the generator's assumptions are realistic:** risk levels, launch effect, 35% detection, filing delay, inquiries per missed bug.
+- **Real data.** No test shows that real inquiries, bugs or tags behave like the generated ones. The [real-data check](real_data_study.md) covers only the order of reviews and issues, and did not support the assumption. The [check on test histories](test_history_study.md) covers only the test order.
+- **Whether the generator's assumptions are realistic:** risk levels, launch effect, 35% detection, the spread of durations and detection chances (E4c), filing delay, inquiries per missed bug.
 - **Shared risk and launch phase in the placebo and the `no_instability` control.** Both keep them on purpose. VOC can still carry launch-phase information there, so a detected gain is not by itself an error. Only the pure-noise control removes everything.
 - **The error rate of the detection rule.** E5b measures it: 3.1% (14 of 450 datasets) against a nominal 2.5%. It covers logistic regression only.
 - **Dependence that is not linear.** The placebo and noise tests use correlation. The construction tests do not have this limit.

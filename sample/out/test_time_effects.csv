@@ -1,0 +1,313 @@
+setting,comparison,order,reference,metric,against,mean,ci95_low,ci95_high,n
+current,room for a better forecast,best forecast,D per minute,caught_0.1,0,0.05076,0.04673,0.05479,320
+durations,room for a better forecast,best forecast,D per minute,caught_0.1,0,0.02907,0.02658,0.03156,320
+durations,room for a better forecast,best forecast,D per minute,caught_0.1,current,-0.02169,-0.02522,-0.01817,320
+detection,room for a better forecast,best forecast,D per minute,caught_0.1,0,0.20637,0.19989,0.21286,320
+detection,room for a better forecast,best forecast,D per minute,caught_0.1,current,0.15561,0.14997,0.16125,320
+clusters,room for a better forecast,best forecast,D per minute,caught_0.1,0,0.08391,0.07935,0.08846,320
+clusters,room for a better forecast,best forecast,D per minute,caught_0.1,current,0.03315,0.02921,0.03708,320
+all,room for a better forecast,best forecast,D per minute,caught_0.1,0,0.13437,0.12965,0.13908,320
+all,room for a better forecast,best forecast,D per minute,caught_0.1,current,0.08361,0.07802,0.08919,320
+"all, longer TCs catch more",room for a better forecast,best forecast,D per minute,caught_0.1,0,0.1693,0.16404,0.17456,320
+"all, longer TCs catch more",room for a better forecast,best forecast,D per minute,caught_0.1,current,0.11854,0.11268,0.1244,320
+"all, stronger",room for a better forecast,best forecast,D per minute,caught_0.1,0,0.03854,0.03613,0.04095,320
+"all, stronger",room for a better forecast,best forecast,D per minute,caught_0.1,current,-0.01222,-0.01678,-0.00766,320
+current,room for a better forecast,best forecast,D per minute,caught_0.25,0,0.05943,0.05516,0.0637,320
+durations,room for a better forecast,best forecast,D per minute,caught_0.25,0,0.02191,0.0201,0.02373,320
+durations,room for a better forecast,best forecast,D per minute,caught_0.25,current,-0.03751,-0.04142,-0.0336,320
+detection,room for a better forecast,best forecast,D per minute,caught_0.25,0,0.27168,0.2667,0.27665,320
+detection,room for a better forecast,best forecast,D per minute,caught_0.25,current,0.21225,0.20679,0.2177,320
+clusters,room for a better forecast,best forecast,D per minute,caught_0.25,0,0.09827,0.0937,0.10283,320
+clusters,room for a better forecast,best forecast,D per minute,caught_0.25,current,0.03884,0.03493,0.04275,320
+all,room for a better forecast,best forecast,D per minute,caught_0.25,0,0.09751,0.09381,0.10121,320
+all,room for a better forecast,best forecast,D per minute,caught_0.25,current,0.03809,0.03301,0.04316,320
+"all, longer TCs catch more",room for a better forecast,best forecast,D per minute,caught_0.25,0,0.13646,0.13202,0.1409,320
+"all, longer TCs catch more",room for a better forecast,best forecast,D per minute,caught_0.25,current,0.07703,0.07166,0.0824,320
+"all, stronger",room for a better forecast,best forecast,D per minute,caught_0.25,0,0.01808,0.01656,0.01961,320
+"all, stronger",room for a better forecast,best forecast,D per minute,caught_0.25,current,-0.04134,-0.04585,-0.03684,320
+current,room for a better forecast,best forecast,D per minute,caught_0.5,0,0.03866,0.03572,0.0416,320
+durations,room for a better forecast,best forecast,D per minute,caught_0.5,0,0.01084,0.0098,0.01187,320
+durations,room for a better forecast,best forecast,D per minute,caught_0.5,current,-0.02782,-0.03048,-0.02517,320
+detection,room for a better forecast,best forecast,D per minute,caught_0.5,0,0.17798,0.17458,0.18138,320
+detection,room for a better forecast,best forecast,D per minute,caught_0.5,current,0.13932,0.13541,0.14324,320
+clusters,room for a better forecast,best forecast,D per minute,caught_0.5,0,0.0659,0.06253,0.06928,320
+clusters,room for a better forecast,best forecast,D per minute,caught_0.5,current,0.02724,0.02424,0.03025,320
+all,room for a better forecast,best forecast,D per minute,caught_0.5,0,0.04608,0.04387,0.04829,320
+all,room for a better forecast,best forecast,D per minute,caught_0.5,current,0.00742,0.00383,0.011,320
+"all, longer TCs catch more",room for a better forecast,best forecast,D per minute,caught_0.5,0,0.07082,0.0678,0.07384,320
+"all, longer TCs catch more",room for a better forecast,best forecast,D per minute,caught_0.5,current,0.03216,0.02809,0.03624,320
+"all, stronger",room for a better forecast,best forecast,D per minute,caught_0.5,0,0.00785,0.00692,0.00878,320
+"all, stronger",room for a better forecast,best forecast,D per minute,caught_0.5,current,-0.03081,-0.03385,-0.02776,320
+current,room for a better forecast,best forecast,D per minute,apfd_c,0,0.03266,0.03058,0.03474,320
+durations,room for a better forecast,best forecast,D per minute,apfd_c,0,0.01399,0.01322,0.01476,320
+durations,room for a better forecast,best forecast,D per minute,apfd_c,current,-0.01867,-0.02018,-0.01716,320
+detection,room for a better forecast,best forecast,D per minute,apfd_c,0,0.14621,0.14386,0.14856,320
+detection,room for a better forecast,best forecast,D per minute,apfd_c,current,0.11355,0.11123,0.11588,320
+clusters,room for a better forecast,best forecast,D per minute,apfd_c,0,0.05533,0.05285,0.0578,320
+clusters,room for a better forecast,best forecast,D per minute,apfd_c,current,0.02267,0.02067,0.02467,320
+all,room for a better forecast,best forecast,D per minute,apfd_c,0,0.05649,0.055,0.05797,320
+all,room for a better forecast,best forecast,D per minute,apfd_c,current,0.02383,0.02168,0.02597,320
+"all, longer TCs catch more",room for a better forecast,best forecast,D per minute,apfd_c,0,0.07801,0.07615,0.07988,320
+"all, longer TCs catch more",room for a better forecast,best forecast,D per minute,apfd_c,current,0.04535,0.04313,0.04758,320
+"all, stronger",room for a better forecast,best forecast,D per minute,apfd_c,0,0.01661,0.01584,0.01738,320
+"all, stronger",room for a better forecast,best forecast,D per minute,apfd_c,current,-0.01605,-0.01814,-0.01396,320
+current,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.1,0,0.04313,0.03958,0.04668,320
+durations,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.1,0,0.01829,0.01631,0.02027,320
+durations,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.1,current,-0.02484,-0.0281,-0.02158,320
+detection,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.1,0,0.04178,0.03716,0.04641,320
+detection,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.1,current,-0.00134,-0.00437,0.00168,320
+clusters,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.1,0,0.04426,0.04072,0.0478,320
+clusters,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.1,current,0.00113,-0.00083,0.00309,320
+all,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.1,0,0.01891,0.01637,0.02145,320
+all,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.1,current,-0.02422,-0.028,-0.02044,320
+"all, longer TCs catch more",of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.1,0,0.02178,0.01917,0.02439,320
+"all, longer TCs catch more",of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.1,current,-0.02135,-0.0252,-0.01749,320
+"all, stronger",of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.1,0,0.0051,0.00394,0.00626,320
+"all, stronger",of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.1,current,-0.03803,-0.04153,-0.03452,320
+current,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.25,0,0.03805,0.03559,0.0405,320
+durations,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.25,0,0.01379,0.01252,0.01507,320
+durations,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.25,current,-0.02425,-0.02654,-0.02197,320
+detection,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.25,0,0.03727,0.03416,0.04038,320
+detection,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.25,current,-0.00078,-0.00299,0.00143,320
+clusters,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.25,0,0.0374,0.03489,0.03991,320
+clusters,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.25,current,-0.00065,-0.00218,0.00088,320
+all,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.25,0,0.01273,0.01087,0.01458,320
+all,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.25,current,-0.02532,-0.02797,-0.02267,320
+"all, longer TCs catch more",of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.25,0,0.018,0.01583,0.02017,320
+"all, longer TCs catch more",of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.25,current,-0.02005,-0.02286,-0.01723,320
+"all, stronger",of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.25,0,0.00214,0.00145,0.00283,320
+"all, stronger",of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.25,current,-0.03591,-0.03846,-0.03335,320
+current,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.5,0,0.02323,0.02162,0.02484,320
+durations,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.5,0,0.00575,0.00501,0.00648,320
+durations,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.5,current,-0.01748,-0.01906,-0.01591,320
+detection,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.5,0,0.02294,0.02074,0.02515,320
+detection,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.5,current,-0.00029,-0.00187,0.00129,320
+clusters,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.5,0,0.02306,0.02144,0.02469,320
+clusters,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.5,current,-0.00017,-0.00129,0.00095,320
+all,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.5,0,0.00588,0.00478,0.00698,320
+all,of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.5,current,-0.01735,-0.01913,-0.01557,320
+"all, longer TCs catch more",of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.5,0,0.00941,0.00785,0.01097,320
+"all, longer TCs catch more",of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.5,current,-0.01383,-0.01586,-0.01179,320
+"all, stronger",of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.5,0,0.00095,0.0005,0.0014,320
+"all, stronger",of which better feature risk,"D per minute, true feature risk",D per minute,caught_0.5,current,-0.02228,-0.02394,-0.02062,320
+current,of which better feature risk,"D per minute, true feature risk",D per minute,apfd_c,0,0.02206,0.02082,0.02331,320
+durations,of which better feature risk,"D per minute, true feature risk",D per minute,apfd_c,0,0.00792,0.00745,0.00839,320
+durations,of which better feature risk,"D per minute, true feature risk",D per minute,apfd_c,current,-0.01415,-0.015,-0.0133,320
+detection,of which better feature risk,"D per minute, true feature risk",D per minute,apfd_c,0,0.02193,0.02063,0.02324,320
+detection,of which better feature risk,"D per minute, true feature risk",D per minute,apfd_c,current,-0.00013,-0.00061,0.00035,320
+clusters,of which better feature risk,"D per minute, true feature risk",D per minute,apfd_c,0,0.02211,0.0209,0.02331,320
+clusters,of which better feature risk,"D per minute, true feature risk",D per minute,apfd_c,current,4e-05,-0.00041,0.0005,320
+all,of which better feature risk,"D per minute, true feature risk",D per minute,apfd_c,0,0.00791,0.0074,0.00842,320
+all,of which better feature risk,"D per minute, true feature risk",D per minute,apfd_c,current,-0.01415,-0.01505,-0.01326,320
+"all, longer TCs catch more",of which better feature risk,"D per minute, true feature risk",D per minute,apfd_c,0,0.01068,0.01007,0.0113,320
+"all, longer TCs catch more",of which better feature risk,"D per minute, true feature risk",D per minute,apfd_c,current,-0.01138,-0.01221,-0.01055,320
+"all, stronger",of which better feature risk,"D per minute, true feature risk",D per minute,apfd_c,0,0.00216,0.0019,0.00241,320
+"all, stronger",of which better feature risk,"D per minute, true feature risk",D per minute,apfd_c,current,-0.01991,-0.02107,-0.01875,320
+current,risk model,D per minute,U per minute,caught_0.1,0,0.01594,0.01298,0.01891,320
+durations,risk model,D per minute,U per minute,caught_0.1,0,0.00549,0.00413,0.00685,320
+durations,risk model,D per minute,U per minute,caught_0.1,current,-0.01046,-0.01348,-0.00743,320
+detection,risk model,D per minute,U per minute,caught_0.1,0,0.01461,0.01091,0.01831,320
+detection,risk model,D per minute,U per minute,caught_0.1,current,-0.00134,-0.00404,0.00136,320
+clusters,risk model,D per minute,U per minute,caught_0.1,0,0.01393,0.011,0.01687,320
+clusters,risk model,D per minute,U per minute,caught_0.1,current,-0.00201,-0.00428,0.00026,320
+all,risk model,D per minute,U per minute,caught_0.1,0,0.00319,0.00137,0.00501,320
+all,risk model,D per minute,U per minute,caught_0.1,current,-0.01276,-0.01602,-0.0095,320
+"all, longer TCs catch more",risk model,D per minute,U per minute,caught_0.1,0,0.00299,0.00124,0.00474,320
+"all, longer TCs catch more",risk model,D per minute,U per minute,caught_0.1,current,-0.01295,-0.01612,-0.00978,320
+"all, stronger",risk model,D per minute,U per minute,caught_0.1,0,0.00086,3e-05,0.00168,320
+"all, stronger",risk model,D per minute,U per minute,caught_0.1,current,-0.01509,-0.01814,-0.01204,320
+current,risk model,D per minute,U per minute,caught_0.25,0,0.00183,0.00014,0.00351,320
+durations,risk model,D per minute,U per minute,caught_0.25,0,0.0019,0.00093,0.00287,320
+durations,risk model,D per minute,U per minute,caught_0.25,current,8e-05,-0.00176,0.00191,320
+detection,risk model,D per minute,U per minute,caught_0.25,0,0.00309,0.00106,0.00512,320
+detection,risk model,D per minute,U per minute,caught_0.25,current,0.00126,-0.00026,0.00279,320
+clusters,risk model,D per minute,U per minute,caught_0.25,0,0.00188,0.00014,0.00361,320
+clusters,risk model,D per minute,U per minute,caught_0.25,current,5e-05,-0.00141,0.00151,320
+all,risk model,D per minute,U per minute,caught_0.25,0,0.00292,0.00152,0.00433,320
+all,risk model,D per minute,U per minute,caught_0.25,current,0.0011,-0.00094,0.00314,320
+"all, longer TCs catch more",risk model,D per minute,U per minute,caught_0.25,0,0.00369,0.00193,0.00546,320
+"all, longer TCs catch more",risk model,D per minute,U per minute,caught_0.25,current,0.00187,-0.00039,0.00413,320
+"all, stronger",risk model,D per minute,U per minute,caught_0.25,0,6e-05,-0.00057,0.00069,320
+"all, stronger",risk model,D per minute,U per minute,caught_0.25,current,-0.00177,-0.00356,2e-05,320
+current,risk model,D per minute,U per minute,caught_0.5,0,0.0024,0.00115,0.00365,320
+durations,risk model,D per minute,U per minute,caught_0.5,0,0.00102,0.00048,0.00156,320
+durations,risk model,D per minute,U per minute,caught_0.5,current,-0.00138,-0.00271,-6e-05,320
+detection,risk model,D per minute,U per minute,caught_0.5,0,0.00297,0.00141,0.00453,320
+detection,risk model,D per minute,U per minute,caught_0.5,current,0.00057,-0.00055,0.00169,320
+clusters,risk model,D per minute,U per minute,caught_0.5,0,0.0019,0.00068,0.00313,320
+clusters,risk model,D per minute,U per minute,caught_0.5,current,-0.0005,-0.00157,0.00057,320
+all,risk model,D per minute,U per minute,caught_0.5,0,0.00096,0.00021,0.0017,320
+all,risk model,D per minute,U per minute,caught_0.5,current,-0.00144,-0.00289,0.0,320
+"all, longer TCs catch more",risk model,D per minute,U per minute,caught_0.5,0,0.00198,0.00091,0.00304,320
+"all, longer TCs catch more",risk model,D per minute,U per minute,caught_0.5,current,-0.00042,-0.00203,0.00118,320
+"all, stronger",risk model,D per minute,U per minute,caught_0.5,0,0.0001,-0.00036,0.00055,320
+"all, stronger",risk model,D per minute,U per minute,caught_0.5,current,-0.00231,-0.00361,-0.001,320
+current,risk model,D per minute,U per minute,apfd_c,0,0.00511,0.00432,0.00589,320
+durations,risk model,D per minute,U per minute,apfd_c,0,0.00197,0.00171,0.00223,320
+durations,risk model,D per minute,U per minute,apfd_c,current,-0.00314,-0.00373,-0.00254,320
+detection,risk model,D per minute,U per minute,apfd_c,0,0.00532,0.00448,0.00615,320
+detection,risk model,D per minute,U per minute,apfd_c,current,0.00021,-0.00018,0.0006,320
+clusters,risk model,D per minute,U per minute,apfd_c,0,0.00481,0.004,0.00562,320
+clusters,risk model,D per minute,U per minute,apfd_c,current,-0.0003,-0.00076,0.00016,320
+all,risk model,D per minute,U per minute,apfd_c,0,0.00192,0.00163,0.00221,320
+all,risk model,D per minute,U per minute,apfd_c,current,-0.00319,-0.00382,-0.00255,320
+"all, longer TCs catch more",risk model,D per minute,U per minute,apfd_c,0,0.00247,0.00212,0.00282,320
+"all, longer TCs catch more",risk model,D per minute,U per minute,apfd_c,current,-0.00264,-0.00324,-0.00203,320
+"all, stronger",risk model,D per minute,U per minute,apfd_c,0,0.00073,0.00058,0.00089,320
+"all, stronger",risk model,D per minute,U per minute,apfd_c,current,-0.00438,-0.00512,-0.00363,320
+current,durations,D per minute,D (E4b),caught_0.1,0,0.0,0.0,0.0,320
+durations,durations,D per minute,D (E4b),caught_0.1,0,0.2096,0.20634,0.21286,320
+durations,durations,D per minute,D (E4b),caught_0.1,current,0.2096,0.20634,0.21286,320
+detection,durations,D per minute,D (E4b),caught_0.1,0,0.0,0.0,0.0,320
+detection,durations,D per minute,D (E4b),caught_0.1,current,0.0,0.0,0.0,320
+clusters,durations,D per minute,D (E4b),caught_0.1,0,0.0,0.0,0.0,320
+clusters,durations,D per minute,D (E4b),caught_0.1,current,0.0,0.0,0.0,320
+all,durations,D per minute,D (E4b),caught_0.1,0,0.21056,0.20429,0.21684,320
+all,durations,D per minute,D (E4b),caught_0.1,current,0.21056,0.20429,0.21684,320
+"all, longer TCs catch more",durations,D per minute,D (E4b),caught_0.1,0,0.10528,0.09953,0.11103,320
+"all, longer TCs catch more",durations,D per minute,D (E4b),caught_0.1,current,0.10528,0.09953,0.11103,320
+"all, stronger",durations,D per minute,D (E4b),caught_0.1,0,0.22034,0.21456,0.22613,320
+"all, stronger",durations,D per minute,D (E4b),caught_0.1,current,0.22034,0.21456,0.22613,320
+current,durations,D per minute,D (E4b),caught_0.25,0,0.0,0.0,0.0,320
+durations,durations,D per minute,D (E4b),caught_0.25,0,0.21352,0.21062,0.21642,320
+durations,durations,D per minute,D (E4b),caught_0.25,current,0.21352,0.21062,0.21642,320
+detection,durations,D per minute,D (E4b),caught_0.25,0,0.0,0.0,0.0,320
+detection,durations,D per minute,D (E4b),caught_0.25,current,0.0,0.0,0.0,320
+clusters,durations,D per minute,D (E4b),caught_0.25,0,0.0,0.0,0.0,320
+clusters,durations,D per minute,D (E4b),caught_0.25,current,0.0,0.0,0.0,320
+all,durations,D per minute,D (E4b),caught_0.25,0,0.21769,0.21242,0.22296,320
+all,durations,D per minute,D (E4b),caught_0.25,current,0.21769,0.21242,0.22296,320
+"all, longer TCs catch more",durations,D per minute,D (E4b),caught_0.25,0,0.13772,0.13269,0.14275,320
+"all, longer TCs catch more",durations,D per minute,D (E4b),caught_0.25,current,0.13772,0.13269,0.14275,320
+"all, stronger",durations,D per minute,D (E4b),caught_0.25,0,0.14286,0.13784,0.14788,320
+"all, stronger",durations,D per minute,D (E4b),caught_0.25,current,0.14286,0.13784,0.14788,320
+current,durations,D per minute,D (E4b),caught_0.5,0,0.0,0.0,0.0,320
+durations,durations,D per minute,D (E4b),caught_0.5,0,0.12833,0.12622,0.13043,320
+durations,durations,D per minute,D (E4b),caught_0.5,current,0.12833,0.12622,0.13043,320
+detection,durations,D per minute,D (E4b),caught_0.5,0,0.0,0.0,0.0,320
+detection,durations,D per minute,D (E4b),caught_0.5,current,0.0,0.0,0.0,320
+clusters,durations,D per minute,D (E4b),caught_0.5,0,0.0,0.0,0.0,320
+clusters,durations,D per minute,D (E4b),caught_0.5,current,0.0,0.0,0.0,320
+all,durations,D per minute,D (E4b),caught_0.5,0,0.12918,0.12535,0.13301,320
+all,durations,D per minute,D (E4b),caught_0.5,current,0.12918,0.12535,0.13301,320
+"all, longer TCs catch more",durations,D per minute,D (E4b),caught_0.5,0,0.09299,0.08894,0.09703,320
+"all, longer TCs catch more",durations,D per minute,D (E4b),caught_0.5,current,0.09299,0.08894,0.09703,320
+"all, stronger",durations,D per minute,D (E4b),caught_0.5,0,0.06928,0.06601,0.07255,320
+"all, stronger",durations,D per minute,D (E4b),caught_0.5,current,0.06928,0.06601,0.07255,320
+current,durations,D per minute,D (E4b),apfd_c,0,0.0,0.0,0.0,320
+durations,durations,D per minute,D (E4b),apfd_c,0,0.13695,0.13548,0.13843,320
+durations,durations,D per minute,D (E4b),apfd_c,current,0.13695,0.13548,0.13843,320
+detection,durations,D per minute,D (E4b),apfd_c,0,0.0,0.0,0.0,320
+detection,durations,D per minute,D (E4b),apfd_c,current,0.0,0.0,0.0,320
+clusters,durations,D per minute,D (E4b),apfd_c,0,0.0,0.0,0.0,320
+clusters,durations,D per minute,D (E4b),apfd_c,current,0.0,0.0,0.0,320
+all,durations,D per minute,D (E4b),apfd_c,0,0.13914,0.13641,0.14186,320
+all,durations,D per minute,D (E4b),apfd_c,current,0.13914,0.13641,0.14186,320
+"all, longer TCs catch more",durations,D per minute,D (E4b),apfd_c,0,0.08651,0.08399,0.08903,320
+"all, longer TCs catch more",durations,D per minute,D (E4b),apfd_c,current,0.08651,0.08399,0.08903,320
+"all, stronger",durations,D per minute,D (E4b),apfd_c,0,0.22427,0.22046,0.22809,320
+"all, stronger",durations,D per minute,D (E4b),apfd_c,current,0.22427,0.22046,0.22809,320
+current,history,D per minute + history,D per minute,caught_0.1,0,-0.00492,-0.00773,-0.0021,320
+durations,history,D per minute + history,D per minute,caught_0.1,0,-0.01013,-0.01233,-0.00792,320
+durations,history,D per minute + history,D per minute,caught_0.1,current,-0.00521,-0.00873,-0.00168,320
+detection,history,D per minute + history,D per minute,caught_0.1,0,0.09311,0.08807,0.09815,320
+detection,history,D per minute + history,D per minute,caught_0.1,current,0.09803,0.09305,0.103,320
+clusters,history,D per minute + history,D per minute,caught_0.1,0,0.02794,0.02455,0.03134,320
+clusters,history,D per minute + history,D per minute,caught_0.1,current,0.03286,0.02901,0.03671,320
+all,history,D per minute + history,D per minute,caught_0.1,0,0.06398,0.05934,0.06862,320
+all,history,D per minute + history,D per minute,caught_0.1,current,0.06889,0.06335,0.07444,320
+"all, longer TCs catch more",history,D per minute + history,D per minute,caught_0.1,0,0.07683,0.07196,0.08169,320
+"all, longer TCs catch more",history,D per minute + history,D per minute,caught_0.1,current,0.08174,0.07612,0.08736,320
+"all, stronger",history,D per minute + history,D per minute,caught_0.1,0,0.02279,0.02072,0.02486,320
+"all, stronger",history,D per minute + history,D per minute,caught_0.1,current,0.02771,0.02415,0.03127,320
+current,history,D per minute + history,D per minute,caught_0.25,0,-0.00591,-0.00869,-0.00313,320
+durations,history,D per minute + history,D per minute,caught_0.25,0,-0.00668,-0.00843,-0.00493,320
+durations,history,D per minute + history,D per minute,caught_0.25,current,-0.00077,-0.00387,0.00233,320
+detection,history,D per minute + history,D per minute,caught_0.25,0,0.14762,0.14264,0.1526,320
+detection,history,D per minute + history,D per minute,caught_0.25,current,0.15353,0.14865,0.1584,320
+clusters,history,D per minute + history,D per minute,caught_0.25,0,0.03286,0.0293,0.03643,320
+clusters,history,D per minute + history,D per minute,caught_0.25,current,0.03877,0.03475,0.0428,320
+all,history,D per minute + history,D per minute,caught_0.25,0,0.04611,0.04277,0.04945,320
+all,history,D per minute + history,D per minute,caught_0.25,current,0.05202,0.04761,0.05643,320
+"all, longer TCs catch more",history,D per minute + history,D per minute,caught_0.25,0,0.06259,0.05869,0.06649,320
+"all, longer TCs catch more",history,D per minute + history,D per minute,caught_0.25,current,0.0685,0.06367,0.07333,320
+"all, stronger",history,D per minute + history,D per minute,caught_0.25,0,0.01118,0.00985,0.01252,320
+"all, stronger",history,D per minute + history,D per minute,caught_0.25,current,0.01709,0.01401,0.02017,320
+current,history,D per minute + history,D per minute,caught_0.5,0,-0.00926,-0.01134,-0.00719,320
+durations,history,D per minute + history,D per minute,caught_0.5,0,-0.0042,-0.00528,-0.00312,320
+durations,history,D per minute + history,D per minute,caught_0.5,current,0.00506,0.00292,0.00721,320
+detection,history,D per minute + history,D per minute,caught_0.5,0,0.10349,0.09991,0.10706,320
+detection,history,D per minute + history,D per minute,caught_0.5,current,0.11275,0.10918,0.11632,320
+clusters,history,D per minute + history,D per minute,caught_0.5,0,0.02006,0.01737,0.02276,320
+clusters,history,D per minute + history,D per minute,caught_0.5,current,0.02932,0.02601,0.03264,320
+all,history,D per minute + history,D per minute,caught_0.5,0,0.02372,0.02175,0.0257,320
+all,history,D per minute + history,D per minute,caught_0.5,current,0.03299,0.03016,0.03582,320
+"all, longer TCs catch more",history,D per minute + history,D per minute,caught_0.5,0,0.03397,0.03121,0.03672,320
+"all, longer TCs catch more",history,D per minute + history,D per minute,caught_0.5,current,0.04323,0.03987,0.04659,320
+"all, stronger",history,D per minute + history,D per minute,caught_0.5,0,0.00487,0.00405,0.0057,320
+"all, stronger",history,D per minute + history,D per minute,caught_0.5,current,0.01414,0.01181,0.01646,320
+current,history,D per minute + history,D per minute,apfd_c,0,-0.00722,-0.00822,-0.00622,320
+durations,history,D per minute + history,D per minute,apfd_c,0,-0.00457,-0.00519,-0.00395,320
+durations,history,D per minute + history,D per minute,apfd_c,current,0.00265,0.00188,0.00342,320
+detection,history,D per minute + history,D per minute,apfd_c,0,0.0801,0.07791,0.0823,320
+detection,history,D per minute + history,D per minute,apfd_c,current,0.08732,0.08527,0.08938,320
+clusters,history,D per minute + history,D per minute,apfd_c,0,0.01688,0.0151,0.01866,320
+clusters,history,D per minute + history,D per minute,apfd_c,current,0.0241,0.02203,0.02617,320
+all,history,D per minute + history,D per minute,apfd_c,0,0.02838,0.02708,0.02969,320
+all,history,D per minute + history,D per minute,apfd_c,current,0.0356,0.03393,0.03727,320
+"all, longer TCs catch more",history,D per minute + history,D per minute,apfd_c,0,0.03715,0.03552,0.03878,320
+"all, longer TCs catch more",history,D per minute + history,D per minute,apfd_c,current,0.04437,0.04242,0.04633,320
+"all, stronger",history,D per minute + history,D per minute,apfd_c,0,0.01079,0.01016,0.01142,320
+"all, stronger",history,D per minute + history,D per minute,apfd_c,current,0.01801,0.01683,0.01919,320
+current,new order as a whole,D per minute,coverage only,caught_0.1,0,0.01964,0.01658,0.02271,320
+durations,new order as a whole,D per minute,coverage only,caught_0.1,0,0.22593,0.22357,0.22828,320
+durations,new order as a whole,D per minute,coverage only,caught_0.1,current,0.20628,0.20286,0.20971,320
+detection,new order as a whole,D per minute,coverage only,caught_0.1,0,0.01741,0.01347,0.02135,320
+detection,new order as a whole,D per minute,coverage only,caught_0.1,current,-0.00223,-0.0051,0.00064,320
+clusters,new order as a whole,D per minute,coverage only,caught_0.1,0,0.01842,0.01546,0.02139,320
+clusters,new order as a whole,D per minute,coverage only,caught_0.1,current,-0.00122,-0.00314,0.0007,320
+all,new order as a whole,D per minute,coverage only,caught_0.1,0,0.22512,0.22,0.23024,320
+all,new order as a whole,D per minute,coverage only,caught_0.1,current,0.20548,0.19976,0.2112,320
+"all, longer TCs catch more",new order as a whole,D per minute,coverage only,caught_0.1,0,0.12064,0.11622,0.12507,320
+"all, longer TCs catch more",new order as a whole,D per minute,coverage only,caught_0.1,current,0.101,0.09591,0.10609,320
+"all, stronger",new order as a whole,D per minute,coverage only,caught_0.1,0,0.23491,0.23062,0.2392,320
+"all, stronger",new order as a whole,D per minute,coverage only,caught_0.1,current,0.21527,0.21014,0.22039,320
+current,new order as a whole,D per minute,coverage only,caught_0.25,0,0.00474,0.00294,0.00655,320
+durations,new order as a whole,D per minute,coverage only,caught_0.25,0,0.22477,0.2229,0.22664,320
+durations,new order as a whole,D per minute,coverage only,caught_0.25,current,0.22003,0.21737,0.22268,320
+detection,new order as a whole,D per minute,coverage only,caught_0.25,0,0.00339,-0.00016,0.00694,320
+detection,new order as a whole,D per minute,coverage only,caught_0.25,current,-0.00135,-0.0047,0.002,320
+clusters,new order as a whole,D per minute,coverage only,caught_0.25,0,0.00475,0.00291,0.00659,320
+clusters,new order as a whole,D per minute,coverage only,caught_0.25,current,1e-05,-0.00162,0.00163,320
+all,new order as a whole,D per minute,coverage only,caught_0.25,0,0.2251,0.22131,0.22888,320
+all,new order as a whole,D per minute,coverage only,caught_0.25,current,0.22036,0.21622,0.2245,320
+"all, longer TCs catch more",new order as a whole,D per minute,coverage only,caught_0.25,0,0.14425,0.14049,0.14801,320
+"all, longer TCs catch more",new order as a whole,D per minute,coverage only,caught_0.25,current,0.13951,0.13551,0.14352,320
+"all, stronger",new order as a whole,D per minute,coverage only,caught_0.25,0,0.15906,0.15482,0.1633,320
+"all, stronger",new order as a whole,D per minute,coverage only,caught_0.25,current,0.15431,0.1498,0.15883,320
+current,new order as a whole,D per minute,coverage only,caught_0.5,0,0.02888,0.02716,0.03061,320
+durations,new order as a whole,D per minute,coverage only,caught_0.5,0,0.1577,0.15627,0.15913,320
+durations,new order as a whole,D per minute,coverage only,caught_0.5,current,0.12882,0.12689,0.13075,320
+detection,new order as a whole,D per minute,coverage only,caught_0.5,0,0.02726,0.02415,0.03037,320
+detection,new order as a whole,D per minute,coverage only,caught_0.5,current,-0.00162,-0.00439,0.00114,320
+clusters,new order as a whole,D per minute,coverage only,caught_0.5,0,0.02873,0.02702,0.03044,320
+clusters,new order as a whole,D per minute,coverage only,caught_0.5,current,-0.00015,-0.00181,0.0015,320
+all,new order as a whole,D per minute,coverage only,caught_0.5,0,0.15721,0.15466,0.15976,320
+all,new order as a whole,D per minute,coverage only,caught_0.5,current,0.12833,0.12542,0.13123,320
+"all, longer TCs catch more",new order as a whole,D per minute,coverage only,caught_0.5,0,0.12109,0.11812,0.12406,320
+"all, longer TCs catch more",new order as a whole,D per minute,coverage only,caught_0.5,current,0.09221,0.08896,0.09545,320
+"all, stronger",new order as a whole,D per minute,coverage only,caught_0.5,0,0.08587,0.08307,0.08867,320
+"all, stronger",new order as a whole,D per minute,coverage only,caught_0.5,current,0.05699,0.05377,0.0602,320
+current,new order as a whole,D per minute,coverage only,apfd_c,0,0.02054,0.0193,0.02178,320
+durations,new order as a whole,D per minute,coverage only,apfd_c,0,0.15812,0.15705,0.1592,320
+durations,new order as a whole,D per minute,coverage only,apfd_c,current,0.13758,0.13621,0.13895,320
+detection,new order as a whole,D per minute,coverage only,apfd_c,0,0.01915,0.01729,0.02101,320
+detection,new order as a whole,D per minute,coverage only,apfd_c,current,-0.00139,-0.00295,0.00017,320
+clusters,new order as a whole,D per minute,coverage only,apfd_c,0,0.02014,0.01892,0.02137,320
+clusters,new order as a whole,D per minute,coverage only,apfd_c,current,-0.0004,-0.00136,0.00056,320
+all,new order as a whole,D per minute,coverage only,apfd_c,0,0.15806,0.15595,0.16016,320
+all,new order as a whole,D per minute,coverage only,apfd_c,current,0.13752,0.13519,0.13984,320
+"all, longer TCs catch more",new order as a whole,D per minute,coverage only,apfd_c,0,0.10544,0.10348,0.1074,320
+"all, longer TCs catch more",new order as a whole,D per minute,coverage only,apfd_c,current,0.0849,0.0828,0.08701,320
+"all, stronger",new order as a whole,D per minute,coverage only,apfd_c,0,0.24506,0.24284,0.24727,320
+"all, stronger",new order as a whole,D per minute,coverage only,apfd_c,current,0.22452,0.222,0.22704,320

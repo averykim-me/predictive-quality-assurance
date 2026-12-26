@@ -12,5 +12,6 @@ def test_mapping_covers_qa_and_voc(data):
 
 
 def test_cs_category_maps_back_to_true_feature(data):
-    v = data["voc"]; back = v.cs_category.map(data["feature_map"].set_index("cs_category").qa_feature)
+    v = data["voc"]
+    back = v.cs_category.map(data["feature_map"].set_index("cs_category").qa_feature)
     assert (back == v.true_feature).all()

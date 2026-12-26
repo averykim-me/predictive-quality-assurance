@@ -44,7 +44,7 @@ Columns marked *ground truth* exist only because the data is generated. They are
 - `feature_map.csv`: `feature_id` ↔ `qa_feature` ↔ `cs_category`. It is one-to-one, and `tests/test_feature_mapping.py` checks this.
 
 ### Kept in memory only
-`simulate()` also returns two truths that are never written to disk and are never inputs of a compared model: `hidden` (h per cell-month, for the ceiling in E5 and the best-forecast reference in E4 and E8) and `bugs_introduced` (every bug by the month it was introduced, filed or not). `voc_registered_at` holds the day the bug behind each inquiry is filed (empty if there is none) and is used only by E10.
+`simulate()` also returns two truths that are never written to disk and are never inputs of a compared model: `hidden` (h per cell-month, for the ceiling in E5 and the best-forecast reference in E4 and E8) and `bugs_introduced` (every bug by the month it was introduced, filed or not). `voc_registered_at` holds the day the bug behind each inquiry is filed (empty if there is none) and is used only by E10. For E4c, `tc_truth()` gives the hidden minutes and detection chance of every TC, and `subtopic_weights()` the share of each subtopic. An order may use the minutes, but only the best forecast and the oracle know the chances, and only the best forecast the shares.
 
 ### Random streams
 Each purpose (test cases, bugs, test executions, VOC counts, VOC text, labels, escapes) has its own generator seeded by (seed, purpose, cell). Runs that differ only in a VOC setting therefore share identical QA files. `tests/test_random_streams.py` checks this.

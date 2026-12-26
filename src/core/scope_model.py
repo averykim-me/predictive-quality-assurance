@@ -4,6 +4,7 @@ A prediction for month m may only use labels that existed before m. Inside the t
 month on the earlier months. Later months all get the classifier of the whole training period. Months with too few earlier labels get
 the keyword rule, which needs no labels.
 """
+
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -25,7 +26,9 @@ def predict_in_time_order(month, E, texts, y, train_end, min_labels):
     month, texts, y = np.asarray(month, dtype="U7"), np.asarray(texts, dtype=object), np.asarray(y, dtype=object)
     out, by_rule = np.empty(len(month), dtype=object), np.zeros(len(month), dtype=bool)
     after = month > train_end
-    for now, past in [(month == m, month < m) for m in np.unique(month[~after])] + ([(after, ~after)] if after.any() else []):
+    for now, past in [(month == m, month < m) for m in np.unique(month[~after])] + (
+        [(after, ~after)] if after.any() else []
+    ):
         if past.sum() < min_labels or any((y[past] == s).sum() < 2 for s in SCOPES):
             out[now], by_rule[now] = [rule_scope(t) for t in texts[now]], True
         else:
